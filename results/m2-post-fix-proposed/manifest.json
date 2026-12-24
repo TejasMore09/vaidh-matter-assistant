@@ -1,0 +1,32 @@
+{
+ "name": "m2-post-fix-proposed",
+ "label": "post-fix",
+ "note": "One pass over the three cases that failed in milestone 1, after the milestone 2 Part A changes.",
+ "exported_at": "2026-12-24T06:31:10+00:00",
+ "runs": [
+  "20261224T062837-adaptive-C07-f9c851",
+  "20261224T062858-adaptive-C09-6f2f39",
+  "20261224T062957-adaptive-C11-7a094f"
+ ],
+ "passed": 3,
+ "checked": 3,
+ "files": {
+  "checks.json": "851f3b4b939d4b1b83262572416b9954b4e015a062c951217455be3d660b51db",
+  "prompts.json": "27367d928c09d7ed81f6858f97c92e43f6f47a4a02ea486b86f67194d9884b32",
+  "runs/20261224T062837-adaptive-C07-f9c851/config.json": "97cc8335ec0fee187b5653ca7454e7ed0829843bffefb723a2981193a9bfc30c",
+  "runs/20261224T062837-adaptive-C07-f9c851/llm_calls.jsonl": "26ca1a060c91759b72923cbffad6fa2fbd6e89acc2808c0ed5dbc4c688f76c8b",
+  "runs/20261224T062837-adaptive-C07-f9c851/result.json": "f663c3bad6d9e34a6d89a573a94dea05fd87614cb8438590ac11a7281d29a60c",
+  "runs/20261224T062837-adaptive-C07-f9c851/state.json": "702c156d4f30209004eb7b48c8b6b4f07a8e469f39fcd723d41cc755c197078b",
+  "runs/20261224T062837-adaptive-C07-f9c851/trace.jsonl": "12c62deffd3919e6ec66ef2cf90679e180b391a8802e89f9611f46103220acd3",
+  "runs/20261224T062858-adaptive-C09-6f2f39/config.json": "bc7076d1d4b5ec058cd13c9b5ed5a99a514d0c17b40af079a88457182e4cebf7",
+  "runs/20261224T062858-adaptive-C09-6f2f39/llm_calls.jsonl": "347953f3aaf9b646e3f938a539caa7d435c6da53a4a617346167c22efd3f520b",
+  "runs/20261224T062858-adaptive-C09-6f2f39/result.json": "dd261e225658f01eae6916ac0e39acc616a42834cb1e00da136aa6204af9b1f6",
+  "runs/20261224T062858-adaptive-C09-6f2f39/state.json": "e55cb71f3c804b5bb1275b4e79a92cec8e3ae3b78b43a803ac633dd09cbc0dba",
+  "runs/20261224T062858-adaptive-C09-6f2f39/trace.jsonl": "983865f940262518daa13f9f78a1a8ec9d9007fbb090ea0554fdad64952b5169",
+  "runs/20261224T062957-adaptive-C11-7a094f/config.json": "a143a0d54ee6ed20e1f1d3a35b55f3d554ec6ad96af92379561d467d4fba49cb",
+  "runs/20261224T062957-adaptive-C11-7a094f/llm_calls.jsonl": "8c532942df37677282f9fab64596e8ab0234ba048ffbba3bc90c1ef7e5eb628b",
+  "runs/20261224T062957-adaptive-C11-7a094f/result.json": "683c47e9b4709abe21123a693524df1c01684b47e2c92452942adc2bb22a277b",
+  "runs/20261224T062957-adaptive-C11-7a094f/state.json": "e2fc8b707678b98b7cc3115b7cab6fe94146d718361ac5cfdba3e3329750b952",
+  "runs/20261224T062957-adaptive-C11-7a094f/trace.jsonl": "33b47b4132b805a562018285707f1cafaf72b28249855a66bd33fde127aef7a9"
+ }
+}

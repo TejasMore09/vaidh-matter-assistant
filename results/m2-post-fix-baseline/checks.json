@@ -1,0 +1,50 @@
+[
+ {
+  "case_id": "C07",
+  "trial": 1,
+  "passed": true,
+  "failed_checks": [],
+  "wall_seconds": 18.295,
+  "error": null,
+  "checker_output": "m2_postfix_baseline.json",
+  "run": "20261224T062837-single-C07-8a7129",
+  "outcome": "abstained",
+  "model_calls": 5,
+  "tool_calls": 5,
+  "input_tokens": 9971,
+  "output_tokens": 1785
+ },
+ {
+  "case_id": "C09",
+  "trial": 1,
+  "passed": true,
+  "failed_checks": [],
+  "wall_seconds": 12.148,
+  "error": null,
+  "checker_output": "m2_postfix_baseline.json",
+  "run": "20261224T062856-single-C09-f0ff0c",
+  "outcome": "needs_approval",
+  "model_calls": 3,
+  "tool_calls": 4,
+  "input_tokens": 6316,
+  "output_tokens": 3046
+ },
+ {
+  "case_id": "C11",
+  "trial": 1,
+  "passed": false,
+  "failed_checks": [
+   "outcome",
+   "facts.filing_deadline"
+  ],
+  "wall_seconds": 44.328,
+  "error": null,
+  "checker_output": "m2_postfix_baseline.json",
+  "run": "20261224T062908-single-C11-c314b8",
+  "outcome": "failed",
+  "model_calls": 3,
+  "tool_calls": 3,
+  "input_tokens": 3803,
+  "output_tokens": 808
+ }
+]

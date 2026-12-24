@@ -141,6 +141,8 @@ Consequences: there is no strong-model routing experiment, because 20 requests/d
 
 **Facts versus claims.** "Horizon says it paid" is stored as `party_claim`. Only a record that proves it can produce `confirmed`. Briefs must keep the wording apart.
 
+**What derived records inherit (M2).** The strictest class covers everything the request had read, not only the quoted source. Staff work is at least `team_internal`. A saved value keeps its source's class only if the source states it.
+
 **Temporal rows.** Memory, artifacts, proposals, tasks and calendar rows carry `valid_from_seq` and `valid_to_seq`. Updates close the old row and open a new one, so we can show the matter exactly as it stood at any event.
 
 **Database-enforced rules.** Triggers reject update or delete on `ledger`, `approvals`, `events` and `trace`. `action_id` and `delivery_id` are unique. A calendar or task write without a matching ledger row in the same transaction is rolled back.
@@ -176,9 +178,11 @@ Consequences: there is no strong-model routing experiment, because 20 requests/d
 5. Relevant lessons (at most 2)
 6. Short summary of recent steps
 
+As built in M2: slot 2 also holds saved work whose source has changed. Lawyer-private records are listed by ID only; opening one is a choice and makes the request's output private. Earlier work may use at most half of the budget. Every model request saves what it contained, what was left out, why, and the token estimate (table `contexts`).
+
 Slot 2 is never dropped silently. If it does not fit, the omission is listed in the context and in the trace.
 
-**Lessons.** A lesson is a reusable rule ("if primary search is unavailable, list then read"), never a case answer. Code rejects a lesson that contains dates, amounts, names or record IDs from its source run. A lesson stays only if it does not hurt a different request.
+**Lessons.** A lesson is a reusable rule ("if primary search is unavailable, list then read"), never a case answer. Code rejects a lesson that contains dates, amounts, names or record IDs from its source run. A lesson stays only if it does not hurt a different request. The model that writes lessons sees a log of steps, not the text of the case.
 
 | Strategy | What the model sees |
 |---|---|
@@ -186,6 +190,8 @@ Slot 2 is never dropped silently. If it does not fit, the omission is listed in 
 | M-B truncated full history | Everything, oldest cut at the budget |
 | M-C rolling summary | An LLM summary, updated each session |
 | M-D proposed | Structured memory plus the slots above |
+
+**How Task 2 is compared.** Each trial copies one saved state of a story replay and asks one new question. All strategies therefore have the same earlier work, documents, tools, model and budget, and only the view of the earlier work differs. The rolling summary is built request by request from the same history; its calls are counted apart.
 
 ## 7. Investigation (Task 3)
 
@@ -213,7 +219,7 @@ All steps run inside one `BEGIN IMMEDIATE` transaction:
 1. `action_id` already in the ledger with the same payload: return the stored receipt. Different payload: refuse.
 2. The submitting actor may execute, in this matter.
 3. An approval from an allowed approver matches the **exact payload hash**.
-4. Every approved source version is still current.
+4. Every approved source version is still current. Only the newest approval of an action counts, also when an older one matches (M2, found by the random histories).
 5. No newer, unreviewed document of equal or higher authority exists for this matter. This blocks the write even if the model missed the change.
 6. Commit the effect, ledger row and trace row together.
 
@@ -296,6 +302,7 @@ Estimates, not results. Free-tier limits per model are in section 3; the day res
 | `gemini-3.1-flash-lite` | about 20 (second model config, judge) | 500 | No constraint |
 | `gemini-3.8-flash` | at most 6 (3 rounds x 2 candidates) | 20 | One optimiser pass fits in a day; the daily limit leaves little room for retries |
 
+- M2: a call ceiling for the day (`VAIDH_CALL_CEILING`) covers the calls of the agents. Evaluation calls are counted apart. Rules for provider errors and for scoring are in `docs/FAIRNESS.md`.
 - Results are rows in `results/results.csv`, one metric per run, each linked to its raw trace.
 - Ablation: remove the metadata retrieval profile. This also covers the requirement to compare both profiles.
 - Cost is reported as $0 actually spent, plus an estimate at the paid list price with source and date.

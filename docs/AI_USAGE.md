@@ -41,3 +41,45 @@ One entry per milestone. It says what AI tools produced, what was reused, and wh
 - *Memory repair.* In the proposed system, code brings saved values and artifacts in line with checked facts. The baseline must do this through the model.
 - *Modes.* A `record` mode reuses identical recorded calls. Replayed calls are reported apart from live ones.
 - *Isolation.* The worker has no key and no database handle. Python audit hooks block SQLite and the scoring files inside it. This is not an operating-system sandbox.
+
+## M2: living matter, memory and the API (24 Dec 2026)
+
+**Tool.** Claude Code (Claude Opus 5.6), continuing the M1 session from a written milestone brief by the author.
+
+**Produced by the AI**
+- The story runner and `eval/story_check.py`, the court library tools, the memory strategies, deletion, lessons, the fixed pipeline, the API with its documentation, the comparison runner `eval/compare.py`, and their tests.
+- The label files in `eval/labels/`. They were written from the source documents, with a quote for each item, and are marked `unreviewed` until the author has checked them.
+- The edits to the design marked "M2", and `docs/FAIRNESS.md`.
+
+**Provided by the author.** The milestone brief with its order, limits and hard rules, and all commits.
+
+**Reused work.** Libraries only. New: `fastapi`, `uvicorn`, and `httpx` for tests. No template or copied project code.
+
+**Development on the story.** The story is public, and short live runs on its first events were used to find faults before the full run. Results on it are development results. These faults led to general changes, listed in `docs/FAIRNESS.md`:
+1. Open tasks without an owner or date were left out of the report.
+2. New points were added while outdated ones stayed.
+3. The agent replaced the text of a saved internal note. The memory tool now refuses this.
+4. The agent opened a lawyer-private note that the request did not need, which made the whole brief private. Opening one is now an explicit second step.
+5. Three provider errors in a row ended a request. Waits are longer, and a resumed run continues such a request.
+
+**Fault found by the author.** The first labels matched words. An answer with both payment dates exchanged and the parties reversed passed 7 of 7, and a correct sentence was marked wrong. The author gave three such answers. The labels now describe relations, and the three answers are tests. No comparison result existed at that time.
+
+**How the scorer was developed.** The extraction form was changed three times after it misread known answers. The first pass scored 32 of 36 as expected. Eleven answers were added later to test the changes, and two of those also led to a change. The last version scores 47 of 47, and a single reading 45 and 47. These answers were written by the AI, so this shows that known mistakes are caught. It does not measure accuracy on real answers. The author's blind scores do that.
+
+**Faults found by tests, not by reading**
+- The random histories found that an older approval could still be used by a person who may not see the newer one. Only the newest approval counts now.
+- An answer could be accepted although it was written before the newest record was read. An answer now needs a model call made after the last news.
+- The trial of a lesson compared two runs that both lacked the lesson.
+
+**Decisions made while building (not in the design)**
+- *Requests.* Each delivery is a turn with its own person, limits and reads. A write in progress keeps the identity of the person who submitted it. `--until` can stop a run inside a request.
+- *Reviews.* Reviewing a new record is a step of the gateway, not a counted tool, because the write gate itself asks for it.
+- *Approvals.* An approval replaces waiting proposals of the same type and sources. A refused attempt is not shown in the person's trace.
+- *Visibility.* Everything a request read counts for the class of its results. Staff work is at least `team_internal`.
+- *Library.* A passage counts as evidence only if it was shown in that request. Search is BM25 for now; M3 changes what is behind the same call.
+- *Deletion.* Only a person who may approve actions can delete memory. It also removes snapshot copies and recorded model responses that hold the text. Work derived from the memory is marked stale, not rewritten.
+- *Lessons.* They are written from a log of steps without case text, checked by code, and used only after a trial on a different request.
+- *Comparisons.* Trials start from copies of one saved state. Answers are saved first and scored later, relation by relation. There is one scored trial per cell, so small differences mean little.
+- *Provider errors.* The rule for infrastructure-affected runs and the scoring rules are in `docs/FAIRNESS.md`.
+- *Traceability.* Every run records its commit and whether the code differed from it.
+- *API.* Model work runs in a separate process. A run that is in use answers 409. The person comes from a header and is trusted test context, not a login.
