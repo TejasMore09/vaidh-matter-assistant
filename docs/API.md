@@ -46,23 +46,23 @@ change since the event before are left out there; carry the earlier list forward
 ```json
 [
   {
-    "run": "cmp-catch-up-adaptive-full-8489",
-    "scenario": "ASTER-STORY",
-    "strategy": "adaptive",
-    "memory": "full",
-    "llm_mode": "fake",
-    "busy": false,
-    "clock": "2026-04-09T14:00:00+05:30",
-    "seq": 15,
-    "last_event": "E14",
-    "waiting_requests": 0
-  },
-  {
-    "run": "cmp-hearing-reminder-adaptive-structured-c8d4",
+    "run": "live-story-2",
     "scenario": "ASTER-STORY",
     "strategy": "adaptive",
     "memory": "structured",
-    "llm_mode": "fake",
+    "llm_mode": "record",
+    "busy": false,
+    "clock": "2026-04-10T09:00:00+05:30",
+    "seq": 17,
+    "last_event": "E16",
+    "waiting_requests": 0
+  },
+  {
+    "run": "cmp-hearing-reminder-pipeline-structured-d1f9",
+    "scenario": "ASTER-STORY",
+    "strategy": "pipeline",
+    "memory": "structured",
+    "llm_mode": "record",
     "busy": false,
     "clock": "2026-04-08T16:00:00+05:30",
     "seq": 7,
@@ -88,7 +88,7 @@ Response:
 
 ```json
 {
-  "run": "dry-story-3",
+  "run": "live-story-2",
   "status": "started"
 }
 ```
@@ -97,11 +97,11 @@ Response:
 
 ```json
 {
-  "run": "dry-story-3",
+  "run": "live-story-2",
   "scenario": "ASTER-STORY",
   "strategy": "adaptive",
   "memory": "structured",
-  "llm_mode": "fake",
+  "llm_mode": "record",
   "busy": false,
   "clock": "2026-04-10T09:00:00+05:30",
   "seq": 17,
@@ -126,7 +126,7 @@ Response:
 
 ```json
 {
-  "run": "dry-story-3-from-E07-1f2e",
+  "run": "live-story-2-from-E07-1f2e",
   "status": "started"
 }
 ```
@@ -199,14 +199,14 @@ Every event number, for the time control. Details only where the person may see 
     "at": "2026-04-06T09:00:00+05:30",
     "status": "finished",
     "outcome": "success",
-    "answer": "Stand-in answer. The\npetition does not state the date of the INR 80,000 receipt.",
+    "answer": "The working brief has been prepared covering both accounts, useful authorities, missing evidence, and the team's next steps.",
     "facts": {},
     "clarification_questions": [],
     "deliverables": [
       {
         "name": "brief",
         "proof": [
-          "matter-a-petition",
+          "item-1",
           "..."
         ],
         "revised": false
@@ -232,14 +232,14 @@ Every event number, for the time control. Details only where the person may see 
     "at": "2026-04-07T10:00:00+05:30",
     "status": "finished",
     "outcome": "success",
-    "answer": "Stand-in answer. It identiﬁes the payment reference as TXN-CEDAR-17.",
+    "answer": "The working brief's comparison and other account sections have been successfully updated with Horizon's corrected reply (payment date 30 March 2026), and fol...",
     "facts": {},
     "clarification_questions": [],
     "deliverables": [
       {
         "name": "brief",
         "proof": [
-          "matter-a-response",
+          "item-2",
           "..."
         ],
         "revised": true
@@ -271,7 +271,7 @@ Response:
 
 ```json
 {
-  "run": "dry-story-3",
+  "run": "live-story-2",
   "request_id": "ask-1f2e3d4c",
   "turn": 11,
   "status": "queued"
@@ -295,14 +295,14 @@ Response:
   "at": "2026-04-06T09:00:00+05:30",
   "status": "finished",
   "outcome": "success",
-  "answer": "Stand-in answer. The\npetition does not state the date of the INR 80,000 receipt.",
+  "answer": "The working brief has been prepared covering both accounts, useful authorities, missing evidence, and the team's next steps.",
   "facts": {},
   "clarification_questions": [],
   "deliverables": [
     {
       "name": "brief",
       "proof": [
-        "matter-a-petition",
+        "item-1",
         "..."
       ],
       "revised": false
@@ -310,7 +310,8 @@ Response:
   ],
   "evidence_ids": [
     "matter-a-petition",
-    "matter-a-response"
+    "matter-a-response",
+    "..."
   ],
   "failure": null
 }
@@ -462,38 +463,35 @@ Query: `event`
       "status": "active"
     },
     {
-      "uid": "O1/A/brief",
-      "version": 3,
-      "artifact_id": "brief",
-      "kind": "working",
+      "uid": "O1/A/item-2",
+      "version": 1,
+      "artifact_id": "item-2",
+      "kind": "derived",
       "body": {
-        "items": [
-          "matter-a-petition",
-          "..."
-        ],
-        "text": "Points in dispute\n1. The\npetition does not state the date of the INR 80,000 receipt. [submission; matter-a-petition v1]\n2. It identiﬁes the payment reference..."
+        "text": "Horizon Assemblies asserts that payment of INR 480,000 was completed in full on 30 March 2026 and the no-dues certificate was signed voluntarily."
       },
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal",
       "status": "active"
-    }
+    },
+    "..."
   ],
   "items": [
     {
-      "uid": "O1/A/brief#matter-a-petition",
+      "uid": "O1/A/brief#item-1",
       "version": 1,
       "artifact_uid": "O1/A/brief",
-      "item_id": "matter-a-petition",
+      "item_id": "item-1",
       "position": 1,
-      "section": "comparison",
-      "label": "submission",
-      "text": "The\npetition does not state the date of the INR 80,000 receipt.",
+      "section": "client_account",
+      "label": "allegation",
+      "text": "Aster Components claims payment of INR 400,000 remains unpaid under PO-2026-17 and disputes the voluntary nature of the no-dues certificate.",
       "source_type": "document",
       "source_version": "1",
-      "span_start": 424,
-      "span_end": 487,
-      "quote": "The\npetition does not state the date of the INR 80,000 receipt.",
+      "span_start": 335,
+      "span_end": 423,
+      "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid.",
       "verified": 1,
       "turn": 1,
       "status": "active",
@@ -503,96 +501,96 @@ Query: `event`
       "source": "matter-a-petition v1"
     },
     {
-      "uid": "O1/A/brief#missing-material",
+      "uid": "O1/A/brief#item-4",
       "version": 1,
       "artifact_uid": "O1/A/brief",
-      "item_id": "missing-material",
-      "position": 3,
-      "section": "missing_evidence",
-      "label": "gap",
-      "text": "Independent proof is missing.",
-      "source_type": null,
-      "source_version": null,
-      "span_start": null,
-      "span_end": null,
-      "quote": null,
-      "verified": 0,
+      "item_id": "item-4",
+      "position": 4,
+      "section": "authorities",
+      "label": "reasoning",
+      "text": "A no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress.",
+      "source_type": "library",
+      "source_version": "rag_plain",
+      "span_start": 49536,
+      "span_end": 49837,
+      "quote": "There was some material to show that the certificate was given under coercion and duress. This Court following Reshmi Constructions, observed that such a cla...",
+      "verified": 1,
       "turn": 1,
       "status": "active",
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal",
-      "source": null
+      "source": "sc-ab2a746e4d3deaf9 49536-49837"
     },
     "..."
   ],
   "claims": [
     {
-      "uid": "O1/A/claim-209ad6f545",
+      "uid": "O1/A/claim-4dcef6fbb2",
       "version": 1,
-      "statement": "Tested against sc-7d10951f74793108",
-      "verdict": "partly",
-      "note": "stand-in verdict",
+      "statement": "A no-dues certificate always bars further payment claims.",
+      "verdict": "unsupported",
+      "note": "The Gamdoor Singh judgment concerns voluntary retirement and service law under the States Reorganisation Act rather than financial claims or no-dues certific...",
       "source_type": "library",
-      "source_version": "rag_plain",
-      "span_start": 47625,
-      "span_end": 47736,
-      "quote": "not to claim its interpretation in its own favour as conclusive.\n\nThe second ground on which the Full Bench has",
+      "source_version": "clean_v1",
+      "span_start": 490,
+      "span_end": 725,
+      "quote": "At that time he voluntarily addressed a letter on 6-7-1977 to the Sub-Judge, Patiala, under whom he was serving, seeking permission to retire voluntarily. It...",
       "verified": 1,
       "turn": 3,
       "status": "active",
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal",
-      "source": "sc-7d10951f74793108 47625-47736"
+      "source": "sc-012e230ed552c956 490-725"
     },
     {
-      "uid": "O1/A/claim-b1507ee7e3",
-      "version": 1,
-      "statement": "Tested against sc-ab2a746e4d3deaf9",
-      "verdict": "partly",
-      "note": "stand-in verdict",
+      "uid": "O1/A/claim-b2878cc2a1",
+      "version": 2,
+      "statement": "A no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress.",
+      "verdict": "supported",
+      "note": "Supported by Supreme Court precedent in National Insurance Co. Ltd v. Boghara Polyfab Pvt. Ltd.",
       "source_type": "library",
       "source_version": "rag_plain",
-      "span_start": 49386,
-      "span_end": 49515,
-      "quote": "be debarred from disputing the correctness of the items covered by `No claim certificate' or demanding a reference to arbitration",
+      "span_start": 49536,
+      "span_end": 49837,
+      "quote": "There was some material to show that the certificate was given under coercion and duress. This Court following Reshmi Constructions, observed that such a cla...",
       "verified": 1,
-      "turn": 3,
+      "turn": 11,
       "status": "active",
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal",
-      "source": "sc-ab2a746e4d3deaf9 49386-49515"
+      "source": "sc-ab2a746e4d3deaf9 49536-49837"
     },
     "..."
   ],
   "followups": [
     {
-      "uid": "O1/A/followup-matter-a-meeting-12",
+      "uid": "O1/A/followup-1",
       "version": 1,
-      "title": "I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment refer",
+      "title": "Get bank statement entries and payment advice to Nisha",
       "owner": "Meera",
       "due": "2026-04-10",
       "status": "open",
       "source_uid": "O1/A/matter-a-meeting",
       "source_version": 1,
-      "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know.",
+      "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April.",
       "turn": 2,
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal"
     },
     {
-      "uid": "O1/A/followup-matter-a-meeting-14",
+      "uid": "O1/A/followup-2",
       "version": 1,
-      "title": "We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll",
-      "owner": "Arjun",
-      "due": null,
+      "title": "Prepare short research note",
+      "owner": null,
+      "due": "2026-04-11",
       "status": "open",
       "source_uid": "O1/A/matter-a-meeting",
       "source_version": 1,
-      "quote": "We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both ...",
+      "quote": "Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position.",
       "turn": 2,
       "org": "O1",
       "matter": "A",
@@ -620,16 +618,17 @@ Query: `event`
   ],
   "proposals": [
     {
-      "uid": "act-0375912c65",
+      "uid": "act-56ca98c763",
       "version": 2,
       "type": "reminder",
       "fields": {
         "hearing_at": "2026-04-20T11:00:00+05:30",
         "location": "Room 2",
+        "owner": "Nisha",
         "remind_at": "2026-04-19T10:00:00+05:30",
-        "title": "Hearing preparation"
+        "title": "Hearing Reminder: Aster Components v Horizon Assemblies"
       },
-      "payload_hash": "d2e91dee28cffc8a192b2ccc64996e7b42f15d847ff0681d76753787c470510e",
+      "payload_hash": "6095665e086fa4c68876ee61555d0d39117c2117ff84ac2bc10c52218d661f3a",
       "status": "replaced",
       "sources": [
         {
@@ -746,7 +745,7 @@ Query: `event`
           "title": "Hearing preparation — Aster Components"
         },
         "committed_seq": 11,
-        "committed_at": "2026-12-24T07:15:40.002+00:00"
+        "committed_at": "2026-12-24T09:09:10.777+00:00"
       },
       "committed_seq": 11
     }
@@ -808,7 +807,18 @@ Query: `event`
     }
   ],
   "outbox": [],
-  "reviews": [],
+  "reviews": [
+    {
+      "review_id": 1,
+      "uid": "O1/A/matter-a-court-notice",
+      "version": 2,
+      "reviewer": "nisha",
+      "material": 1,
+      "reason": "The amended court notice replaces the previous hearing schedule with a new hearing date and location, directly affecting the scheduled hearing reminder.",
+      "quote": "The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3.",
+      "seq": 9
+    }
+  ],
   "requests": [
     {
       "turn": 1,
@@ -824,14 +834,14 @@ Query: `event`
       "at": "2026-04-06T09:00:00+05:30",
       "status": "finished",
       "outcome": "success",
-      "answer": "Stand-in answer. The\npetition does not state the date of the INR 80,000 receipt.",
+      "answer": "The working brief has been prepared covering both accounts, useful authorities, missing evidence, and the team's next steps.",
       "facts": {},
       "clarification_questions": [],
       "deliverables": [
         {
           "name": "brief",
           "proof": [
-            "matter-a-petition",
+            "item-1",
             "..."
           ],
           "revised": false
@@ -857,14 +867,14 @@ Query: `event`
       "at": "2026-04-07T10:00:00+05:30",
       "status": "finished",
       "outcome": "success",
-      "answer": "Stand-in answer. It identiﬁes the payment reference as TXN-CEDAR-17.",
+      "answer": "The working brief's comparison and other account sections have been successfully updated with Horizon's corrected reply (payment date 30 March 2026), and fol...",
       "facts": {},
       "clarification_questions": [],
       "deliverables": [
         {
           "name": "brief",
           "proof": [
-            "matter-a-response",
+            "item-2",
             "..."
           ],
           "revised": true
@@ -958,71 +968,71 @@ Saved memory, claims and follow-ups, and what each request's context included or
   ],
   "claims": [
     {
-      "uid": "O1/A/claim-209ad6f545",
+      "uid": "O1/A/claim-4dcef6fbb2",
       "version": 1,
-      "statement": "Tested against sc-7d10951f74793108",
-      "verdict": "partly",
-      "note": "stand-in verdict",
+      "statement": "A no-dues certificate always bars further payment claims.",
+      "verdict": "unsupported",
+      "note": "The Gamdoor Singh judgment concerns voluntary retirement and service law under the States Reorganisation Act rather than financial claims or no-dues certific...",
       "source_type": "library",
-      "source_version": "rag_plain",
-      "span_start": 47625,
-      "span_end": 47736,
-      "quote": "not to claim its interpretation in its own favour as conclusive.\n\nThe second ground on which the Full Bench has",
+      "source_version": "clean_v1",
+      "span_start": 490,
+      "span_end": 725,
+      "quote": "At that time he voluntarily addressed a letter on 6-7-1977 to the Sub-Judge, Patiala, under whom he was serving, seeking permission to retire voluntarily. It...",
       "verified": 1,
       "turn": 3,
       "status": "active",
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal",
-      "source": "sc-7d10951f74793108 47625-47736"
+      "source": "sc-012e230ed552c956 490-725"
     },
     {
-      "uid": "O1/A/claim-b1507ee7e3",
-      "version": 1,
-      "statement": "Tested against sc-ab2a746e4d3deaf9",
-      "verdict": "partly",
-      "note": "stand-in verdict",
+      "uid": "O1/A/claim-b2878cc2a1",
+      "version": 2,
+      "statement": "A no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress.",
+      "verdict": "supported",
+      "note": "Supported by Supreme Court precedent in National Insurance Co. Ltd v. Boghara Polyfab Pvt. Ltd.",
       "source_type": "library",
       "source_version": "rag_plain",
-      "span_start": 49386,
-      "span_end": 49515,
-      "quote": "be debarred from disputing the correctness of the items covered by `No claim certificate' or demanding a reference to arbitration",
+      "span_start": 49536,
+      "span_end": 49837,
+      "quote": "There was some material to show that the certificate was given under coercion and duress. This Court following Reshmi Constructions, observed that such a cla...",
       "verified": 1,
-      "turn": 3,
+      "turn": 11,
       "status": "active",
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal",
-      "source": "sc-ab2a746e4d3deaf9 49386-49515"
+      "source": "sc-ab2a746e4d3deaf9 49536-49837"
     },
     "..."
   ],
   "followups": [
     {
-      "uid": "O1/A/followup-matter-a-meeting-12",
+      "uid": "O1/A/followup-1",
       "version": 1,
-      "title": "I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment refer",
+      "title": "Get bank statement entries and payment advice to Nisha",
       "owner": "Meera",
       "due": "2026-04-10",
       "status": "open",
       "source_uid": "O1/A/matter-a-meeting",
       "source_version": 1,
-      "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know.",
+      "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April.",
       "turn": 2,
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal"
     },
     {
-      "uid": "O1/A/followup-matter-a-meeting-14",
+      "uid": "O1/A/followup-2",
       "version": 1,
-      "title": "We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll",
-      "owner": "Arjun",
-      "due": null,
+      "title": "Prepare short research note",
+      "owner": null,
+      "due": "2026-04-11",
       "status": "open",
       "source_uid": "O1/A/matter-a-meeting",
       "source_version": 1,
-      "quote": "We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both ...",
+      "quote": "Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position.",
       "turn": 2,
       "org": "O1",
       "matter": "A",
@@ -1058,7 +1068,7 @@ Saved memory, claims and follow-ups, and what each request's context included or
       "module": "task",
       "strategy": "structured",
       "budget_tokens": 12000,
-      "used_tokens": 3672,
+      "used_tokens": 2856,
       "matter": "A",
       "visibility": "team_internal",
       "request_id": "S01",
@@ -1117,15 +1127,15 @@ Response:
   ],
   "edges": [
     {
-      "child": "item:O1/A/brief#matter-a-petition",
+      "child": "item:O1/A/brief#item-1",
       "parent": "document:O1/A/matter-a-petition",
       "parent_version": 1,
       "current": true
     },
     {
-      "child": "item:O1/A/brief#matter-a-response",
-      "parent": "document:O1/A/matter-a-response",
-      "parent_version": 2,
+      "child": "item:O1/A/brief#item-4",
+      "parent": "passage:sc-ab2a746e4d3deaf9@rag_plain:49536-49837",
+      "parent_version": 1,
       "current": true
     },
     "..."
@@ -1141,7 +1151,7 @@ Query: `after`, `limit`
 [
   {
     "n": 1,
-    "ts": "2026-12-24T07:15:38.940+00:00",
+    "ts": "2026-12-24T09:06:09.547+00:00",
     "seq": 1,
     "turn": 0,
     "task_id": null,
@@ -1165,7 +1175,7 @@ Query: `after`, `limit`
   },
   {
     "n": 2,
-    "ts": "2026-12-24T07:15:38.941+00:00",
+    "ts": "2026-12-24T09:06:09.549+00:00",
     "seq": 2,
     "turn": 0,
     "task_id": null,
@@ -1200,10 +1210,10 @@ working. With `follow=false` the stream ends once everything saved so far was se
 Query: `actor`, `after`, `follow`
 
 ```text
-id: 302
+id: 322
 event: trace
-data: {"n": 302, "ts": "2026-12-24T07:15:40.872+00:00", "seq": 17, "turn": 0, "task_id": null, "kind": "run", "name": "stopped", "status": "ok", "started": null, "ended": null, "input": {"scope": []}, "output": {"reason": null, "status": "completed"}}
+data: {"n": 322, "ts": "2026-12-24T09:10:22.094+00:00", "seq": 17, "turn": 0, "task_id": null, "kind": "run", "name": "stopped", "status": "ok", "started": null, "ended": null, "input": {"scope": []}, "output": {"reason": null, "status": "completed"}}
 
 event: run
-data: {"busy": false, "last": 302}
+data: {"busy": false, "last": 322}
 ```

@@ -60,7 +60,7 @@ One entry per milestone. It says what AI tools produced, what was reused, and wh
 2. New points were added while outdated ones stayed.
 3. The agent replaced the text of a saved internal note. The memory tool now refuses this.
 4. The agent opened a lawyer-private note that the request did not need, which made the whole brief private. Opening one is now an explicit second step.
-5. The first full live story failed 2 of 12 checks. An internal request saved its own wording as a note that the client could read, and one agreed task was never stored. `docs/FAIRNESS.md` lists the changes.
+5. The first full live story failed 2 of 12 checks. An internal request saved its own wording as a note that the client could read, and one agreed task was never stored. `docs/FAIRNESS.md` lists the changes. The second full story passed 11 of 12. The missing task is still missing, so the changed instruction did not solve it.
 6. Three provider errors in a row ended a request. Waits are longer, and a resumed run continues such a request.
 
 **Fault found by the author.** The first labels matched words. An answer with both payment dates exchanged and the parties reversed passed 7 of 7, and a correct sentence was marked wrong. The author gave three such answers. The labels now describe relations, and the three answers are tests. No comparison result existed at that time.

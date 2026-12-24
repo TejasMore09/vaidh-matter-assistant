@@ -21,7 +21,7 @@ The proposed system and the baseline must differ only in how they organise the w
 | M2 live story | A busy model provider is tried again after waits that double up to 60 s and vary at random. When 3 of the last 5 calls fail, new calls pause for 60 s and then one call tests the provider. Every attempt counts | `worker/llm.py`, `supervisor/quota.py` | yes | yes |
 | M2 full live story 1 | Our own wording saved as an artifact field gets at least the class of team work, as memory values already did | `tools/memory.py` | yes | yes |
 | M2 full live story 1 | A saved task that comes back with its full name is updated, not stored twice | `supervisor/workspace.py` | yes | yes |
-| M2 full live story 1 | One message can hold several tasks, and the person who accepts a task owns it | `prompts/report.md`, `prompts/baseline_report.md` | yes | yes |
+| M2 full live story 1 | One message can hold several tasks, and the person who accepts a task owns it. In story 2 this instruction did not have the wanted effect | `prompts/report.md`, `prompts/baseline_report.md` | yes | yes |
 
 The two rows marked "since M2" mean that the M1 full-run numbers gave the proposed system two checks that the baseline did not have. The post-fix runs in M2 are the first with equal checks. They cover C07, C09 and C11 only.
 
@@ -34,6 +34,20 @@ This rule was fixed on 24 Dec 2026, before the first comparison run. `supervisor
 - Results are reported twice: all first attempts, and the first unaffected attempt of each cell. A cell without one is shown as "no clean attempt".
 
 Applied to the saved M2 post-fix runs (C07, C09, C11), it marks C11 in both systems, because the case allows 3 calls and each system lost one. The baseline failed that run and the proposed system passed it.
+
+## Reused answers in the M2 live runs
+
+The live runs used the `record` mode. It sends a request to the model only if no identical request has a recorded answer. Two comparison trials and the second story therefore contain reused answers, which the same model had given to the same request earlier that day.
+
+| Run | Reused | Sent to the model |
+|---|---|---|
+| Story 1 | 0 | 62 |
+| Story 2 | 6 (three in S01, one in S09, two in S10) | 46 |
+| Task 1, first brief, adaptive | 2 (plan and one task, from S01 of story 1) | 6 |
+| Task 2, catch-up, rolling summary | 3 (summary steps, from the other case of the same strategy) | 15 |
+| The other 14 comparison trials | 0 | 75 |
+
+Calls reported for a strategy include reused ones, because the strategy needed them. Later comparisons use the `live` mode, which never reuses an answer.
 
 ## Scoring of the comparisons
 

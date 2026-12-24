@@ -1,0 +1,61 @@
+# Model roles. Every agent role uses one model; see docs/DESIGN.md section 3.
+[roles]
+fast = "gemini-3.5-flash-lite"
+strong = "gemini-3.5-flash-lite"
+judge = "gemini-3.1-flash-lite"
+optimiser = "gemini-3.8-flash"
+
+# Free-tier limits, enforced before each request and shared by all processes.
+[limits."gemini-3.5-flash-lite"]
+per_minute = 15
+per_day = 500
+
+[limits."gemini-3.1-flash-lite"]
+per_minute = 15
+per_day = 500
+
+[limits."gemini-3.8-flash"]
+per_minute = 5
+per_day = 20
+
+[llm]
+# Sampling parameters are deprecated for these models, so none are sent.
+thinking_level = "medium"
+max_output_tokens = 8192
+timeout_seconds = 45
+# Resends after a rate-limit or server error. Each one is a counted call.
+max_retries = 2
+# Waits between resends double each time, vary at random, and never pass this many seconds.
+max_wait = 60.0
+
+# If this many of the last few calls failed at the provider, all processes stop sending for a while.
+# Then one call tests the provider before the others go on.
+[pause]
+failures = 3
+of_last = 5
+seconds = 60.0
+
+[run]
+# The common checker kills an adapter at 180 s; stop earlier and report honestly.
+deadline_seconds = 165
+max_worker_restarts = 3
+max_parallel_tasks = 4
+# Evidence budget per model call, in characters (about four characters per token).
+context_chars = 24000
+history_turns = 12
+
+# A living matter: longer records, a library and saved work, so a larger budget per model call.
+[workspace]
+context_chars = 48000
+request_seconds = 900
+# Nobody waits at a terminal here, so a busy provider is given more time: up to 5, 10, 20, 40 and 60 s.
+max_retries = 5
+retry_wait = 5.0
+
+# Paid list price in USD per million tokens, used only for a labelled estimate.
+# Actual spend on the free tier is zero. Output price includes thinking tokens.
+[prices."gemini-3.5-flash-lite"]
+input = 0.30
+output = 2.50
+source = "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+date = "2026-12-24"
