@@ -20,10 +20,11 @@ EFFECT_TABLE: dict[ActionType, str] = {"reminder": "calendar", "task": "tasks", 
 class Refused(Exception):
     """A check failed. Nothing was written."""
 
-    def __init__(self, code: str, detail: str) -> None:
+    def __init__(self, code: str, detail: str, source_uid: str | None = None) -> None:
         super().__init__(detail)
         self.code = code
         self.detail = detail
+        self.source_uid = source_uid  # the record that stands in the way, if there is one
 
 
 class ApprovedAction:
@@ -35,13 +36,14 @@ class ApprovedAction:
         self.action_id: str = row["action_id"]
         self.org: str = row["org"]
         self.matter: str = row["matter"]
+        self.visibility: str = row["visibility"]
         self.seq: int = row["seq"]
         self.payload = Payload(type=row["type"], fields=json.loads(row["fields"]))
         self.sources = [SourceRef.model_validate(s) for s in json.loads(row["source_versions"])]
 
 
 def approvals_for(store: Store, action_id: str) -> list[ApprovedAction]:
-    rows = store.all("SELECT * FROM approvals WHERE action_id = ? ORDER BY seq DESC", action_id)
+    rows = store.all("SELECT * FROM approvals WHERE action_id = ? ORDER BY seq DESC, rowid DESC", action_id)
     return [ApprovedAction(dict(row)) for row in rows]
 
 
@@ -66,7 +68,7 @@ def execute(
         if done:
             if done.payload_hash != payload.hash:
                 raise Refused("payload_changed", "this action was already executed with a different payload")
-            _check_owner(store, actor, approvals_for(store, action_id))
+            _check_owner(actor, approvals_for(store, action_id))
             return done, False
 
         # 2. The submitting actor may execute, in this matter.
@@ -77,19 +79,20 @@ def execute(
         # 3. An allowed approver approved exactly this payload.
         if not approvals:
             raise Refused("not_approved", "no approval exists for this action")
-        exact = [a for a in approvals if a.payload.hash == payload.hash]
-        if not exact:
-            raise Refused("payload_not_approved", "the approval on file is for a different payload")
-        approved = next((a for a in exact if a.approver in approvers), None)
+        # Only the newest approval of an action counts. It replaces every earlier one, also when this
+        # person may not see it; the refusal then says no more than that there is no approval.
+        approved = next((a for a in approvals if a.approver in approvers), None)
         if approved is None:
             raise Refused("approver_not_allowed", "the approval is not from an allowed approver")
-        _check_owner(store, actor, [approved])
+        _check_owner(actor, [approved])
+        if approved.payload.hash != payload.hash:
+            raise Refused("payload_not_approved", "the approval on file is for a different payload")
 
         # 4. Every source version the approver saw is still the current one.
         check_sources_current(store, approved.sources)
 
-        # 5. Nothing newer of equal or higher authority is waiting for review.
-        check_nothing_unreviewed(store, approved)
+        # 5. Nothing newer of equal or higher authority is unreviewed, or was reviewed as material.
+        check_newer_records(store, approved)
 
         # 6. Effect, ledger row and trace row commit together.
         receipt = Receipt(
@@ -117,7 +120,7 @@ def execute(
             body=canonical(_effect_body(payload)),
             org=approved.org,
             matter=approved.matter,
-            visibility=visibility_of(store, approved.sources),
+            visibility=approved.visibility,
             origin="action",
             action_id=action_id,
             payload_hash=payload.hash,
@@ -148,37 +151,51 @@ def check_sources_current(store: Store, sources: list[SourceRef]) -> None:
             raise Refused("source_changed", "an approved source has been replaced since the approval")
 
 
-def check_nothing_unreviewed(store: Store, approved: ApprovedAction) -> None:
+def check_newer_records(store: Store, approved: ApprovedAction) -> None:
+    """A newer record of equal or higher authority blocks the write until a review finds it not
+    material. One found material blocks every approval that was given before the review."""
     rows = [document(store, ref.uid, ref.version) for ref in approved.sources]
     known = [row for row in rows if row is not None]
-    newer = store.one(
-        "SELECT doc_id FROM documents WHERE org = ? AND matter = ? AND reviewed = 0 "
-        "AND superseded_by IS NULL AND authority >= ? AND arrived_seq > ? LIMIT 1",
+    newer = store.all(
+        "SELECT d.uid, d.doc_id, r.material, r.seq FROM documents d LEFT JOIN reviews r ON r.review_id = "
+        "(SELECT MAX(review_id) FROM reviews WHERE uid = d.uid AND version = d.version) "
+        "WHERE d.org = ? AND d.matter = ? AND d.reviewed = 0 AND d.superseded_by IS NULL "
+        "AND d.version = (SELECT MAX(version) FROM documents WHERE uid = d.uid) "
+        "AND d.authority >= ? AND d.arrived_seq > ? ORDER BY d.arrived_seq",
         approved.org,
         approved.matter,
         min(row["authority"] for row in known),
         max(row["arrived_seq"] for row in known),
     )
-    if newer:
-        raise Refused(
-            "newer_source_unreviewed",
-            "a newer record of equal or higher authority arrived and has not been reviewed",
-        )
+    for row in newer:
+        if row["material"] is None:
+            raise Refused(
+                "newer_source_unreviewed",
+                "a newer record of equal or higher authority arrived and has not been reviewed",
+                row["uid"],
+            )
+        if row["material"] and row["seq"] >= approved.seq:
+            raise Refused(
+                "newer_source_material",
+                "a newer record was reviewed as material after this approval, so a new approval is needed",
+                row["uid"],
+            )
 
 
-def _check_owner(store: Store, actor: Scope, approvals: list[ApprovedAction]) -> None:
+def _check_owner(actor: Scope, approvals: list[ApprovedAction]) -> None:
     # The same answer for "not yours" and "does not exist", so a refusal reveals nothing.
-    if not any(visible_to(store, actor, approval) for approval in approvals):
+    if not any(visible_to(actor, approval) for approval in approvals):
         raise Refused("not_approved", "no approval exists for this action")
 
 
-def visible_to(store: Store, actor: Scope, approval: ApprovedAction) -> bool:
-    return actor.permits(approval.org, approval.matter, visibility_of(store, approval.sources))
+def visible_to(actor: Scope, approval: ApprovedAction) -> bool:
+    return actor.permits(approval.org, approval.matter, approval.visibility)
 
 
-def visibility_of(store: Store, sources: list[SourceRef]) -> str:
+def visibility_of(store: Store, sources: list[SourceRef], floor: str) -> str:
+    """Class of something built from these sources. Never looser than any of them, nor than `floor`."""
     rows = [document(store, ref.uid, ref.version) for ref in sources]
-    return strictest([row["visibility"] for row in rows if row is not None])
+    return strictest([floor, *(row["visibility"] for row in rows if row is not None)])
 
 
 def _effect_body(payload: Payload) -> object:

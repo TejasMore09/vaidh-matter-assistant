@@ -17,7 +17,8 @@ from typing import Any
 
 from .models import canonical, digest
 
-TEMPORAL = frozenset({"memory", "artifacts", "proposals"})
+TEMPORAL = frozenset({"memory", "artifacts", "items", "claims", "proposals", "followups"})
+SCHEMA_VERSION = 2
 GENESIS = "0" * 64
 
 
@@ -26,15 +27,23 @@ def now() -> str:
 
 
 class Store:
-    def __init__(self, path: Path | str, run_id: str) -> None:
+    def __init__(self, path: Path | str, run_id: str, readonly: bool = False) -> None:
         self.path = str(path)
         self.run_id = run_id
+        self.turn = 0  # the request being served; every trace row carries it
+        if readonly:
+            uri = f"{Path(path).resolve().as_uri()}?mode=ro"
+            self.db = sqlite3.connect(uri, uri=True, isolation_level=None, check_same_thread=False)
+            self.db.row_factory = sqlite3.Row
+            return
         self.db = sqlite3.connect(self.path, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode = WAL")
         self.db.execute("PRAGMA foreign_keys = ON")
+        self.db.execute("PRAGMA secure_delete = ON")  # a deleted memory leaves no bytes in the file
         if not self.one("SELECT 1 FROM sqlite_master WHERE name = 'documents'"):
             self.db.executescript(resources.files("vaidh.core").joinpath("schema.sql").read_text("utf-8"))
+            self.db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def close(self) -> None:
         self.db.close()
@@ -108,6 +117,14 @@ class Store:
             seq,
         )
 
+    # --- run state ---------------------------------------------------------------------------
+    def save_state(self, name: str, value: Any) -> None:
+        self.db.execute("INSERT OR REPLACE INTO run_state VALUES (?, ?)", (name, canonical(value)))
+
+    def load_state(self, name: str, default: Any = None) -> Any:
+        row = self.one("SELECT body FROM run_state WHERE name = ?", name)
+        return json.loads(row["body"]) if row else default
+
     # --- events ------------------------------------------------------------------------------
     def record_event(self, type_: str, body: dict[str, Any], delivery_id: str | None = None) -> bool:
         """Append an applied event. False means this delivery was already applied."""
@@ -135,6 +152,7 @@ class Store:
             "ts": now(),
             "run_id": self.run_id,
             "seq": self.seq,
+            "turn": self.turn,
             "task_id": task_id,
             "kind": kind,
             "name": name,

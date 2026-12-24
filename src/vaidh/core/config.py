@@ -31,11 +31,20 @@ class Price(Strict):
     date: str
 
 
+class PauseRule(Strict):
+    """When the provider's errors cluster, no new call is sent for a while."""
+
+    failures: int = Field(default=3, gt=0)
+    of_last: int = Field(default=5, gt=0)
+    seconds: float = 60.0
+
+
 class LlmSettings(Strict):
     thinking_level: Literal["minimal", "low", "medium", "high"]
     max_output_tokens: int
     timeout_seconds: float
     max_retries: int = Field(ge=0)
+    max_wait: float
 
 
 class RunSettings(Strict):
@@ -46,15 +55,27 @@ class RunSettings(Strict):
     history_turns: int
 
 
+class WorkspaceSettings(Strict):
+    context_chars: int
+    request_seconds: float
+    max_retries: int = Field(ge=0)
+    retry_wait: float
+
+
 class Config(Strict):
     roles: dict[str, str]
     limits: dict[str, ModelLimit]
     llm: LlmSettings
+    pause: PauseRule = PauseRule()
     run: RunSettings
+    workspace: WorkspaceSettings
     prices: dict[str, Price] = {}
 
-    def model_for(self, role: str) -> str:
+    def model_for(self, role: str, override: str | None = None) -> str:
+        """The model for a role. An override applies to the agent roles only, never to the judge."""
         model = self.roles[role]
+        if override and role in {"fast", "strong"}:
+            model = override
         if model not in self.limits:
             raise ValueError(f"model {model!r} has no limits in config, so it cannot be used")
         return model

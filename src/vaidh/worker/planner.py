@@ -13,17 +13,20 @@ from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from typing import Any
 
-from .answers import problem_with, to_result, typed
+from vaidh.core.catalogue import CATALOGUE, coerce
+
+from .answers import save_proposals, save_reviews, submit
 from .client import Client
-from .context import Prompt, describe_catalogue, describe_tools, lines
+from .context import AUTHORITY, Prompt, describe_catalogue, describe_tools, lines, pin_workspace
 from .llm import LanguageModel, ModelUnavailable
-from .schemas import Answer, Arg, Fact, Plan, PlanTask, SessionNotes, TaskStep, ToolCall
+from .schemas import Answer, Arg, Plan, PlanTask, Report, SessionNotes, TaskStep, ToolCall
 from .toolbox import Done, Toolbox
 
 MAX_TASKS = 6
 MAX_STEPS = 4  # model calls one task may use
-EAGER_READS = 5  # records read straight after a search, which costs no model call
+EAGER_READS = 6  # records read straight after a search or list, which costs no model call
 FINAL_RESERVE = 1  # model calls always kept for the final answer
+SPARE = 1  # one more, so that a single failed request cannot fail the whole request
 
 
 @dataclass
@@ -52,6 +55,7 @@ class AdaptiveAgent:
 
     def __post_init__(self) -> None:
         self.tools = Toolbox(self.client, [t["name"] for t in self.start["tools"]])
+        self.living = self.start.get("mode") == "workspace"
 
     # --- entry points ------------------------------------------------------------------------
     def run(self) -> dict[str, Any]:
@@ -81,18 +85,15 @@ class AdaptiveAgent:
             self._plan()
         while True:
             self._execute()
-            answer = self._answer()
-            self._correct_memory(answer)
-            result = to_result(answer)
-            reply = self.client.request("finish", result=result)
-            if reply["accepted"]:
-                return result
+            answer, accepted = self._answer()
+            if accepted:
+                return answer.model_dump()
             self._take_notices()
 
     # --- memory ------------------------------------------------------------------------------
     def _load_memory(self) -> None:
-        if not self.tools.has("read_memory"):
-            return
+        if self.living or not self.tools.has("read_memory"):
+            return  # in a living matter the supervisor has already sent what is saved
         done = self._call("read_memory", {})
         if done.result:
             self.memory = {item["key"]: item for item in done.result["memory"]}
@@ -107,7 +108,11 @@ class AdaptiveAgent:
             if not fact.value.strip() or record is None:
                 continue
             source = {"value": fact.value, "source_id": fact.source_id, "quote": fact.quote}
-            saved, value = self.memory.get(fact.field), typed(fact)
+            try:
+                value = coerce(fact.field, fact.value) if fact.field in CATALOGUE else fact.value.strip()
+            except ValueError:
+                continue
+            saved = self.memory.get(fact.field)
             if saved and saved["value"] != value:
                 done = self._call("write_memory", {"key": fact.field, **source})
                 if done.error:
@@ -122,17 +127,24 @@ class AdaptiveAgent:
 
     # --- plan --------------------------------------------------------------------------------
     def _plan(self) -> None:
-        prompt = self._prompt()
-        self._pin_state(prompt)
-        plan = self.llm.ask("planner", "strong", prompt.text(), Plan)
-        tasks, errors = check_plan(plan.tasks, set(self.tools.names))
+        """Plan with the model, or with one standard task when the budget has no room for planning."""
+        for_tasks = self.client.budget.get("model_calls_left", 0) - 1 - FINAL_RESERVE - SPARE
+        if for_tasks < 1:
+            tasks, stop, errors = [], "one task, because the budget is small", []
+        else:
+            prompt = self._prompt()
+            prompt.pin("Model calls the tasks may use together", str(for_tasks))
+            self._pin_state(prompt)
+            plan = self.llm.ask("planner", "strong", prompt, Plan)
+            tasks, errors = check_plan(plan.tasks, set(self.tools.names))
+            stop = plan.stop_condition
         if not tasks:
             goal = self.start["goal"]
             search = ToolCall(tool="search_documents", args=[Arg(name="query", value=goal)])
             calls = [search] if self.tools.has("search_documents") else []
             tasks = [PlanTask(id="t1", title=goal, deliverable="answer", depends_on=[], tool_calls=calls)]
         self.tasks = {task.id: Task(task) for task in tasks}
-        self._save_plan("plan", tasks, stop_condition=plan.stop_condition, plan_errors=errors)
+        self._save_plan("plan", tasks, stop_condition=stop, plan_errors=errors)
 
     def _save_plan(self, name: str, tasks: list[PlanTask], **details: Any) -> None:
         body = {"name": name, "tasks": [task.model_dump() for task in tasks], **details}
@@ -167,12 +179,14 @@ class AdaptiveAgent:
                 continue
             doc_id = notice["doc_id"]
             self.tools.forget_searches()
-            self.tools.replaced(notice["replaces"], doc_id)
+            self.tools.replaced(notice["replaces"], doc_id, notice["version"])
             read = ToolCall(tool="read_document", args=[Arg(name="doc_id", value=doc_id)])
-            affected = self._with_dependants(
-                {t.plan.id for t in self.tasks.values() if set(t.sources) & set(notice["replaces"])}
-                | {task_id for task_id in notice["stale_tasks"] if task_id in self.tasks}
-            )
+            aware = self._aware_of(notice)
+            affected = self._affected(notice, aware)
+            if aware and not affected:
+                kept = [t.plan.id for t in self.tasks.values() if t.status == "done"]
+                self.client.emit("no_replan", {"because": doc_id, "already_used_by": aware, "kept": kept})
+                continue
             if affected:
                 redo = []
                 for task_id in affected:
@@ -193,6 +207,21 @@ class AdaptiveAgent:
                 self.tasks[redo[0].id] = Task(redo[0])
             kept = [t.plan.id for t in self.tasks.values() if t.status == "done"]
             self._save_plan("replan", redo, because=doc_id, kept_tasks=kept)
+
+    def _aware_of(self, notice: dict[str, Any]) -> list[str]:
+        """Finished tasks whose last model call had already seen the new record."""
+        doc_id, version = notice["doc_id"], notice["version"]
+        return [
+            t.plan.id
+            for t in self.tasks.values()
+            if t.status == "done" and (t.result or {}).get("seen", {}).get(doc_id, 0) >= version
+        ]
+
+    def _affected(self, notice: dict[str, Any], aware: list[str]) -> list[str]:
+        """Tasks that used a replaced version, and the tasks that used their results."""
+        used = {t.plan.id for t in self.tasks.values() if set(t.sources) & set(notice["replaces"])}
+        used |= {task_id for task_id in notice["stale_tasks"] if task_id in self.tasks}
+        return self._with_dependants(used - set(aware))
 
     def _with_dependants(self, ids: set[str]) -> list[str]:
         grew = True
@@ -249,13 +278,16 @@ class AdaptiveAgent:
         steps: list[Done] = []
         sources: set[str] = set()
         step: TaskStep | None = None
+        seen: dict[str, int] = {}
         self._run_calls(plan.tool_calls, plan.id, steps, sources)
         for _ in range(MAX_STEPS):
             if not self._may_think():
                 break
             try:
-                text = self._task_prompt(plan, steps)
-                step = self.llm.ask("task", "fast", text, TaskStep, plan.id, self._may_resend)
+                shown = {doc_id: self.tools.version_of(doc_id) for doc_id in sources}
+                prompt = self._task_prompt(plan, steps)
+                step = self.llm.ask("task", "fast", prompt, TaskStep, plan.id, self._may_resend)
+                seen = shown
             except ModelUnavailable as error:
                 if error.code == "daily_limit_reached":
                     raise
@@ -263,7 +295,11 @@ class AdaptiveAgent:
             finally:
                 with self._lock:
                     self._thinking -= 1
-            if step.status != "continue" or not step.tool_calls:
+            reviews = save_reviews(self.client, step.reviews, plan.id)
+            steps += reviews
+            if step.status != "continue" and not (step.tool_calls and reviews):
+                break
+            if not step.tool_calls:
                 break
             if not self._run_calls(step.tool_calls, plan.id, steps, sources):
                 break  # every call had been made before: another round would learn nothing new
@@ -276,21 +312,22 @@ class AdaptiveAgent:
             "findings": findings,
             "note": step.note if step else "",
             "sources": sorted(sources),
+            "seen": seen,
             "started": started,
             "ended": time.time(),
         }
 
     def _may_think(self) -> bool:
-        """Keep one model call back for the final answer, counting calls other tasks have begun."""
+        """Keep the final answer's call and a spare one back, counting calls other tasks have begun."""
         with self._lock:
             left = self.client.budget.get("model_calls_left", 0) - self._thinking
-            if left <= FINAL_RESERVE:
+            if left <= FINAL_RESERVE + SPARE:
                 return False
             self._thinking += 1
             return True
 
     def _may_resend(self) -> bool:
-        """The same rule for a retry or repair inside a task that has already begun its call."""
+        """A retry or repair inside a task may use the spare call, but never the final answer's."""
         with self._lock:
             others = self._thinking - 1
             return self.client.budget.get("model_calls_left", 0) - others > FINAL_RESERVE
@@ -315,7 +352,9 @@ class AdaptiveAgent:
         result = done.result or {}
         if done.tool == "read_document":
             return [result["doc_id"]] if result else []
-        return [item["doc_id"] for item in result.get("matches", []) + result.get("records", [])]
+        listed = [item for item in result.get("records", []) if item["current"]]
+        listed.sort(key=lambda item: (AUTHORITY.get(item["authority"], 0), item["arrived"]), reverse=True)
+        return [item["doc_id"] for item in result.get("matches", []) + listed]
 
     # --- tools and actions -------------------------------------------------------------------
     def _call(self, name: str, args: dict[str, str], task_id: str | None = None) -> Done:
@@ -358,8 +397,9 @@ class AdaptiveAgent:
 
     # --- prompts -----------------------------------------------------------------------------
     def _prompt(self) -> Prompt:
-        prompt = Prompt(self.start["settings"]["context_chars"])
+        prompt = Prompt(self.start["settings"]["context_chars"], self.start["memory_strategy"])
         prompt.pin("Request", self.start["goal"])
+        pin_workspace(prompt, self.start)
         prompt.pin("Calls left", str(self.client.budget))
         prompt.pin("Tools", describe_tools(self.start["tools"]))
         prompt.pin("Answer field catalogue", describe_catalogue(self.start["catalogue"]))
@@ -384,77 +424,54 @@ class AdaptiveAgent:
                 shown.append({**item, "note": task.result["note"]})
         return shown
 
-    def _task_prompt(self, plan: PlanTask, steps: list[Done]) -> str:
+    def _task_prompt(self, plan: PlanTask, steps: list[Done]) -> Prompt:
         prompt = self._prompt()
         prompt.pin("Your task", f"{plan.title}\nDeliverable: {plan.deliverable}")
         self._pin_state(prompt)
         prompt.pin("Results this task builds on", lines(self._results(plan.depends_on)))
         prompt.pin("Tool calls so far", lines([step.shown() for step in steps]) or "none")
         prompt.records(self.tools.known(), set())
+        prompt.passages(self.tools.found_passages(), set())
         self._note_omissions(prompt, plan.id)
-        return prompt.text()
+        return prompt
 
     def _note_omissions(self, prompt: Prompt, task_id: str | None) -> None:
         if prompt.omitted:
             self.client.emit("context_omitted", {"records": prompt.omitted}, task_id)
 
     # --- final answer ------------------------------------------------------------------------
-    def _answer(self) -> Answer:
+    def _answer(self) -> tuple[Answer, bool]:
         prompt = self._prompt()
         self._pin_state(prompt)
         prompt.pin("Finished tasks", lines(self._results(list(self.tasks))))
-        cited = {s for task in self.tasks.values() for s in task.sources}
+        results = [task.result for task in self.tasks.values() if task.result]
+        cited = {s for result in results for s in result["sources"]}
         prompt.records(self.tools.known(), cited)
+        quoted = {f["source_id"] for result in results for f in result["findings"]}
+        prompt.passages(self.tools.found_passages(), quoted)
         self._note_omissions(prompt, None)
-        answer = self.llm.ask("final", "strong", prompt.text(), Answer)
-        problems = self._problems(answer)
-        notes = [*problems.values(), *contradictions(answer)]
-        if notes and self.client.budget.get("model_calls_left", 0) > 0:
-            self.client.emit("answer_check", {"problems": len(notes), "status": "corrected_once"})
+        answer = self._write(prompt)
+        while True:
+            if self.client.has_notices:
+                return answer, False  # written before the newest information was read
+            save_reviews(self.client, answer.reviews)
+            if isinstance(answer, Report):
+                for action_id in answer.apply_actions:
+                    self._call("apply_action", {"action_id": action_id})
+            self._correct_memory(answer)
+            saved = save_proposals(self.tools, answer)
+            accepted, problems = submit(self.client, answer, saved)
+            if accepted or not problems:
+                return answer, accepted
+            # The supervisor sends an answer back at most once, so this cannot go on.
             prompt.pin("Your draft answer", answer.model_dump_json())
-            prompt.pin(
-                "Problems found by checking the draft against its sources. Correct them",
-                "\n".join(notes),
-            )
-            answer = self.llm.ask("final", "strong", prompt.text(), Answer)
-            problems = self._problems(answer)
-        for index in problems:
-            self.client.emit("fact_withheld", {"field": answer.facts[index].field, "status": "unsupported"})
-            answer.facts[index].value = ""
-        if problems and answer.outcome == "success":
-            answer.outcome = "abstained"
-        self._add_proposed_date(answer)
-        return answer
+            prompt.pin("Problems found by checking the draft. Correct them", "\n".join(problems))
+            answer = self._write(prompt)
 
-    def _add_proposed_date(self, answer: Answer) -> None:
-        """Report the date of a proposal saved in this run from the saved action itself."""
-        waiting = [a for a in self.actions.values() if a.get("status") == "needs_approval"]
-        dates = {str((a.get("fields") or {}).get("date") or "") for a in waiting} - {""}
-        name = "proposed_date"
-        if len(dates) != 1 or any(f.field == name and f.value.strip() for f in answer.facts):
-            return
-        facts = [f for f in answer.facts if f.field != name]
-        answer.facts = [*facts, Fact(field=name, value=dates.pop(), source_id="", quote="")]
-
-    def _problems(self, answer: Answer) -> dict[int, str]:
-        actions = list(self.actions.values())
-        found = {
-            index: problem_with(fact, self.tools.records, self.memory, actions)
-            for index, fact in enumerate(answer.facts)
-        }
-        return {index: problem for index, problem in found.items() if problem}
-
-
-def contradictions(answer: Answer) -> list[str]:
-    """An empty value with outcome success. Only the model can tell whether the request asked for it."""
-    if answer.outcome != "success":
-        return []
-    return [
-        f"{fact.field}: the value is empty but the outcome is success. If the request asks for it, "
-        "the outcome is abstained. If the request does not ask for it, remove the entry"
-        for fact in answer.facts
-        if not fact.value.strip()
-    ]
+    def _write(self, prompt: Prompt) -> Answer:
+        if self.living:
+            return self.llm.ask("report", "strong", prompt, Report)
+        return self.llm.ask("final", "strong", prompt, Answer)
 
 
 def check_plan(tasks: list[PlanTask], tools: set[str]) -> tuple[list[PlanTask], list[str]]:

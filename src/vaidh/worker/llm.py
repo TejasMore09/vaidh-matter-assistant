@@ -14,6 +14,7 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from .client import Client, GatewayError, sleep
+from .context import Prompt
 
 T = TypeVar("T", bound=BaseModel)
 KEY_NAME = "GEMINI_API_KEY"
@@ -87,10 +88,11 @@ class Gemini:
 
 
 class LanguageModel:
-    def __init__(self, client: Client, prompts: dict[str, dict[str, str]], max_retries: int) -> None:
+    def __init__(self, client: Client, prompts: dict[str, dict[str, str]], settings: dict[str, Any]) -> None:
         self._client = client
         self._prompts = prompts
-        self._max_retries = max_retries
+        self._max_retries, self._wait = settings["max_retries"], settings["retry_wait"]
+        self._max_wait = settings["max_wait"]
         self._gemini: Gemini | None = None
         self._lock = threading.Lock()
 
@@ -98,14 +100,16 @@ class LanguageModel:
         self,
         module: str,
         role: str,
-        user: str,
+        prompt: str | Prompt,
         schema: type[T],
         task_id: str | None = None,
         may_resend: Callable[[], bool] = lambda: True,
     ) -> T:
         """A validated answer. An answer that does not fit the schema gets one repair attempt.
         `may_resend` is asked before each retry or repair, so that a caller can keep calls for later."""
-        text = self._send(module, role, user, schema, "first", task_id, may_resend)
+        user = prompt if isinstance(prompt, str) else prompt.text()
+        context = None if isinstance(prompt, str) else prompt.report()
+        text = self._send(module, role, user, schema, "first", task_id, may_resend, context)
         try:
             return schema.model_validate_json(text)
         except ValidationError as error:
@@ -118,7 +122,7 @@ class LanguageModel:
             f"{user}\n\nYour previous answer did not fit the required JSON format.\nProblems: {problems}\n"
             f"Previous answer:\n{text[:4000]}\n\nReturn the corrected JSON only."
         )
-        text = self._send(module, role, repair, schema, "repair", task_id, may_resend)
+        text = self._send(module, role, repair, schema, "repair", task_id, may_resend, context)
         try:
             return schema.model_validate_json(text)
         except ValidationError:
@@ -133,6 +137,7 @@ class LanguageModel:
         attempt: str,
         task_id: str | None,
         may_resend: Callable[[], bool],
+        context: dict[str, Any] | None,
     ) -> str:
         prompt = self._prompts[module]
         request = {
@@ -144,19 +149,18 @@ class LanguageModel:
             "schema": schema.model_json_schema(),
         }
         for tries in range(self._max_retries + 1):
-            grant = self._reserve(request, attempt if tries == 0 else "retry", task_id)
+            grant = self._reserve(request, attempt if tries == 0 else "retry", task_id, context)
             started = time.monotonic()
             report: dict[str, Any] = {"call_id": grant["call_id"], "task_id": task_id}
             try:
                 reply = self._reply(grant, request)
             except RequestFailed as error:
                 latency = round(time.monotonic() - started, 3)
-                self._client.request(
-                    "llm_report", **report, status="error", error=str(error), latency=latency
-                )
+                status = "error" if error.transient else "rejected"
+                self._client.request("llm_report", **report, status=status, error=str(error), latency=latency)
                 if not error.transient or tries == self._max_retries or not may_resend():
                     raise ModelUnavailable("request_failed", str(error)) from None
-                sleep(2.0 * 2**tries + random.random())  # noqa: S311
+                sleep(self._pause(tries))
                 continue
             self._client.request(
                 "llm_report",
@@ -170,10 +174,19 @@ class LanguageModel:
             return reply.text
         raise AssertionError("unreachable")
 
-    def _reserve(self, request: dict[str, Any], attempt: str, task_id: str | None) -> dict[str, Any]:
+    def _pause(self, tries: int) -> float:
+        """Doubles with each try up to the cap. Half of it is random, so that callers do not return
+        together."""
+        longest = min(self._max_wait, self._wait * 2**tries)
+        return longest / 2 + random.random() * longest / 2  # noqa: S311
+
+    def _reserve(
+        self, request: dict[str, Any], attempt: str, task_id: str | None, context: dict[str, Any] | None
+    ) -> dict[str, Any]:
+        message = {"request": request, "attempt": attempt, "task_id": task_id, "context": context}
         while True:
             try:
-                return self._client.request("llm_reserve", request=request, attempt=attempt, task_id=task_id)
+                return self._client.request("llm_reserve", **message)
             except GatewayError as error:
                 if error.code != "rate_limited":
                     raise ModelUnavailable(error.code, str(error)) from None
@@ -182,6 +195,8 @@ class LanguageModel:
     def _reply(self, grant: dict[str, Any], request: dict[str, Any]) -> Reply:
         saved = grant["saved"]
         if saved is not None:
+            if saved.get("error"):
+                raise RequestFailed(saved["error"], transient=True)
             return Reply(saved["response"], saved["input_tokens"], saved["output_tokens"])
         with self._lock:
             if self._gemini is None:

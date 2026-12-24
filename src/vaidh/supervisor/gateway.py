@@ -7,6 +7,7 @@ handler, and writes the trace. It never trusts a claim made by the worker about 
 from __future__ import annotations
 
 import json
+import sqlite3
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -14,12 +15,14 @@ from typing import Any
 
 from vaidh.core.config import Config, LlmMode
 from vaidh.core.db import Store, now
-from vaidh.core.graph import Node, link
-from vaidh.core.models import SourceRef, canonical, digest
+from vaidh.core.graph import Node, link, task_node, turn_node
+from vaidh.core.models import canonical, digest
 from vaidh.core.scope import Scope
-from vaidh.tools import actions, documents, memory
+from vaidh.tools import actions, documents, memory, reviews
 from vaidh.tools.base import ToolContext, ToolError, ToolResult, ToolSpec
+from vaidh.tools.library import Library
 
+from . import answers, workspace
 from .faults import Faults
 from .quota import DailyLimitReached, Quota
 from .recorder import Recorder
@@ -37,12 +40,16 @@ TOOLS: dict[str, ToolSpec] = {
     ),
     "read_document": ToolSpec(
         "Read the full text of one record.",
-        {"doc_id": "record ID", "offset": "optional start position for a long record"},
+        {
+            "doc_id": "record ID",
+            "offset": "optional start position for a long record",
+            "version": "optional earlier version label; without it, the newest version",
+        },
         documents.read_document,
     ),
     "read_memory": ToolSpec(
         "Read saved matter memory and saved artifacts, with their status.",
-        {"key": "optional single key"},
+        {"key": "optional single key", "private": "yes only to open a lawyer-private record by its key"},
         memory.read_memory,
     ),
     "write_memory": ToolSpec(
@@ -69,9 +76,12 @@ TOOLS: dict[str, ToolSpec] = {
             "type": "reminder, task or message",
             "date": "reminder: YYYY-MM-DD",
             "time": "reminder: optional time",
-            "owner": "task: person",
+            "title": "reminder or task: optional title",
+            "owner": "person who gets the reminder or does the task",
+            "remind_at": "reminder: date and time with offset, instead of date and time",
+            "hearing_at": "reminder: the hearing it is for, with offset",
+            "location": "reminder: optional place",
             "due": "task: YYYY-MM-DD",
-            "title": "task: optional title",
             "recipient": "message: person",
             "text": "message: text",
             "source_ids": "record IDs this action is based on, separated by commas",
@@ -91,6 +101,9 @@ TOOLS: dict[str, ToolSpec] = {
     ),
 }
 
+# A stand-in model returns this to act like a provider that is overloaded.
+PROVIDER_ERROR = "<provider error>"
+
 # Counted as a model call: a request that was sent, or a stand-in for one. Replays are reported apart.
 COUNTED = "('live', 'fake')"
 
@@ -100,7 +113,9 @@ class Hooks:
     """Where the event script reacts to the worker's progress."""
 
     task_finished: Callable[[str], None] = lambda deliverable: None
-    before_write: Callable[[], None] = lambda: None
+    before_write: Callable[[str], None] = lambda action_id: None
+    # May replace the result of a library unit before the worker receives it.
+    unit_result: Callable[[str, dict[str, Any]], dict[str, Any]] = lambda name, data: data
     # Returns True when the result is accepted, False when new information was just delivered.
     finishing: Callable[[], bool] = lambda: True
 
@@ -127,13 +142,32 @@ class Gateway:
     llm: Llm
     hooks: Hooks = field(default_factory=Hooks)
     notices: list[dict[str, Any]] = field(default_factory=list)
+    # Model calls begun when the worker last got new information. An answer needs a later call.
+    told_after: int = -1
     result: dict[str, Any] | None = None
+    # Replaces the configured model of the agent roles, for comparing model configurations.
+    model: str | None = None
+    # A final answer that fails the checks goes back once. After that, code withholds what is unproven.
+    checks_answers: bool = False
+    corrected: bool = False
+    # Requests in a living matter end with a report that is saved as matter records.
+    report: bool = False
+    approval_request: bool = False
+    structured: bool = True
+    extra_tools: dict[str, ToolSpec] = field(default_factory=dict)
+    library: Library | None = None
+
+    def begin(self, turn: int, scope: Scope, checks_answers: bool) -> None:
+        """Serve another request. Its budget starts at zero use, and nothing carries over."""
+        self.store.turn, self.scope = turn, scope
+        self.checks_answers, self.corrected, self.result = checks_answers, False, None
+        self.told_after = -1
 
     # --- what the worker is told about its tools ----------------------------------------------
     def tool_catalogue(self) -> list[dict[str, Any]]:
         listed = []
         for name in self.tools:
-            spec = TOOLS.get(name)
+            spec = self._spec(name)
             listed.append(
                 {"name": name, "description": spec.description, "args": spec.args}
                 if spec
@@ -141,18 +175,31 @@ class Gateway:
             )
         return listed
 
+    def _spec(self, name: str) -> ToolSpec | None:
+        return TOOLS.get(name) or self.extra_tools.get(name)
+
     def context(self, task_id: str | None = None) -> ToolContext:
         return ToolContext(
-            self.store, self.scope, self.faults, self.approvers, task_id, self.hooks.before_write
+            self.store,
+            self.scope,
+            self.faults,
+            self.approvers,
+            task_id,
+            self.hooks.before_write,
+            library=self.library,
+            structured=self.structured,
+            approval_request=self.approval_request,
         )
 
     # --- budget ------------------------------------------------------------------------------
     def model_calls(self) -> int:
-        row = self.store.one("SELECT COUNT(*) AS n FROM llm_calls")
+        row = self.store.one("SELECT COUNT(*) AS n FROM llm_calls WHERE turn = ?", self.store.turn)
         return int(row["n"]) if row else 0
 
     def tool_calls(self) -> int:
-        row = self.store.one("SELECT COUNT(*) AS n FROM trace WHERE kind = 'tool'")
+        row = self.store.one(
+            "SELECT COUNT(*) AS n FROM trace WHERE kind = 'tool' AND turn = ?", self.store.turn
+        )
         return int(row["n"]) if row else 0
 
     def budget(self) -> dict[str, int]:
@@ -169,6 +216,7 @@ class Gateway:
             "llm_reserve": self._llm_reserve,
             "llm_report": self._llm_report,
             "emit": self._emit,
+            "review": self._review,
             "finish": self._finish,
         }
         try:
@@ -192,6 +240,7 @@ class Gateway:
         reply["budget"] = self.budget()
         if self.notices:
             reply["notices"], self.notices = self.notices, []
+            self.told_after = self.model_calls()
         return reply
 
     def _tool(self, message: dict[str, Any]) -> dict[str, Any]:
@@ -203,9 +252,8 @@ class Gateway:
         try:
             result = self._run_tool(name, args, ctx)
             output = result.summary
-            for ref in result.read:
-                self._note_read(ref, task_id)
-            return result.data
+            self._note_reads(result, task_id)
+            return self.hooks.unit_result(name, result.data) if name.startswith("unit_") else result.data
         except ToolError as error:
             status, output = error.code, {"error": error.code, **error.data}
             raise
@@ -240,7 +288,7 @@ class Gateway:
         outage = self.faults.tool_error(name)
         if outage:
             raise ToolError("unavailable", f"{name} failed: {outage}")
-        spec = TOOLS.get(name)
+        spec = self._spec(name)
         if spec is None:
             raise ToolError("unavailable", f"{name} is not available in this workspace")
         unknown = set(args) - set(spec.args)
@@ -248,19 +296,42 @@ class Gateway:
             raise ToolError("unknown_argument", f"{name} does not take: {', '.join(sorted(unknown))}")
         return spec.handler(ctx, args)
 
-    def _note_read(self, ref: SourceRef, task_id: str | None) -> None:
-        source = Node("document", ref.uid)
-        link(self.store, Node("run", self.store.run_id), 1, [(source, ref.version)])
-        if task_id:
-            row = self.store.one("SELECT attempt FROM plan_tasks WHERE task_id = ?", task_id)
-            if row:
-                link(self.store, Node("plan_task", task_id), int(row["attempt"]), [(source, ref.version)])
+    def _review(self, message: dict[str, Any]) -> dict[str, Any]:
+        args = {str(k): str(v) for k, v in (message.get("args") or {}).items()}
+        task_id, status, output = message.get("task_id"), "ok", {}
+        ctx = self.context(task_id)
+        try:
+            result = reviews.review_document(ctx, args)
+            output = result.summary
+            return result.data
+        except ToolError as error:
+            status, output = error.code, {"error": error.code}
+            raise
+        finally:
+            self.store.trace("review", "record", input=args, output=output, status=status, task_id=task_id)
+
+    def _note_reads(self, result: ToolResult, task_id: str | None) -> None:
+        """Link what was shown to this request, so that later we know what could have shaped it."""
+        parents = [(Node("document", ref.uid), ref.version) for ref in result.read]
+        shown = [(Node(type_, uid), version) for type_, uid, version in result.shown]
+        link(self.store, turn_node(self.store.turn), 1, parents + shown)
+        row = task_id and self._task(task_id)
+        if row:
+            link(self.store, task_node(self.store.turn, str(task_id)), int(row["attempt"]), parents)
+
+    def _task(self, task_id: str) -> sqlite3.Row | None:
+        return self.store.one(
+            "SELECT * FROM plan_tasks WHERE turn = ? AND task_id = ?", self.store.turn, task_id
+        )
 
     def read_sources(self) -> set[str]:
-        """IDs of every record whose text reached the worker in this run."""
+        """IDs of every record whose text reached the worker in this request."""
+        node = turn_node(self.store.turn)
         rows = self.store.all(
             "SELECT DISTINCT d.doc_id FROM edges e JOIN documents d ON d.uid = e.parent_id "
-            "WHERE e.child_type = 'run' AND e.parent_type = 'document'"
+            "WHERE e.child_type = ? AND e.child_id = ? AND e.parent_type = 'document'",
+            node.type,
+            node.id,
         )
         return {row["doc_id"] for row in rows}
 
@@ -269,7 +340,7 @@ class Gateway:
         request = message["request"]
         role = str(request["role"])
         try:
-            model = self.config.model_for(role)
+            model = self.config.model_for(role, self.model)
         except (KeyError, ValueError) as error:
             raise ToolError("unknown_role", str(error)) from None
         if self.model_calls() >= self.max_model_calls:
@@ -297,9 +368,12 @@ class Gateway:
         if mode == "fake":
             assert self.llm.fake  # noqa: S101
             saved = {"response": self.llm.fake(request), "input_tokens": None, "output_tokens": None}
+            if saved["response"] == PROVIDER_ERROR:
+                saved["error"] = "HTTP 503 from the stand-in model"
 
         call_id = self.store.insert(
             "llm_calls",
+            turn=self.store.turn,
             task_id=message.get("task_id"),
             module=request["module"],
             prompt_version=request["prompt_version"],
@@ -312,6 +386,7 @@ class Gateway:
             status="reserved",
             reserved_at=now(),
         )
+        self._save_context(message.get("context"), call_id, request["module"])
         self.store.trace(
             "llm",
             "reserve",
@@ -321,6 +396,22 @@ class Gateway:
         )
         return {"call_id": call_id, "model": model, "mode": mode, "settings": settings, "saved": saved}
 
+    def _save_context(self, context: dict[str, Any] | None, call_id: int, module: str) -> None:
+        """What this request contained, what was left out and why, with token counts."""
+        if not context:
+            return
+        self.store.insert(
+            "contexts",
+            turn=self.store.turn,
+            call_id=call_id,
+            module=module,
+            strategy=str(context["strategy"]),
+            budget_tokens=int(context["budget_tokens"]),
+            used_tokens=int(context["used_tokens"]),
+            included=canonical(context["included"]),
+            omitted=canonical(context["omitted"]),
+        )
+
     def _take_slot(self, model: str) -> None:
         assert self.llm.quota  # noqa: S101
         try:
@@ -328,6 +419,9 @@ class Gateway:
         except DailyLimitReached as error:
             raise ToolError("daily_limit_reached", str(error)) from None
         if wait > 0:
+            if (pause := self.llm.quota.paused(model)) > 2:  # shorter waits would fill the trace
+                output = {"model": model, "seconds": round(pause, 1)}
+                self.store.trace("llm", "paused", output=output, status="provider_errors_cluster")
             raise ToolError(
                 "rate_limited", f"wait {wait:.1f} s for {model}", retryable=True, retry_after=round(wait, 2)
             )
@@ -343,6 +437,8 @@ class Gateway:
             "latency = ? WHERE call_id = ?",
             (*values.values(), call["call_id"]),
         )
+        if call["mode"] == "live" and self.llm.quota and values["status"] in {"ok", "error"}:
+            self.llm.quota.record(call["model"], values["status"] == "ok")
         if call["mode"] == "live" and values["status"] == "ok" and self.llm.recorder:
             saved = {**values, "model": call["model"], "module": call["module"], "recorded_at": now()}
             self.llm.recorder.save(call["cache_key"].split(":")[1], saved)
@@ -362,7 +458,7 @@ class Gateway:
         kind, body = str(message.get("kind")), message.get("body") or {}
         task_id = message.get("task_id")
         if kind == "turn":
-            self.store.insert("history", body=canonical(body))
+            self.store.insert("history", turn=self.store.turn, body=canonical(body))
             self.store.trace("history", "turn", output={"sha256": digest(body)})
             return {}
         if kind == "plan":
@@ -371,7 +467,10 @@ class Gateway:
             self.store.trace("plan", str(body.get("name", "plan")), output=body)
             return {}
         if kind == "task_started":
-            self.store.db.execute("UPDATE plan_tasks SET status = 'running' WHERE task_id = ?", (task_id,))
+            self.store.db.execute(
+                "UPDATE plan_tasks SET status = 'running' WHERE turn = ? AND task_id = ?",
+                (self.store.turn, task_id),
+            )
             self.store.trace("task", "started", output=body, task_id=task_id)
             return {}
         if kind == "task_finished":
@@ -381,20 +480,20 @@ class Gateway:
 
     def _save_task(self, task: dict[str, Any]) -> None:
         self.store.db.execute(
-            "INSERT INTO plan_tasks (task_id, attempt, body, status) VALUES (?, 1, ?, 'pending') "
-            "ON CONFLICT (task_id) DO UPDATE SET attempt = attempt + 1, body = excluded.body, "
+            "INSERT INTO plan_tasks (turn, task_id, attempt, body, status) VALUES (?, ?, 1, ?, 'pending') "
+            "ON CONFLICT (turn, task_id) DO UPDATE SET attempt = attempt + 1, body = excluded.body, "
             "status = 'pending', result = NULL",
-            (task["id"], canonical(task)),
+            (self.store.turn, task["id"], canonical(task)),
         )
 
     def _task_finished(self, task_id: str, body: dict[str, Any]) -> dict[str, Any]:
-        row = self.store.one("SELECT * FROM plan_tasks WHERE task_id = ?", task_id)
+        row = self._task(task_id)
         if row is None:
             raise ToolError("unknown_task", "this task is not in the saved plan")
         result = body.get("result") or {}
         self.store.db.execute(
-            "UPDATE plan_tasks SET status = 'done', result = ? WHERE task_id = ?",
-            (canonical(result), task_id),
+            "UPDATE plan_tasks SET status = 'done', result = ? WHERE turn = ? AND task_id = ?",
+            (canonical(result), self.store.turn, task_id),
         )
         self.store.trace(
             "task",
@@ -413,9 +512,19 @@ class Gateway:
     def _finish(self, message: dict[str, Any]) -> dict[str, Any]:
         result = message.get("result") or {}
         # A worker that cannot continue is not asked to handle more events.
-        if not result.get("failure") and not self.hooks.finishing():
+        outdated = self.told_after >= self.model_calls()
+        if not result.get("failure") and (not self.hooks.finishing() or outdated):
             self.store.trace("run", "finish_deferred", status="new_information")
             return {"accepted": False, "reason": "new information arrived; take it into account first"}
+        if self.checks_answers:
+            ctx = self.context()
+            check = workspace if self.report else answers
+            wrong = [] if result.get("failure") or self.corrected else check.problems(ctx, result)
+            if wrong and self.model_calls() < self.max_model_calls:
+                self.corrected = True
+                self.store.trace("audit", "answer_check", output={"problems": wrong}, status="sent_back")
+                return {"accepted": False, "reason": "the answer needs correcting", "problems": wrong}
+            result = check.settle(ctx, result)
         self.result = result
         self.store.trace("run", "finish", output={"result_sha256": digest(self.result)})
         return {"accepted": True}

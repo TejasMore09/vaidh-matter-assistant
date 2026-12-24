@@ -78,6 +78,10 @@ _MONTH_FIRST = re.compile(rf"\b({_MONTH})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(
 _NUMERIC = re.compile(r"\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b")  # day first, as used in India
 
 
+_DAY_MONTH = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({_MONTH})\b", re.I)
+_MONTH_DAY = re.compile(rf"\b({_MONTH})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b", re.I)
+
+
 def _iso(year: str, month: int, day: str) -> str | None:
     try:
         return date(int(year), month, int(day)).isoformat()
@@ -92,6 +96,13 @@ def dates_in(text: str) -> set[str]:
     found |= {_iso(y, _MONTHS[m.lower()], d) for m, d, y in _MONTH_FIRST.findall(text)}
     found |= {_iso(y, int(m), d) for d, m, y in _NUMERIC.findall(text) if 1 <= int(m) <= 12}
     return {value for value in found if value}
+
+
+def month_days_in(text: str) -> set[tuple[int, int]]:
+    """Every day and month in the text, whether or not a year follows."""
+    found = {(int(value[5:7]), int(value[8:])) for value in dates_in(text)}
+    found |= {(_MONTHS[m.lower()], int(d)) for d, m in _DAY_MONTH.findall(text)}
+    return found | {(_MONTHS[m.lower()], int(d)) for m, d in _MONTH_DAY.findall(text)}
 
 
 def parse_date(text: str) -> str | None:

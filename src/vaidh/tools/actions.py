@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import sqlite3
+from datetime import datetime
 from typing import Any, cast
 
-from vaidh.core.catalogue import parse_date
-from vaidh.core.graph import Node, link
+from vaidh.core.catalogue import dates_in, parse_date
+from vaidh.core.graph import Node, document, link
 from vaidh.core.models import ActionType, Payload, SourceRef, canonical, digest
 from vaidh.supervisor import writegate
 from vaidh.supervisor.faults import InjectedTimeout
@@ -16,11 +18,12 @@ from .base import Args, ToolContext, ToolError, ToolResult, required, split_ids
 from .documents import find_visible
 
 FIELDS: dict[ActionType, tuple[str, ...]] = {
-    "reminder": ("date", "time"),
+    "reminder": ("date", "time", "title", "owner", "remind_at", "hearing_at", "location"),
     "task": ("owner", "due", "title"),
     "message": ("recipient", "text"),
 }
 _DATES = {"date", "due"}
+_MOMENTS = {"remind_at", "hearing_at"}
 
 
 def make_payload(type_: str, raw: dict[str, str]) -> Payload:
@@ -36,23 +39,41 @@ def make_payload(type_: str, raw: dict[str, str]) -> Payload:
             if parsed is None:
                 raise ToolError("invalid_date", f"{name} must be one date written as YYYY-MM-DD")
             text = parsed
+        if name in _MOMENTS:
+            text = parse_moment(name, text)
         fields[name] = text
     if not fields:
         raise ToolError("missing_argument", f"a {type_} needs {' or '.join(FIELDS[cast(ActionType, type_)])}")
     return Payload(type=cast(ActionType, type_), fields=fields)
 
 
+def parse_moment(name: str, text: str) -> str:
+    try:
+        moment = datetime.fromisoformat(text)
+    except ValueError:
+        moment = None
+    if moment is None or moment.tzinfo is None:
+        example = "2031-05-04T10:00:00+05:30"
+        raise ToolError("invalid_date", f"{name} must be a date and time with an offset, like {example}")
+    return moment.isoformat()
+
+
+def action_date(fields: dict[str, str]) -> str | None:
+    """The date an action carries, whichever field holds it."""
+    return fields.get("date") or fields.get("remind_at", "")[:10] or fields.get("due") or None
+
+
 def visible_approvals(ctx: ToolContext) -> list[ApprovedAction]:
     rows = ctx.store.all("SELECT * FROM approvals ORDER BY seq DESC, approval_id")
     parsed = [ApprovedAction(dict(row)) for row in rows]
-    return [a for a in parsed if writegate.visible_to(ctx.store, ctx.scope, a)]
+    return [a for a in parsed if writegate.visible_to(ctx.scope, a)]
 
 
-def _approval_state(ctx: ToolContext, approval: ApprovedAction) -> tuple[str, str]:
+def approval_status(ctx: ToolContext, approval: ApprovedAction) -> tuple[str, str]:
     """What the write gate would say about this approval now."""
     try:
         writegate.check_sources_current(ctx.store, approval.sources)
-        writegate.check_nothing_unreviewed(ctx.store, approval)
+        writegate.check_newer_records(ctx.store, approval)
     except Refused as refused:
         return "needs_approval", refused.detail
     return "approved", "a current approval covers exactly this action"
@@ -66,13 +87,14 @@ def prepare_action(ctx: ToolContext, args: Args) -> ToolResult:
     for row in rows:
         if row["superseded_by"]:
             raise ToolError("source_not_current", f"{row['doc_id']!r} has been replaced by a newer record")
+    _check_hearing(payload, rows)
     sources = [SourceRef(uid=row["uid"], version=row["version"]) for row in rows]
 
     status, reason = "needs_approval", "no approval covers exactly this action"
     action_id = "act-" + digest([payload.hash, [s.model_dump() for s in sources]])[:10]
     for approval in visible_approvals(ctx):
         if approval.payload.hash == payload.hash:
-            status, reason = _approval_state(ctx, approval)
+            status, reason = approval_status(ctx, approval)
             if status == "approved":
                 action_id = approval.action_id
                 sources = approval.sources
@@ -81,6 +103,37 @@ def prepare_action(ctx: ToolContext, args: Args) -> ToolResult:
     _save_proposal(ctx, action_id, payload, sources)
     data = {"action_id": action_id, "status": status, "reason": reason, **payload.model_dump()}
     return ToolResult(data, summary=data)
+
+
+def _check_hearing(payload: Payload, rows: list[sqlite3.Row]) -> None:
+    """A hearing time in a proposal must be one that a cited record states."""
+    stated = payload.fields.get("hearing_at", "")[:10]
+    if stated and not any(stated in dates_in(row["text"]) for row in rows):
+        raise ToolError("value_not_in_source", f"no cited record states a hearing on {stated}")
+
+
+def pending_proposals(ctx: ToolContext, turn: int | None = None) -> list[sqlite3.Row]:
+    """Saved proposals that wait for a person: current, and not covered by a valid exact approval."""
+    clause, params = ctx.scope.where()
+    rows = ctx.store.all(
+        "SELECT * FROM proposals WHERE valid_to_seq IS NULL AND status = 'proposed' "  # noqa: S608
+        f"AND {clause} ORDER BY valid_from_seq, uid",
+        *params,
+    )
+    covered = {a.payload.hash for a in visible_approvals(ctx) if approval_status(ctx, a)[0] == "approved"}
+    return [r for r in rows if r["payload_hash"] not in covered and turn in {None, r["turn"]}]
+
+
+def unapplied_approvals(ctx: ToolContext) -> list[ApprovedAction]:
+    """Approved actions this person may carry out now and that have not been carried out."""
+    if not ctx.scope.may_execute:
+        return []
+    return [
+        a
+        for a in visible_approvals(ctx)
+        if writegate.stored_receipt(ctx.store, a.action_id) is None
+        and approval_status(ctx, a)[0] == "approved"
+    ]
 
 
 def _save_proposal(ctx: ToolContext, action_id: str, payload: Payload, sources: list[SourceRef]) -> None:
@@ -97,7 +150,8 @@ def _save_proposal(ctx: ToolContext, action_id: str, payload: Payload, sources: 
             source_versions=canonical([s.model_dump() for s in sources]),
             org=ctx.scope.org,
             matter=ctx.scope.matter,
-            visibility=writegate.visibility_of(ctx.store, sources),
+            visibility=writegate.visibility_of(ctx.store, sources, ctx.scope.work_class),
+            turn=ctx.store.turn,
             status="proposed",
         )
         parents = [(Node("document", s.uid), s.version) for s in sources]
@@ -123,7 +177,7 @@ def apply_action(ctx: ToolContext, args: Args) -> ToolResult:
     payload = _known_payload(ctx, action_id)
     ctx.faults.hit("before_write")
     if writegate.stored_receipt(ctx.store, action_id) is None:
-        ctx.before_write()
+        ctx.before_write(action_id)
         ctx.store.revise("proposals", action_id, status="submitted")
     try:
         receipt, created = writegate.execute(
@@ -139,10 +193,22 @@ def apply_action(ctx: ToolContext, args: Args) -> ToolResult:
     except Refused as refused:
         if writegate.stored_receipt(ctx.store, action_id) is None:
             ctx.store.revise("proposals", action_id, status="refused")
-        raise ToolError(refused.code, refused.detail, action_id=action_id, needs_approval=True) from None
+        extra = _named_if_visible(ctx, refused)
+        raise ToolError(
+            refused.code, refused.detail, action_id=action_id, needs_approval=True, **extra
+        ) from None
     status = "committed" if created else "already_committed"
     data = {"action_id": action_id, "status": status, "receipt": receipt.model_dump()}
     return ToolResult(data, summary=data)
+
+
+def _named_if_visible(ctx: ToolContext, refused: Refused) -> dict[str, Any]:
+    """The record that blocks a write, if this person may read it."""
+    row = document(ctx.store, refused.source_uid) if refused.source_uid else None
+    if row is None or not ctx.scope.permits(row["org"], row["matter"], row["visibility"]):
+        return {}
+    unreviewed = refused.code == "newer_source_unreviewed"
+    return {"review_needed" if unreviewed else "source_id": row["doc_id"]}
 
 
 def check_action(ctx: ToolContext, args: Args) -> ToolResult:

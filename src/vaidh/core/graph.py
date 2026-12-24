@@ -14,13 +14,34 @@ from .authority import authority_of
 from .db import Store
 from .models import NewDocument, SourceRef, digest, doc_uid
 
-_TABLE = {"memory": "memory", "artifact": "artifacts", "proposal": "proposals"}
+_TABLE = {
+    "memory": "memory",
+    "artifact": "artifacts",
+    "item": "items",
+    "claim": "claims",
+    "proposal": "proposals",
+    "followup": "followups",
+}
 
 
 @dataclass(frozen=True)
 class Node:
     type: str
     id: str
+
+
+def turn_node(turn: int) -> Node:
+    """Stands for everything that reached the model while one request was served."""
+    return Node("turn", str(turn))
+
+
+def task_node(turn: int, task_id: str) -> Node:
+    return Node("plan_task", f"{turn}:{task_id}")
+
+
+def _task_key(node_id: str) -> tuple[int, str]:
+    turn, _, task_id = node_id.partition(":")
+    return int(turn), task_id
 
 
 @dataclass
@@ -52,8 +73,10 @@ def current_version(store: Store, node: Node) -> int | None:
     if node.type == "document":
         row = document(store, node.id)
         return None if row is None or row["superseded_by"] else int(row["version"])
+    if node.type == "passage":
+        return 1  # the public library does not change during a run
     if node.type == "plan_task":
-        row = store.one("SELECT attempt FROM plan_tasks WHERE task_id = ?", node.id)
+        row = store.one("SELECT attempt FROM plan_tasks WHERE turn = ? AND task_id = ?", *_task_key(node.id))
         return int(row["attempt"]) if row else None
     row = store.current(_TABLE[node.type], node.id)
     return int(row["version"]) if row else None
@@ -76,6 +99,7 @@ def add_document(store: Store, doc: NewDocument, org: str | None, matter: str | 
             uid=uid,
             version=ref.version,
             doc_id=doc.doc_id,
+            label=doc.label or f"v{ref.version}",
             org=org,
             matter=matter,
             visibility=doc.visibility,
@@ -145,14 +169,15 @@ def invalidate(store: Store, changed: list[Node]) -> list[Node]:
 def _mark_stale(store: Store, child: Node, version: int) -> bool:
     if child.type == "plan_task":
         done = store.db.execute(
-            "UPDATE plan_tasks SET status = 'stale' WHERE task_id = ? AND attempt = ? AND status = 'done'",
-            (child.id, version),
+            "UPDATE plan_tasks SET status = 'stale' WHERE turn = ? AND task_id = ? AND attempt = ? "
+            "AND status = 'done'",
+            (*_task_key(child.id), version),
         )
         return done.rowcount > 0
     if child.type not in _TABLE:
         return False  # approvals are never edited: the write gate checks their sources itself
     row = store.current(_TABLE[child.type], child.id)
-    if row is None or row["version"] != version or row["status"] not in {"active", "proposed"}:
+    if row is None or row["version"] != version or row["status"] not in {"active", "proposed", "open"}:
         return False
     new_version = store.revise(_TABLE[child.type], child.id, status="stale")
     parents = store.all(

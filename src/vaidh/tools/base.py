@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from vaidh.core.db import Store
 from vaidh.core.models import SourceRef
 from vaidh.core.scope import Scope
 from vaidh.supervisor.faults import Faults
+
+if TYPE_CHECKING:
+    from .library import Library
 
 
 class ToolError(Exception):
@@ -30,7 +33,12 @@ class ToolContext:
     approvers: frozenset[str]
     task_id: str | None = None
     # Runs just before a write is checked, so a late change is seen by the checks.
-    before_write: Callable[[], None] = lambda: None
+    before_write: Callable[[str], None] = lambda action_id: None
+    library: Library | None = None
+    # False when the memory strategy under test keeps no structured memory.
+    structured: bool = True
+    # True while the request being served is itself an approval by an allowed approver.
+    approval_request: bool = False
     # Out-of-scope requests that were refused. Kept for the trace, never told to the worker.
     blocked: list[str] = field(default_factory=list)
 
@@ -40,6 +48,8 @@ class ToolResult:
     data: dict[str, Any]
     # Source versions whose text this result contains.
     read: list[SourceRef] = field(default_factory=list)
+    # Saved memory, artifacts and follow-ups shown, as (type, uid, version).
+    shown: list[tuple[str, str, int]] = field(default_factory=list)
     # What the trace records instead of the data, so it holds IDs and hashes rather than text.
     summary: dict[str, Any] = field(default_factory=dict)
 

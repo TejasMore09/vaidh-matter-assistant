@@ -40,8 +40,16 @@ class Finding(BaseModel):
     role: Literal["supports", "qualifies", "rejects"]
 
 
+class Review(BaseModel):
+    source_id: str = Field(description="the record reviewed; it must have been read in full")
+    material: Literal["yes", "no"] = Field(description="does it matter to an action that is waiting?")
+    reason: str
+    quote: str = Field(description="exact words from that record which show it")
+
+
 class TaskStep(BaseModel):
     status: Literal["continue", "done", "blocked"]
+    reviews: list[Review] = Field(description="records to review before the tool calls; usually empty")
     tool_calls: list[ToolCall] = Field(description="next calls; empty unless status is continue")
     findings: list[Finding]
     note: str
@@ -54,18 +62,114 @@ class Fact(BaseModel):
     quote: str = Field(description="exact words copied from the source; empty when value is empty")
 
 
+class Proposal(BaseModel):
+    type: Literal["reminder", "task", "message"]
+    fields: list[Arg] = Field(description="the arguments prepare_action takes for this type")
+    source_ids: list[str] = Field(description="records the action is based on")
+
+
 class Answer(BaseModel):
     outcome: Literal["success", "abstained", "needs_approval", "failed"]
     facts: list[Fact]
     evidence_ids: list[str]
     rejected_evidence_ids: list[str]
     clarification_questions: list[str]
+    reviews: list[Review] = Field(description="records still to review; usually empty")
+    proposals: list[Proposal] = Field(
+        description="actions to save for approval now, if prepare_action has not saved them already"
+    )
     answer: str
+
+
+class Item(BaseModel):
+    """One numbered point of the saved brief."""
+
+    id: str = Field(description="short stable ID; use the ID of a saved item to change that item")
+    section: Literal[
+        "client_account",
+        "other_account",
+        "comparison",
+        "authorities",
+        "missing_evidence",
+        "next_steps",
+        "open_points",
+    ]
+    label: Literal["allegation", "submission", "reasoning", "outcome", "fact", "commitment", "gap", "note"]
+    text: str
+    source_id: str = Field(description="record or judgment the quote comes from; empty for a gap or a note")
+    quote: str = Field(description="exact words copied from that source; empty when source_id is empty")
+
+
+class Followup(BaseModel):
+    """Something a person undertook or was asked to do."""
+
+    id: str = Field(description="short stable ID; use a saved ID to change that follow-up")
+    title: str
+    owner: str = Field(description="who does it; empty when the source leaves it open")
+    due: str = Field(description="YYYY-MM-DD; empty when the source sets no date")
+    status: Literal["open", "done"]
+    source_id: str
+    quote: str = Field(description="exact words that state the task, its owner and its date")
+
+
+class Claim(BaseModel):
+    """A claim that was checked against what a source really says."""
+
+    statement: str
+    verdict: Literal["supported", "partly", "unsupported", "uncertain"]
+    note: str = Field(description="why, including any qualification or contrary material")
+    source_id: str
+    quote: str = Field(description="exact words of the source that decide the verdict")
+
+
+class SavedValue(BaseModel):
+    key: str = Field(description="catalogue name, or another short snake_case name")
+    value: str
+    source_id: str
+    quote: str
+    assertion: Literal["party_claim", "preference", "confirmed"]
+
+
+class Report(Answer):
+    """The end of a request in a living matter: an answer, plus the work to save."""
+
+    deliverables: list[str] = Field(
+        description="names from the list of deliverables that this report delivers"
+    )
+    items: list[Item] = Field(description="brief items to add or change; leave out items that stay the same")
+    remove_items: list[str] = Field(description="IDs of saved items that are wrong and have no replacement")
+    followups: list[Followup]
+    claims: list[Claim]
+    memories: list[SavedValue]
+    apply_actions: list[str] = Field(description="IDs of approved actions still to be carried out")
+
+
+class ReportStep(BaseModel):
+    """One turn of the single agent in a living matter."""
+
+    reviews: list[Review] = Field(description="records to review before the tool calls; usually empty")
+    tool_calls: list[ToolCall]
+    finished: bool
+    final: Report = Field(description="complete only when finished is true")
+
+
+class Summary(BaseModel):
+    summary: str
+
+
+class Lesson(BaseModel):
+    text: str = Field(description="one general working rule")
+    trigger: str = Field(description="three to eight words a request has when the rule applies")
+
+
+class Lessons(BaseModel):
+    lessons: list[Lesson]
 
 
 class AgentStep(BaseModel):
     """One turn of the single-agent baseline: either more tool calls or the final answer."""
 
+    reviews: list[Review] = Field(description="records to review before the tool calls; usually empty")
     tool_calls: list[ToolCall]
     finished: bool
     final: Answer = Field(description="complete only when finished is true")

@@ -1,0 +1,34 @@
+"""Which code produced a run. Read from git, never written."""
+
+from __future__ import annotations
+
+import subprocess
+from functools import lru_cache
+from typing import Any
+
+from .config import ROOT
+
+# What can change a result. Notes, results and the web client cannot.
+CODE = ("src", "prompts", "config", "eval", "agent.py", "baseline.py", "pyproject.toml", "uv.lock")
+
+
+@lru_cache(maxsize=1)
+def code_version() -> dict[str, Any]:
+    """The commit, and whether the code on disk was exactly that commit when this process started."""
+    try:
+        commit = _git("rev-parse", "HEAD").strip()
+        changed = _git("status", "--porcelain", "--untracked-files=all", "--", *CODE).splitlines()
+    except (OSError, subprocess.SubprocessError):
+        return {"commit": None, "clean": False, "changed_files": None}
+    return {"commit": commit, "clean": not changed, "changed_files": len(changed)}
+
+
+def uncommitted(paths: tuple[str, ...]) -> list[str]:
+    """Files under these paths that differ from the last commit, new files included."""
+    lines = _git("status", "--porcelain", "--untracked-files=all", "--", *paths).splitlines()
+    return [line[3:] for line in lines]
+
+
+def _git(*args: str) -> str:
+    command = ["git", "--no-optional-locks", "-C", str(ROOT), *args]
+    return subprocess.run(command, capture_output=True, text=True, check=True, timeout=20).stdout

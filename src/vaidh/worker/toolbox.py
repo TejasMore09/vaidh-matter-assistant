@@ -10,7 +10,9 @@ from typing import Any
 from .client import Client, GatewayError
 from .schemas import ToolCall
 
-SAFE_TO_REUSE = frozenset({"search_documents", "list_documents", "read_document"})
+SAFE_TO_REUSE = frozenset(
+    {"search_documents", "list_documents", "read_document", "search_library", "open_passage"}
+)
 
 
 @dataclass
@@ -25,6 +27,7 @@ class Record:
     arrived: int
     text: str
     superseded_by: str | None = None
+    label: str = ""
 
 
 @dataclass
@@ -50,6 +53,13 @@ class Done:
                 {k: v for k, v in m.items() if k != "excerpt" or not m.get("complete")}
                 for m in result.get("matches", [])
             ]
+        if self.tool == "search_library":
+            result["passages"] = [
+                {k: v for k, v in p.items() if k in {"document_id", "title", "start", "end", "score"}}
+                for p in result.get("passages", [])
+            ]
+        if self.tool == "open_passage":
+            result.pop("text", None)
         return {"tool": self.tool, "args": self.args, "result": result}
 
 
@@ -60,6 +70,8 @@ class Toolbox:
     records: dict[str, Record] = field(default_factory=dict)
     # Records we know of by ID only.
     index: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Library passages by position, each kept once.
+    passages: dict[tuple[str, str, int, int], dict[str, Any]] = field(default_factory=dict)
     _cache: dict[str, Done] = field(default_factory=dict)
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
@@ -72,7 +84,9 @@ class Toolbox:
 
     def call(self, name: str, args: dict[str, str], task_id: str | None = None, reuse: bool = False) -> Done:
         key = json.dumps([name, args], sort_keys=True)
-        if reuse and name in SAFE_TO_REUSE:
+        # News that no one has looked at yet may have changed what an earlier call returned.
+        safe = name in SAFE_TO_REUSE or name.startswith("unit_")
+        if reuse and safe and not self.client.has_notices:
             with self._lock:
                 earlier = self._cache.get(key)
             if earlier:
@@ -88,6 +102,10 @@ class Toolbox:
             self._remember(done)
         return done
 
+    def found_passages(self) -> list[dict[str, Any]]:
+        with self._lock:
+            return list(self.passages.values())
+
     def known(self) -> list[Record]:
         with self._lock:
             return list(self.records.values())
@@ -97,10 +115,15 @@ class Toolbox:
         with self._lock:
             self._cache.clear()
 
-    def replaced(self, doc_ids: list[str], by: str) -> None:
+    def version_of(self, doc_id: str) -> int:
+        with self._lock:
+            return self.records[doc_id].version if doc_id in self.records else 0
+
+    def replaced(self, doc_ids: list[str], by: str, version: int) -> None:
         with self._lock:
             for doc_id in doc_ids:
-                if doc_id in self.records:
+                newest = doc_id == by and doc_id in self.records and self.records[doc_id].version >= version
+                if doc_id in self.records and not newest:
                     self.records[doc_id].current = False
                     self.records[doc_id].superseded_by = by
 
@@ -117,12 +140,24 @@ class Toolbox:
         elif done.tool == "list_documents":
             for item in done.result["records"]:
                 self.index[item["doc_id"]] = item
+        elif done.tool == "search_library":
+            for passage in done.result["passages"]:
+                self._keep_passage(passage)
+        elif done.tool == "open_passage":
+            self._keep_passage(done.result)
+
+    def _keep_passage(self, p: dict[str, Any]) -> None:
+        self.passages[(p["document_id"], p["source_version"], p["start"], p["end"])] = p
 
     def _keep(self, item: dict[str, Any], text: str, offset: str | None) -> None:
-        old = self.records.get(item["doc_id"])
+        name = item["doc_id"]
+        old = self.records.get(name)
+        if old and old.version > item["version"]:
+            name = f"{name} ({item['label']})"  # an earlier version, kept beside the newest one
+            old = self.records.get(name)
         if offset and old and old.version == item["version"]:
             text = old.text + text
-        self.records[item["doc_id"]] = Record(
+        self.records[name] = Record(
             doc_id=item["doc_id"],
             version=item["version"],
             kind=item["kind"],
@@ -131,4 +166,5 @@ class Toolbox:
             arrived=item["arrived"],
             text=text,
             superseded_by=item.get("superseded_by"),
+            label=item.get("label", ""),
         )

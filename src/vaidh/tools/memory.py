@@ -17,6 +17,7 @@ from vaidh.core.db import Store
 from vaidh.core.graph import Node, document, invalidate, link
 from vaidh.core.models import canonical, digest
 from vaidh.core.scope import DEFAULT_VISIBILITY, strictest
+from vaidh.core.text import locate
 
 from .base import Args, ToolContext, ToolError, ToolResult, required
 from .documents import find_visible
@@ -25,10 +26,7 @@ from .documents import find_visible
 # a court record may change it.
 UNSOURCED_AUTHORITY = SIGNED
 MAX_VALUE = 500
-
-
-def _normal(text: str) -> str:
-    return " ".join(text.split())
+PRIVATE = "lawyer_private"
 
 
 def memory_uid(org: str, matter: str, key: str) -> str:
@@ -72,14 +70,24 @@ def read_memory(ctx: ToolContext, args: Args) -> ToolResult:
         f"AND {clause} ORDER BY uid",
         *params,
     )
+    if not ctx.structured:
+        note = "this workspace keeps no structured memory; use the earlier requests that are shown"
+        return ToolResult({"memory": [], "artifacts": [], "note": note})
     wanted = args.get("key", "").strip()
-    if wanted:
-        rows = [row for row in rows if row["key"] == wanted]
     artifacts = ctx.store.all(
         f"SELECT * FROM artifacts WHERE valid_to_seq IS NULL AND {clause} ORDER BY uid",  # noqa: S608
         *params,
     )
+    if wanted:
+        rows = [row for row in rows if row["key"] == wanted]
+        artifacts = [a for a in artifacts if a["artifact_id"] == wanted]
+    _check_private_choice(ctx, [*rows, *artifacts], wanted, args)
+    # Lawyer-private records are named but not shown until someone asks for one by its ID.
+    private = [r for r in [*rows, *artifacts] if r["visibility"] == PRIVATE and not wanted]
+    rows = [r for r in rows if r not in private]
+    artifacts = [a for a in artifacts if a not in private]
     data = {
+        **({"private_records": [r["uid"].rsplit("/", 1)[-1] for r in private]} if private else {}),
         "memory": [_describe(ctx.store, row) for row in rows],
         "artifacts": [
             {"artifact_id": a["artifact_id"], "status": a["status"], "body": json.loads(a["body"])}
@@ -90,7 +98,23 @@ def read_memory(ctx: ToolContext, args: Args) -> ToolResult:
         "memory": [{"uid": r["uid"], "version": r["version"], "sha256": digest(r["value"])} for r in rows],
         "artifacts": [{"uid": a["uid"], "version": a["version"], "status": a["status"]} for a in artifacts],
     }
-    return ToolResult(data, summary=summary)
+    shown = [("memory", r["uid"], int(r["version"])) for r in rows]
+    shown += [("artifact", a["uid"], int(a["version"])) for a in artifacts]
+    return ToolResult(data, shown=shown, summary=summary)
+
+
+def _check_private_choice(ctx: ToolContext, found: list[sqlite3.Row], wanted: str, args: Args) -> None:
+    """Reading a private record hides the request's whole result from the team, so it takes two steps."""
+    if not wanted or not any(row["visibility"] == PRIVATE for row in found):
+        return
+    if args.get("private", "").strip().lower() == "yes":
+        return
+    raise ToolError(
+        "private_record",
+        "this record is private to the lawyers. If you open it, everything this request produces becomes "
+        "private too and the rest of the team cannot use it. Go on without it, unless the request itself "
+        "is about this record; then call again with private=yes",
+    )
 
 
 def _describe(store: Store, row: sqlite3.Row) -> dict[str, Any]:
@@ -135,7 +159,9 @@ def write_memory(ctx: ToolContext, args: Args) -> ToolResult:
             value=canonical(value),
             org=source["org"],
             matter=source["matter"],
-            visibility=strictest([source["visibility"], *([old["visibility"]] if old else [])]),
+            visibility=strictest(
+                [_value_class(ctx, source, key, value, quote), *([old["visibility"]] if old else [])]
+            ),
             status="active",
             assertion=_assertion(source, args.get("assertion", "")),
             polarity="supports",
@@ -164,13 +190,19 @@ def write_memory(ctx: ToolContext, args: Args) -> ToolResult:
     )
 
 
+def _value_class(ctx: ToolContext, source: sqlite3.Row, key: str, value: Any, quote: str) -> str:
+    """A value the source itself states is as visible as the source. Any other wording is our own."""
+    stated = key in CATALOGUE or locate(str(value), quote) is not None
+    return source["visibility"] if stated else strictest([source["visibility"], ctx.scope.work_class])
+
+
 def _artifact_name(store: Store, uid: str) -> str:
     row = store.current("artifacts", uid)
     return row["artifact_id"] if row else uid
 
 
 def _checked_source(ctx: ToolContext, args: Args) -> tuple[sqlite3.Row, str]:
-    source_id, quote = required(args, "source_id"), _normal(required(args, "quote"))
+    source_id, quote = required(args, "source_id"), required(args, "quote")
     session = ctx.store.one(
         "SELECT * FROM documents WHERE doc_id = ? AND listed = 0 AND org = ? AND matter = ?",
         source_id,
@@ -180,9 +212,10 @@ def _checked_source(ctx: ToolContext, args: Args) -> tuple[sqlite3.Row, str]:
     source = session or find_visible(ctx, source_id)
     if source["superseded_by"]:
         raise ToolError("source_not_current", f"{source_id!r} has been replaced by a newer record")
-    if quote not in _normal(source["text"]):
+    span = locate(quote, source["text"])
+    if span is None:
         raise ToolError("quote_not_found", f"the quote is not in {source_id!r}; copy it exactly")
-    return source, quote
+    return source, source["text"][span[0] : span[1]]
 
 
 def _checked_value(key: str, raw: str, quote: str) -> Any:
@@ -252,6 +285,13 @@ def _write_artifact(ctx: ToolContext, args: Args) -> ToolResult:
     body = json.loads(old["body"]) if old else {}
     if not isinstance(body, dict):
         raise ToolError("not_editable", "this artifact has no named fields")
+    copied = name in CATALOGUE or name in _depends_on(body)
+    if old and old["kind"] != "derived" and not copied:
+        raise ToolError(
+            "not_editable",
+            "text that a person saved is not rewritten here; only a value copied from a record can be "
+            "corrected. Put new findings in your report",
+        )
     remembered = ctx.store.current("memory", memory_uid(org, matter, name))
     agrees = bool(
         remembered and remembered["status"] == "active" and json.loads(remembered["value"]) == value
@@ -339,8 +379,13 @@ def _redact(store: Store, text: str) -> None:
         ("llm_calls", "response"),
         ("history", "body"),
         ("plan_tasks", "result"),
+        ("turns", "result"),
+        ("summaries", "text"),
+        ("contexts", "included"),
+        ("contexts", "omitted"),
+        ("run_state", "body"),
     ):
-        for needle in {text, escaped}:
+        for needle in dict.fromkeys((text, escaped, json.dumps(escaped, ensure_ascii=False)[1:-1])):
             store.db.execute(
                 f"UPDATE {table} SET {column} = REPLACE({column}, ?, '[deleted]') "  # noqa: S608
                 f"WHERE {column} IS NOT NULL",

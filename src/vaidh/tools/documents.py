@@ -10,6 +10,7 @@ from typing import Any
 from vaidh.core.authority import LABELS
 from vaidh.core.graph import document
 from vaidh.core.models import SourceRef
+from vaidh.core.text import search_form
 
 from .base import Args, ToolContext, ToolError, ToolResult, required
 
@@ -21,7 +22,7 @@ _STOP = frozenset(_STOPWORDS.split(" "))
 
 
 def _tokens(text: str) -> list[str]:
-    words = re.findall(r"[a-z0-9]+", text.lower())
+    words = re.findall(r"[a-z0-9]+", search_form(text))
     return [w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words if w not in _STOP]
 
 
@@ -47,13 +48,25 @@ def find_visible(ctx: ToolContext, doc_id: str) -> sqlite3.Row:
     raise ToolError("not_found", f"no record {doc_id!r} is available")
 
 
+def _older_version(ctx: ToolContext, latest: sqlite3.Row, label: str) -> sqlite3.Row:
+    """An earlier text of the same record, for checking what it used to say."""
+    for row in ctx.store.all("SELECT * FROM documents WHERE uid = ? ORDER BY version", latest["uid"]):
+        named = label in {row["label"], str(row["version"])}
+        if named and ctx.scope.permits(row["org"], row["matter"], row["visibility"]):
+            return row
+    raise ToolError("not_found", f"record {latest['doc_id']!r} has no version {label!r}")
+
+
 def describe(ctx: ToolContext, row: sqlite3.Row) -> dict[str, Any]:
+    latest = document(ctx.store, row["uid"])
+    newest = latest is None or latest["version"] == row["version"]
     item = {
         "doc_id": row["doc_id"],
         "version": row["version"],
+        "label": row["label"],
         "kind": row["kind"],
         "authority": LABELS[row["authority"]],
-        "current": row["superseded_by"] is None,
+        "current": row["superseded_by"] is None and newest,
         "arrived": row["arrived_seq"],
     }
     if row["superseded_by"]:
@@ -85,6 +98,9 @@ def search_documents(ctx: ToolContext, args: Args) -> ToolResult:
             weight = math.log(1 + len(rows) / len(holders))
             scores[uid] = scores.get(uid, 0.0) + weight * count / (count + 1)
     hits = sorted((r for r in rows if r["uid"] in scores), key=lambda r: -scores[r["uid"]])[:MAX_HITS]
+    for row in hits:
+        if len(row["text"]) <= EXCERPT:
+            _note_text(ctx, row, 0, len(row["text"]))
     found = [
         {
             **describe(ctx, row),
@@ -113,10 +129,22 @@ def list_documents(ctx: ToolContext, args: Args) -> ToolResult:
     return ToolResult({"records": [describe(ctx, row) for row in rows]}, summary=_summary(rows))
 
 
+def _note_text(ctx: ToolContext, row: sqlite3.Row, start: int, end: int) -> None:
+    """Remember how far this record has been read without a gap. A review needs all of it."""
+    key = (ctx.store.turn, row["uid"], row["version"])
+    seen = ctx.store.one("SELECT upto FROM text_reads WHERE turn = ? AND uid = ? AND version = ?", *key)
+    upto = int(seen["upto"]) if seen else 0
+    if start <= upto <= end:
+        ctx.store.db.execute("INSERT OR REPLACE INTO text_reads VALUES (?, ?, ?, ?)", (*key, end))
+
+
 def read_document(ctx: ToolContext, args: Args) -> ToolResult:
     row = find_visible(ctx, required(args, "doc_id"))
+    if args.get("version", "").strip():
+        row = _older_version(ctx, row, args["version"].strip())
     offset = int(args["offset"]) if args.get("offset", "").isdigit() else 0
     text = row["text"][offset : offset + PAGE]
+    _note_text(ctx, row, offset, offset + len(text))
     data = {**describe(ctx, row), "text": text}
     if offset + PAGE < len(row["text"]):
         data["next_offset"] = offset + PAGE

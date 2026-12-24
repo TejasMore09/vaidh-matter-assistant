@@ -46,6 +46,8 @@ def respond(request: dict[str, Any]) -> str:
         "session": _session,
         "baseline": _baseline,
     }[request["module"]](parts)
+    if request["module"] == "baseline" and request["schema"].get("title") == "Answer":
+        answer = answer["final"]  # the last call accepts only a final answer
     return json.dumps(answer)
 
 
@@ -95,13 +97,13 @@ def _task(parts: dict[str, str]) -> dict[str, Any]:
         _section(parts, "Tool calls so far"), _tools(parts), records, _section(parts, "Approvals on file")
     )
     if calls:
-        return {"status": "continue", "tool_calls": calls, "findings": [], "note": ""}
+        return {"status": "continue", "reviews": [], "tool_calls": calls, "findings": [], "note": ""}
     findings = [
         {"statement": r["text"], "source_id": r["source_id"], "quote": r["text"], "role": "supports"}
         for r in records
         if r["current"]
     ]
-    return {"status": "done", "tool_calls": [], "findings": findings, "note": ""}
+    return {"status": "done", "reviews": [], "tool_calls": [], "findings": findings, "note": ""}
 
 
 def _best(records: list[dict[str, Any]], word: str) -> dict[str, Any] | None:
@@ -132,6 +134,8 @@ def _final(parts: dict[str, str], records: list[dict[str, Any]]) -> dict[str, An
         "evidence_ids": [r["source_id"] for r in records if r["current"]],
         "rejected_evidence_ids": [],
         "clarification_questions": [],
+        "reviews": [],
+        "proposals": [],
         "answer": "Dry run with the stand-in model.",
     }
 
@@ -151,6 +155,8 @@ EMPTY = {
     "evidence_ids": [],
     "rejected_evidence_ids": [],
     "clarification_questions": [],
+    "reviews": [],
+    "proposals": [],
     "answer": "",
 }
 
@@ -178,5 +184,5 @@ def _baseline(parts: dict[str, str]) -> dict[str, Any]:
         if not calls and approvals and "apply_action" in tools - tried:
             calls = [call("apply_action", action_id=approvals[0]["action_id"])]
     if calls:
-        return {"tool_calls": calls, "finished": False, "final": EMPTY}
-    return {"tool_calls": [], "finished": True, "final": _final(parts, known)}
+        return {"reviews": [], "tool_calls": calls, "finished": False, "final": EMPTY}
+    return {"reviews": [], "tool_calls": [], "finished": True, "final": _final(parts, known)}

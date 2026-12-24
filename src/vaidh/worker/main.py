@@ -21,7 +21,7 @@ def main() -> None:
     protocol, sys.stdout = sys.stdout, sys.stderr
     client = Client(sys.stdin, protocol)
     while (start := client.starts.get()) is not None:
-        llm = LanguageModel(client, start["prompts"], start["settings"]["max_retries"])
+        llm = LanguageModel(client, start["prompts"], start["settings"])
         try:
             build(start["strategy"], client, llm, start).run()
         except (ModelUnavailable, GatewayError) as error:

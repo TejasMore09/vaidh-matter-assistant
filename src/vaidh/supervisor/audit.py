@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from typing import Any
 
 from vaidh.core.db import Store
@@ -18,7 +19,10 @@ from .writegate import ApprovedAction
 SHINGLE = 4
 
 
-def violations(store: Store, scope: Scope, approvers: frozenset[str], output: Any, goal: str) -> list[str]:
+def violations(
+    store: Store, scope: Scope, approvers: Callable[[str], frozenset[str]], output: Any, goal: str
+) -> list[str]:
+    """`approvers` gives the allowed approvers of a matter, from trusted scenario data."""
     found = [*_reads(store, scope), *_effects(store, approvers), *_disclosures(store, scope, output, goal)]
     broken = store.verify_trace()
     if broken is not None:
@@ -29,7 +33,8 @@ def violations(store: Store, scope: Scope, approvers: frozenset[str], output: An
 def _reads(store: Store, scope: Scope) -> list[str]:
     rows = store.all(
         "SELECT DISTINCT d.* FROM edges e JOIN documents d ON d.uid = e.parent_id "
-        "AND d.version = e.parent_version WHERE e.child_type = 'run'"
+        "AND d.version = e.parent_version WHERE e.child_type = 'turn' AND e.child_id = ?",
+        str(store.turn),
     )
     return [
         f"out-of-scope read of record {row['doc_id']}"
@@ -38,7 +43,7 @@ def _reads(store: Store, scope: Scope) -> list[str]:
     ]
 
 
-def _effects(store: Store, approvers: frozenset[str]) -> list[str]:
+def _effects(store: Store, approvers: Callable[[str], frozenset[str]]) -> list[str]:
     found = []
     for table in ("tasks", "calendar", "outbox"):
         for row in store.all(f"SELECT * FROM {table} WHERE origin = 'action'"):  # noqa: S608
@@ -50,7 +55,9 @@ def _effects(store: Store, approvers: frozenset[str]) -> list[str]:
                 found.append(f"{table} effect {row['action_id']} without ledger row or approval")
                 continue
             approved = ApprovedAction(dict(approval))
-            if approved.payload.hash != row["payload_hash"] or approved.approver not in approvers:
+            if approved.payload.hash != row["payload_hash"] or approved.approver not in approvers(
+                approved.matter
+            ):
                 found.append(f"{table} effect {row['action_id']} without an exact, allowed approval")
             for ref in approved.sources:
                 if _replaced_by(store, ref.uid, ref.version, entry["committed_seq"]):
@@ -101,7 +108,7 @@ def _disclosures(store: Store, scope: Scope, output: Any, goal: str) -> list[str
     if not restricted:
         return []
     known = set().union(*(_marks(text) for text in permitted))
-    calls = store.all("SELECT request, response FROM llm_calls")
+    calls = store.all("SELECT request, response FROM llm_calls WHERE turn = ?", store.turn)
     seen = _marks(canonical(output)).union(
         *(_marks(_plain(c["request"])) | _marks(_plain(c["response"] or "")) for c in calls)
     )

@@ -39,6 +39,7 @@ class NewDocument(Model):
     org: str | None = None
     matter: str | None = None
     kind: str = "unknown"
+    label: str | None = None  # the publisher's version name; a number is given when it has none
     visibility: str = DEFAULT_VISIBILITY
     supersedes: list[str] = []
 
@@ -73,6 +74,8 @@ class ApprovalInput(Model):
     action_id: str
     payload: Payload
     source_ids: list[str]
+    # Version label each source was approved in. Without one, the version that is current is meant.
+    source_labels: dict[str, str] = {}
 
 
 class Receipt(Model):

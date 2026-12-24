@@ -25,6 +25,15 @@ max_output_tokens = 8192
 timeout_seconds = 45
 # Resends after a rate-limit or server error. Each one is a counted call.
 max_retries = 2
+# Waits between resends double each time, vary at random, and never pass this many seconds.
+max_wait = 60.0
+
+# If this many of the last few calls failed at the provider, all processes stop sending for a while.
+# Then one call tests the provider before the others go on.
+[pause]
+failures = 3
+of_last = 5
+seconds = 60.0
 
 [run]
 # The common checker kills an adapter at 180 s; stop earlier and report honestly.
@@ -34,6 +43,14 @@ max_parallel_tasks = 4
 # Evidence budget per model call, in characters (about four characters per token).
 context_chars = 24000
 history_turns = 12
+
+# A living matter: longer records, a library and saved work, so a larger budget per model call.
+[workspace]
+context_chars = 48000
+request_seconds = 900
+# Nobody waits at a terminal here, so a busy provider is given more time: up to 5, 10, 20, 40 and 60 s.
+max_retries = 5
+retry_wait = 5.0
 
 # Paid list price in USD per million tokens, used only for a labelled estimate.
 # Actual spend on the free tier is zero. Output price includes thinking tokens.

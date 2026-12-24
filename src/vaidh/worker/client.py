@@ -62,6 +62,10 @@ class Client:
     def emit(self, kind: str, body: dict[str, Any], task_id: str | None = None) -> None:
         self.request("emit", kind=kind, body=body, task_id=task_id)
 
+    @property
+    def has_notices(self) -> bool:
+        return bool(self._notices)
+
     def take_notices(self) -> list[dict[str, Any]]:
         with self._write:
             taken, self._notices = self._notices, []

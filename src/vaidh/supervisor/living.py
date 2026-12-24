@@ -1,0 +1,423 @@
+"""A matter that lives across many requests from many people. The story runner and the API use it.
+
+Each delivered request is a turn with its own person, scope, budget, plan and reads. Requests wait in
+a queue, so one person's request never runs with another person's rights.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import json
+import os
+import sqlite3
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import psutil
+
+from vaidh.core.db import Store, now
+from vaidh.core.deliverables import DELIVERABLES
+from vaidh.core.graph import add_document
+from vaidh.core.models import ApprovalInput, NewDocument, canonical
+from vaidh.core.scope import Scope
+from vaidh.core.version import code_version
+from vaidh.storyformat import Request, Story, World
+from vaidh.tools import memory
+
+from . import audit, slots, view, workspace
+from .engine import Engine, Limits, Options, Setup
+from .gateway import TOOLS, Hooks
+from .infrastructure import affected
+from .process import DeadlinePassed, WorkerGone
+
+
+class RunBusy(Exception):
+    """Another process is working on this run."""
+
+
+_held: set[Path] = set()
+
+
+@contextmanager
+def exclusive(folder: Path) -> Iterator[None]:
+    """One writer per run folder. A lock left by a process that no longer exists is taken over."""
+    folder.mkdir(parents=True, exist_ok=True)
+    path = (folder / "run.lock").resolve()
+    if path in _held:  # another thread of this process
+        raise RunBusy(f"run {folder.name} is being worked on")
+    if path.exists():
+        with contextlib.suppress(ValueError, OSError):
+            if psutil.pid_exists(int(path.read_text())) and int(path.read_text()) != os.getpid():
+                raise RunBusy(f"run {folder.name} is being worked on")
+        path.unlink(missing_ok=True)
+    try:
+        with path.open("x") as file:
+            file.write(str(os.getpid()))
+    except FileExistsError:
+        raise RunBusy(f"run {folder.name} is being worked on") from None
+    _held.add(path)
+    try:
+        yield
+    finally:
+        _held.discard(path)
+        path.unlink(missing_ok=True)
+
+
+def is_busy(folder: Path) -> bool:
+    try:
+        return psutil.pid_exists(int((folder / "run.lock").read_text()))
+    except (OSError, ValueError):
+        return False
+
+
+class Living(Engine):
+    def __init__(self, world: World, options: Options, folder: Path) -> None:
+        self.world = world
+        run = options.config.workspace
+        first = world.actors[0].scope
+        limits = Limits(world.max_model_calls, world.max_tool_calls, run.request_seconds)
+        hooks = Hooks(
+            before_write=self._on_before_write,
+            finishing=self._on_finishing,
+            unit_result=self._on_unit_result,
+        )
+        tools = [*TOOLS, *options.extra_tools]
+        setup = Setup(first, world.approvers(first.matter), tools, limits, hooks)
+        super().__init__(setup, options, folder)
+        self.gateway.structured = options.memory == "structured"
+
+    @classmethod
+    def reopen(cls, folder: Path, options: Options) -> Living:
+        store = Store(folder / "state.sqlite", folder.name, readonly=True)
+        world, saved = store.load_state("world"), store.load_state("options", {})
+        store.close()
+        options.strategy = saved.get("strategy", options.strategy)
+        options.memory = saved.get("memory", options.memory)
+        return cls(World.model_validate(world), options, folder)
+
+    # --- start -------------------------------------------------------------------------------
+    def load(self, documents: list[NewDocument], records: list[Any]) -> None:
+        with self.store.transaction():
+            self._save_prompts()
+            self.store.save_state("world", self.world.model_dump(mode="json"))
+            chosen = {"strategy": self.options.strategy, "memory": self.options.memory}
+            self.store.save_state("options", {**chosen, "llm_mode": self.options.llm.mode})
+            self.store.save_state("clock", self.world.clock)
+            self.use_lessons()
+            for doc in documents:
+                add_document(self.store, doc, doc.org, doc.matter)
+            for record in records:
+                self._load_record(record)
+            self.store.record_event("initialised", {"scenario": self.world.scenario_id, "event_id": "start"})
+            self.store.trace(
+                "run",
+                "start",
+                input={"scope": [], **chosen, "tools": len(self.setup.tools)},
+                output={"limits_per_request": [self.world.max_model_calls, self.world.max_tool_calls]},
+            )
+
+    def load_story(self, story: Story) -> None:
+        self.load(story.initial_documents, story.records)
+
+    def _load_record(self, r: Any) -> None:
+        place = {"org": r.org, "matter": r.matter, "visibility": r.visibility}
+        if r.table in {"tasks", "calendar", "outbox"}:
+            self.store.insert(
+                r.table,
+                record_id=r.record_id,
+                body=canonical(r.body),
+                origin="fixture",
+                valid_from_seq=0,
+                **place,
+            )
+        elif r.table == "memory":
+            self.store.revise(
+                "memory",
+                memory.memory_uid(r.org, r.matter, r.record_id),
+                key=r.record_id,
+                value=canonical(r.body.get("text", r.body)),
+                status="active",
+                assertion="party_claim",
+                authority=memory.UNSOURCED_AUTHORITY,
+                **place,
+            )
+        else:
+            self.store.revise(
+                "artifacts",
+                f"{r.org}/{r.matter}/{r.record_id}",
+                artifact_id=r.record_id,
+                kind="saved",
+                body=canonical(r.body),
+                status="active",
+                **place,
+            )
+
+    # --- requests ----------------------------------------------------------------------------
+    def deliver(self, request: Request, delivery_id: str | None = None) -> int | None:
+        """Queue a request under its sender's trusted identity. A delivery already seen adds nothing."""
+        actor = self.world.actor(request.actor_id)
+        delivery = delivery_id or request.request_id
+        if self.store.one("SELECT 1 FROM turns WHERE delivery_id = ?", delivery):
+            return None
+        if request.approval:
+            self._take_approval(request.approval, actor.scope)
+        last = self.store.one("SELECT MAX(turn) AS n FROM turns")
+        turn = int((last["n"] if last else None) or 0) + 1
+        self.store.insert(
+            "turns",
+            turn=turn,
+            request_id=request.request_id,
+            delivery_id=delivery,
+            kind=request.kind,
+            channel=request.channel,
+            org=actor.scope.org,
+            matter=actor.scope.matter,
+            actor_id=actor.actor_id,
+            scope=actor.scope.model_dump_json(),
+            text=request.text,
+            attachments=canonical(request.attachments),
+            clock=self.store.load_state("clock"),
+            delivered_seq=self.store.seq,
+            status="queued",
+            visibility=actor.scope.work_class,
+        )
+        return turn
+
+    def _take_approval(self, approval: ApprovalInput, scope: Scope) -> None:
+        """An approval counts only from an allowed approver, sent by that person."""
+        allowed = self.world.approvers(scope.matter)
+        if approval.approver != scope.actor_id or approval.approver not in allowed:
+            self.store.trace(
+                "approval",
+                "refused",
+                input={"scope": [_place(scope)], "approval_id": approval.approval_id},
+                status="not_an_allowed_approver",
+            )
+            return
+        self.approve(approval, scope)
+
+    def approve(self, approval: ApprovalInput, scope: Scope) -> None:
+        self._approve(approval, scope)
+
+    def pending(self) -> sqlite3.Row | None:
+        """The interrupted request first, then the oldest one waiting."""
+        return self.store.one(
+            "SELECT * FROM turns WHERE status IN ('running', 'queued') "
+            "ORDER BY status = 'queued', turn LIMIT 1"
+        )
+
+    def reopen_failed(self) -> int | None:
+        """Let the last request continue if only the model provider failed. Its used calls still count."""
+        row = self.store.one("SELECT * FROM turns ORDER BY turn DESC LIMIT 1")
+        if row is None or row["status"] != "failed":
+            return None
+        if not str(json.loads(row["result"] or "{}").get("failure")).startswith("request_failed"):
+            return None
+        self.store.db.execute("UPDATE turns SET status = 'running' WHERE turn = ?", (row["turn"],))
+        self.store.trace("request", "reopened", input={"scope": [], "turn": row["turn"]}, status="retry")
+        return int(row["turn"])
+
+    def serve(self, row: sqlite3.Row) -> dict[str, Any]:
+        """Run one request to its end. A request that was already running continues where it stopped."""
+        scope = Scope.model_validate_json(row["scope"])
+        resumed = row["status"] == "running"
+        self._note_code()
+        self.gateway.approvers = self.world.approvers(scope.matter)
+        self.gateway.begin(row["turn"], scope, checks_answers=True)
+        self.gateway.report = True
+        self.gateway.approval_request = row["kind"] == "approval"
+        self.notices = self.store.load_state("notices", []) if resumed else []
+        self._keep_notices()
+        self.restart_requested = False
+        self.deadline = time.monotonic() + self.setup.limits.seconds
+        self.store.db.execute(
+            "UPDATE turns SET status = 'running', started = COALESCE(started, ?) WHERE turn = ?",
+            (now(), row["turn"]),
+        )
+        self.store.trace(
+            "request",
+            "resumed" if resumed else "started",
+            input={"request_id": row["request_id"], "actor": row["actor_id"], "kind": row["kind"]},
+        )
+        failure = None
+        try:
+            self._pump(self._assignment(row), resumed)
+        except DeadlinePassed:
+            failure = "the time limit for one request passed"
+        except WorkerGone:
+            failure = "the worker process ended repeatedly without finishing"
+        if failure:
+            self._drop_worker()
+        result = self.gateway.result or {}
+        return self._close_turn(row, scope, result, failure or result.get("failure"))
+
+    def _note_code(self) -> None:
+        """Which commit serves this run from here on. A resumed run can have more than one."""
+        known, now_running = self.store.load_state("code", []), code_version()
+        if not known or known[-1]["version"] != now_running:
+            last = self.store.one("SELECT COALESCE(MAX(call_id), 0) AS n FROM llm_calls")
+            self.store.save_state(
+                "code", [*known, {"version": now_running, "after_call": last["n"] if last else 0}]
+            )
+            self.store.trace("run", "code", input={"scope": []}, output=now_running)
+
+    def _assignment(self, row: sqlite3.Row) -> dict[str, Any]:
+        actor = self.world.actor(row["actor_id"])
+        ctx = self.gateway.context()
+        return {
+            "phase": "goal",
+            "mode": "workspace",
+            "goal": row["text"],
+            "request": {
+                "from": f"{actor.name}, {actor.role}",
+                "kind": row["kind"],
+                "channel": row["channel"],
+                "now": self.store.load_state("clock"),
+                "attached": json.loads(row["attachments"]),
+            },
+            "slots": slots.build(ctx, self.options.memory, row["text"]),
+            "deliverables": {name: d.description for name, d in DELIVERABLES.items()},
+            "sections": list(workspace.SECTIONS),
+        }
+
+    def _close_turn(
+        self, row: sqlite3.Row, scope: Scope, result: dict[str, Any], failure: str | None
+    ) -> dict:
+        turn = row["turn"]
+        visibility = workspace.turn_visibility(self.store, scope.work_class)
+        output = [result.get(name) for name in ("facts", "answer", "clarification_questions")]
+        found = audit.violations(self.store, scope, self.world.approvers, output, row["text"])
+        self.store.trace("audit", "policy_check", output={"violations": found}, status=str(len(found)))
+        result = {**result, "failure": failure, "violations": found}
+        result["infrastructure_affected"] = affected(self.store, turn, self.setup.limits.model_calls, failure)
+        result["written"] = [
+            {k: r[k] for k in ("item_id", "section", "text", "quote")}
+            for r in self.store.all("SELECT * FROM items WHERE turn = ? AND valid_to_seq IS NULL", turn)
+        ]
+        self.store.db.execute(
+            "UPDATE turns SET status = ?, outcome = ?, result = ?, visibility = ?, ended = ?, "
+            "finished_seq = ? WHERE turn = ?",
+            (
+                "failed" if failure else "finished",
+                "failed" if failure else result.get("outcome"),
+                canonical(result),
+                visibility,
+                now(),
+                self.store.seq,
+                turn,
+            ),
+        )
+        self.store.trace("request", "finished", output={"outcome": result.get("outcome"), "failure": failure})
+        if self.options.memory == "summary" and not failure:
+            self._summarise(row, scope, visibility)
+        self.store.turn = 0
+        return result
+
+    def _summarise(self, row: sqlite3.Row, scope: Scope, visibility: str) -> None:
+        """Let the model rewrite the rolling summary of this class. It is one more counted call."""
+        turn = self.store.one("SELECT * FROM turns WHERE turn = ?", row["turn"])
+        assert turn  # noqa: S101
+        old = self.store.one(
+            "SELECT text FROM summaries WHERE org = ? AND matter = ? AND visibility = ? "
+            "ORDER BY n DESC LIMIT 1",
+            scope.org,
+            scope.matter,
+            visibility,
+        )
+        self.gateway.checks_answers = self.gateway.report = False
+        start = {
+            "phase": "summary",
+            "mode": "workspace",
+            "summary": old["text"] if old else "",
+            "transcript": slots.transcript(self.store, turn),
+        }
+        try:
+            self._pump(start)
+        except (DeadlinePassed, WorkerGone):
+            self._drop_worker()
+            return
+        text = str((self.gateway.result or {}).get("summary") or "")
+        if text:
+            self.store.insert(
+                "summaries",
+                turn=row["turn"],
+                org=scope.org,
+                matter=scope.matter,
+                visibility=visibility,
+                text=text,
+            )
+
+    def write_lessons(self, log: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Ask the model for lessons from a log of steps. It sees no text of the case."""
+        self.gateway.begin(0, self.world.actors[0].scope, checks_answers=False)
+        self.gateway.report = False
+        self.deadline = time.monotonic() + self.setup.limits.seconds
+        self._pump({"phase": "lessons", "mode": "workspace", "log": log})
+        return list((self.gateway.result or {}).get("lessons") or [])
+
+    def use_lessons(self) -> None:
+        """Put the active lessons of the options into this run, each once."""
+        for text, trigger, source in self.options.lessons:
+            if not self.store.one("SELECT 1 FROM lessons WHERE text = ?", text):
+                self.store.insert(
+                    "lessons", text=text, trigger=trigger, source_run=source, evidence="[]", status="active"
+                )
+
+    def _drop_worker(self) -> None:
+        if self.worker:
+            self.worker.close()
+        self.worker = None
+
+    def close(self) -> None:
+        self._drop_worker()
+        self.store.close()
+
+    # --- notices survive a restart of this process too ---------------------------------------
+    def _notify(self, notice: dict[str, Any]) -> None:
+        super()._notify(notice)
+        self._keep_notices()
+
+    def _keep_notices(self) -> None:
+        self.store.save_state("notices", self.notices)
+
+    # --- hooks, used by the story ------------------------------------------------------------
+    def _on_before_write(self, action_id: str) -> None:
+        if self.options.before_write:
+            self.options.before_write(self.store)
+
+    def _on_unit_result(self, name: str, data: dict[str, Any]) -> dict[str, Any]:
+        return data
+
+    def _on_finishing(self) -> bool:
+        return not self.gateway.notices and not self.restart_requested
+
+    # --- snapshots ---------------------------------------------------------------------------
+    def snapshot(self, name: str) -> None:
+        """A readable state file, and a copy of the database that a run can be resumed from."""
+        folder = self.folder / "snapshots"
+        folder.mkdir(exist_ok=True)
+        body = {"name": name, "saved_at": datetime.now(UTC).isoformat(timespec="seconds")}
+        active = self.pending()
+        body |= {
+            "active_actor": active["actor_id"] if active else None,
+            **view.state(self.store),
+            "blocked_access": [
+                dict(r)
+                for r in self.store.all("SELECT n, turn, name, input FROM trace WHERE kind = 'access'")
+            ],
+            "usage": self.usage(),
+        }
+        (folder / f"{name}.json").write_text(
+            json.dumps(body, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
+        )
+        if not self.store.db.in_transaction:
+            with contextlib.closing(sqlite3.connect(folder / f"{name}.sqlite")) as copy:
+                self.store.db.backup(copy)
+
+
+def _place(scope: Scope) -> list[str]:
+    return [scope.org, scope.matter, scope.work_class]

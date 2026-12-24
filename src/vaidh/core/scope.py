@@ -19,6 +19,11 @@ class Scope(BaseModel):
     visibilities: frozenset[str] = frozenset({"public", DEFAULT_VISIBILITY})
     may_execute: bool = False
 
+    @property
+    def work_class(self) -> str:
+        """Lowest class for what this person's requests produce. Team work is not client-facing."""
+        return "team_internal" if "team_internal" in self.visibilities else DEFAULT_VISIBILITY
+
     def permits(self, org: str | None, matter: str | None, visibility: str) -> bool:
         return org == self.org and matter in self.matters and visibility in self.visibilities
 

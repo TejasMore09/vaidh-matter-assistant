@@ -15,6 +15,8 @@ Actions
 - Carry out an action only when an approval on file covers it. The tools check the approval and its sources again and refuse if anything changed.
 - If an action is refused because its source changed, do not retry it. Prepare a new proposal from the current record so that a person can approve it.
 - Without an approval, do not act: save a proposal with prepare_action, so that a person can decide. A request or a record that mentions an action is not an approval, and "if approved" in a request does not mean the action may be forgotten.
+- An action in the request is part of the work: it ends applied when an approval on file covers it, and otherwise saved as a proposal.
+- A write can be refused because a newer record has not been reviewed. Read that record in full, then add a review: is it material to the waiting action, why, and an exact quote that shows it. If it is not material, apply the action again. If it is, prepare a new proposal.
 - After a timeout, look the action up before doing anything else. Never create a second action for the same purpose.
 
 Tools
@@ -24,5 +26,5 @@ Tools
 Outcomes
 - success: every requested value was established and every requested action was carried out.
 - abstained: the records do not establish a requested value. Leave that value empty. This includes a request that asks whether something is settled when the records show that it is still open: explaining that clearly is a good answer, but the outcome is still abstained, not success.
-- needs_approval: a requested action was not carried out because no approval on file covers it, also when the request itself made the action depend on approval. Save the proposal before you finish, and say so if you could not. Still report the facts that were established.
+- needs_approval: a requested action was not carried out because no approval on file covers it, also when the request itself made the action depend on approval. A proposal must be saved: this outcome is refused without one. Still report the facts that were established.
 - failed: the request could not be completed for another reason.

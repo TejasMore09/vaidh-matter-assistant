@@ -135,7 +135,7 @@ def run_case(case: dict[str, Any], strategy: str, mode: LlmMode) -> RunResult:
     else:
         llm.recorder = Recorder(RUNS_DIR / "llm_cache")
     if mode in {"live", "record"}:
-        llm.quota = Quota(RUNS_DIR / "llm_limits.sqlite", config.limits)
+        llm.quota = Quota(RUNS_DIR / "llm_limits.sqlite", config.limits, pause=config.pause)
         api_key = load_api_key()
         if api_key is None:
             raise SystemExit(f"{KEY_NAME} is not set. Add it to .env, or set VAIDH_LLM_MODE=fake.")
