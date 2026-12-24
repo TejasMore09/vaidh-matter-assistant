@@ -87,14 +87,16 @@ def ask(monkeypatch):
     slept: list[float] = []
     monkeypatch.setattr(llm, "sleep", slept.append)
 
-    def go(desk: Desk, replies: list, **options):
+    def go(desk: Desk, replies: list, tries: int = 2, **options):
         def send(*_):
             reply = replies.pop(0)
             if isinstance(reply, Exception):
                 raise reply
             return llm.Reply(reply, 1, 1)
 
-        model = llm.LanguageModel(desk, {"session": {"version": "v", "text": ""}}, 2)  # type: ignore[arg-type]
+        settings = {"max_retries": tries, "retry_wait": 2.0, "max_wait": 60.0}
+        prompts = {"session": {"version": "v", "text": ""}}
+        model = llm.LanguageModel(desk, prompts, settings)  # type: ignore[arg-type]
         model._gemini = SimpleNamespace(send=send)  # type: ignore[assignment]
         return model.ask("session", "fast", "text", SessionNotes, **options)
 
@@ -157,3 +159,20 @@ def test_schemas_stay_inside_what_the_api_supports(schema):
                 check(value)
 
     check(schema.model_json_schema())
+
+
+def test_waits_double_vary_and_never_pass_the_cap(ask):
+    busy = llm.RequestFailed("HTTP 503", True)
+    ask.go(Desk(), [busy] * 7 + [GOOD], tries=7)
+    longest = [2, 4, 8, 16, 32, 60, 60]
+    assert len(ask.slept) == 7
+    assert all(top / 2 <= slept <= top for slept, top in zip(ask.slept, longest, strict=True))
+    ask.go(Desk(), [busy] * 7 + [GOOD], tries=7)
+    assert ask.slept[:7] != ask.slept[7:], "two callers must not come back at the same moments"
+
+
+def test_our_own_bad_request_is_not_reported_as_a_provider_error(ask):
+    desk = Desk()
+    with pytest.raises(llm.ModelUnavailable):
+        ask.go(desk, [llm.RequestFailed("HTTP 400", False)])
+    assert [r["status"] for r in desk.reports] == ["rejected"]

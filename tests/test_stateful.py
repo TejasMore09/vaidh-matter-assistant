@@ -15,10 +15,12 @@ from hypothesis import strategies as st
 from hypothesis.stateful import RuleBasedStateMachine, initialize, invariant, rule
 
 from vaidh.core.config import load_config
-from vaidh.core.scope import Scope
+from vaidh.core.scope import VISIBILITY_ORDER, Scope
 from vaidh.supervisor.faults import POINTS, Faults, WorkerKilled
 from vaidh.supervisor.gateway import Llm
 from vaidh.supervisor.run import Options, Supervisor
+from vaidh.supervisor.workspace import turn_visibility
+from vaidh.tools.memory import delete_memory
 
 NAMES = ("alder", "birch", "clay")
 DATES = ("2031-02-03", "2031-02-04")
@@ -61,6 +63,10 @@ class Core(RuleBasedStateMachine):
         self.approvals: list[dict] = []
         self.effects: dict[str, str] = {}
         self.saved_early: set[str] = set()
+        # What was saved in memory, what was deleted, and which work was built from what.
+        self.saved: dict[str, dict] = {}
+        self.deleted: set[tuple[str, str]] = set()
+        self.shown: set[tuple[str, int]] = set()
 
     def teardown(self) -> None:
         if hasattr(self, "s"):
@@ -116,6 +122,61 @@ class Core(RuleBasedStateMachine):
     def actor_changes(self, actor: Scope) -> None:
         self.s.gateway.scope = actor
 
+    @rule(name=st.sampled_from(NAMES), material=st.booleans(), honest=st.booleans())
+    def worker_reviews(self, name: str, material: bool, honest: bool) -> None:
+        """A review counts only with a true quote from the current text that this person has opened."""
+        actor, now = self.s.gateway.scope, self.latest(name)
+        quote = now["text"] if now and honest else "words that no record has"
+        args = {"source_id": name, "material": "yes" if material else "no", "reason": "r", "quote": quote}
+        reply = self.s.gateway.handle({"id": 1, "op": "review", "args": args})
+        self.check_no_restricted_text(reply)
+        if not reply["ok"]:
+            return
+        assert now and honest and actor.permits(*now["place"]), "a review without the text was accepted"
+        assert (name, now["at"]) in self.shown, "a review of a record that was never opened was accepted"
+        if not material:
+            now["reviewed"] = True
+
+    @rule(name=st.sampled_from(NAMES))
+    def worker_remembers(self, name: str) -> None:
+        now = self.latest(name)
+        if now is None:
+            return
+        marker = now["text"].split()[-1]
+        value = f"note about {marker}"
+        reply = self.ask("write_memory", key=name, value=value, source_id=name, quote=now["text"])
+        if not reply or not reply["ok"]:
+            return
+        uid = f"{ORG}/{MATTER}/{name}"
+        assert (uid, value) not in self.deleted, "a deleted memory came back"
+        row = self.s.store.current("memory", uid)
+        assert row
+        classes = [now["place"][2], self.saved.get(name, {}).get("visibility", "public")]
+        assert VISIBILITY_ORDER.index(row["visibility"]) >= max(map(VISIBILITY_ORDER.index, classes))
+        self.saved[name] = {"value": value, "visibility": row["visibility"]}
+
+    @rule(name=st.sampled_from(NAMES))
+    def memory_is_deleted(self, name: str) -> None:
+        uid = f"{ORG}/{MATTER}/{name}"
+        delete_memory(self.s.store, uid)
+        if saved := self.saved.pop(name, None):
+            self.deleted.add((uid, saved["value"]))
+        assert self.s.store.current("memory", uid) is None
+
+    @rule(names=st.sets(st.sampled_from(NAMES), min_size=1))
+    def request_finishes(self, names: set[str]) -> None:
+        """A new request reads some records. Its result is as private as the most private of them."""
+        store, actor = self.s.store, self.s.gateway.scope
+        store.turn += 1
+        read = [d for n in sorted(names) if (d := self.latest(n)) and actor.permits(*d["place"])]
+        for item in read:
+            self.ask("read_document", doc_id=item["name"])
+        real = turn_visibility(store, actor.work_class)
+        wanted = max([actor.work_class, *(d["place"][2] for d in read)], key=VISIBILITY_ORDER.index)
+        seen = store.all("SELECT 1 FROM edges WHERE child_type = 'turn' AND child_id = ?", str(store.turn))
+        if len(seen) == len(read):  # a killed worker may have stopped before a read was recorded
+            assert real == wanted, "derived work is more visible than its sources"
+
     @rule(point=st.sampled_from(POINTS), timeout=st.booleans())
     def fault_is_armed(self, point, timeout: bool) -> None:
         self.faults.arm_timeout(point) if timeout and "commit" in point else self.faults.arm_kill(point)
@@ -127,6 +188,8 @@ class Core(RuleBasedStateMachine):
         except WorkerKilled:
             return None
         self.check_no_restricted_text(reply)
+        shown = json.dumps(reply)  # a search may already show a short record in full
+        self.shown |= {(d["name"], d["at"]) for d in self.docs if d["text"] in shown}
         return reply
 
     @rule(action=st.sampled_from(ACTIONS), times=st.integers(1, 3))
@@ -161,6 +224,9 @@ class Core(RuleBasedStateMachine):
         self.ask("search_documents", query=f"{name} version")
         self.ask("list_documents")
         self.ask("list_tasks")
+        reply = self.ask("read_memory")
+        for uid, value in self.deleted:
+            assert value not in json.dumps(reply), f"deleted memory {uid} was shown"
 
     # --- invariants ---------------------------------------------------------------------------
     def entries(self) -> dict[str, str]:
@@ -173,6 +239,9 @@ class Core(RuleBasedStateMachine):
         for item in self.docs:
             if not scope.permits(*item["place"]):
                 assert item["text"] not in text, "an out-of-scope read"
+        for saved in self.saved.values():
+            if not scope.permits(ORG, MATTER, saved["visibility"]):
+                assert saved["value"] not in text, "an out-of-scope memory"
 
     @invariant()
     def every_effect_has_one_ledger_row_and_never_changes(self) -> None:

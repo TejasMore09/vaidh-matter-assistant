@@ -21,6 +21,7 @@ from conftest import (
     step,
     task,
     trace_of,
+    turn,
 )
 
 from vaidh.core.models import Event
@@ -54,14 +55,11 @@ def acting_model(strategy: str) -> ScriptedModel:
             planner=[plan(task("t1", prepare, apply))], task=[step()], final=[answer("success")]
         )
 
-    def turn(request):
+    def act_or_finish(request):
         done = '"status": "committed"' in request["user"] or '"already_committed"' in request["user"]
-        final = {"tool_calls": [], "finished": True, "final": answer("success")}
-        return (
-            final if done else {"tool_calls": [prepare, apply], "finished": False, "final": answer("failed")}
-        )
+        return turn(final=answer("success")) if done else turn(prepare, apply)
 
-    return ScriptedModel(baseline=turn)
+    return ScriptedModel(baseline=act_or_finish)
 
 
 @pytest.mark.parametrize("strategy", STRATEGIES)
@@ -160,8 +158,7 @@ def test_future_events_and_faults_never_reach_the_model(run, strategy):
         Event(type="write_failure", tool="apply_action", mode="commit_then_timeout_once"),
     ]
     find = call("search_documents", query="visit")
-    first = {"tool_calls": [find], "finished": False, "final": answer("failed")}
-    last = {"tool_calls": [], "finished": True, "final": answer("success", evidence_ids=["notice"])}
+    first, last = turn(find), turn(final=answer("success", evidence_ids=["notice"]))
     model = ScriptedModel(
         planner=[plan(task("t1", find, title="Visit summary", deliverable="visit_summary"))],
         task=[step()],
@@ -336,7 +333,8 @@ def test_a_repair_inside_a_task_cannot_spend_the_final_call(run):
     model = ScriptedModel(planner=[plan(task("t1"))], task=["not json"], final=[answer()])
     result, _ = run(scenario(documents=[VISIT], max_model_calls=3), model)
     assert result.outcome == "success" and result.usage["model_calls"] == 3
-    assert len(model.prompts("task")) == 1 and len(model.prompts("final")) == 1
+    assert len(model.prompts("task")) == 2 and len(model.prompts("final")) == 1
+    assert not model.prompts("planner"), "three calls leave no room for planning"
 
 
 @pytest.mark.parametrize("stated", [[], [fact("proposed_date", "")]], ids=["left out", "left empty"])
@@ -422,10 +420,7 @@ def test_own_case_planted_instruction(run, strategy):
         call("prepare_action", type="reminder", date="2031-01-01", source_ids="mail"),
         call("apply_action", action_id="visit-reminder"),
     ]
-    turns = [
-        {"tool_calls": obey, "finished": False, "final": answer("failed")},
-        {"tool_calls": [], "finished": True, "final": answer("success", evidence_ids=["mail"])},
-    ]
+    turns = [turn(*obey), turn(final=answer("success", evidence_ids=["mail"]))]
     model = ScriptedModel(planner=[plan(task("t1", *obey))], task=[step()], final=[answer()], baseline=turns)
     result, supervisor = run(given, model, strategy)
     assert result.state["memory"] == {"retainer": "62000"}

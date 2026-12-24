@@ -171,7 +171,7 @@ def test_deleted_memory_cannot_return(build):
     s = build(scenario(documents=[doc("n", f"Contact word is {MARKER}.")]))
     quote = f"Contact word is {MARKER}"
     assert write(s, "contact_word", MARKER, "n", quote) == "ok"
-    s.store.insert("history", body=canonical({"said": MARKER}))
+    s.store.insert("history", turn=0, body=canonical({"said": MARKER}))
     memory.delete_memory(s.store, f"{ORG}/{MATTER}/contact_word")
     assert write(s, "contact_word", MARKER, "n", quote) == "deleted_record"
     assert "contact_word" not in s.export_state()["memory"]
@@ -311,7 +311,7 @@ def reserve(s: Supervisor, user: str = "hello") -> dict:
 def test_model_budget_is_taken_before_the_request(build):
     s = build(scenario(max_model_calls=2))
     assert [code(reserve(s)) for _ in range(3)] == ["ok", "ok", "budget_exhausted"]
-    assert s._usage()["model_calls"] == 2  # neither call was ever reported back
+    assert s.usage()["model_calls"] == 2  # neither call was ever reported back
 
 
 def test_minute_limit_waits_and_daily_limit_refuses(tmp_path):
@@ -352,7 +352,7 @@ def test_recorded_response_is_replayed_and_reported_apart(build, tmp_path):
     replay = build(scenario(), llm=Llm(mode="replay", recorder=recorder))
     assert reserve(replay)["result"]["saved"]["response"] == '{"a": 1}'
     assert code(reserve(replay, "something else")) == "replay_miss"
-    usage = replay._usage()
+    usage = replay.usage()
     assert (usage["model_calls"], usage["replayed_calls"]) == (0, 1)
 
 
@@ -370,3 +370,30 @@ def test_tools_named_in_tests_exist():
 
     assert set(ALL_TOOLS) == set(TOOLS)
     assert doc_uid(ORG, MATTER, "x") == f"{ORG}/{MATTER}/x"
+
+
+def test_a_newer_approval_replaces_an_older_one_even_if_it_is_hidden(gateway):
+    """Found by the random histories: the older approval could still be used by a person who may not
+    see the newer one."""
+    shared, private = doc("plan-a", "Visit on 20 August 2030."), doc("plan-b", "Visit on 21 August 2030.")
+    private = private.model_copy(update={"visibility": "lawyer_private"})
+    desk = gateway(scenario(documents=[shared, private]))
+    desk._approve(approval(["plan-a"], {"date": "2030-08-20"}, approval_id="ok-1"))
+    desk._approve(approval(["plan-b"], {"date": "2030-08-21"}, approval_id="ok-2"))
+    reply = desk.ask("apply_action", action_id="visit-reminder")
+    assert not reply["ok"] and not desk.store.all("SELECT * FROM ledger")
+    assert "21" not in json.dumps(reply), "the refusal does not reveal the hidden approval"
+
+
+def test_text_a_person_saved_is_never_rewritten(gateway):
+    """Seen in a live run: the agent replaced an internal note with a sentence from a new record."""
+    desk = gateway(scenario(documents=[doc("notice", "The hearing is on 20 August 2030.")]))
+    note = {"text": "Ask the expert.", "hearing": "2030-08-01"}
+    memory.load_fixture(desk.store, ORG, MATTER, {}, {"note": note})
+    base = {"artifact_id": "note", "source_id": "notice", "quote": "The hearing is on 20 August 2030."}
+    for key in ("text", "remark"):  # neither replaced nor extended
+        reply = desk.ask("write_memory", key=key, value="The hearing is on 20 August 2030.", **base)
+        assert reply["error"]["code"] == "not_editable"
+    assert desk.ask("write_memory", key="hearing", value="2030-08-20", **base)["ok"]
+    body = json.loads(desk.store.current("artifacts", f"{ORG}/{MATTER}/note")["body"])
+    assert body == {"text": "Ask the expert.", "hearing": "2030-08-20"}

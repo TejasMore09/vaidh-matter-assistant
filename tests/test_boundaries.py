@@ -15,7 +15,7 @@ from conftest import DATA, needs_data
 from vaidh.adapter import scenario_from_case
 from vaidh.core.catalogue import CATALOGUE
 from vaidh.core.config import ROOT
-from vaidh.core.prompts import load_prompts
+from vaidh.core.prompts import load_prompts, load_workspace_prompts
 
 SRC = ROOT / "src" / "vaidh"
 ADAPTERS = [ROOT / "agent.py", ROOT / "baseline.py"]
@@ -179,7 +179,21 @@ def test_no_case_or_story_value_is_in_code_or_prompts():
 
 def test_prompts_share_the_same_rules_and_never_name_a_catalogue_answer():
     prompts = load_prompts()
-    assert set(prompts) == {"planner", "task", "final", "session", "baseline"}
-    common = (ROOT / "prompts" / "common.md").read_text(encoding="utf-8").strip()
-    assert all(common in prompt.text for prompt in prompts.values())
+    benchmark = {"planner", "task", "final", "session", "baseline"}
+    assert set(prompts) == benchmark | {"report", "baseline_report", "summary", "lessons"}
+    common, output, living = (
+        (ROOT / "prompts" / f"{name}.md").read_text(encoding="utf-8").strip()
+        for name in ("common", "answer", "workspace")
+    )
+    assert all(
+        common in prompt.text for name, prompt in prompts.items() if name not in {"summary", "lessons"}
+    )
+    assert all(output in prompts[name].text for name in ("final", "baseline", "report", "baseline_report"))
+    saves = prompts["report"].text.partition("What the report saves")[2]
+    assert saves and saves in prompts["baseline_report"].text, "both systems get the same report rules"
+    living_prompts = load_workspace_prompts()
+    assert all(
+        living in living_prompts[name].text for name in ("planner", "task", "report", "baseline_report")
+    )
+    assert all(living not in prompts[name].text for name in benchmark), "the benchmark prompts do not change"
     assert all(re.search(r"\d", field.description) is None for field in CATALOGUE.values())

@@ -103,9 +103,12 @@ def task(id_: str, *calls: dict[str, Any], title: str = "Work", deliverable: str
     }
 
 
-def step(*calls: dict[str, Any], findings: list | None = None, note: str = "") -> dict[str, Any]:
+def step(
+    *calls: dict[str, Any], findings: list | None = None, note: str = "", reviews: list | None = None
+) -> dict[str, Any]:
     return {
         "status": "continue" if calls else "done",
+        "reviews": reviews or [],
         "tool_calls": list(calls),
         "findings": findings or [],
         "note": note,
@@ -119,8 +122,20 @@ def answer(outcome: str = "success", facts: list | None = None, **changes: Any) 
         "evidence_ids": [],
         "rejected_evidence_ids": [],
         "clarification_questions": [],
+        "reviews": [],
+        "proposals": [],
         "answer": "Scripted answer.",
         **changes,
+    }
+
+
+def turn(*calls: dict[str, Any], final: dict[str, Any] | None = None) -> dict[str, Any]:
+    """One turn of the single agent: tool calls, or the final answer."""
+    return {
+        "reviews": [],
+        "tool_calls": list(calls),
+        "finished": final is not None,
+        "final": final or answer("failed"),
     }
 
 
@@ -144,6 +159,9 @@ class ScriptedModel:
             reply = source.pop(0)
         else:
             reply = source[0]
+        last = request["schema"].get("title") in {"Answer", "Report"}
+        if last and isinstance(reply, dict) and "final" in reply:
+            reply = reply["final"]  # the single agent's last call accepts only a final answer
         return reply if isinstance(reply, str) else json.dumps(reply)
 
     def prompts(self, module: str) -> list[str]:
@@ -176,6 +194,32 @@ def run(tmp_path: Path) -> Run:
         return supervisor.run(), supervisor
 
     return go
+
+
+class Desk(Supervisor):
+    """A loaded supervisor whose worker is never started. Tests speak to its gateway directly."""
+
+    def ask(self, name: str, **args: str) -> dict[str, Any]:
+        return self.gateway.handle({"id": 1, "op": "tool", "name": name, "args": args})
+
+    def review(self, **args: str) -> dict[str, Any]:
+        return self.gateway.handle({"id": 1, "op": "review", "args": args})
+
+
+@pytest.fixture
+def gateway(tmp_path: Path):
+    made: list[Desk] = []
+
+    def go(given: Scenario) -> Desk:
+        options = Options("adaptive", {}, load_config(), Llm(mode="fake", fake=lambda request: "{}"))
+        desk = Desk(given, options, tmp_path / f"desk-{len(made)}")
+        desk._load()
+        made.append(desk)
+        return desk
+
+    yield go
+    for desk in made:
+        desk.store.close()
 
 
 def reopen(supervisor: Supervisor) -> Store:

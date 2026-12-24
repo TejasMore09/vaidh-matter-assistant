@@ -126,6 +126,7 @@ def test_history_tables_reject_changes(store, table, verb):
         source_versions="[]",
         org=ORG,
         matter=MATTER,
+        visibility="matter_shared",
         seq=0,
     )
     store.insert(
