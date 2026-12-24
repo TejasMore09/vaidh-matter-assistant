@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 import threading
 import time
 
@@ -180,3 +181,12 @@ def test_a_story_can_be_started_and_continued_from_an_event(client):
     copy = client.post(f"/api/runs/{RUN}/resume", json={"from_event": "X1", "until": "X2"}).json()["run"]
     assert copy != RUN and copy in client.launched[-1] and f"{RUN}@X1" in client.launched[-1]
     assert client.post(f"/api/runs/{RUN}/resume", json={"from_event": "X9"}).status_code == 404
+
+
+def test_a_run_saved_before_investigations_existed_can_still_be_read(client):
+    """Runs of the second milestone have no such table, and a reader may not add one."""
+    with sqlite3.connect(client.folder / "state.sqlite") as saved:
+        saved.execute("DROP TABLE research")
+    assert get(client, "state")["research"] == [] == get(client, "investigations")
+    get(client, "approvals")
+    get(client, "investigations/1", status=404)

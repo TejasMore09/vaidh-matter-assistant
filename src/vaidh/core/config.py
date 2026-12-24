@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "config" / "default.toml"
 RUNS_DIR = ROOT / "runs"
 
-LlmMode = Literal["live", "record", "replay", "fake"]
+LlmMode = Literal["live", "measure", "record", "replay", "fake"]
+SENDS = frozenset({"live", "measure", "record"})  # modes that need a key and count against the quota
 
 
 class Strict(BaseModel):
@@ -62,6 +63,47 @@ class WorkspaceSettings(Strict):
     retry_wait: float
 
 
+class SearchSettings(Strict):
+    """Stages of the library search: rankings (plain, metadata, bm25), rerank and merge."""
+
+    stages: tuple[Literal["plain", "metadata", "bm25", "rerank", "merge"], ...]
+    keyword_profile: Literal["plain", "metadata"] = "plain"
+    candidates: int = Field(gt=0)
+    rerank_top: int = Field(gt=0)
+    fusion_k: int = Field(gt=0)
+    per_case: int = Field(gt=0)
+    excerpt_chars: int = Field(gt=0)
+
+
+class LocalModel(Strict):
+    model: str
+    revision: str
+    dtype: Literal["float32", "bfloat16"]
+    bytes: int
+
+
+class LocalModelSettings(Strict):
+    threads: int = Field(gt=0)
+    load_seconds: float
+    encode_seconds: float
+    rerank_seconds: float
+    nli_seconds: float
+    rerank_tokens: int
+    max_restarts: int
+    models: dict[str, LocalModel]
+
+
+class InquirySettings(Strict):
+    """Limits of one legal investigation, the same for every strategy, and how claims are verified."""
+
+    model_calls: int = Field(gt=0)
+    tool_calls: int = Field(gt=0)
+    seconds: float
+    # Whether the local entailment model takes part, and whether its silence counts as disagreement.
+    nli: bool
+    nli_silence_counts: bool
+
+
 class Config(Strict):
     roles: dict[str, str]
     limits: dict[str, ModelLimit]
@@ -69,6 +111,9 @@ class Config(Strict):
     pause: PauseRule = PauseRule()
     run: RunSettings
     workspace: WorkspaceSettings
+    search: SearchSettings
+    local: LocalModelSettings
+    inquiry: InquirySettings
     prices: dict[str, Price] = {}
 
     def model_for(self, role: str, override: str | None = None) -> str:

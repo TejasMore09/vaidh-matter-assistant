@@ -21,6 +21,7 @@ from vaidh.core.scope import Scope
 from vaidh.tools.actions import pending_proposals
 from vaidh.tools.base import ToolContext
 
+from .commitments import NO_DUE, NO_OWNER
 from .workspace import source_name
 
 STRATEGIES = ("structured", "recent", "full", "summary")
@@ -146,8 +147,8 @@ def _followup(store: Store, r: sqlite3.Row) -> dict[str, Any]:
     return {
         "id": r["uid"].rsplit("followup-", 1)[-1],
         "title": r["title"],
-        "owner": r["owner"] or "not stated",
-        "due": r["due"] or "not stated",
+        "owner": r["owner"] or NO_OWNER,
+        "due": r["due"] or NO_DUE,
         "status": r["status"],
         "source": source["doc_id"] if source else None,
         "quote": r["quote"],

@@ -59,3 +59,52 @@ input = 0.30
 output = 2.50
 source = "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
 date = "2026-12-24"
+
+# Search in the court library. Leave a stage out of the list to switch it off. The defaults come from
+# results/search_dev.md.
+[search]
+stages = ["plain", "bm25", "merge"]  # chosen in results/search_dev.md; also: "metadata", "rerank"
+keyword_profile = "plain"
+candidates = 50
+rerank_top = 20
+fusion_k = 60
+per_case = 2
+excerpt_chars = 1200
+
+# Limits of one legal investigation. How the entailment model (NLI) takes part was chosen on a labelled
+# development set, see results/verifier_dev.md.
+[inquiry]
+model_calls = 24
+tool_calls = 60
+seconds = 1800
+nli = false
+nli_silence_counts = false
+
+# Local models (dependency group `research`): one helper process, offline, on the processor.
+[local]
+threads = 16
+load_seconds = 90
+encode_seconds = 20
+rerank_seconds = 45
+nli_seconds = 60
+rerank_tokens = 512
+max_restarts = 2
+
+# The encoder has to be the one that made the supplied vectors (rag/encoder.json).
+[local.models.encoder]
+model = "BAAI/bge-m3"
+revision = "5617a9f61b028005a4858fdac845db406aefb181"
+dtype = "bfloat16"
+bytes = 1200000000
+
+[local.models.reranker]
+model = "BAAI/bge-reranker-v2-m3"
+revision = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+dtype = "bfloat16"
+bytes = 1200000000
+
+[local.models.nli]
+model = "cross-encoder/nli-deberta-v3-base"
+revision = "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+dtype = "float32"
+bytes = 800000000

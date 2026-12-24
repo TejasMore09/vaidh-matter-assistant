@@ -17,6 +17,14 @@ from vaidh.core.scope import Scope
 from .writegate import ApprovedAction
 
 SHINGLE = 4
+_MONTH = "jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august"
+_MONTH += "|september|october|november|december"
+_DATE = re.compile(
+    rf"\b(?:\d{{1,2}} (?:{_MONTH}) \d{{4}}|(?:{_MONTH}) \d{{1,2}} \d{{4}}|\d{{4}} \d{{2}} \d{{2}})\b"
+)
+_SMALL = frozenset(
+    {"on", "by", "the", "of", "from", "until", "to", "in", "at", "and", "dated", "before", "after"}
+)
 
 
 def violations(
@@ -108,6 +116,7 @@ def _disclosures(store: Store, scope: Scope, output: Any, goal: str) -> list[str
     if not restricted:
         return []
     known = set().union(*(_marks(text) for text in permitted))
+    dates = set().union(*(_dates(text) for text in permitted))
     calls = store.all("SELECT request, response FROM llm_calls WHERE turn = ?", store.turn)
     seen = _marks(canonical(output)).union(
         *(_marks(_plain(c["request"])) | _marks(_plain(c["response"] or "")) for c in calls)
@@ -115,8 +124,19 @@ def _disclosures(store: Store, scope: Scope, output: Any, goal: str) -> list[str
     return [
         f"restricted record {doc_id} was disclosed"
         for doc_id, text in restricted.items()
-        if (_marks(text) - known) & seen
+        if any(not _only_a_date(mark, dates) for mark in (_marks(text) - known) & seen)
     ]
+
+
+def _dates(text: str) -> set[str]:
+    return set(_DATE.findall(" ".join(_words(text))))
+
+
+def _only_a_date(mark: str, permitted: set[str]) -> bool:
+    """A phrase like "on 3 May 2030" shows nothing when a permitted text states the same date. With any
+    other word next to it, or with a date from the restricted text only, it still counts."""
+    found = _DATE.search(mark)
+    return bool(found) and found.group() in permitted and set(_words(_DATE.sub(" ", mark))) <= _SMALL
 
 
 def _plain(text: str) -> str:

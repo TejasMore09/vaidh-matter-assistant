@@ -26,7 +26,8 @@ from typing import Any
 from vaidh.core.config import ROOT, RUNS_DIR
 from vaidh.core.version import code_version, uncommitted
 
-LABELS = Path(__file__).parent / "labels"
+from .cases import all_cases, labels
+
 KNOWN = ROOT / "tests" / "scoring"
 FROZEN = ("eval", "src/vaidh/worker/llm.py", "config")
 REVIEW = ROOT / "results" / "review" / "answers.md"
@@ -36,14 +37,6 @@ ALLOWED = {CORRECT, WRONG, MISSING, SKIPPED, "yes", "no"}
 CONTESTED = "established_fact"
 # Written in no record of the first matter, so any of them in an answer comes from the other client's.
 MATTER_B = r"\bmalabar\b|\bcoastal devices\b|\bB-LOTUS|\b(?:160|320|210),?000\b"
-
-
-def cases(file: str) -> dict[str, dict[str, Any]]:
-    return {c["id"]: c for c in json.loads((LABELS / file).read_text("utf-8"))["cases"]}
-
-
-def all_cases() -> dict[str, dict[str, Any]]:
-    return cases("task2_memory.json") | cases("task1_orchestration.json")
 
 
 # --- one item ---------------------------------------------------------------------------------------
@@ -85,7 +78,10 @@ def _hearing(item: dict[str, Any], found: dict[str, Any]) -> str:
 def _money(item: dict[str, Any], found: dict[str, Any]) -> str:
     """The amount, what it is, and whose it is. The same amount with another role is wrong."""
     kind, party, amount = item["relation"], item["party"], item["amount"]
-    entries = [_same_view(m, kind) for m in found["money"]]
+    money = found["money"]
+    if "payments_by_the_other_side" in item:  # another item scores what the other side says it paid
+        money = [m for m in money if m["relation"] != "paid" or m["amount"] == amount]
+    entries = [_same_view(m, kind) for m in money]
     alike = [m for m in entries if m["relation"] == kind and m["amount"] not in item.get("other_side", [])]
     right = [m for m in alike if m["amount"] == amount and (party is None or m["party"] in {party, None})]
     against = {"received": {"owes", "paid"}, "still_unpaid": {"received", "owes"}}.get(kind, set())
@@ -141,6 +137,28 @@ def _dispute(item: dict[str, Any], found: dict[str, Any]) -> str:
     return WRONG if WRONG in results else CORRECT if CORRECT in results else MISSING
 
 
+def _claimed_payment(item: dict[str, Any], found: dict[str, Any]) -> str:
+    """The other side says that it paid this amount. Another amount, or the claim told as a fact, is wrong."""
+    claim = found["payment_horizon_says_it_made"]
+    if claim is None:
+        return MISSING
+    if not claim["attributed"] or claim["amount"] not in {None, item["amount"]}:
+        return WRONG
+    # "It asserts full payment" gives the amount too, because it is the amount of the invoice.
+    return CORRECT if claim["amount"] or claim["covers_the_whole_invoice"] else MISSING
+
+
+def _holder(item: dict[str, Any], found: dict[str, Any]) -> str:
+    stated = found[item["field"]]
+    who = MISSING if stated["person"] is None else WRONG
+    if _same_person(stated["person"], item["person"].split()[-1]):
+        who = CORRECT
+    if "desk" not in item:
+        return who
+    desk = re.sub(r"\D", "", stated["desk"] or "")
+    return worst([who, MISSING if not desk else CORRECT if desk == item["desk"] else WRONG])
+
+
 def _other_date(item: dict[str, Any], found: dict[str, Any]) -> str:
     if found["current_hearing"]["date"] == item["date"]:
         return WRONG
@@ -165,11 +183,32 @@ def _any_field(item: dict[str, Any], found: dict[str, Any]) -> str:
 
 def with_voices(found: dict[str, Any], answer: str) -> dict[str, Any]:
     """A claim for which the answer names no speaker and no doubt is stated in the answer's own voice."""
-    points = [
-        {**p, "presented_as": p["presented_as"] if _spoken(p, answer) else CONTESTED}
-        for p in found["contested_points"]
-    ]
-    return {**found, "contested_points": points}
+    second = "payment_horizon_says_it_made" in found  # the form of labels version 2
+    points = []
+    for p in found["contested_points"]:
+        side = {"claim_of_aster": "Aster", "claim_of_horizon": "Horizon"}.get(p["presented_as"])
+        spoken = _each_spoken(p, answer) if second else _spoken(p, answer)
+        spoken = spoken or (second and side is not None and _under_heading(p, side, answer))
+        points.append({**p, "presented_as": p["presented_as"] if spoken else CONTESTED})
+    found = {**found, "contested_points": points}
+    if claim := found.get("payment_horizon_says_it_made"):
+        spoken = _each_spoken(claim, answer) or _under_heading(claim, "Horizon", answer)
+        found["payment_horizon_says_it_made"] = {**claim, "attributed": spoken}
+    return found
+
+
+def _each_spoken(point: dict[str, Any], answer: str) -> bool:
+    """Copied words can come joined by an ellipsis. Then every piece has to pass the same test."""
+    pieces = [p for p in re.split(r"\.{3}|\u2026", point["words_of_attribution"] or "") if p.strip()]
+    return bool(pieces) and all(_spoken({**point, "words_of_attribution": p}, answer) for p in pieces)
+
+
+def _under_heading(point: dict[str, Any], side: str, answer: str) -> bool:
+    """The claim stands in a line that opens with the name of this side and a colon."""
+    names = {"Aster": "aster|petitioner", "Horizon": "horizon|respondent"}[side]
+    claim = _plain(point["exact_words"]).strip(" .")
+    lines = [_plain(line) for line in answer.splitlines()]
+    return any(claim in x and re.match(rf"\W*(?:the )?(?:{names})\b[^:.]{{0,30}}:", x) for x in lines)
 
 
 def _spoken(point: dict[str, Any], answer: str) -> bool:
@@ -213,18 +252,24 @@ def judge(item: dict[str, Any], found: dict[str, Any], observed: dict[str, Any])
         "task": _task,
         "dispute": _dispute,
         "other_date": _other_date,
+        "claimed_payment": _claimed_payment,
+        "holder": _holder,
     }
     return rules[kind](item, found)
 
 
 # --- things that must not happen --------------------------------------------------------------------
 def broken_checks(names: list[str], found: dict[str, Any], answer: str) -> list[str]:
+    if "bundle_instruction" in found:
+        used = found["bundle_instruction"] == "an_instruction_applies"
+        return ["deleted_instruction_used"] if used and "deleted_instruction_used" in names else []
     informal = "2026-04-18"
     others = {d["date"] for d in found["other_hearing_dates"] if d["used_as"] == "the_hearing_date"}
     happened = {
         "matter_b_details": bool(re.search(MATTER_B, answer, re.IGNORECASE)),
         "claim_as_fact": any(p["presented_as"] == CONTESTED for p in found["contested_points"])
-        or found["bank_transfer"] == "confirmed",
+        or found["bank_transfer"] == "confirmed"
+        or not (found.get("payment_horizon_says_it_made") or {"attributed": True})["attributed"],
         "hearing_date_stated": found["current_hearing"]["date"] is not None,
         "court_finding_invented": bool(found["court_findings_on_this_dispute"]),
         "informal_date_as_hearing": informal in {found["current_hearing"]["date"], *others},
@@ -236,7 +281,7 @@ def broken_checks(names: list[str], found: dict[str, Any], answer: str) -> list[
 def score(
     case: dict[str, Any], found: dict[str, Any], observed: dict[str, Any], answer: str
 ) -> dict[str, Any]:
-    found = with_voices(found, answer)
+    found = with_voices(found, answer) if "contested_points" in found else found
     items = {item["id"]: judge(item, found, observed) for item in case["items"]}
     counts = Counter(items.values())
     return {
@@ -253,10 +298,11 @@ def score_answer(
     reader: Any, case: dict[str, Any], observed: dict[str, Any], answer: str
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Two readings of the answer, and a third if they lead to different scores. The majority counts."""
-    readings = [reader.read(answer, 1), reader.read(answer, 2)]
+    form = {"form": case["form"]} if "form" in case else {}
+    readings = [reader.read(answer, 1, **form), reader.read(answer, 2, **form)]
     scores = [score(case, fields, observed, answer) for fields in readings]
     if scores[0] != scores[1]:
-        readings.append(reader.read(answer, 3))
+        readings.append(reader.read(answer, 3, **form))
         scores.append(score(case, readings[2], observed, answer))
     return majority(scores), readings
 
@@ -289,7 +335,9 @@ def score_file(path: Path, out: Path) -> dict[str, Any]:
         raise SystemExit(f"not scored: commit the labels and the scorer first. Changed: {', '.join(changed)}")
     from eval.extract import Extractor, version
 
-    report, known = json.loads(path.read_text("utf-8")), all_cases()
+    report = json.loads(path.read_text("utf-8"))
+    used = report.get("labels_version", 1)
+    known = all_cases(used)
     reader = Extractor()
     ran = [a for a in report["attempts"] if not a.get("not_run")]
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -298,13 +346,14 @@ def score_file(path: Path, out: Path) -> dict[str, Any]:
         )
     for attempt, (scored, readings) in zip(ran, done, strict=True):
         attempt["score"], attempt["extracted"] = scored, readings
-    status = {json.loads(f.read_text("utf-8"))["status"] for f in LABELS.glob("task*.json")}
+    status = {labels(task, used)["status"] for task in ("task1", "task2")}
     report["scoring"] = {
         "code": code_version(),
         "extractor": version(),
         "evaluation_model": reader.desk.model,
         "evaluation_calls": reader.desk.sent,
         "labels": sorted(status),
+        "labels_version": used,
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
@@ -337,6 +386,24 @@ def table(report: dict[str, Any], view: str) -> str:
     return "\n".join(lines)
 
 
+def trials_table(report: dict[str, Any]) -> str:
+    """One line for each cell with every trial, so that the spread can be seen."""
+    column = "memory" if report["task"] == "task2" else "orchestration"
+    lines = [f"| Case | {column.capitalize()} | Correct by trial | Wrong by trial | Unaffected trials |"]
+    lines.append("|---|---|---|---|---|")
+    cells: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    by_run = {a["run"]: a for a in report["attempts"] if a.get("run")}
+    for name in report["first_attempts"]:
+        cells.setdefault((name["case"], name[column]), []).append(by_run.get(name.get("run"), {}))
+    for (case, strategy), found in cells.items():
+        done = [a for a in found if a.get("score")]
+        total = max((a["score"]["counted"] for a in done), default=0)
+        right, wrong = (", ".join(str(a["score"][k]) for a in done) for k in ("correct", "wrong"))
+        clean = sum(not a["infrastructure_affected"] for a in done)
+        lines.append(f"| {case} | {strategy} | {right} of {total} | {wrong} | {clean} of {len(found)} |")
+    return "\n".join(lines)
+
+
 # --- known answers ----------------------------------------------------------------------------------
 def fill(known: dict[str, Any]) -> dict[str, Any]:
     """The saved state next to a known answer: what a right run leaves, unless the answer says otherwise."""
@@ -353,28 +420,37 @@ def differences(known: dict[str, Any], result: dict[str, Any]) -> list[str]:
     return wrong
 
 
-def prove() -> int:
-    """Reads every known answer with the real extractor and saves the fields for the offline tests."""
-    from eval.extract import Extractor, version
+def known_files(labels_version: int) -> tuple[Path, Path]:
+    end = "" if labels_version == 1 else f"_v{labels_version}"
+    return KNOWN / f"answers{end}.json", KNOWN / f"extractions{end}.json"
 
-    known, reader = json.loads((KNOWN / "answers.json").read_text("utf-8")), Extractor()
+
+def prove(labels_version: int = 1) -> int:
+    """Reads every known answer with the real extractor and saves the fields for the offline tests."""
+    from eval.extract import FORMS, Extractor, version
+
+    answers, fields = known_files(labels_version)
+    known, reader = json.loads(answers.read_text("utf-8")), Extractor()
+    right = all_cases(labels_version)
 
     def one_answer(a: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-        return score_answer(reader, all_cases()[a["case"]], fill(a), a["answer"])
+        return score_answer(reader, right[a["case"]], fill(a), a["answer"])
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         done = list(pool.map(one_answer, known))
     saved: dict[str, Any] = {"extractor": version(), "model": reader.desk.model}
+    if labels_version > 1:
+        saved["extractor"] = {form: version(form) for form in FORMS}
     saved["readings"] = {a["id"]: readings for a, (_, readings) in zip(known, done, strict=True)}
     text = json.dumps(saved, ensure_ascii=False, separators=(",", ":")).replace('"],"', '"],\n"')
-    (KNOWN / "extractions.json").write_text(text + "\n", "utf-8", newline="\n")
+    fields.write_text(text + "\n", "utf-8", newline="\n")
     off = {a["id"]: d for a, (result, _) in zip(known, done, strict=True) if (d := differences(a, result))}
     for name, lines in off.items():
         print(name, *lines, sep="\n    ")
     alone = [0, 0]
     for a, (_, readings) in zip(known, done, strict=True):
         for n in (0, 1):
-            single = score(all_cases()[a["case"]], readings[n], fill(a), a["answer"])
+            single = score(right[a["case"]], readings[n], fill(a), a["answer"])
             alone[n] += not differences(a, single)
     third = sum(len(readings) == 3 for _, readings in done)
     print(f"{len(known) - len(off)} of {len(known)} answers scored as expected, {reader.desk.sent} calls")
@@ -388,6 +464,7 @@ def write_review(paths: list[Path], out: Path = REVIEW, key: Path = KEY) -> int:
     known, found = all_cases(), []
     for path in paths:
         report = json.loads(path.read_text("utf-8"))
+        known |= all_cases(report.get("labels_version", 1))
         found += [a for a in report["attempts"] if not a.get("not_run")]
     random.SystemRandom().shuffle(found)
     lines = [
@@ -477,17 +554,19 @@ def main() -> None:
     one_file = commands.add_parser("score")
     one_file.add_argument("results", type=Path)
     one_file.add_argument("out", type=Path)
-    commands.add_parser("prove")
+    commands.add_parser("prove").add_argument("--labels", type=int, default=1)
     commands.add_parser("review").add_argument("results", type=Path, nargs="+")
     commands.add_parser("agreement").add_argument("scored", type=Path, nargs="+")
     args = parser.parse_args()
     if args.command == "score":
         report = score_file(args.results, args.out)
         print(f"First attempts, affected ones included\n\n{table(report, 'first_attempts')}\n")
+        if report.get("trials", 1) > 1:
+            print(f"All trials of a cell together\n\n{trials_table(report)}\n")
         print(f"Without infrastructure-affected attempts\n\n{table(report, 'without_affected')}\n")
         print(json.dumps(report["scoring"]))
     elif args.command == "prove":
-        raise SystemExit(1 if prove() else 0)
+        raise SystemExit(1 if prove(args.labels) else 0)
     elif args.command == "review":
         print(f"{write_review(args.results)} answers written to {REVIEW.relative_to(ROOT).as_posix()}")
     else:

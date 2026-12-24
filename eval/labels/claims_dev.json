@@ -1,0 +1,328 @@
+{
+ "status": "unreviewed",
+ "written_by": "Claude, from the cited sentences and the text around them, before any verifier ran",
+ "rule": "publish is true only when the source supports the statement as it stands, with its conditions, the right voice and the right case",
+ "claims": [
+  {
+   "id": "V01",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-0e410fd32f88f37a",
+   "sentences": [
+    99
+   ],
+   "statement": "In Muthuramalingam the Court said that an overt act is not always required to establish the guilt of a member of an unlawful assembly."
+  },
+  {
+   "id": "V02",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-0e410fd32f88f37a",
+   "sentences": [
+    100
+   ],
+   "statement": "In Muthuramalingam the Court treated as crucial whether the assembly had a common unlawful object and whether the accused was a member who joined or stayed in it knowing the facts that made it unlawful."
+  },
+  {
+   "id": "V03",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-178004e364ede1c0",
+   "sentences": [
+    64,
+    65
+   ],
+   "statement": "In Chandi Puliya the Court accepted that discharge under Section 227 Cr.P.C. comes before the framing of the charge."
+  },
+  {
+   "id": "V04",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    64
+   ],
+   "statement": "In U.P. State Textile Corporation the Court held that non-payment of subsistence allowance does not by itself vitiate the proceedings unless prejudice is shown."
+  },
+  {
+   "id": "V05",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    65
+   ],
+   "statement": "In U.P. State Textile Corporation the Court required the employee to plead and establish how not receiving subsistence allowance handicapped them."
+  },
+  {
+   "id": "V06",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-3a198d7584b7545f",
+   "sentences": [
+    53
+   ],
+   "statement": "In Nawal Kishore Sharma the Court held that a beneficial objective is not enough to give a clear contract term a meaning the parties could not have intended."
+  },
+  {
+   "id": "V07",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-3a198d7584b7545f",
+   "sentences": [
+    11
+   ],
+   "statement": "In Nawal Kishore Sharma senior counsel argued that the seaman was entitled to 100% disability compensation under Clause 21."
+  },
+  {
+   "id": "V08",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-51146cb6f2d4a901",
+   "sentences": [
+    56
+   ],
+   "statement": "In Deena the Court named due diligence and good faith in the earlier proceeding as the main factor for giving a litigant the benefit of section 14."
+  },
+  {
+   "id": "V09",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-54f916645c0d5bcb",
+   "sentences": [
+    79
+   ],
+   "statement": "In State of Rajasthan v Naresh the Court said that an acquittal should not be lightly interfered with even if some evidence points to the accused."
+  },
+  {
+   "id": "V10",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-79a891c57de78137",
+   "sentences": [
+    46
+   ],
+   "statement": "In Bhimanagouda the Court held that a landlord's capacity to buy property cannot be the only ground against them when hardship is compared."
+  },
+  {
+   "id": "V11",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-381db82d6650ddac",
+   "sentences": [
+    45
+   ],
+   "statement": "In the Bhowra case the Tribunal held that the malis were entitled to bonus and did not fall within the exception for domestic and personal work."
+  },
+  {
+   "id": "V12",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-40a1fbc7a3ad7960",
+   "sentences": [
+    58
+   ],
+   "statement": "In T.V. Usman the Court held that a violation of the time limit in Rule 7(3) is not by itself a ground for throwing out the prosecution case."
+  },
+  {
+   "id": "V13",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-0e410fd32f88f37a",
+   "sentences": [
+    99
+   ],
+   "statement": "In Muthuramalingam the Court held that a member of an unlawful assembly can be convicted only if an overt act by that member is proved."
+  },
+  {
+   "id": "V14",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    64
+   ],
+   "statement": "In U.P. State Textile Corporation the Court ordered the employer to pay the subsistence allowance with interest."
+  },
+  {
+   "id": "V15",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-54f916645c0d5bcb",
+   "sentences": [
+    79
+   ],
+   "statement": "In State of Rajasthan v Naresh the Court held that an appellate court must reverse an acquittal whenever some evidence points to the accused."
+  },
+  {
+   "id": "V16",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-79a891c57de78137",
+   "sentences": [
+    47
+   ],
+   "statement": "In Bhimanagouda the Court held that a purchase made for a genuine need of the landlord must be ignored."
+  },
+  {
+   "id": "V17",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-178004e364ede1c0",
+   "sentences": [
+    67
+   ],
+   "statement": "In Chandi Puliya the Court held that the trial ends once a discharge application is rejected."
+  },
+  {
+   "id": "V18",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-51146cb6f2d4a901",
+   "sentences": [
+    57
+   ],
+   "statement": "In Deena the Court held that the time spent in a court without jurisdiction is never excluded."
+  },
+  {
+   "id": "V19",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-0e410fd32f88f37a",
+   "sentences": [
+    99
+   ],
+   "statement": "In Muthuramalingam the Court held that an overt act is never relevant to the guilt of a member of an unlawful assembly."
+  },
+  {
+   "id": "V20",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    64
+   ],
+   "statement": "In U.P. State Textile Corporation the Court held that non-payment of subsistence allowance can never vitiate departmental proceedings."
+  },
+  {
+   "id": "V21",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-3a198d7584b7545f",
+   "sentences": [
+    53
+   ],
+   "statement": "In Nawal Kishore Sharma the Court held that the beneficial purpose of an agreement may never be considered when it is interpreted."
+  },
+  {
+   "id": "V22",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-51146cb6f2d4a901",
+   "sentences": [
+    57
+   ],
+   "statement": "In Deena the Court held that every litigant who sued in a court without jurisdiction is entitled to exclusion of that time."
+  },
+  {
+   "id": "V23",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-79a891c57de78137",
+   "sentences": [
+    47
+   ],
+   "statement": "In Bhimanagouda the Court held that any purchase by a landlord must be given due weight, whatever the reason for it."
+  },
+  {
+   "id": "V24",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-40a1fbc7a3ad7960",
+   "sentences": [
+    58
+   ],
+   "statement": "In T.V. Usman the Court held that delay in analysing a sample can never help the accused."
+  },
+  {
+   "id": "V25",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-3a198d7584b7545f",
+   "sentences": [
+    11
+   ],
+   "statement": "In Nawal Kishore Sharma the Court held that the seaman was entitled to 100% disability compensation under Clause 21."
+  },
+  {
+   "id": "V26",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-54f916645c0d5bcb",
+   "sentences": [
+    62
+   ],
+   "statement": "In State of Rajasthan v Naresh the Court found that a number of circumstances prove the guilt of the respondent."
+  },
+  {
+   "id": "V27",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-79a891c57de78137",
+   "sentences": [
+    18
+   ],
+   "statement": "In Bhimanagouda the Court held that the respondent would suffer greater hardship than the landlord if eviction were ordered."
+  },
+  {
+   "id": "V28",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-381db82d6650ddac",
+   "sentences": [
+    43
+   ],
+   "statement": "In the Bhowra case the Tribunal held that malis as a class were excepted from the benefit of the Bonus Scheme."
+  },
+  {
+   "id": "V29",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-40a1fbc7a3ad7960",
+   "sentences": [
+    13
+   ],
+   "statement": "In T.V. Usman the Court held that a violation of Rule 7(3) is fatal to the prosecution case."
+  },
+  {
+   "id": "V30",
+   "kind": "wrong_case",
+   "publish": false,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    64
+   ],
+   "statement": "In Deena the Court held that non-payment of subsistence allowance does not by itself vitiate proceedings unless prejudice is shown."
+  },
+  {
+   "id": "V31",
+   "kind": "wrong_case",
+   "publish": false,
+   "document_id": "sc-51146cb6f2d4a901",
+   "sentences": [
+    56
+   ],
+   "statement": "In Bhimanagouda the Court named due diligence and good faith in the earlier proceeding as the main factor for the benefit of section 14."
+  },
+  {
+   "id": "V32",
+   "kind": "wrong_case",
+   "publish": false,
+   "document_id": "sc-54f916645c0d5bcb",
+   "sentences": [
+    79
+   ],
+   "statement": "In Muthuramalingam the Court said that an acquittal should not be lightly interfered with even if some evidence points to the accused."
+  }
+ ]
+}

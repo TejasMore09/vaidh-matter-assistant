@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import atexit
 import json
 import os
 import shutil
@@ -11,13 +12,15 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 from vaidh import lessons
-from vaidh.core.config import ROOT, RUNS_DIR, load_config
+from vaidh.core.config import ROOT, RUNS_DIR, SENDS, Config, LlmMode, load_config
 from vaidh.core.graph import document
 from vaidh.core.models import ApprovalInput, Payload
 from vaidh.core.prompts import load_workspace_prompts
+from vaidh.research.models import LocalModels
+from vaidh.research.search import Ranker
 from vaidh.storyformat import Request, load_story
 from vaidh.supervisor.engine import Options
 from vaidh.supervisor.forget import forget
@@ -27,18 +30,20 @@ from vaidh.supervisor.process import KEY_NAME, load_api_key
 from vaidh.supervisor.quota import Quota
 from vaidh.supervisor.recorder import Recorder
 from vaidh.supervisor.story import StoryRunner
+from vaidh.tools import citations
 from vaidh.tools.library import SPECS, Library, load_units, unit_tools
 from vaidh.tools.memory import memory_uid
 
 DATA_DIR = ROOT / "VAIDH_Agentic_AI_Data_230"
+INDEX = RUNS_DIR / "library" / "index-2.sqlite"  # the number changes with the layout of the index
 
 
 def build_options(
     strategy: str = "adaptive", memory: str = "structured", model: str | None = None
 ) -> Options:
-    """Options for a living run. VAIDH_LLM_MODE chooses live, record, replay or fake."""
+    """Options for a living run. VAIDH_LLM_MODE chooses live, measure, record, replay or fake."""
     mode = os.environ.get("VAIDH_LLM_MODE", "live")
-    if mode not in {"live", "record", "replay", "fake"}:
+    if mode not in get_args(LlmMode):
         raise SystemExit(f"unknown VAIDH_LLM_MODE {mode!r}")
     config = load_config()
     llm, api_key = Llm(mode=mode), None  # type: ignore[arg-type]
@@ -48,7 +53,7 @@ def build_options(
         llm.fake = respond
     else:
         llm.recorder = Recorder(RUNS_DIR / "llm_cache")
-    if mode in {"live", "record"}:
+    if mode in SENDS:
         llm.quota = Quota(RUNS_DIR / "llm_limits.sqlite", config.limits, pause=config.pause)
         api_key = load_api_key()
         if api_key is None:
@@ -61,8 +66,25 @@ def build_options(
 
 
 def add_library(options: Options) -> None:
-    options.library = Library(DATA_DIR, RUNS_DIR / "library" / "index.sqlite")
-    options.extra_tools = {**SPECS, **unit_tools(load_units(DATA_DIR))}
+    options.library = Library(DATA_DIR, INDEX, ranker(options.config))
+    options.extra_tools = {**SPECS, **citations.SPECS, **unit_tools(load_units(DATA_DIR))}
+
+
+_models: LocalModels | None = None
+
+
+def local_models(config: Config) -> LocalModels:
+    """The one helper process with the local models. It starts at its first use."""
+    global _models
+    if _models is None:
+        _models = LocalModels(config.local)
+        atexit.register(_models.close)
+    return _models
+
+
+def ranker(config: Config) -> Ranker:
+    cache = RUNS_DIR / "library" / "query_vectors.sqlite"
+    return Ranker(DATA_DIR, cache, config.search, local_models(config))
 
 
 def run_folder(run: str) -> Path:

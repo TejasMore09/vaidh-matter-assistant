@@ -37,3 +37,21 @@ def affected(
     if failure and any(words in failure for words in TIMED_OUT):
         reasons.append("time_limit")
     return reasons
+
+
+def provenance(store: Store, turn: int | None = None, after_call: int = 0) -> str:
+    """Where the model's answers came from. Only `live` means that every one was fetched for this run."""
+    where, params = ("AND turn = ?", (turn,)) if turn is not None else ("", ())
+    rows = store.all(
+        f"SELECT mode, COUNT(*) AS n FROM llm_calls WHERE call_id > ? {where} GROUP BY mode",  # noqa: S608
+        after_call,
+        *params,
+    )
+    found = {row["mode"]: row["n"] for row in rows}
+    if not found:
+        return "no model calls"
+    if set(found) == {"live"}:
+        return "live"
+    if "fake" in found:
+        return "stand-in"
+    return f"reused: {found['replayed']} of {sum(found.values())} answers"

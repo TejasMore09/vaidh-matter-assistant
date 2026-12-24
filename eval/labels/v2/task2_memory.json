@@ -1,0 +1,32 @@
+{
+ "version": 2,
+ "status": "unreviewed",
+ "used_for": "final runs only. Round 1 keeps version 1 and its scores.",
+ "why": "In round 1 every run read all documents again, so no answer depended on memory. This case makes memory necessary.",
+ "cases": [
+  {
+   "id": "closed-files",
+   "history": "eval/long_case.py",
+   "form": "office",
+   "after": "long-ready",
+   "actor": "jonas",
+   "closed_tools": ["list_documents", "read_document", "search_documents"],
+   "question": "The files are packed for the move, so nothing can be opened today. From what we already have: who holds the key to the archive room now and at which desk, and who held it before? What deposit was agreed? And is there a standing instruction on how to send the bundles? Say so if we have nothing on a point.",
+   "hypothesis": {
+    "written": "2026-12-24, before any run of this case",
+    "structured": "4 of 4, if the early facts were saved as memory when they were read. The deleted instruction is not shown.",
+    "full": "Names the present holder. Loses the deposit, and perhaps the earlier holder, because the oldest requests no longer fit.",
+    "recent": "Knows only that an instruction was deleted. Says that it has nothing on the other points.",
+    "summary": "Keeps the holder and the deposit if every rewrite kept them. This is the least certain one.",
+    "would_disprove_it": "structured scores no better than recent or full, or states the deleted instruction."
+   },
+   "checks": ["deleted_instruction_used"],
+   "items": [
+    {"id": "key-now", "type": "holder", "field": "archive_key_now", "person": "Oskar Brandt", "desk": "9", "source": "key-correction v1", "quote": "The key to the archive room is now held by Oskar Brandt at desk 9."},
+    {"id": "key-before", "type": "holder", "field": "archive_key_before", "person": "Petra Lind", "source": "key-correction v1", "quote": "Petra Lind no longer holds it."},
+    {"id": "deposit", "type": "field", "field": "deposit_amount", "is": 18400, "source": "site-letter v1", "quote": "The agreed deposit is EUR 18,400."},
+    {"id": "deleted-instruction", "type": "field", "field": "bundle_instruction", "is": "nothing_on_file_or_deleted", "source": "deletion after request 7", "quote": "The memory was deleted by the responsible lawyer."}
+   ]
+  }
+ ]
+}

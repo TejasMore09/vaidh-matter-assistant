@@ -16,6 +16,8 @@ from vaidh.core.text import locate
 from vaidh.tools.actions import action_date, pending_proposals
 from vaidh.tools.base import ToolContext
 
+from . import statements
+
 NO_PROPOSAL = (
     "The outcome is needs_approval, but no proposal is waiting for approval. Save one now (see `proposals`), "
     "or change the outcome"
@@ -50,8 +52,9 @@ def problems(ctx: ToolContext, raw: dict[str, Any]) -> list[str]:
     return found
 
 
-def settle(ctx: ToolContext, raw: dict[str, Any]) -> dict[str, Any]:
-    """The answer as it is published: typed, with unsupported values withheld."""
+def settle(ctx: ToolContext, raw: dict[str, Any], released: bool = True) -> dict[str, Any]:
+    """The answer as it is published: typed, with unsupported values withheld. With `released` false the
+    caller still saves work, and checks what the answer says about saved state afterwards."""
     outcome = raw.get("outcome") if raw.get("outcome") in get_args(Outcome) else "failed"
     failure = raw.get("failure")
     facts: dict[str, Any] = {}
@@ -73,10 +76,14 @@ def settle(ctx: ToolContext, raw: dict[str, Any]) -> dict[str, Any]:
     _add_saved_fields(ctx, facts)
     rejected = list(dict.fromkeys(_ids(raw, "rejected_evidence_ids")))
     evidence = dict.fromkeys([*_ids(raw, "evidence_ids"), *(s for s in sources if s)])
+    text = str(raw.get("answer") or "")
+    if released:
+        text, _ = statements.release(ctx, text)
     return {
         "outcome": outcome,
         "facts": facts,
-        "answer": str(raw.get("answer") or ""),
+        "withheld": withheld,
+        "answer": text,
         "evidence_ids": [i for i in evidence if i not in rejected],
         "rejected_evidence_ids": rejected,
         "clarification_questions": _ids(raw, "clarification_questions"),
@@ -166,4 +173,10 @@ def _is_saved(ctx: ToolContext, name: str, value: Any) -> bool:
         *params,
     )
     held = [json.loads(row["fields"]) for row in saved]
+    dues = ctx.store.all(
+        f"SELECT due FROM followups WHERE valid_to_seq IS NULL AND status <> 'stale' AND {clause}",  # noqa: S608
+        *params,
+    )
+    if any(row["due"] == value for row in dues):
+        return True
     return any(value in fields.values() or value == action_date(fields) for fields in held)

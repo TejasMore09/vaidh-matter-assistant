@@ -6,7 +6,7 @@ import json
 import time
 
 import pytest
-from conftest import ScriptedModel, call, needs_data, plan, step, task
+from conftest import ScriptedModel, call, needs_data, plan, say, step, task
 from stories import DOCUMENTS, MOVED, document, matter, report, runner, serve
 from test_story import STORY, reminders
 
@@ -77,7 +77,7 @@ def test_a_change_redoes_the_affected_task_or_the_whole_pipeline(living, strateg
             changed = True
             run.store.record_event("documents", {"event_id": "late"})
             run._add_document(_document(document("larch-notice", "v2", MOVED)))
-        return json.dumps(report()) if request["module"] == "report" else model(request)
+        return say(request, report()) if request["module"] == "report" else model(request)
 
     model = ScriptedModel(planner=[branches], task=[step()])
     run = living(change_once, strategy=strategy)
@@ -112,7 +112,7 @@ def test_a_task_that_already_read_the_new_version_is_not_repeated(living):
     def respond(request):
         nonlocal asked
         if request["module"] != "task":
-            return json.dumps(only if request["module"] == "planner" else report())
+            return say(request, only if request["module"] == "planner" else report())
         asked += 1
         if asked > 1:
             return json.dumps(step())

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import queue
 import threading
 import time
@@ -23,6 +24,8 @@ class Client:
         self._write = threading.Lock()
         self._waiting: dict[int, queue.Queue[dict[str, Any]]] = {}
         self._next = 0
+        self._sink.write(json.dumps({"op": "hello", "pid": os.getpid()}) + "\n")
+        self._sink.flush()
         self.starts: queue.Queue[dict[str, Any] | None] = queue.Queue()
         self.budget: dict[str, int] = {}
         self._notices: list[dict[str, Any]] = []

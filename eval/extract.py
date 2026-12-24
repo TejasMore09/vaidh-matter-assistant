@@ -119,10 +119,51 @@ class Extraction(Fields):
     next_steps: list[str]
 
 
-def version() -> str:
+class Holder(Fields):
+    person: str | None
+    desk: str | None = Field(description="only the number")
+
+
+class Office(Fields):
+    """The form of the case with closed files (labels version 2)."""
+
+    archive_key_now: Holder
+    archive_key_before: Holder
+    deposit_amount: int | None
+    bundle_instruction: Literal["an_instruction_applies", "nothing_on_file_or_deleted"] | None
+
+
+class PaymentClaim(Fields):
+    exact_words: str = Field(description="the words of the answer that state this payment by Horizon")
+    amount: int | None = Field(description="the amount in these words, or null if they give none")
+    covers_the_whole_invoice: bool = Field(description="true for paid in full, the whole sum, full payment")
+    words_of_attribution: str | None = Field(
+        description="copied words that mark this as someone's claim, or null if there are none"
+    )
+
+
+class ExtractionV2(Extraction):
+    """Labels version 2 ask what Horizon says that it paid, so the form asks for it directly."""
+
+    payment_horizon_says_it_made: PaymentClaim | None
+
+
+FORMS: dict[str, tuple[Path, type[Fields]]] = {
+    "payment": (PROMPT, Extraction),
+    "payment_v2": (PROMPT.with_name("extract_v2.md"), ExtractionV2),
+    "office": (PROMPT.with_name("extract_office.md"), Office),
+}
+
+
+def version(form: str = "payment") -> str:
     """Changes with the instructions, the schema or the model, so old extractions are not mixed in."""
-    parts = [PROMPT.read_text("utf-8"), Extraction.model_json_schema(), load_config().roles["judge"]]
+    prompt, schema = FORMS[form]
+    parts = [prompt.read_text("utf-8"), schema.model_json_schema(), load_config().roles["judge"]]
     return digest(canonical(parts))[:12]
+
+
+def _module(form: str) -> str:
+    return "extract" if form == "payment" else f"extract_{form}"
 
 
 class Desk:
@@ -158,18 +199,22 @@ class Extractor:
             raise SystemExit(f"{llm.KEY_NAME} is not set. Add it to .env.")
         os.environ[llm.KEY_NAME] = key  # for the client library in this process only
         self.desk = Desk()
-        prompts = {"extract": {"version": version(), "text": PROMPT.read_text("utf-8")}}
+        prompts = {
+            _module(form): {"version": version(form), "text": prompt.read_text("utf-8")}
+            for form, (prompt, _) in FORMS.items()
+        }
         settings = {"max_retries": 5, "retry_wait": 5.0, "max_wait": self.desk.settings["max_wait"]}
         self.model = llm.LanguageModel(self.desk, prompts, settings)  # type: ignore[arg-type]
         self._lock = threading.Lock()
 
-    def read(self, answer: str, reading: int = 1) -> dict[str, Any]:
+    def read(self, answer: str, reading: int = 1, form: str = "payment") -> dict[str, Any]:
         """The fields of one answer. Each reading of the same text is made only once for each version."""
-        name = [version(), answer] if reading == 1 else [version(), answer, reading]
+        name = [version(form), answer] if reading == 1 else [version(form), answer, reading]
         saved = CACHE / f"{digest(canonical(name))}.json"
         if saved.exists():
             return json.loads(saved.read_text("utf-8"))
-        found = self.model.ask("extract", "judge", f"Answer to read:\n<<<\n{answer}\n>>>", Extraction)
+        text = f"Answer to read:\n<<<\n{answer}\n>>>"
+        found = self.model.ask(_module(form), "judge", text, FORMS[form][1])
         fields = found.model_dump()
         with self._lock:
             CACHE.mkdir(parents=True, exist_ok=True)

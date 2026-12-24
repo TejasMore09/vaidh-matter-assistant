@@ -19,7 +19,17 @@ from .answers import save_proposals, save_reviews, submit
 from .client import Client
 from .context import AUTHORITY, Prompt, describe_catalogue, describe_tools, lines, pin_workspace
 from .llm import LanguageModel, ModelUnavailable
-from .schemas import Answer, Arg, Plan, PlanTask, Report, SessionNotes, TaskStep, ToolCall
+from .schemas import (
+    Answer,
+    Arg,
+    Plan,
+    PlanTask,
+    Report,
+    SessionNotes,
+    TaskStep,
+    ToolCall,
+    WorkspacePlan,
+)
 from .toolbox import Done, Toolbox
 
 MAX_TASKS = 6
@@ -50,6 +60,9 @@ class AdaptiveAgent:
     artifacts: list[dict[str, Any]] = field(default_factory=list)
     actions: dict[str, dict[str, Any]] = field(default_factory=dict)
     pinned: list[dict[str, Any]] = field(default_factory=list)
+    # What the request asks for, in its own words, and whether uncovered parts went back to the plan.
+    parts: list[str] = field(default_factory=list)
+    extended: bool = False
     _thinking: int = 0
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
@@ -135,7 +148,8 @@ class AdaptiveAgent:
             prompt = self._prompt()
             prompt.pin("Model calls the tasks may use together", str(for_tasks))
             self._pin_state(prompt)
-            plan = self.llm.ask("planner", "strong", prompt, Plan)
+            plan = self.llm.ask("planner", "strong", prompt, WorkspacePlan if self.living else Plan)
+            self.parts = plan.parts if isinstance(plan, WorkspacePlan) else []
             tasks, errors = check_plan(plan.tasks, set(self.tools.names))
             stop = plan.stop_condition
         if not tasks:
@@ -144,7 +158,8 @@ class AdaptiveAgent:
             calls = [search] if self.tools.has("search_documents") else []
             tasks = [PlanTask(id="t1", title=goal, deliverable="answer", depends_on=[], tool_calls=calls)]
         self.tasks = {task.id: Task(task) for task in tasks}
-        self._save_plan("plan", tasks, stop_condition=stop, plan_errors=errors)
+        about = {"parts": self.parts} if self.living else {}
+        self._save_plan("plan", tasks, stop_condition=stop, plan_errors=errors, **about)
 
     def _save_plan(self, name: str, tasks: list[PlanTask], **details: Any) -> None:
         body = {"name": name, "tasks": [task.model_dump() for task in tasks], **details}
@@ -443,6 +458,8 @@ class AdaptiveAgent:
     def _answer(self) -> tuple[Answer, bool]:
         prompt = self._prompt()
         self._pin_state(prompt)
+        if self.parts:
+            prompt.pin("Parts of the request, from the plan", "\n".join(f"- {part}" for part in self.parts))
         prompt.pin("Finished tasks", lines(self._results(list(self.tasks))))
         results = [task.result for task in self.tasks.values() if task.result]
         cited = {s for result in results for s in result["sources"]}
@@ -454,6 +471,8 @@ class AdaptiveAgent:
         while True:
             if self.client.has_notices:
                 return answer, False  # written before the newest information was read
+            if self._extend(answer):
+                return answer, False  # parts of the request are still open, and there are calls to do them
             save_reviews(self.client, answer.reviews)
             if isinstance(answer, Report):
                 for action_id in answer.apply_actions:
@@ -468,10 +487,41 @@ class AdaptiveAgent:
             prompt.pin("Problems found by checking the draft. Correct them", "\n".join(problems))
             answer = self._write(prompt)
 
+    def _extend(self, answer: Answer) -> bool:
+        """Put the parts that the draft leaves uncovered back into the plan, once."""
+        if self.extended or not isinstance(answer, Report):
+            return False
+        named = {part.part for part in answer.parts}
+        left = [(part.part, part.note) for part in answer.parts if part.status == "not_covered"]
+        left += [(part, "the draft does not mention it") for part in self.parts if not _named(part, named)]
+        room = self.client.budget.get("model_calls_left", 0) - 1 - FINAL_RESERVE - SPARE
+        if not left or room < 1:
+            return False
+        self.extended = True
+        added = []
+        for part, note in left[: min(room, MAX_TASKS)]:
+            task = PlanTask(
+                id=self._new_id(),
+                title=f"Find what the request still needs for: {part}. Open so far: {note}",
+                deliverable="uncovered_part",
+                depends_on=[],
+                tool_calls=[],
+            )
+            self.tasks[task.id] = Task(task)
+            added.append(task)
+        self._save_plan("replan", added, because="uncovered parts", parts=[part for part, _ in left])
+        return True
+
     def _write(self, prompt: Prompt) -> Answer:
         if self.living:
             return self.llm.ask("report", "strong", prompt, Report)
         return self.llm.ask("final", "strong", prompt, Answer)
+
+
+def _named(part: str, named: set[str]) -> bool:
+    """A planned part counts as mentioned if a reported part contains it or lies within it."""
+    words = " ".join(part.lower().split())
+    return any(words in other or other in words for n in named if (other := " ".join(n.lower().split())))
 
 
 def check_plan(tasks: list[PlanTask], tools: set[str]) -> tuple[list[PlanTask], list[str]]:

@@ -115,6 +115,10 @@ class Prompt:
         ]
         self._fit("Court library passages (quoted data)", lines_, "Passages left out for lack of space")
 
+    def fit(self, title: str, entries: list[tuple[str, str]], note: str) -> None:
+        """Entries in the given order, as many as fit. What is left out is named in the prompt."""
+        self._fit(title, entries, note)
+
     def _fit(self, title: str, entries: list[tuple[str, str]], note: str) -> None:
         kept, dropped = [], []
         room = self.budget - self.size

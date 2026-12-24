@@ -11,9 +11,9 @@ import sys
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
-from vaidh.core.config import RUNS_DIR, LlmMode, load_config
+from vaidh.core.config import RUNS_DIR, SENDS, LlmMode, load_config
 from vaidh.core.guard import block_scoring_files
 from vaidh.core.models import ApprovalInput, Event, NewDocument, RunResult, Scenario
 from vaidh.core.prompts import load_prompts
@@ -134,7 +134,7 @@ def run_case(case: dict[str, Any], strategy: str, mode: LlmMode) -> RunResult:
         llm.fake = respond
     else:
         llm.recorder = Recorder(RUNS_DIR / "llm_cache")
-    if mode in {"live", "record"}:
+    if mode in SENDS:
         llm.quota = Quota(RUNS_DIR / "llm_limits.sqlite", config.limits, pause=config.pause)
         api_key = load_api_key()
         if api_key is None:
@@ -150,6 +150,7 @@ def main(strategy: str) -> None:
     """Adapter entry point. Modes, set by VAIDH_LLM_MODE:
 
     live    send every request (default) and record the responses
+    measure like live, for results that are reported: a reused answer is an error, not a saving
     record  reuse a recorded response when the request is identical, otherwise send it
     replay  use recorded responses only
     fake    a rule-based stand-in model, for dry runs without a key
@@ -159,7 +160,7 @@ def main(strategy: str) -> None:
         raise SystemExit(f"usage: {Path(sys.argv[0]).name} CASE.json")
     case = json.loads(Path(sys.argv[-1]).read_text(encoding="utf-8"))
     mode = os.environ.get("VAIDH_LLM_MODE", "live")
-    if mode not in {"live", "record", "replay", "fake"}:
+    if mode not in get_args(LlmMode):
         raise SystemExit(f"unknown VAIDH_LLM_MODE {mode!r}")
     result = run_case(case, strategy, mode)  # type: ignore[arg-type]
     log(f"{result.metadata['run_folder']}: {result.outcome}")

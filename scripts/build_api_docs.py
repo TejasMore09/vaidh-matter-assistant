@@ -1,6 +1,6 @@
 """Writes docs/openapi.json, docs/API.md and the recorded run the web interface can start from.
 
-uv run python scripts/build_api_docs.py RUN      a finished story run under runs/
+uv run python scripts/build_api_docs.py RUN [INVESTIGATION_RUN]      finished runs under runs/
 """
 
 from __future__ import annotations
@@ -47,6 +47,9 @@ number, so a reconnect continues where it stopped) and `run` (`{"busy": true|fal
 interface can be built and tested without the API: `run`, `actors`, `people.<actor>.<endpoint>`,
 `people.<actor>.states.<event>` and `people.<actor>.document_texts.<doc>@<label>`. State lists that did not
 change since the event before are left out there; carry the earlier list forward.
+
+`docs/fixtures/investigation_run.json` is one legal investigation: `run`, `actor`, `investigations` (the list)
+and `investigation.<number>` (the whole record).
 """
 
 
@@ -60,9 +63,15 @@ def main() -> int:
     client = TestClient(app)
     (DOCS / "openapi.json").write_text(_dump(app.openapi()), encoding="utf-8", newline="\n")
     fixture = record(client, run)
+    research = record_investigations(client, sys.argv[2]) if len(sys.argv) > 2 else None
+    if research:
+        text = json.dumps(research, ensure_ascii=False, separators=(",", ":"))
+        (DOCS / "fixtures" / "investigation_run.json").write_text(text, "utf-8", newline="\n")
     path = DOCS / "fixtures" / "story_run.json"
     path.write_text(json.dumps(fixture, ensure_ascii=False, separators=(",", ":")), "utf-8", newline="\n")
-    (DOCS / "API.md").write_text(describe(app.openapi(), client, run, fixture), "utf-8", newline="\n")
+    (DOCS / "API.md").write_text(
+        describe(app.openapi(), client, run, fixture, research), "utf-8", newline="\n"
+    )
     print(f"{path.name}: {path.stat().st_size / 1e6:.2f} MB")
     return 0
 
@@ -103,6 +112,20 @@ def record(client: TestClient, run: str) -> dict[str, Any]:
     return found
 
 
+def record_investigations(client: TestClient, run: str) -> dict[str, Any]:
+    """Every investigation of one run, as the person sees it who asked for it."""
+    base = f"/api/runs/{run}"
+    for actor in client.get(f"{base}/actors").json():
+        headers = {"X-Actor-Id": actor["actor_id"]}
+        listed = client.get(f"{base}/investigations", headers=headers).json()
+        asked = {r["request_id"] for r in client.get(f"{base}/requests", headers=headers).json()}
+        if listed and listed[0]["request_id"] in asked:
+            one = {str(x["inquiry"]): f"{base}/investigations/{x['inquiry']}" for x in listed}
+            found = {number: client.get(url, headers=headers).json() for number, url in one.items()}
+            return {"run": run, "actor": actor["actor_id"], "investigations": listed, "investigation": found}
+    raise SystemExit(f"{run} has no investigation")
+
+
 def shorten(value: Any, depth: int = 0) -> Any:
     if isinstance(value, str) and len(value) > 160:
         return value[:157] + "..."
@@ -114,7 +137,13 @@ def shorten(value: Any, depth: int = 0) -> Any:
     return value
 
 
-def describe(schema: dict[str, Any], client: TestClient, run: str, fixture: dict[str, Any]) -> str:
+def describe(
+    schema: dict[str, Any],
+    client: TestClient,
+    run: str,
+    fixture: dict[str, Any],
+    research: dict[str, Any] | None,
+) -> str:
     lead = next(a["actor_id"] for a in fixture["actors"] if a["may_approve"])
     mine = fixture["people"][lead]
     approval = mine["approvals"]["approvals"][-1] if mine["approvals"]["approvals"] else {}
@@ -172,6 +201,10 @@ def describe(schema: dict[str, Any], client: TestClient, run: str, fixture: dict
                 parts.append(f"{sent}Response:\n")
             elif path.endswith("/stream"):
                 reply = None
+            elif "/investigations" in path:
+                every = research or {"investigations": [], "investigation": {}}
+                one = next(iter(every["investigation"].values()), {})
+                reply = shorten(one if "{inquiry}" in path else every["investigations"])
             else:
                 url = path.replace("{run}", run).replace("{request_id}", first)
                 url = url.replace("{doc_id}", newest["doc_id"])

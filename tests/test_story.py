@@ -200,14 +200,14 @@ def unit_options():
 
 
 def asks_unit(request):
-    from conftest import answer, call, plan, step, task
+    from conftest import answer, call, plan, say, step, task
 
     if request["module"] == "planner":
-        return json.dumps(plan(task("t1", call("unit_form", document_id="j1"))))
+        return say(request, plan(task("t1", call("unit_form", document_id="j1"))))
     if request["module"] == "task":
         return json.dumps(step())
     empty = {k: [] for k in ("items", "remove_items", "followups", "claims", "memories", "apply_actions")}
-    return json.dumps({**answer(), **empty, "deliverables": ["matter_review"]})
+    return say(request, {**answer(), **empty, "deliverables": ["matter_review"]})
 
 
 def test_a_unit_result_can_be_replaced_before_the_agent_sees_it(play):

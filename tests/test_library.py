@@ -11,6 +11,7 @@ from conftest import DATA, needs_data
 from vaidh.core.db import Store
 from vaidh.core.models import digest
 from vaidh.core.scope import Scope
+from vaidh.core.text import find_passage, search_form
 from vaidh.supervisor.faults import Faults
 from vaidh.supervisor.workspace import find_evidence
 from vaidh.tools.base import ToolContext, ToolError
@@ -50,8 +51,10 @@ def data(tmp_path):
                 "source_start": 0,
                 "source_end": len(t),
                 "embedding_text": prefix + t,
+                "row_index": number,
+                "chunk_number": 0,
             }
-            for n, t in TEXTS.items()
+            for number, (n, t) in enumerate(TEXTS.items())
         ]
         rows(folder / f"rag/{profile}/chunks.jsonl", chunks)
     units = []
@@ -155,11 +158,11 @@ def test_unknown_judgment_is_an_error_not_an_empty_answer(ctx):
 # --- the supplied library ---------------------------------------------------------------------------
 @needs_data
 def test_supplied_units_and_passages_agree_with_the_raw_text(tmp_path):
-    from vaidh.core.config import RUNS_DIR
+    from vaidh.session import INDEX
 
     units = load_units(DATA)
     assert len(units) == 8
-    library = Library(DATA, RUNS_DIR / "library" / "index.sqlite")
+    library = Library(DATA, INDEX)
     hits = library.search("delay in filing an appeal must be explained", k=5)
     assert len(hits) == 5
     for hit in hits:
@@ -168,4 +171,49 @@ def test_supplied_units_and_passages_agree_with_the_raw_text(tmp_path):
         assert digest(text) == hit["source_text_sha256"]
     for unit in units:
         assert library.unit(unit["source_file"], hits[0]["document_id"]), unit["unit_id"]
+    library.close()
+
+
+# --- the same passage in another edition of the text ---------------------------------------------------
+LONG = "The keeper lit the lamp at dusk. " * 8 + "The ship saw it and turned away from the rocks in time."
+
+
+@pytest.mark.parametrize(
+    ("passage", "raw", "how"),
+    [
+        ("turned away from the rocks", LONG, "exact"),
+        ("turned  away\nfrom the rocks", LONG, "normalised"),
+        ("turnedaway from the r ocks", LONG, "spacing"),
+        ("[Page 4]\n" + LONG, "Heading. " + LONG, "part"),
+    ],
+)
+def test_a_passage_is_found_by_its_words(passage, raw, how):
+    place = find_passage(passage, raw)
+    assert place
+    start, end, found_by = place
+    assert found_by == how
+    assert search_form(raw[start:end]).replace(" ", "") in search_form(passage).replace(" ", "")
+
+
+@pytest.mark.parametrize("passage", ["turned towards the rocks", "", "The keeper lit the lamp at dawn."])
+def test_a_passage_with_other_words_is_not_found(passage):
+    assert find_passage(passage, LONG) is None
+
+
+def test_a_hit_that_is_not_in_the_clean_text_keeps_its_own_version(data, tmp_path):
+    clean = [json.loads(x) for x in (data / "documents/judgments.jsonl").read_text("utf-8").splitlines()]
+    clean[1]["text"] = "This edition has a wholly different text of the judgment."
+    clean[1]["text_sha256"] = digest(clean[1]["text"])
+    rows(data / "documents/judgments.jsonl", clean)
+    library = Library(data, tmp_path / "other.sqlite")
+    (hit,) = library.find("boat sank in the harbour")["passages"]
+    assert hit["source_version"] == "rag_plain" and hit["found_by"] == "not_in_clean_v1"
+    library.close()
+
+
+def test_search_inside_one_judgment(data, tmp_path):
+    library = Library(data, tmp_path / "other.sqlite")
+    assert {p["document_id"] for p in library.find("lamp hull", inside="j-boat")["passages"]} == {"j-boat"}
+    with pytest.raises(LibraryError):
+        library.find("lamp hull", inside="j-nothing")
     library.close()

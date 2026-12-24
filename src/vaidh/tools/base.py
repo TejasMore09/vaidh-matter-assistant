@@ -6,6 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from vaidh.core.config import InquirySettings
 from vaidh.core.db import Store
 from vaidh.core.models import SourceRef
 from vaidh.core.scope import Scope
@@ -39,6 +40,8 @@ class ToolContext:
     structured: bool = True
     # True while the request being served is itself an approval by an allowed approver.
     approval_request: bool = False
+    # How claims of a legal investigation are verified.
+    inquiry_rules: InquirySettings | None = None
     # Out-of-scope requests that were refused. Kept for the trace, never told to the worker.
     blocked: list[str] = field(default_factory=list)
 

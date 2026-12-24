@@ -16,6 +16,7 @@ from typing import Any
 from vaidh.core.config import ROOT, RUNS_DIR
 from vaidh.core.db import Store
 from vaidh.core.version import file_at
+from vaidh.supervisor.infrastructure import provenance
 from vaidh.supervisor.process import load_api_key
 
 RESULTS_DIR = ROOT / "results"
@@ -62,6 +63,7 @@ def run_files(folder: Path) -> tuple[dict[str, str], dict[str, str]]:
         broken = store.verify_trace()
         trace = store.export_trace()
         calls = [dict(row) for row in store.all("SELECT * FROM llm_calls ORDER BY call_id")]
+        answers_from = provenance(store)
         prompts = {f"{r['module']}: {r['version']}": r["text"] for r in store.all("SELECT * FROM prompts")}
         names = [r["name"] for r in store.all("SELECT name FROM sqlite_master WHERE type = 'table'")]
         state = {
@@ -82,6 +84,7 @@ def run_files(folder: Path) -> tuple[dict[str, str], dict[str, str]]:
     config: dict[str, Any] = {
         "run": folder.name,
         "trace_chain_intact": broken is None,
+        "answers_from": answers_from,
         "models": sorted({c["model"] for c in calls}),
         "settings": settings,
         "prompts": sorted(prompts),
@@ -105,6 +108,12 @@ def run_files(folder: Path) -> tuple[dict[str, str], dict[str, str]]:
         files[f"snapshots/{path.name}"] = path.read_text(encoding="utf-8")
     files["config.json"] = _json(config)
     return files, prompts
+
+
+def _not_live(files: dict[str, str]) -> list[str]:
+    """Runs with an answer that was not fetched for that run."""
+    found = {n: json.loads(t).get("answers_from") for n, t in files.items() if n.endswith("/config.json")}
+    return [f"{name.split('/')[1]} ({how})" for name, how in found.items() if how != "live"]
 
 
 def settings_files(code: Any) -> dict[str, str]:
@@ -156,6 +165,8 @@ def export(
         files |= settings_files(json.loads(texts["config.json"]).get("code"))
     for path in include or []:
         files[path.name] = path.read_text(encoding="utf-8")
+    if label == "final" and (mixed := _not_live(files)):
+        raise ValueError(f"a final result may hold no reused answer: {', '.join(mixed)}")
     files["prompts.json"] = _json(dict(sorted(prompts.items())))
     if index:
         files["checks.json"] = _json(index)

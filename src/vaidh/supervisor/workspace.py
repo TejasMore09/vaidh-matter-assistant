@@ -12,7 +12,6 @@ import sqlite3
 from dataclasses import dataclass
 from typing import Any
 
-from vaidh.core.catalogue import dates_in, month_days_in, parse_date
 from vaidh.core.db import Store
 from vaidh.core.deliverables import DELIVERABLES
 from vaidh.core.graph import Node, current_version, document, link, turn_node
@@ -24,7 +23,8 @@ from vaidh.tools.actions import pending_proposals, unapplied_approvals
 from vaidh.tools.base import ToolContext, ToolError
 from vaidh.tools.library import LibraryError
 
-from . import answers
+from . import answers, coverage, statements
+from .commitments import NO_DUE, NO_OWNER, names_owner, same_words, stated_due
 
 SECTIONS = {
     "client_account": "The client's account",
@@ -154,7 +154,7 @@ _TABLES = {
 # --- checks before anything is saved -----------------------------------------------------------
 def problems(ctx: ToolContext, raw: dict[str, Any]) -> list[str]:
     """What the worker should correct. It is asked once."""
-    found = answers.problems(ctx, raw)
+    found = [*answers.problems(ctx, raw), *coverage.problems(ctx, raw)]
     declared = [name for name in _strings(raw, "deliverables") if name in DELIVERABLES]
     if not declared:
         found.append("deliverables is empty: name what this report delivers")
@@ -197,8 +197,8 @@ def _may_see(ctx: ToolContext, row: sqlite3.Row) -> bool:
 # --- saving ------------------------------------------------------------------------------------
 def settle(ctx: ToolContext, raw: dict[str, Any]) -> dict[str, Any]:
     """Save what is supported and return the report as it is published."""
-    result = answers.settle(ctx, raw)
-    result |= {"deliverables": [], "saved": {}}
+    result = answers.settle(ctx, raw, released=False)
+    result |= {"deliverables": [], "saved": {}, "parts": coverage.parts(raw)}
     if raw.get("failure"):
         return result
     visibility = turn_visibility(ctx.store, ctx.scope.work_class)
@@ -215,6 +215,8 @@ def settle(ctx: ToolContext, raw: dict[str, Any]) -> dict[str, Any]:
     declared = [name for name in dict.fromkeys(_strings(raw, "deliverables")) if name in DELIVERABLES]
     result["deliverables"] = [d for name in declared if (d := _delivered(ctx, name, result))]
     refused = [name for name in declared if name not in {d["name"] for d in result["deliverables"]}]
+    result["outcome"] = coverage.outcome(ctx, raw, result)
+    result["answer"], result["state_statements"] = statements.release(ctx, result["answer"])
     ctx.store.trace(
         "report",
         "settled",
@@ -434,8 +436,11 @@ def _save_followup(ctx: ToolContext, item: dict[str, Any], visibility: str) -> d
         return None
     source = document(store, evidence.uid, int(evidence.version))
     text = source["text"] if source else ""
-    owner, due = _text(item, "owner"), _text(item, "due")
-    kept_owner = owner if owner and states_owner(owner, evidence, text) else None
+    owner, due = (
+        "" if _text(item, n).lower() == open_ else _text(item, n)
+        for n, open_ in (("owner", NO_OWNER), ("due", NO_DUE))
+    )
+    kept_owner = owner if owner and names_owner(owner, text, (evidence.start, evidence.end)) else None
     kept_due = stated_due(due, evidence.quote, text) if due else None
     withheld = [
         n for n, given, kept in (("owner", owner, kept_owner), ("due", due, kept_due)) if given and not kept
@@ -444,6 +449,12 @@ def _save_followup(ctx: ToolContext, item: dict[str, Any], visibility: str) -> d
         store.trace("report", "followup_fields_withheld", input={"id": item_id}, output={"fields": withheld})
     uid = f"{ctx.scope.org}/{ctx.scope.matter}/followup-{item_id}"
     old = store.current("followups", uid)
+    if old is None:
+        span = (evidence.start, evidence.end)
+        listed = same_words(ctx, evidence.uid, int(evidence.version), title, span)
+        if listed:  # the list of commitments has it already, checked and under its own name
+            store.trace("report", "followup_refused", input={"id": item_id}, status="already_listed")
+            return None
     new = {
         "title": title,
         "owner": kept_owner,
@@ -452,6 +463,8 @@ def _save_followup(ctx: ToolContext, item: dict[str, Any], visibility: str) -> d
         "source_uid": evidence.uid,
         "source_version": int(evidence.version),
         "quote": evidence.quote,
+        "owner_quote": evidence.quote if kept_owner else None,
+        "due_quote": evidence.quote if kept_due else None,
     }
     if old and all(old[name] == value for name, value in new.items()):
         return {"id": item_id, "owner": kept_owner, "due": kept_due}
@@ -466,32 +479,6 @@ def _save_followup(ctx: ToolContext, item: dict[str, Any], visibility: str) -> d
     )
     link(store, Node("followup", uid), version, [evidence.node()])
     return {"id": item_id, "owner": kept_owner, "due": kept_due}
-
-
-_SELF = re.compile(r"\b(?:I|me|my|I['\u2019]ll|I['\u2019]m)\b")
-
-
-def states_owner(owner: str, evidence: Evidence, text: str) -> bool:
-    """True when the quote names the person, or the person says it of themselves in a transcript."""
-    if re.search(rf"\b{re.escape(owner)}\b", evidence.quote, re.I):
-        return True
-    line = text.rfind("\n", 0, evidence.start) + 1
-    speaker = re.match(r"\s*(?:\[[^\]\n]*\]\s*)?([^:\n]{1,40}):", text[line:])
-    return bool(
-        speaker and speaker.group(1).strip().lower() == owner.lower() and _SELF.search(evidence.quote)
-    )
-
-
-def stated_due(due: str, quote: str, text: str) -> str | None:
-    """The date if the quote states it. A missing year is taken from the same document."""
-    value = parse_date(due)
-    if value is None:
-        return None
-    if value in dates_in(quote):
-        return value
-    years = {found[:4] for found in dates_in(text)}
-    stated = (int(value[5:7]), int(value[8:])) in month_days_in(quote)
-    return value if stated and years == {value[:4]} else None
 
 
 def _save_memory(ctx: ToolContext, item: dict[str, Any]) -> str | None:

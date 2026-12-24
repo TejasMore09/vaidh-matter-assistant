@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import json
-
 import pytest
-from conftest import ScriptedModel, call, plan, step, task
+from conftest import ScriptedModel, call, plan, say, step, task
 from stories import matter, report, serve
 
 from eval import compare
@@ -100,7 +98,7 @@ def failing(times: int, module: str):
         if request["module"] == module and left:
             left -= 1
             return PROVIDER_ERROR
-        return json.dumps(final) if request["module"] == "baseline_report" else works(request)
+        return say(request, final) if request["module"] == "baseline_report" else works(request)
 
     return respond
 

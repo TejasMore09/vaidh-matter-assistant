@@ -21,6 +21,7 @@ _TABLE = {
     "claim": "claims",
     "proposal": "proposals",
     "followup": "followups",
+    "research": "research",
 }
 
 

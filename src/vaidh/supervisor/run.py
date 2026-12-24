@@ -23,7 +23,7 @@ from .engine import Engine, Limits, Options, Setup
 from .faults import WRITE_MODES, Faults
 from .gateway import Hooks
 from .infrastructure import affected
-from .process import DeadlinePassed, WorkerGone
+from .process import NOT_STOPPED, DeadlinePassed, WorkerGone, WorkerNotStopped
 
 __all__ = ["Options", "Supervisor", "log"]
 
@@ -57,9 +57,15 @@ class Supervisor(Engine):
             self.failure = "the run deadline passed before the worker finished"
         except WorkerGone:
             self.failure = "the worker process ended repeatedly without finishing"
+        except WorkerNotStopped:
+            self.failure = NOT_STOPPED
         finally:
-            if self.worker:
-                self.worker.close()
+            try:
+                if self.worker:
+                    self._kill_worker()
+                    self.worker.close()
+            except WorkerNotStopped:
+                self.failure = NOT_STOPPED
         if self.failure:
             self.store.trace("run", "stopped", output={"reason": self.failure}, status="failed")
         result = self._result()

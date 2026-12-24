@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import subprocess
 from functools import lru_cache
 from typing import Any
@@ -19,8 +20,26 @@ def code_version() -> dict[str, Any]:
         commit = _git("rev-parse", "HEAD").strip()
         changed = _git("status", "--porcelain", "--untracked-files=all", "--", *CODE).splitlines()
     except (OSError, subprocess.SubprocessError):
-        return {"commit": None, "clean": False, "changed_files": None}
-    return {"commit": commit, "clean": not changed, "changed_files": len(changed)}
+        return {"commit": None, "clean": False, "changed_files": None, "source_hash": None}
+    return {
+        "commit": commit,
+        "clean": not changed,
+        "changed_files": len(changed),
+        "source_hash": source_hash(CODE),
+    }
+
+
+def source_hash(paths: tuple[str, ...]) -> str:
+    """One hash over every file under these paths as it is on disk, new files included. It names the exact
+    code of a run that started before its commit was made."""
+    listed = _git("ls-files", "--cached", "--others", "--exclude-standard", "--", *paths).splitlines()
+    total = hashlib.sha256()
+    for name in sorted(set(listed)):
+        path = ROOT / name
+        if path.is_file():
+            body = path.read_bytes().replace(b"\r\n", b"\n")
+            total.update(f"{name}\0{hashlib.sha256(body).hexdigest()}\n".encode())
+    return total.hexdigest()
 
 
 def uncommitted(paths: tuple[str, ...]) -> list[str]:

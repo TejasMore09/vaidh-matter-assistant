@@ -17,11 +17,19 @@ from dotenv import dotenv_values
 
 from vaidh.core.config import ROOT
 
+from .proctree import StillAlive, Tree
+
 KEY_NAME = "GEMINI_API_KEY"
+NOT_STOPPED = "an old worker process could not be stopped, so no new one was started"
+STARTS_WITHIN = 60.0  # seconds for the interpreter to start and say hello
 
 
 class WorkerGone(Exception):
     """The worker process ended without finishing."""
+
+
+class WorkerNotStopped(Exception):
+    """An old worker may still be running. No other worker may start."""
 
 
 class DeadlinePassed(Exception):
@@ -44,9 +52,14 @@ def _worker_environment(api_key: str | None) -> dict[str, str]:
 
 
 class WorkerProcess:
-    def __init__(self, api_key: str | None) -> None:
+    """`generation` is this worker's number. It is stamped on this side of the pipe, so a worker cannot
+    pass itself off as a newer one."""
+
+    def __init__(self, api_key: str | None, generation: int = 0) -> None:
+        self.generation = generation
+        self.gone = False
         self._lines: queue.Queue[str | None] = queue.Queue()
-        self._process = subprocess.Popen(
+        self._tree = Tree(
             # -P keeps the working directory off the import path.
             [sys.executable, "-X", "utf8", "-P", "-m", "vaidh.worker.main"],
             stdin=subprocess.PIPE,
@@ -56,8 +69,21 @@ class WorkerProcess:
             text=True,
             encoding="utf-8",
         )
-        self.pid = self._process.pid
+        self._process = self._tree.process
         threading.Thread(target=self._read, daemon=True).start()
+        self.pid = self._own_pid()
+
+    def _own_pid(self) -> int:
+        """The PID of the interpreter that runs the worker. It says so itself, and the system has to
+        confirm that it belongs to the process we started, which can be only a launcher."""
+        try:
+            pid = self.receive(time.monotonic() + STARTS_WITHIN).get("pid")
+        except (WorkerGone, DeadlinePassed):
+            pid = None
+        if pid not in {p.pid for p in self._tree.members()}:
+            self.close()
+            raise WorkerGone("the worker did not start")
+        return int(pid)
 
     def _read(self) -> None:
         assert self._process.stdout  # noqa: S101
@@ -89,13 +115,18 @@ class WorkerProcess:
                 return message
 
     def kill(self) -> None:
-        """End the process at once, with no chance to clean up, and wait until it is gone."""
-        self._process.kill()
-        self._process.wait(timeout=10)
+        """End the worker and everything around it at once, with no chance to clean up. Returns only when
+        the worker's own process has ended."""
+        if self.gone:
+            return
+        try:
+            self._tree.kill()
+        except StillAlive as error:
+            raise WorkerNotStopped(str(error)) from error
+        self.gone = True
 
     def close(self) -> None:
-        if self._process.poll() is None:
-            self.kill()
+        self.kill()
         for stream in (self._process.stdin, self._process.stdout):
             if stream:
                 with contextlib.suppress(OSError):

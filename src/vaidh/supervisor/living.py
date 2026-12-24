@@ -28,11 +28,14 @@ from vaidh.core.version import code_version
 from vaidh.storyformat import Request, Story, World
 from vaidh.tools import memory
 
-from . import audit, slots, view, workspace
+from . import audit, commitments, investigation, slots, view, workspace
 from .engine import Engine, Limits, Options, Setup
 from .gateway import TOOLS, Hooks
-from .infrastructure import affected
-from .process import DeadlinePassed, WorkerGone
+from .infrastructure import affected, provenance
+from .process import NOT_STOPPED, DeadlinePassed, WorkerGone, WorkerNotStopped
+
+INVESTIGATION = "investigation"  # kind of a request that starts or continues a legal investigation
+LISTING_LEAVES = 6  # model calls that listing commitments never takes from the request
 
 
 class RunBusy(Exception):
@@ -229,11 +232,16 @@ class Living(Engine):
         self.gateway.approvers = self.world.approvers(scope.matter)
         self.gateway.begin(row["turn"], scope, checks_answers=True)
         self.gateway.report = True
+        investigating = row["kind"] == INVESTIGATION
+        self.gateway.investigating = investigating
+        rules, usual = self.options.config.inquiry, self.setup.limits
+        self.gateway.max_model_calls = rules.model_calls if investigating else usual.model_calls
+        self.gateway.max_tool_calls = rules.tool_calls if investigating else usual.tool_calls
         self.gateway.approval_request = row["kind"] == "approval"
         self.notices = self.store.load_state("notices", []) if resumed else []
         self._keep_notices()
         self.restart_requested = False
-        self.deadline = time.monotonic() + self.setup.limits.seconds
+        self.deadline = time.monotonic() + (rules.seconds if investigating else usual.seconds)
         self.store.db.execute(
             "UPDATE turns SET status = 'running', started = COALESCE(started, ?) WHERE turn = ?",
             (now(), row["turn"]),
@@ -245,15 +253,41 @@ class Living(Engine):
         )
         failure = None
         try:
-            self._pump(self._assignment(row), resumed)
+            if investigating:
+                self._pump(investigation.assignment(self, row), resumed)
+            else:
+                self._list_commitments()
+                self._pump(self._assignment(row), resumed)
         except DeadlinePassed:
             failure = "the time limit for one request passed"
         except WorkerGone:
             failure = "the worker process ended repeatedly without finishing"
+        except WorkerNotStopped:
+            failure = NOT_STOPPED
         if failure:
             self._drop_worker()
         result = self.gateway.result or {}
         return self._close_turn(row, scope, result, failure or result.get("failure"))
+
+    def _list_commitments(self) -> None:
+        """Before the request: list the tasks in every meeting and message that has not been listed yet.
+        It uses the request's own budget, and leaves enough of it for the request."""
+        for source in commitments.waiting(self.gateway.context()):
+            for start in commitments.assignments(self.gateway.context(), source):
+                if self.gateway.budget()["model_calls_left"] < LISTING_LEAVES + 2:
+                    name = {"source": source["doc_id"]}
+                    self.store.trace("commitment", "listed", input=name, status="postponed_for_budget")
+                    return
+                self._beside(start)
+
+    def _beside(self, start: dict[str, Any]) -> dict[str, Any]:
+        """Run a step that is not the request itself and whose end is not checked as an answer."""
+        self.gateway.side_step = True
+        try:
+            self._pump(start)
+        finally:
+            self.gateway.side_step = False
+        return self.gateway.result or {}
 
     def _note_code(self) -> None:
         """Which commit serves this run from here on. A resumed run can have more than one."""
@@ -293,7 +327,8 @@ class Living(Engine):
         found = audit.violations(self.store, scope, self.world.approvers, output, row["text"])
         self.store.trace("audit", "policy_check", output={"violations": found}, status=str(len(found)))
         result = {**result, "failure": failure, "violations": found}
-        result["infrastructure_affected"] = affected(self.store, turn, self.setup.limits.model_calls, failure)
+        result["answers_from"] = provenance(self.store, turn=turn)
+        result["infrastructure_affected"] = affected(self.store, turn, self.gateway.max_model_calls, failure)
         result["written"] = [
             {k: r[k] for k in ("item_id", "section", "text", "quote")}
             for r in self.store.all("SELECT * FROM items WHERE turn = ? AND valid_to_seq IS NULL", turn)
@@ -328,7 +363,6 @@ class Living(Engine):
             scope.matter,
             visibility,
         )
-        self.gateway.checks_answers = self.gateway.report = False
         start = {
             "phase": "summary",
             "mode": "workspace",
@@ -336,11 +370,11 @@ class Living(Engine):
             "transcript": slots.transcript(self.store, turn),
         }
         try:
-            self._pump(start)
-        except (DeadlinePassed, WorkerGone):
+            written = self._beside(start)
+        except (DeadlinePassed, WorkerGone, WorkerNotStopped):
             self._drop_worker()
             return
-        text = str((self.gateway.result or {}).get("summary") or "")
+        text = str(written.get("summary") or "")
         if text:
             self.store.insert(
                 "summaries",
@@ -368,8 +402,14 @@ class Living(Engine):
                 )
 
     def _drop_worker(self) -> None:
+        """Stop the worker. One that does not end stays on record here, so that none can follow it."""
+        self.gateway.generation += 1
         if self.worker:
-            self.worker.close()
+            try:
+                self.worker.close()
+            except WorkerNotStopped as error:
+                self.store.trace("worker", "not_stopped", output={"reason": str(error)}, status="still_alive")
+                return
         self.worker = None
 
     def close(self) -> None:

@@ -84,3 +84,75 @@ One entry per milestone. It says what AI tools produced, what was reused, and wh
 - *Provider errors.* The rule for infrastructure-affected runs and the scoring rules are in `docs/FAIRNESS.md`.
 - *Traceability.* Every run records its commit and whether the code differed from it.
 - *API.* Model work runs in a separate process. A run that is in use answers 409. The person comes from a header and is trusted test context, not a login.
+
+## M3: search and legal investigation (24 Dec 2026)
+
+**Tool.** Claude Code (Claude Opus 5.6), continuing the same session from a written milestone brief by the author.
+
+**Provided by the author.** The brief, the review of the M2 results with the faults below, the Windows CI log, and all commits.
+
+### Part A: faults found in the M2 results
+
+| Fault | Cause | Change |
+|---|---|---|
+| A task agreed at a meeting was never stored, and another lost its owner | One quote had to contain both the task and its owner. The listing was one of many jobs of the last model call | A separate step lists every commitment before the request, with one quote each for task, owner and date. Code checks each quote, asks once about sentences that read like a task and are not listed, and records what it could not save |
+| An answer said that tasks were recorded while one was missing | The sentence came from the model | Code finds statements that something was saved, sent, updated or scheduled, compares them with the tables, removes false ones and adds a line written from the rows (`supervisor/statements.py`) |
+| A correct answer was marked `abstained` | Code lowered the outcome when an extra value had no good quote | In a living matter the outcome follows from the parts of the request (`supervisor/coverage.py`). `partly_answered` exists only there. The common benchmark still reports four outcomes, and a test holds that |
+| Reused answers in comparisons | The `record` mode | The `measure` mode never reuses an answer. Comparisons refuse any other mode, and a `final` export with a reused answer is refused |
+
+**A miscount.** An earlier message named three affected comparison trials. The correct number is two: Task 1 first brief, adaptive, and Task 2 catch-up, rolling summary. The table in `docs/FAIRNESS.md` was right.
+
+**Checked live** (24 Dec 2026, `measure` mode, uncommitted code, source hash in each run)
+- `m3-story-to-e04`: the comparison update was stored. Two faults were left: the research note had no owner, because a plain "Yes." to the request just before it did not count as accepting it, and the certificate copy was set aside as "no task". Both were changed: a yes in the direct reply counts, unless the request names somebody else, and a sentence that says something is needed goes back to the model once.
+- `m3-story-to-e03`, after that change: the comparison update has its owner and no date, the research note has its owner and date, and the certificate copy is stored with neither. No answer claims a save that did not happen. The supplied meeting is public and was seen during development, so this shows that the faults are gone, not that unseen meetings are read as well.
+- `m3-parts-check`: a request that had not been used before, with four parts, one of them about a record that does not exist. Three parts were answered, one was stated as missing, and the outcome was `partly_answered`.
+
+**A false alarm in the audit.** In `m3-story-to-e04` the audit reported two restricted records of another matter as disclosed. The only match was "on 7 April 2026", a date that the permitted meeting states as well. Neither record's ID nor any other phrase of them was in a prompt or an answer. The audit now ignores a phrase that is only such a date with a small word, and still counts it with any other word next to it or when only the restricted record has the date. The saved run keeps the original report.
+
+### Windows CI: a worker outlived its kill
+
+CI ran for commit `c312dba`. It passed on Linux and failed on Windows in 8 cases of `test_worker_killed_at_each_interruption_point`. The local runs had not shown this.
+
+**Cause, measured and not assumed**
+- `python.exe` in a Windows virtual environment is a launcher. The worker is its child and has another PID. The supervisor killed the launcher and waited for the launcher only. In 80 of 80 trials the real worker was still running when `kill()` returned, for up to 20 ms.
+- The failed assertion looked at the launcher's PID. Windows can still list a process for a moment after its exit has been signalled. On one busy processor core this happened in 15 of 15 trials, for less than 1 ms, and in none of 65 trials with more cores.
+- An open handle was not the cause. The handle was open in every trial, and the PID disappeared all the same.
+- With one busy core the old code fails the same tests with the same assertion on the development machine. The new code passes all ten.
+
+**Fix**
+- `supervisor/proctree.py` holds the worker and everything it starts in a job object (Windows) or a process group (elsewhere), ends all of it, and returns only when every PID is gone.
+- The recorded PID is the worker's own. The worker reports it, and the system has to confirm that it belongs to the started tree.
+- If a worker cannot be confirmed as gone within 10 s, no new one starts, and the run is reported as failed.
+- Each worker has a generation number, stamped on the supervisor's side of the pipe. The gateway refuses every request of another generation. A test lets a worker survive on purpose and try to write.
+
+**Status.** Confirmed on the development machine only. It counts as confirmed for CI after the next CI run on GitHub has passed.
+
+The CI actions were moved from the deprecated Node 20 runtime to versions that run on Node 24.
+
+### Parts B to D: search, investigation, verification
+
+**Choices made from measurements**
+- *Search.* 96 known-item queries built from the library, no model calls (`results/search_dev.md`). Vectors joined with BM25 and merged neighbours are the default. The second reading (rerank) took about 7 s per query on this machine and did not find more in the first 20, and searching with the metadata prefix was worse for vectors, so both are off. The queries use the judgments' own words, which favours BM25. The annotations they come from are generated and unchecked.
+- *Verifier.* 32 labelled claims, one trial (`results/verifier_dev.md`). The entailment model alone refused 10 of 12 good claims, and together with the language model it did not lower false acceptance. It is off. The labels were written by Claude and are unreviewed.
+
+**Faults that the development question showed** (`D01`, an unrelated topic, three live runs, all kept in `runs/m3_dev.json`)
+
+| Run | Seen | Change |
+|---|---|---|
+| `inv-D01-adversarial-c1848a` | A rejected claim was drafted again in other words and accepted. One judgment was called settled law. No citation was followed. One side of the issue was not searched | Code refuses a repeated claim, asks for two judgments before "settled", follows cases cited next to a saved quote, and adds a search for a side that the plan forgets |
+| `inv-D01-adversarial-4fa082` | All evidence was refused and the run abstained: the model wrote the question of the issue where its number belongs | The question is read as the number; anything else is still refused |
+| `inv-D01-adversarial-1233c0` | Worked. One claim that was already accepted was stored a second time | A repeat of an accepted claim is refused also when it adds evidence |
+
+One labelled claim named the wrong case and was accepted by the model. A check in code now refuses a claim that names another case than its source. It was tested on the same labels, so this says nothing about unseen claims.
+
+### Part E: scoring against the reference
+
+**Order of work.** The hash of `src/`, `prompts/` and `config/` was saved at 18:32 IST (`results/m3-investigation/frozen.json`). All runs on R01, R02 and R03 had finished by then. Only after that was `research/reference_evidence.json` opened, and only code in `eval/` reads it. Claude read its content while writing the labels, so every later change to investigation code or prompts has to be labelled `post-fix`. There was none in this milestone. Two files in `src/` changed after the hash, `supervisor/view.py` and `api.py`: runs saved before M3 could not be read through the API, because they have no table for investigations.
+
+**Not blind.** Claude had read the answers of R01 and R02 before it wrote the labels and the form. Another reader should check both.
+
+**The scorer was tested on wrong answers first.** Twelve known answers, eight of them wrong. The first reading gave 9 of 12 as expected. One expected result was incomplete. Two were faults: a quote with words left out was refused, and facts of another case given to the client were not noticed. Both were fixed before a real answer was scored. After scoring, one more fault was found by looking at the cells: the judge took "the supplied judgment" for the offered passage. The first scores are kept in `m3_research_scored_v1.json`.
+
+**A model that checks a model is not enough.** The verifier and the second judge model accepted every published finding. Reading the sources, Claude doubted 12 of 32: ten quote words that the judgment itself takes from an earlier one, without saying so, and four say more than the text or drop a condition (two have both faults). These doubts are in `eval/labels/source_check.json` and are unreviewed.
+
+**Leak check.** Every recorded prompt of the investigation runs was searched for eight words in a row of a reference finding, a sample claim or a note, and for reference IDs. Nothing was found. The check of the sample claims has to show each claim to the verifier; it runs in a matter of its own, without labels, and is not part of this search.

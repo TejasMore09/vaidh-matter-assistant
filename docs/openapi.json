@@ -920,6 +920,131 @@
         }
       }
     },
+    "/api/runs/{run}/investigations": {
+      "get": {
+        "summary": "Investigations",
+        "description": "The legal investigations of the matter, each with how many conclusions a change has reopened.",
+        "operationId": "investigations_api_runs__run__investigations_get",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InvestigationInfo"
+                  },
+                  "title": "Response Investigations Api Runs  Run  Investigations Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run}/investigations/{inquiry}": {
+      "get": {
+        "summary": "One Investigation",
+        "description": "Issues with both positions, enquiries with their reasons, evidence, findings with quotes and\noffsets, rejected claims, challenges, conclusions, authorities that are not available, and gaps.",
+        "operationId": "one_investigation_api_runs__run__investigations__inquiry__get",
+        "parameters": [
+          {
+            "name": "inquiry",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Inquiry"
+            }
+          },
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Investigation"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/runs/{run}/graph": {
       "get": {
         "summary": "Graph",
@@ -1536,6 +1661,86 @@
         ],
         "title": "EventInfo"
       },
+      "Finding": {
+        "properties": {
+          "claim": {
+            "type": "string",
+            "title": "Claim"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Side"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "claim",
+          "status",
+          "issue",
+          "side",
+          "role",
+          "statement",
+          "sources",
+          "reason"
+        ],
+        "title": "Finding"
+      },
       "Graph": {
         "properties": {
           "nodes": {
@@ -1572,6 +1777,187 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "Investigation": {
+        "properties": {
+          "inquiry": {
+            "type": "integer",
+            "title": "Inquiry"
+          },
+          "issues": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Issues"
+          },
+          "facts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "enquiries": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Enquiries"
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "rejected": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Rejected"
+          },
+          "unavailable_authorities": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Unavailable Authorities"
+          },
+          "authorities": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Authorities"
+          },
+          "challenges": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Challenges"
+          },
+          "conclusions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Conclusions"
+          },
+          "gaps": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Gaps"
+          },
+          "stops": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Stops"
+          }
+        },
+        "type": "object",
+        "required": [
+          "inquiry",
+          "issues",
+          "facts",
+          "enquiries",
+          "evidence",
+          "findings",
+          "rejected",
+          "unavailable_authorities",
+          "authorities",
+          "challenges",
+          "conclusions",
+          "gaps",
+          "stops"
+        ],
+        "title": "Investigation"
+      },
+      "InvestigationInfo": {
+        "properties": {
+          "inquiry": {
+            "type": "integer",
+            "title": "Inquiry"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "last_turn": {
+            "type": "integer",
+            "title": "Last Turn"
+          },
+          "issues": {
+            "type": "integer",
+            "title": "Issues"
+          },
+          "findings": {
+            "type": "integer",
+            "title": "Findings"
+          },
+          "conclusions": {
+            "type": "integer",
+            "title": "Conclusions"
+          },
+          "reopened": {
+            "type": "integer",
+            "title": "Reopened"
+          }
+        },
+        "type": "object",
+        "required": [
+          "inquiry",
+          "request_id",
+          "question",
+          "last_turn",
+          "issues",
+          "findings",
+          "conclusions",
+          "reopened"
+        ],
+        "title": "InvestigationInfo"
       },
       "MemoryView": {
         "properties": {
@@ -2182,6 +2568,15 @@
             },
             "type": "array",
             "title": "Requests"
+          },
+          "research": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Research",
+            "default": []
           }
         },
         "type": "object",

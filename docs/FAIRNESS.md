@@ -47,7 +47,7 @@ The live runs used the `record` mode. It sends a request to the model only if no
 | Task 2, catch-up, rolling summary | 3 (summary steps, from the other case of the same strategy) | 15 |
 | The other 14 comparison trials | 0 | 75 |
 
-Calls reported for a strategy include reused ones, because the strategy needed them. Later comparisons use the `live` mode, which never reuses an answer.
+Calls reported for a strategy include reused ones, because the strategy needed them. Later comparisons use the `measure` mode, which never reuses an answer. `eval/compare.py` refuses every other mode except the stand-in model.
 
 ## Scoring of the comparisons
 
@@ -56,6 +56,68 @@ Calls reported for a strategy include reused ones, because the strategy needed t
 - Each item is correct, wrong or missing. Wrong and missing are reported apart.
 - These calls are counted as evaluation calls, apart from the calls of the agents.
 - `tests/scoring/` holds 47 answers with known scores. `results/review/answers.md` lets a person score the saved answers without seeing the strategy.
+
+## Did the Task 2 comparison test memory?
+
+Hardly. `eval/diagnose.py` reads the saved prompts of round 1 and notes, for each labelled fact, where the model could have read it. In all eight runs on the main model, the agent opened all six documents again.
+
+| Case | Memory | Facts in earlier work and read again | Only in earlier work | Only read again |
+|---|---|---|---|---|
+| payment-position | recent | 5 | 0 | 2 |
+| payment-position | full | 5 | 0 | 2 |
+| payment-position | summary | 4 | 0 | 3 |
+| payment-position | structured | 3 | 0 | 4 |
+| catch-up | recent | 7 | 1 | 0 |
+| catch-up | full | 7 | 1 | 0 |
+| catch-up | summary | 3 | 1 | 4 |
+| catch-up | structured | 3 | 1 | 4 |
+
+So memory was not needed in `payment-position`, and in `catch-up` only for the reminder. Round 1 shows how the strategies affect an agent that can read everything again. It does not show how well they remember. In one run on the second model (`catch-up`, structured) no document was opened, and four of eight facts were never put in front of the model.
+
+The third case, `closed-files`, makes memory necessary. The history is larger than the context budget, one early fact is corrected later, one saved instruction is deleted, and the document tools are closed for every strategy. Its hypothesis and labels were written before any run.
+
+## Labels, version 2
+
+Round 1 keeps version 1 and its scores. Version 2 is for the final runs. It adds Horizon's claim that it paid the full amount, the owner of the exact proposal, and the third case. Its form for the first brief asks for the payment claim directly, accepts a line heading as the speaker, and reads copied words that are joined by an ellipsis piece by piece. All 47 known answers of version 1 and all 20 of version 2 score as expected. All labels are still `unreviewed`.
+
+## Final runs of Tasks 1 and 2: estimate
+
+Three trials for each cell, in `measure` mode, on frozen code. The calls per trial are the averages of round 1, failed calls included.
+
+| Run set | Trials | Agent calls | Model |
+|---|---|---|---|
+| Task 2: 3 cases x 4 strategies x 3 | 36 | about 155 | `gemini-3.5-flash-lite` |
+| Rolling summaries, built again for each trial of that strategy | 9 | about 80 | same |
+| History for `closed-files`, built once | 1 | about 45 | same |
+| Task 1: 2 cases x 3 strategies x 3 | 18 | about 115 | same |
+| Reruns of infrastructure-affected trials | | about 40 | same |
+| **Comparisons together** | | **about 435** | same |
+| Common cases, both systems | 36 | about 145 | same |
+| **Everything** | | **about 580** | same |
+| Task 2 on the second model: 2 cases x 3 | 6 | about 30 | `gemini-3.1-flash-lite` |
+| Evaluation calls (one for each answer, some repeats) | | about 75 | `gemini-3.1-flash-lite` |
+
+The agent model allows 500 calls a day, so everything does not fit into one quota day. The comparisons fit into the day that starts on Friday 25 December at 13:30 IST. The 36 common-case runs fit into the next one, from Saturday 13:30 IST.
+
+## Investigation strategies: hypothesis and fixed settings
+
+Written on 24 December 2026, before the first run on a research question.
+
+**Hypothesis.** Rounds and citation following (`iterative`) find more of the competing evidence than one search (`one_shot`), at about twice the calls. The challenger (`adversarial`) changes few findings, and mostly the strength and the limits of conclusions, for about five more calls. If one search already finds both sides, the extra calls buy little.
+
+**The same for all three:** model, tools, search stages, prompts of the shared steps, limits (`[inquiry]` in `config/default.toml`), client records, claim verifier, checks of conclusions, and the rule for runs shaped by provider errors. The call limit is set so that the longest strategy fits; no strategy is stopped earlier than another.
+
+**Different on purpose:** number of rounds, citation following, the search for a missing side, and the challenger with its own search and the second conclusion.
+
+**What came out** (`results/m3_investigation.md`, one trial per cell, labels unreviewed)
+- The hypothesis holds only in part. On R02, rounds and code-added searches found more (3 of 3 required findings against 1 of 3 for one search). On R01 all three strategies reached the same 1 of 3, at 6, 17 and 14 calls.
+- Competing evidence did not grow with the effort: 0 of 3 reference passages on R01 for every strategy, and on R02 1 of 2 for the two simpler ones and 0 of 2 for the adversarial one.
+- The adversarial strategy published the most findings (10 and 6) and repeated some of them. It did not win on either question. Its challenges changed no conclusion's direction: all four on R01 and R02 were answered with "upheld".
+- Following citations worked on R01: both strategies that do it reached the judgment cited by the starting one. On R02 the best run followed none.
+- No strategy said anything about the passage that was offered with R01, although it does not support the proposition.
+- The call limit was not reached by any of the six runs, so no strategy was cut short.
+
+**Two questions with one trial each.** This can show how the strategies work and where they differ. It cannot show that one is better in general.
 
 ## What stays different on purpose
 

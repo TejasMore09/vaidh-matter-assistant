@@ -195,20 +195,27 @@ Slot 2 is never dropped silently. If it does not fit, the omission is listed in 
 
 ## 7. Investigation (Task 3)
 
-1. Split the question into legal and factual issues.
-2. Retrieve with plain vectors, metadata vectors and BM25, fuse the ranks, then rerank the top 20. Search uses normalised text (some client files contain ligatures); quotes use the raw text.
-3. Choose units per need: `rhetorical_roles` to separate court reasoning from a party's argument; `citations` to follow authorities; `conclusions` for the outcome; summaries to triage.
-4. Follow citations into the library. Only about one in five named citations is likely to resolve there (rough title match, to be re-measured). Unresolved ones are reported as "cited, not available", never described from memory.
-5. Draft claims. Each has a quote, source version, offsets and a role (reasoning, submission, outcome).
-6. Verify in three stages: code checks the quote matches the source exactly; the local NLI model scores support; the LLM decides (`supported`, `partly`, `unsupported`, `uncertain`). If the two models disagree, the claim is marked `uncertain` and gets one more look at the surrounding text.
-7. Challenge: a separate prompt gets the claims without the drafting history and searches for the strongest opposing reading.
-8. Each conclusion stores its **premises** as graph edges. If a premise changes, the conclusion reopens. If only wording is affected, it is edited.
+An investigation is a request of its own kind (`investigation`) in a living matter. Person, scope, budget, trace and the kill-and-restart rules are the same as for any other request. The model proposes steps, evidence, claims and conclusions; `supervisor/inquiry.py` decides what is stored and published.
 
-| Strategy | Difference |
+1. **Plan.** Two to four issues, each with the position for the proposition and the strongest competing position. Client facts with a quote, a version and a standing that comes from the kind of record: what a party files is "asserted, not proven" and never marked as proven. Enquiries, each with its reason; one without a reason is refused. If the plan looks for only one side of a legal issue, code adds a search for the other.
+2. **Search.** `search_library` joins rankings by rank, can read the best 20 again with a second model, merges neighbouring chunks and limits the hits per case. Stages are switched in `config/default.toml`; the measure behind the defaults is `results/search_dev.md`. A stage whose model is missing or slow is left out and the result says so. A hit is mapped to `clean_v1` by finding its words there; if they are not there, the search edition is cited and named.
+3. **Citations.** `follow_citation` matches name, reporter citation, year and court, with a confidence and the text that matched. No match or an unclear one gives `cited, not available in the library`. A claim about such a case is refused unless it rests on the judgment that cites it.
+   Cases cited within 1,200 characters of saved evidence are followed by code, at most three per round, so following a citation does not depend on the model thinking of it.
+4. **Evidence.** The quote must be in a passage that this request was shown, word for word; only layout may differ. The stored words are cut from the source. Role: court's reasoning, party's submission, another court's view, outcome, facts. The generated `rhetorical_roles` label is only a hint.
+5. **Claims** are verified in up to two looks: local entailment model and language model read the claim with 400 characters around the quote, and with 1,600 when they disagree or are unsure. The entailment model is switched off by default, because it did not help on the labelled claims. Code refuses a claim that names another case than the one its quote comes from, and a claim that repeats one already checked from the same evidence. Partly supported claims are narrowed and checked again. What is not supported is listed as rejected with the reason. The rule in use was chosen on labelled claims, `results/verifier_dev.md`.
+6. **Conclusions** rest on verified claims and client facts, as graph edges. "Settled in the supplied texts" needs at least two judgments and no verified claim to the contrary; otherwise it is lowered to "arguable". Code sends a conclusion back once if it names anything unverified, leaves an issue out or leaves a challenge open. Sentences of the answer that carry only unverified claims, or name a case without a finding, are withheld.
+7. **Reopening.** When a client record changes, its facts and the conclusions on them become stale. The next request says for each one whether the change touches the substance or only the wording, and why, and looks up only what the change needs.
+8. **Stopping.** The reason is recorded: both sides of every issue have evidence (after at least two rounds), two rounds without new material evidence, the budget reserve, or nothing left to look up.
+
+| Strategy | Mechanism |
 |---|---|
-| I-A one-shot | Retrieve once, answer, verify |
-| I-B iterative | Several rounds plus citation following, verify |
-| I-C adversarial (proposed) | I-B plus challenger and premise reopening, verify |
+| I-A `one_shot` | One round of searches, no citations followed, answer, verify |
+| I-B `iterative` | Rounds, citation following, a search for each side that is missing, verify |
+| I-C `adversarial` | I-B, then a challenger that sees claims, quotes and conclusions but not how they came up. It searches for the strongest opposing reading, and can reopen conclusions |
+
+All three use the same prompts for the steps they share, and the same model, tools, budget and verifier.
+
+**Local models** run in one helper process (`research/host.py`, the only file that imports torch), started at the first use, offline, on the processor, at pinned revisions. It gets no key. If memory is short it drops the model that was not used for the longest time. They are the optional group `research`; `agent.py` and `baseline.py` work without it.
 
 Metrics: issue coverage, evidence coverage, competing evidence, claim support, false acceptance and rejection, resource precision, calls, tokens, latency.
 

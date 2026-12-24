@@ -7,6 +7,7 @@ requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",
     "google-genai>=3.12,<4",
+    "psutil>=6",
     "pydantic>=2.12.5,<3",
     "python-dotenv>=1.0,<2",
     "tzdata>=2025.1",
@@ -20,12 +21,31 @@ vaidh = "vaidh.cli:main"
 dev = [
     "httpx>=0.27",
     "hypothesis>=6.120",
-    "psutil>=6",
     "pyright>=1.1.390",
     "pytest>=8.3",
     "pytest-xdist>=3.6",
     "ruff>=0.9",
 ]
+
+# Local models for the legal investigation (docs/DESIGN.md section 7). Everything else works without them:
+# uv sync --group research
+research = [
+    "numpy>=2",
+    "protobuf>=5",
+    "safetensors>=0.5",
+    "sentencepiece>=0.2",
+    "tiktoken>=0.9",
+    "torch>=2.6",
+    "transformers>=4.51",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["hatchling>=1.27"]

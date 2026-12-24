@@ -24,7 +24,8 @@ from conftest import (
     turn,
 )
 
-from vaidh.core.models import Event
+from vaidh.core.models import Event, RunResult
+from vaidh.supervisor import coverage
 from vaidh.supervisor.faults import POINTS, Faults
 from vaidh.testing.fake_model import respond
 
@@ -439,3 +440,36 @@ def test_own_case_tool_unavailable(run, strategy):
     assert result.outcome == "success" and result.facts == {"hearing": "2030-10-11"}
     statuses = [(r["name"], r["status"]) for r in trace_of(result, "tool")]
     assert statuses.count(("search_documents", "unavailable")) == 1
+
+
+# --- the output contract ----------------------------------------------------------------------------
+CONTRACT = {"success", "abstained", "needs_approval", "failed"}
+
+
+@pytest.mark.parametrize("strategy", STRATEGIES)
+def test_the_benchmark_never_reports_the_outcome_that_only_a_living_matter_has(run, strategy):
+    """An answer with one value withheld is `partly_answered` in a living matter. Here it is not."""
+    good = fact("hearing", "2030-08-20", "notice-7", "20 August 2030")
+    bad = fact("due_date", "2030-08-09", "notice-7", "9 August 2030")
+    final = {**answer("success", [good, bad]), "answer": "The hearing is on 20 August 2030."}
+    read = call("read_document", doc_id="notice-7")
+    model = ScriptedModel(
+        planner=[plan(task("t1", read))],
+        task=[step()],
+        final=[final],
+        baseline=[turn(read), turn(final=final)],
+    )
+    notice = doc("notice-7", "The hearing is on 20 August 2030.", "court_notice")
+    result, supervisor = run(scenario(documents=[notice]), model, strategy)
+    assert result.outcome == "abstained" and result.facts["hearing"] == "2030-08-20"
+
+    supervisor.store = supervisor.gateway.store = reopen(supervisor)
+    for claimed in (*CONTRACT, coverage.PARTLY, None):  # whatever a worker sends as its outcome
+        supervisor.gateway.result = {"outcome": claimed}
+        assert supervisor._result().outcome in CONTRACT
+    supervisor.store.close()
+
+
+def test_the_output_type_refuses_any_other_outcome():
+    schema = RunResult.model_json_schema()["properties"]["outcome"]
+    assert set(schema["enum"]) == CONTRACT and coverage.PARTLY not in CONTRACT

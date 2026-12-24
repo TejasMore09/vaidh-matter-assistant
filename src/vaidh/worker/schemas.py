@@ -112,6 +112,25 @@ class Followup(BaseModel):
     quote: str = Field(description="exact words that state the task, its owner and its date")
 
 
+class Commitment(BaseModel):
+    """One task found in a meeting or message."""
+
+    id: str = Field(description="ID of the saved commitment it changes or repeats; empty when new")
+    change: Literal["new", "update", "same"]
+    title: str
+    quote: str = Field(description="exact words that state the task")
+    owner: str = Field(description="a person's name, or: not assigned")
+    owner_quote: str = Field(description="exact words that show who does it; empty when not assigned")
+    due: str = Field(description="YYYY-MM-DD, or: not agreed")
+    due_quote: str = Field(description="exact words that state the date; empty when not agreed")
+    status: Literal["open", "done"]
+
+
+class CommitmentList(BaseModel):
+    records: list[Commitment]
+    not_commitments: list[str] = Field(description="exact sentences that sound like a task but are none")
+
+
 class Claim(BaseModel):
     """A claim that was checked against what a source really says."""
 
@@ -130,9 +149,27 @@ class SavedValue(BaseModel):
     assertion: Literal["party_claim", "preference", "confirmed"]
 
 
+class Part(BaseModel):
+    """One thing the request asks for."""
+
+    part: str = Field(description="exact words copied from the request")
+    status: Literal["answered", "missing", "not_covered"]
+    note: str = Field(
+        description="answered: where the answer covers it. missing: what is not on record or not available. "
+        "not_covered: what still has to be looked up"
+    )
+
+
+class WorkspacePlan(Plan):
+    parts: list[str] = Field(
+        description="everything the request asks for, one entry each, in exact words copied from the request"
+    )
+
+
 class Report(Answer):
     """The end of a request in a living matter: an answer, plus the work to save."""
 
+    parts: list[Part] = Field(description="every part of the request, and whether this report covers it")
     deliverables: list[str] = Field(
         description="names from the list of deliverables that this report delivers"
     )

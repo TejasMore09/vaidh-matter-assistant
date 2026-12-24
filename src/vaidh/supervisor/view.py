@@ -67,6 +67,8 @@ def documents(store: Store, scope: Scope | None, seq: int) -> list[dict[str, Any
 
 
 def _temporal(store: Store, scope: Scope | None, table: str, seq: int) -> list[sqlite3.Row]:
+    if not store.one("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", table):
+        return []  # a run saved before this table existed can still be read
     return [r for r in store.as_of(table, seq) if _permits(scope, r)]
 
 
@@ -145,6 +147,7 @@ def state(store: Store, scope: Scope | None = None, seq: int | None = None) -> d
         "claims": [_with_source(store, r) for r in _temporal(store, scope, "claims", seq)],
         "followups": [_plain(r) for r in _temporal(store, scope, "followups", seq)],
         "memory": [_plain(r) for r in _temporal(store, scope, "memory", seq)],
+        "research": [_plain(r) for r in _temporal(store, scope, "research", seq)],
         "proposals": proposals,
         "approvals": [_plain(r) for r in approvals],
         "receipts": receipts,

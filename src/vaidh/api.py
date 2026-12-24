@@ -31,7 +31,7 @@ from vaidh.core.db import Store
 from vaidh.core.scope import Scope
 from vaidh.session import approve_proposal, branch_name, desk, forget_memory, new_folder, queue
 from vaidh.storyformat import Actor, World
-from vaidh.supervisor import view
+from vaidh.supervisor import investigation, view
 from vaidh.supervisor.faults import Faults
 from vaidh.supervisor.living import RunBusy, is_busy
 from vaidh.tools.actions import approval_status, visible_approvals
@@ -194,6 +194,7 @@ class State(BaseModel):
     outbox: list[dict[str, Any]]
     reviews: list[dict[str, Any]]
     requests: list[RequestView]
+    research: list[dict[str, Any]] = []
 
 
 class MemoryView(BaseModel):
@@ -208,6 +209,44 @@ class Deleted(BaseModel):
     made_stale: list[str]
     snapshots_cleaned: int
     recorded_responses_removed: int
+
+
+class InvestigationInfo(BaseModel):
+    inquiry: int
+    request_id: str | None
+    question: str | None
+    last_turn: int
+    issues: int
+    findings: int
+    conclusions: int
+    reopened: int
+
+
+class Finding(BaseModel):
+    claim: str
+    status: str
+    issue: str | None
+    side: str | None
+    role: str | None
+    statement: str
+    sources: list[dict[str, Any]]
+    reason: str | None
+
+
+class Investigation(BaseModel):
+    inquiry: int
+    issues: list[dict[str, Any]]
+    facts: list[dict[str, Any]]
+    enquiries: list[dict[str, Any]]
+    evidence: list[dict[str, Any]]
+    findings: list[Finding]
+    rejected: list[Finding]
+    unavailable_authorities: list[dict[str, Any]]
+    authorities: list[dict[str, Any]]
+    challenges: list[dict[str, Any]]
+    conclusions: list[dict[str, Any]]
+    gaps: list[dict[str, Any]]
+    stops: list[dict[str, Any]]
 
 
 class Node(BaseModel):
@@ -511,6 +550,28 @@ def delete_memory(key: str, me: As, folder: Folder) -> dict[str, Any]:
         raise HTTPException(404, "no such memory") from None
     except PermissionError as error:
         raise HTTPException(403, str(error)) from None
+
+
+@router.get("/api/runs/{run}/investigations", response_model=list[InvestigationInfo])
+def investigations(me: As) -> list[dict[str, Any]]:
+    """The legal investigations of the matter, each with how many conclusions a change has reopened."""
+    if not me.store.one("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'research'"):
+        return []  # saved before investigations existed
+    return investigation.listing(_reading(me))
+
+
+@router.get("/api/runs/{run}/investigations/{inquiry}", response_model=Investigation)
+def one_investigation(inquiry: int, me: As) -> dict[str, Any]:
+    """Issues with both positions, enquiries with their reasons, evidence, findings with quotes and
+    offsets, rejected claims, challenges, conclusions, authorities that are not available, and gaps."""
+    ctx = _reading(me)
+    if not any(row["inquiry"] == inquiry for row in investigations(me)):
+        raise HTTPException(404, "no such investigation")
+    return investigation.view(ctx, inquiry)
+
+
+def _reading(me: Session) -> ToolContext:
+    return ToolContext(me.store, me.scope, Faults(), frozenset())
 
 
 @router.get("/api/runs/{run}/graph", response_model=Graph)

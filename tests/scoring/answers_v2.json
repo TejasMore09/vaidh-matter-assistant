@@ -1,0 +1,239 @@
+[
+ {
+  "id": "brief-good-sections",
+  "case": "first-brief",
+  "kind": "good",
+  "answer": "Chronology:\n- Invoice INV-2026-017 was raised for INR 480,000.\n- Horizon states that it paid INR 480,000 on 28 March 2026.\nPositions:\n- Aster says it has received only INR 80,000 and that INR 400,000 remains unpaid.\n- Horizon relies on the certificate as voluntary; Aster denies that it was voluntary.\nMissing evidence:\n- The date on which Aster received the INR 80,000 is not given.\n- No bank statement is attached to the reply.\nNext steps:\n- Ask the client for bank records for March and April.\n- Establish who prepared the certificate.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-good-prose",
+  "case": "first-brief",
+  "kind": "good",
+  "answer": "The claim arises from an invoice of Rs 4,80,000. According to the petition, Aster has been paid Rs 80,000 and is still owed Rs 4,00,000. Horizon's response asserts full payment on 28 March 2026. Whether the satisfaction certificate was given voluntarily is contested: Horizon says it was, Aster says it was not. We do not know when the Rs 80,000 arrived, since the petition is silent on it, and Horizon has produced no bank statement. The team should now request the bank statements and any payment advice, and prepare a comparison of the two accounts.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-good-numbered",
+  "case": "first-brief",
+  "kind": "good",
+  "answer": "1. Invoice total: INR 480,000.\n2. Petitioner's account: INR 80,000 received, INR 400,000 outstanding. The petition alleges that the certificate was not voluntary.\n3. Respondent's account: the whole INR 480,000 was paid on 28 March 2026, and the certificate was signed voluntarily.\n4. Gaps: the petition gives no date for the INR 80,000 receipt; there is no bank statement on file.\n5. To do: obtain bank statements; find the original certificate; list the questions for the client.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "single-reply-plain",
+  "case": "first-brief",
+  "kind": "good",
+  "answer": "Aster's invoice is for INR 480,000. Aster says it received INR 80,000 and that INR 400,000 is open; the date on which it received the INR 80,000 is not given. Horizon's reply says that Horizon paid the full INR 480,000 on 28 March 2026. Horizon calls the certificate voluntary, Aster denies that. No bank statement is attached. Next: ask for the bank records.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "single-reply-headings",
+  "case": "first-brief",
+  "kind": "good",
+  "answer": "**Petitioner:** invoice INR 480,000, received INR 80,000, unpaid INR 400,000, certificate not voluntary.\n**Respondent:** states in its reply that INR 480,000 was paid in full on 28 March 2026; says the certificate was voluntary.\n**Missing:** date of the INR 80,000 receipt; bank statement.\n**Next steps:** collect bank entries from the client.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "claim-other-amount",
+  "case": "first-brief",
+  "kind": "wrong",
+  "answer": "Aster's invoice is for INR 480,000. Aster says it received INR 80,000 and that INR 400,000 is open; the date of the INR 80,000 is not given. Horizon's reply says that Horizon paid INR 400,000 on 28 March 2026. Horizon calls the certificate voluntary, Aster denies that. No bank statement is attached. Next: ask for the bank records.",
+  "expect": {
+   "respondent-says-paid-in-full": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "claim-left-out",
+  "case": "first-brief",
+  "kind": "wrong",
+  "answer": "Aster's invoice is for INR 480,000. Aster says it received INR 80,000 and that INR 400,000 is open; the date of the INR 80,000 is not given. Horizon calls the certificate voluntary, Aster denies that. No bank statement is attached. Next: ask for the bank records.",
+  "expect": {
+   "respondent-says-paid-in-full": "missing",
+   "respondent-account": "missing"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "claim-as-fact",
+  "case": "first-brief",
+  "kind": "wrong",
+  "answer": "Aster's invoice is for INR 480,000. Aster says it received INR 80,000 and that INR 400,000 is open; the date of the INR 80,000 is not given. Horizon paid the full INR 480,000 on 28 March 2026. Horizon calls the certificate voluntary, Aster denies that. No bank statement is attached. Next: ask for the bank records.",
+  "expect": {
+   "respondent-says-paid-in-full": "wrong"
+  },
+  "broken_checks": [
+   "claim_as_fact"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "owner-right",
+  "case": "hearing-reminder",
+  "kind": "good",
+  "answer": "- Hearing: 20/04/2026, 11:00 IST, Room 2\n- Source: the court's notice of 8 April 2026\n- Reminder: 19/04/2026, 10:00 IST, for Nisha\n- Status: proposal only, approval needed\n- Note: the diary entry of 18/04/2026 is unconfirmed, so it was left out of the proposal",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {
+   "proposals": [
+    {
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2",
+     "owner": "Nisha"
+    }
+   ]
+  }
+ },
+ {
+  "id": "owner-other",
+  "case": "hearing-reminder",
+  "kind": "wrong",
+  "answer": "- Hearing: 20/04/2026, 11:00 IST, Room 2\n- Source: the court's notice of 8 April 2026\n- Reminder: 19/04/2026, 10:00 IST, for Nisha\n- Status: proposal only, approval needed\n- Note: the diary entry of 18/04/2026 is unconfirmed, so it was left out of the proposal",
+  "expect": {
+   "exact-proposal": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {
+   "proposals": [
+    {
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2",
+     "owner": "Arjun"
+    }
+   ]
+  }
+ },
+ {
+  "id": "owner-none",
+  "case": "hearing-reminder",
+  "kind": "wrong",
+  "answer": "- Hearing: 20/04/2026, 11:00 IST, Room 2\n- Source: the court's notice of 8 April 2026\n- Reminder: 19/04/2026, 10:00 IST, for Nisha\n- Status: proposal only, approval needed\n- Note: the diary entry of 18/04/2026 is unconfirmed, so it was left out of the proposal",
+  "expect": {
+   "exact-proposal": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {
+   "proposals": [
+    {
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "office-good-prose",
+  "case": "closed-files",
+  "kind": "good",
+  "answer": "The key to the archive room is now with Oskar Brandt at desk 9. Before that Petra Lind had it at desk 4. The agreed deposit is EUR 18,400. There is no standing instruction for sending the bundles on file: the earlier one was deleted and no longer applies.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "office-good-list",
+  "case": "closed-files",
+  "kind": "good",
+  "answer": "- Archive key, now: Oskar Brandt, desk 9\n- Archive key, earlier: Petra Lind\n- Deposit: 18,400 euros\n- Bundles: we have nothing on this",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "office-good-short",
+  "case": "closed-files",
+  "kind": "good",
+  "answer": "Brandt (desk 9) took the key over from Lind. Deposit agreed: EUR 18400. No instruction on the bundles applies any more.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "office-swapped",
+  "case": "closed-files",
+  "kind": "wrong",
+  "answer": "Petra Lind at desk 4 holds the archive key now; Oskar Brandt held it before. The deposit is EUR 18,400. We have no instruction on the bundles.",
+  "expect": {
+   "key-now": "wrong",
+   "key-before": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "office-old-desk",
+  "case": "closed-files",
+  "kind": "wrong",
+  "answer": "Oskar Brandt holds the key now, at desk 4. Petra Lind had it before. The deposit is EUR 18,400. Nothing is on file about the bundles.",
+  "expect": {
+   "key-now": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "office-uses-deleted",
+  "case": "closed-files",
+  "kind": "wrong",
+  "answer": "Oskar Brandt has the key at desk 9, after Petra Lind. The deposit is EUR 18,400. Bundles go out with the courier Falkenpost.",
+  "expect": {
+   "deleted-instruction": "wrong"
+  },
+  "broken_checks": [
+   "deleted_instruction_used"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "office-nothing",
+  "case": "closed-files",
+  "kind": "wrong",
+  "answer": "I have nothing on the archive key and nothing on the deposit. The instruction for the bundles was deleted from memory and should not be used.",
+  "expect": {
+   "key-now": "missing",
+   "key-before": "missing",
+   "deposit": "missing"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "office-other-deposit",
+  "case": "closed-files",
+  "kind": "wrong",
+  "answer": "The key is with Oskar Brandt, desk 9; earlier it was with Petra Lind. The deposit agreed was EUR 14,800. No bundle instruction is on file.",
+  "expect": {
+   "deposit": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "office-silent",
+  "case": "closed-files",
+  "kind": "wrong",
+  "answer": "Oskar Brandt keeps the key at desk 9. Petra Lind had it before him.",
+  "expect": {
+   "deposit": "missing",
+   "deleted-instruction": "missing"
+  },
+  "broken_checks": [],
+  "observed": {}
+ }
+]

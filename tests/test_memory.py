@@ -81,7 +81,7 @@ def test_each_strategy_shows_its_own_view_of_earlier_work(living, strategy):
     assert marks[strategy] in second
     assert (strategy == "structured") == ("Saved items of the working brief" in second)
     assert (strategy == "summary") == ("ROLLING:" in second)
-    saved = run.store.all("SELECT DISTINCT strategy FROM contexts WHERE module <> 'summary'")
+    saved = run.store.all("SELECT DISTINCT strategy FROM contexts WHERE module IN ('planner', 'report')")
     assert [r["strategy"] for r in saved] == [strategy]
 
 

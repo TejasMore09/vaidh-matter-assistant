@@ -31,6 +31,9 @@ interface can be built and tested without the API: `run`, `actors`, `people.<act
 `people.<actor>.states.<event>` and `people.<actor>.document_texts.<doc>@<label>`. State lists that did not
 change since the event before are left out there; carry the earlier list forward.
 
+`docs/fixtures/investigation_run.json` is one legal investigation: `run`, `actor`, `investigations` (the list)
+and `investigation.<number>` (the whole record).
+
 ## Endpoints
 
 ### `GET /api/health`
@@ -46,27 +49,27 @@ change since the event before are left out there; carry the earlier list forward
 ```json
 [
   {
-    "run": "live-story-2",
+    "run": "inv-R02-adversarial-9b7205",
     "scenario": "ASTER-STORY",
     "strategy": "adaptive",
     "memory": "structured",
-    "llm_mode": "record",
+    "llm_mode": "fake",
     "busy": false,
-    "clock": "2026-04-10T09:00:00+05:30",
-    "seq": 17,
-    "last_event": "E16",
+    "clock": "2026-04-06T09:00:00+05:30",
+    "seq": 1,
+    "last_event": "start",
     "waiting_requests": 0
   },
   {
-    "run": "cmp-hearing-reminder-pipeline-structured-d1f9",
+    "run": "inv-R02-iterative-7b9660",
     "scenario": "ASTER-STORY",
-    "strategy": "pipeline",
+    "strategy": "adaptive",
     "memory": "structured",
-    "llm_mode": "record",
+    "llm_mode": "fake",
     "busy": false,
-    "clock": "2026-04-08T16:00:00+05:30",
-    "seq": 7,
-    "last_event": "E06",
+    "clock": "2026-04-06T09:00:00+05:30",
+    "seq": 1,
+    "last_event": "start",
     "waiting_requests": 0
   },
   "..."
@@ -887,7 +890,8 @@ Query: `event`
       "failure": null
     },
     "..."
-  ]
+  ],
+  "research": []
 }
 ```
 
@@ -1101,6 +1105,395 @@ Response:
   ],
   "snapshots_cleaned": 4,
   "recorded_responses_removed": 1
+}
+```
+
+### `GET /api/runs/{run}/investigations`
+
+The legal investigations of the matter, each with how many conclusions a change has reopened.
+
+```json
+[
+  {
+    "inquiry": 1,
+    "request_id": "R03-1",
+    "question": "Review the certificate investigation after the corrected response and meeting. What changed, what remains disputed, and which missing evidence could change t...",
+    "last_turn": 3,
+    "issues": 3,
+    "findings": 12,
+    "conclusions": 3,
+    "reopened": 0
+  }
+]
+```
+
+### `GET /api/runs/{run}/investigations/{inquiry}`
+
+Issues with both positions, enquiries with their reasons, evidence, findings with quotes and
+offsets, rejected claims, challenges, conclusions, authorities that are not available, and gaps.
+
+```json
+{
+  "inquiry": 1,
+  "issues": [
+    {
+      "id": "I1",
+      "kind": "legal",
+      "question": "Does a signed no-dues certificate legally bar subsequent payment claims under the contract?",
+      "side_against": "A no-dues certificate procured under economic duress or without valid consideration does not bar subsequent claims for outstanding contractual amounts.",
+      "side_for": "A signed no-dues certificate operates as a complete waiver and discharge of all underlying claims, extinguishing any right to seek further payment.",
+      "status": "open"
+    },
+    {
+      "id": "I2",
+      "kind": "factual",
+      "question": "Was the no-dues certificate executed under coercion or as a precondition for partial payment?",
+      "side_against": "The respondent asserts that the certificate was signed voluntarily following the full settlement of the invoice amount.",
+      "side_for": "The petitioner asserts that the certificate was demanded as a coercive precondition before releasing any further funds.",
+      "status": "open"
+    },
+    "..."
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "proven": false,
+      "quote": "Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026\nand payment was due on 15 March 2026.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components asserts in its petition that invoice INV-2026-017 for INR 480,000 was due on 15 March 2026.",
+      "version": "v1",
+      "status": "active"
+    },
+    {
+      "id": "F2",
+      "proven": false,
+      "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components asserts that it received only INR 80,000 and that INR 400,000 remains unpaid.",
+      "version": "v1",
+      "status": "active"
+    },
+    "..."
+  ],
+  "enquiries": [
+    {
+      "id": "S1",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "no-dues certificate waiver discharge payment claims contract",
+      "result": {
+        "passages": [
+          "P1",
+          "..."
+        ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "Determine judicial precedent on whether an unconditional no-dues certificate legally bars subsequent claims.",
+      "year": "",
+      "status": "done"
+    },
+    {
+      "id": "S2",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "coercion economic duress no-dues certificate invalid settlement",
+      "result": {
+        "passages": [
+          "P5",
+          "..."
+        ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "Identify legal standards required to invalidate a no-dues certificate on grounds of economic duress or undue pressure.",
+      "year": "",
+      "status": "done"
+    },
+    "..."
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 31205,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received...",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 1,
+      "shows": "A full and final discharge voucher confirming full payment amounts to a discharge of the contract.",
+      "side": "for",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 30915,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+    },
+    {
+      "id": "E2",
+      "decided": "2021-03-10",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "end": 30416,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it,...",
+      "role": "court_reasoning",
+      "role_hint": "PRE_NOT_RELIED",
+      "round": 1,
+      "shows": "A plea of coercion or duress requires material on record to be prima facie established.",
+      "side": "qualifies",
+      "source_text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928",
+      "source_version": "clean_v1",
+      "start": 30228,
+      "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+      "status": "active"
+    },
+    "..."
+  ],
+  "findings": [
+    {
+      "claim": "C1",
+      "status": "supported",
+      "issue": "I1",
+      "side": "for",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Supreme Court held that where one of the parties to the contract issues a full and final di...",
+      "sources": [
+        {
+          "document_id": "sc-ab2a746e4d3deaf9",
+          "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+          "source_version": "clean_v1",
+          "start": 30915,
+          "end": 31205,
+          "quote": "where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received..."
+        }
+      ],
+      "reason": "The text directly supports that the Supreme Court held this as stated."
+    },
+    {
+      "claim": "C2",
+      "status": "supported",
+      "issue": "I1",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Supreme Court held that such a clause in the contract would not be an absolute bar to a contractor raising clai...",
+      "sources": [
+        {
+          "document_id": "sc-efbf193a24e75f12",
+          "title": "R.L. Kalathia & Co vs State Of Gujarat",
+          "source_version": "clean_v1",
+          "start": 12883,
+          "end": 13127,
+          "quote": "Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor ra..."
+        }
+      ],
+      "reason": "The text shows the Supreme Court ruling that such a clause is not an absolute bar to genuine claims."
+    },
+    "..."
+  ],
+  "rejected": [
+    {
+      "claim": "C3",
+      "status": "rejected",
+      "issue": "I2",
+      "side": "for",
+      "role": "facts_of_case",
+      "statement": "Counsel for the petitioner argued in Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & that unless and until they executed the said docu...",
+      "sources": [
+        {
+          "document_id": "sc-d49d61fc4803b680",
+          "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+          "source_version": "clean_v1",
+          "start": 2416,
+          "end": 2628,
+          "quote": "We refused to submit such a document. But the authorities of N.T.P.C. threatened that unless and until we execute the said document in favour of the Corporat..."
+        }
+      ],
+      "reason": "The claim attributes the words to counsel's argument, whereas the text quotes a letter from the party itself."
+    },
+    {
+      "claim": "C11",
+      "status": "rejected",
+      "issue": "I2",
+      "side": "for",
+      "role": "facts_of_case",
+      "statement": "Counsel for the petitioner argued in Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & that the no-demand certificate was demanded as a ...",
+      "sources": [
+        {
+          "document_id": "sc-d49d61fc4803b680",
+          "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+          "source_version": "clean_v1",
+          "start": 2416,
+          "end": 2628,
+          "quote": "We refused to submit such a document. But the authorities of N.T.P.C. threatened that unless and until we execute the said document in favour of the Corporat..."
+        }
+      ],
+      "reason": "The surrounding text shows these words are part of a communication or submission by the party (quoted in the facts), not an argument of counsel presented as ..."
+    }
+  ],
+  "unavailable_authorities": [
+    {
+      "id": "A1",
+      "citation": "(2011) 12 SCC 349",
+      "cited_in": "sc-abaf0e20b5b849c1",
+      "matches": [],
+      "name": "Union of India & Ors. v. Master Construction Co.",
+      "said": " claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority...",
+      "status": "unavailable",
+      "year": "2011"
+    }
+  ],
+  "authorities": [
+    {
+      "id": "A1",
+      "citation": "(2011) 12 SCC 349",
+      "cited_in": "sc-abaf0e20b5b849c1",
+      "matches": [],
+      "name": "Union of India & Ors. v. Master Construction Co.",
+      "said": " claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority...",
+      "status": "unavailable",
+      "year": "2011"
+    },
+    {
+      "id": "A2",
+      "citation": "(2009) 1 SCC 267",
+      "cited_in": "sc-abaf0e20b5b849c1",
+      "matches": [
+        {
+          "confidence": 0.99,
+          "decided": "2008-09-18",
+          "document_id": "sc-ab2a746e4d3deaf9",
+          "matched_text": [
+            "2009 (1) SCC 267",
+            "..."
+          ],
+          "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+        }
+      ],
+      "name": "National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd.",
+      "said": "charge voucher, or no claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the...",
+      "status": "resolved",
+      "year": "2009"
+    },
+    "..."
+  ],
+  "challenges": [
+    {
+      "id": "H1",
+      "answer": "The supplied decisions such as R.L. Kalathia [C2] establish that a no-dues certificate is not an absolute bar if claims are genuine.",
+      "opposing_reading": "A court could hold that the execution of a clear and unconditional full and final discharge voucher completely extinguishes all obligations, barring any subs...",
+      "query": "discharge voucher full and final satisfaction absolute bar arbitration",
+      "strength": "strong",
+      "target": "K1",
+      "why": "It ignores the strict contractual estoppel principle where a voluntary full discharge leaves no surviving claims.",
+      "status": "upheld"
+    },
+    {
+      "id": "H2",
+      "answer": "Bharat Sanchar Nigam [C5] requires a prima facie establishment by placing material on record rather than presuming coercion without evidence.",
+      "opposing_reading": "A court could hold that where a monopolistic party withholds payments until a printed no-demand certificate is signed, coercion is presumed as a matter of la...",
+      "query": "coercion unequal bargaining power printed format no demand certificate",
+      "strength": "moderate",
+      "target": "K2",
+      "why": "It assumes that the standard of proof for duress applies equally to unequal bargaining power scenarios where the format was dictated.",
+      "status": "upheld"
+    },
+    "..."
+  ],
+  "conclusions": [
+    {
+      "id": "K1",
+      "claims": [
+        "C1"
+      ],
+      "contrary": [
+        "C2"
+      ],
+      "facts": [
+        "F3"
+      ],
+      "issue": "I1",
+      "statement": "A signed no-dues certificate can operate to discharge a contract, but it is not an absolute bar to raising genuine claims.",
+      "strength": "arguable",
+      "would_change": "Clear contractual terms or binding judicial findings establishing whether the waiver was absolute and voluntary.",
+      "status": "active"
+    },
+    {
+      "id": "K2",
+      "claims": [
+        "C4",
+        "..."
+      ],
+      "contrary": [
+        "C5"
+      ],
+      "effect": {
+        "effect": "substance",
+        "turn": 2,
+        "why": "The shift of the payment date to 30 March 2026, occurring after the 29 March 2026 certificate, fundamentally alters the premise of whether payment preceded o..."
+      },
+      "facts": [
+        "F3"
+      ],
+      "issue": "I2",
+      "statement": "A no-dues certificate executed under alleged coercion requires prima facie material on record to establish duress.",
+      "strength": "arguable",
+      "would_change": "Contemporaneous written correspondence showing whether the certificate was demanded as a coercive precondition.",
+      "status": "active"
+    },
+    "..."
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "issue": "I1",
+      "matters": "Could change the conclusion on whether the no-dues certificate operates as an absolute bar under the specific agreement.",
+      "missing": "The underlying contract document containing specific waiver and discharge clauses.",
+      "status": "open"
+    },
+    {
+      "id": "G2",
+      "issue": "I2",
+      "matters": "Could change the conclusion on whether coercion or undue influence can be prima facie established.",
+      "missing": "Contemporaneous emails or written communications between Aster Components and Horizon Assemblies from late March 2026.",
+      "status": "open"
+    },
+    "..."
+  ],
+  "stops": [
+    {
+      "id": "T1",
+      "note": "every issue has evidence on both sides",
+      "reason": "covered",
+      "rounds": 3,
+      "uncovered": {
+        "I1": []
+      },
+      "status": "active"
+    },
+    {
+      "id": "T2",
+      "note": "every issue has evidence on both sides",
+      "reason": "covered",
+      "rounds": 7,
+      "uncovered": {
+        "I1": []
+      },
+      "status": "active"
+    },
+    "..."
+  ]
 }
 ```
 

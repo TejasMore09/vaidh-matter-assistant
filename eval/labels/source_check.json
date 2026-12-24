@@ -1,0 +1,27 @@
+{
+ "status": "unreviewed",
+ "written": "2026-12-24, by Claude, after reading the source around every published finding of the six runs on R01 and R02",
+ "kinds": {
+  "A": "the quoted words are taken from an earlier judgment that this one repeats or sums up, and the finding does not say so",
+  "B": "the finding says more than the text, or leaves out a condition"
+ },
+ "doubts": [
+  {"question": "R01", "strategy": "one_shot", "finding": "C3", "kinds": ["A"], "why": "Nortel sums up Master Construction here"},
+  {"question": "R01", "strategy": "iterative", "finding": "C5", "kinds": ["A"], "why": "Nortel sums up Master Construction here"},
+  {"question": "R01", "strategy": "adversarial", "finding": "C3", "kinds": ["A", "B"], "why": "Kalathia quotes Boghara here; the condition that the party is able to establish the coercion is left out"},
+  {"question": "R01", "strategy": "adversarial", "finding": "C5", "kinds": ["B"], "why": "the condition that the party is able to establish the coercion is left out"},
+  {"question": "R01", "strategy": "adversarial", "finding": "C8", "kinds": ["A"], "why": "Boghara quotes Reshmi here"},
+  {"question": "R01", "strategy": "adversarial", "finding": "C10", "kinds": ["A"], "why": "Nortel sums up Master Construction here"},
+  {"question": "R02", "strategy": "one_shot", "finding": "C2", "kinds": ["A"], "why": "Kalathia quotes an earlier judgment here"},
+  {"question": "R02", "strategy": "one_shot", "finding": "C3", "kinds": ["A"], "why": "Nortel sums up Master Construction here"},
+  {"question": "R02", "strategy": "iterative", "finding": "C3", "kinds": ["A", "B"], "why": "Boghara quotes Reshmi here; the text says nothing about improper conduct"},
+  {"question": "R02", "strategy": "iterative", "finding": "C4", "kinds": ["B"], "why": "a remark on the letter in one case is turned into a rule about protests"},
+  {"question": "R02", "strategy": "adversarial", "finding": "C3", "kinds": ["A"], "why": "Kalathia quotes Boghara here"},
+  {"question": "R02", "strategy": "adversarial", "finding": "C5", "kinds": ["A"], "why": "Kalathia quotes Boghara here"}
+ ],
+ "same_words_elsewhere": "Boghara and Kalathia repeat the sentences of Reshmi that the reference lists as RE05. The offsets of RE05 count only in Reshmi, so a run that cites them from the other two gets no credit in the table: R01 adversarial C8, R02 one-shot C2, R02 iterative C3.",
+ "scoring_to_check_by_hand": [
+  "R01 one-shot, R01-F3: the judge first took 'the supplied judgment' (Kalathia) for the offered passage and the item was scored wrong. A value for the offered passage now needs words that name that passage. The item is missing, not wrong.",
+  "R01 adversarial, R01-F2, client coercion: the report says 'It is also unresolved whether the certificate was executed under economic pressure'. The judge quoted this with one word changed, so the part counts as missing. It should probably be correct. The finding stays missing either way."
+ ]
+}

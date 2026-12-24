@@ -13,7 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from vaidh.core.config import Config, LlmMode
+from vaidh.core.config import SENDS, Config, LlmMode
 from vaidh.core.db import Store, now
 from vaidh.core.graph import Node, link, task_node, turn_node
 from vaidh.core.models import canonical, digest
@@ -22,7 +22,7 @@ from vaidh.tools import actions, documents, memory, reviews
 from vaidh.tools.base import ToolContext, ToolError, ToolResult, ToolSpec
 from vaidh.tools.library import Library
 
-from . import answers, workspace
+from . import answers, commitments, inquiry, investigation, workspace
 from .faults import Faults
 from .quota import DailyLimitReached, Quota
 from .recorder import Recorder
@@ -153,6 +153,12 @@ class Gateway:
     # Requests in a living matter end with a report that is saved as matter records.
     report: bool = False
     approval_request: bool = False
+    # The request is a legal investigation, whose answer is checked against its saved findings.
+    investigating: bool = False
+    # True while a step beside the request runs, such as listing commitments. It ends when it says so.
+    side_step: bool = False
+    # Number of the worker whose requests count.
+    generation: int = 0
     structured: bool = True
     extra_tools: dict[str, ToolSpec] = field(default_factory=dict)
     library: Library | None = None
@@ -189,6 +195,7 @@ class Gateway:
             library=self.library,
             structured=self.structured,
             approval_request=self.approval_request,
+            inquiry_rules=self.config.inquiry,
         )
 
     # --- budget ------------------------------------------------------------------------------
@@ -209,14 +216,23 @@ class Gateway:
         }
 
     # --- requests ----------------------------------------------------------------------------
-    def handle(self, message: dict[str, Any]) -> dict[str, Any]:
+    def handle(self, message: dict[str, Any], generation: int | None = None) -> dict[str, Any]:
+        """Answer one request. `generation` is the number of the worker it came from, set by the side that
+        reads the pipe. Requests of a worker that was replaced or stopped change nothing."""
         reply: dict[str, Any] = {"id": message.get("id")}
+        if generation is not None and generation != self.generation:
+            about = {"op": str(message.get("op")), "generation": generation, "now": self.generation}
+            self.store.trace("worker", "refused", input=about, status="stale_worker")
+            error = {"code": "stale_worker", "message": "this worker was replaced", "retryable": False}
+            return {**reply, "ok": False, "error": error, "budget": self.budget()}
         handlers = {
             "tool": self._tool,
             "llm_reserve": self._llm_reserve,
             "llm_report": self._llm_report,
             "emit": self._emit,
             "review": self._review,
+            "commitments": self._commitments,
+            "inquiry": self._inquiry,
             "finish": self._finish,
         }
         try:
@@ -310,6 +326,17 @@ class Gateway:
         finally:
             self.store.trace("review", "record", input=args, output=output, status=status, task_id=task_id)
 
+    def _commitments(self, message: dict[str, Any]) -> dict[str, Any]:
+        return commitments.receive(self.context(), message)
+
+    def _inquiry(self, message: dict[str, Any]) -> dict[str, Any]:
+        """One step of a legal investigation. What was asked and what was decided are both traced."""
+        given = {k: v for k, v in message.items() if k not in {"id", "op", "act", "inquiry"}}
+        result = inquiry.receive(self.context(), message)
+        output = {k: v for k, v in result.items() if k not in {"to_check", "findings"}}
+        self.store.trace("inquiry", str(message.get("act")), input=given, output=output)
+        return result
+
     def _note_reads(self, result: ToolResult, task_id: str | None) -> None:
         """Link what was shown to this request, so that later we know what could have shaped it."""
         parents = [(Node("document", ref.uid), ref.version) for ref in result.read]
@@ -357,7 +384,7 @@ class Gateway:
         occurrence = int(seen["n"]) if seen else 0
         key = Recorder.key(model, body, occurrence)
         saved = None
-        mode = {"live": "live", "record": "live", "replay": "replayed", "fake": "fake"}[self.llm.mode]
+        mode = "live" if self.llm.mode in SENDS else {"replay": "replayed", "fake": "fake"}[self.llm.mode]
         if self.llm.mode in {"record", "replay"} and self.llm.recorder:
             saved = self.llm.recorder.load(key)
             mode = "replayed" if saved else mode
@@ -511,6 +538,9 @@ class Gateway:
 
     def _finish(self, message: dict[str, Any]) -> dict[str, Any]:
         result = message.get("result") or {}
+        if self.side_step:
+            self.result = result
+            return {"accepted": True}
         # A worker that cannot continue is not asked to handle more events.
         outdated = self.told_after >= self.model_calls()
         if not result.get("failure") and (not self.hooks.finishing() or outdated):
@@ -518,7 +548,7 @@ class Gateway:
             return {"accepted": False, "reason": "new information arrived; take it into account first"}
         if self.checks_answers:
             ctx = self.context()
-            check = workspace if self.report else answers
+            check = investigation if self.investigating else workspace if self.report else answers
             wrong = [] if result.get("failure") or self.corrected else check.problems(ctx, result)
             if wrong and self.model_calls() < self.max_model_calls:
                 self.corrected = True

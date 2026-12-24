@@ -27,7 +27,7 @@ from vaidh.tools.library import Library
 from . import writegate
 from .faults import Faults, WorkerKilled
 from .gateway import Gateway, Hooks, Llm
-from .process import WorkerGone, WorkerProcess
+from .process import WorkerGone, WorkerNotStopped, WorkerProcess
 
 
 @dataclass
@@ -45,6 +45,8 @@ class Options:
     library: Library | None = None
     # Active lessons from earlier runs: text, trigger words, source run.
     lessons: list[tuple[str, str, str]] = field(default_factory=list)
+    # How a legal investigation is carried out: one_shot, iterative or adversarial.
+    investigation: str = "adversarial"
     # Runs just before a write is checked, so tests can deliver a change at the last moment.
     before_write: Callable[[Store], None] | None = None
 
@@ -210,17 +212,31 @@ class Engine:
 
     # --- worker ------------------------------------------------------------------------------
     def _kill_worker(self) -> None:
+        self.gateway.generation += 1  # from here on nothing that worker still sends is accepted
         if self.worker:
             self.worker.kill()
 
     def _launch(self) -> WorkerProcess:
-        self.worker = WorkerProcess(self.options.api_key)
+        if self.worker and not self.worker.gone:
+            raise WorkerNotStopped("the worker before this one has not ended")
+        started = self.store.one("SELECT COUNT(*) AS n FROM trace WHERE kind = 'worker' AND name = 'started'")
+        self.gateway.generation = max(self.gateway.generation, started["n"] if started else 0) + 1
+        while True:
+            try:
+                self.worker = WorkerProcess(self.options.api_key, self.gateway.generation)
+                break
+            except WorkerGone:
+                self.crashes += 1
+                if self.crashes > self.options.config.run.max_worker_restarts:
+                    raise
         self.worker_pids.append(self.worker.pid)
-        self.store.trace("worker", "started", output={"pid": self.worker.pid})
+        about = {"pid": self.worker.pid, "generation": self.worker.generation}
+        self.store.trace("worker", "started", output=about)
         return self.worker
 
     def _relaunch(self) -> WorkerProcess:
         if self.worker:
+            self._kill_worker()
             self.worker.close()
             self.store.trace("worker", "stopped", output={"pid": self.worker.pid})
         return self._launch()
@@ -233,7 +249,7 @@ class Engine:
         while self.gateway.result is None:
             try:
                 message = worker.receive(self.deadline)
-                reply = self.gateway.handle(message)
+                reply = self.gateway.handle(message, worker.generation)
                 self._after_request()
                 if self.restart_requested:
                     # The worker is stopped before it can see the reply, as in a real crash.

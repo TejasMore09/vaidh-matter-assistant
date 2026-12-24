@@ -12,7 +12,7 @@ from collections import Counter
 
 import pytest
 
-from eval import extract, score
+from eval import cases, extract, score
 from vaidh.core import version
 from vaidh.supervisor.quota import Quota
 
@@ -143,7 +143,7 @@ def test_the_majority_of_the_readings_counts_and_a_third_is_made_only_when_two_d
 
 # --- what the extractor may see ---------------------------------------------------------------------
 def test_the_extractor_gets_only_the_answer():
-    assert list(inspect.signature(extract.Extractor.read).parameters) == ["self", "answer", "reading"]
+    assert list(inspect.signature(extract.Extractor.read).parameters) == ["self", "answer", "reading", "form"]
     text = extract.PROMPT.read_text("utf-8") + json.dumps(extract.Extraction.model_json_schema())
     for word in ("structured", "adaptive", "pipeline", "orchestration", "strategy"):
         assert word not in text.lower()
@@ -178,7 +178,7 @@ def test_nothing_is_scored_before_the_labels_and_the_scorer_are_committed(tmp_pa
 
 
 def test_the_labels_wait_for_the_person():
-    for file in score.LABELS.glob("*.json"):
+    for file in cases.LABELS.rglob("*.json"):
         assert json.loads(file.read_text("utf-8"))["status"] == "unreviewed"
 
 

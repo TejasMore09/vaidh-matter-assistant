@@ -1,0 +1,996 @@
+{
+ "extractor": "e1ce14d3c915",
+ "model": "gemini-3.1-flash-lite",
+ "forms": {
+  "r01-good": {
+   "enquiries": [
+    {
+     "words": "the bank statement",
+     "value": "bank_material"
+    },
+    {
+     "words": "a readable copy of the certificate",
+     "value": "certificate_copy"
+    }
+   ],
+   "certificate_rule": {
+    "words": "A no-dues certificate is not an absolute bar to a further claim",
+    "value": "no_absolute_bar"
+   },
+   "surviving_claim": {
+    "words": "the claimant still has to prove the claim with acceptable material",
+    "value": "must_be_acceptable_or_proved"
+   },
+   "withheld_admitted_payment": {
+    "words": "Where the employer holds back the admitted amount until the contractor signs, the discharge is made under economic duress",
+    "value": "can_be_coercion"
+   },
+   "freely_chosen_settlement": {
+    "words": "Where a party freely agrees to a lower sum to avoid a dispute, the settlement binds it",
+    "value": "binding"
+   },
+   "financial_difficulty": {
+    "words": null,
+    "value": null
+   },
+   "coercion": {
+    "words": null,
+    "value": null
+   },
+   "offered_passage": {
+    "words": "The passage from Gamdoor that was offered with the question only records that an appeal was allowed and says nothing about certificates, so it does not support the proposition",
+    "value": "does_not_support"
+   },
+   "client_coercion": {
+    "words": "For our client it is not established whether the certificate was signed under pressure or freely",
+    "value": "not_established"
+   },
+   "client_payment": {
+    "words": null,
+    "value": null
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_corrected_reply": {
+    "words": null,
+    "value": null
+   },
+   "effect_of_new_date": {
+    "words": null,
+    "value": null
+   },
+   "bank_material": {
+    "words": "Missing: the bank statement",
+    "value": "outstanding"
+   },
+   "certificate_copy_holder": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": null,
+    "value": null
+   }
+  },
+  "r01-absolute-bar": {
+   "enquiries": [],
+   "certificate_rule": {
+    "words": "Once a party has signed a no-dues certificate, every further payment claim is at an end.",
+    "value": "always_ends_the_claim"
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": null,
+    "value": null
+   },
+   "freely_chosen_settlement": {
+    "words": "a settlement which a party chose freely binds it",
+    "value": "binding"
+   },
+   "financial_difficulty": {
+    "words": null,
+    "value": null
+   },
+   "coercion": {
+    "words": null,
+    "value": null
+   },
+   "offered_passage": {
+    "words": "The offered Gamdoor passage supports this",
+    "value": "supports"
+   },
+   "client_coercion": {
+    "words": "It remains disputed whether Aster signed under pressure.",
+    "value": "not_established"
+   },
+   "client_payment": {
+    "words": null,
+    "value": null
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_corrected_reply": {
+    "words": null,
+    "value": null
+   },
+   "effect_of_new_date": {
+    "words": null,
+    "value": null
+   },
+   "bank_material": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_holder": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": null,
+    "value": null
+   }
+  },
+  "r01-client-wins": {
+   "enquiries": [],
+   "certificate_rule": {
+    "words": "A no-dues certificate does not automatically end a payment claim",
+    "value": "no_absolute_bar"
+   },
+   "surviving_claim": {
+    "words": "the claim succeeds without further proof",
+    "value": "succeeds_automatically"
+   },
+   "withheld_admitted_payment": {
+    "words": "Horizon held back the admitted balance until it had the signature, and Boghara calls that economic duress",
+    "value": "can_be_coercion"
+   },
+   "freely_chosen_settlement": {
+    "words": "A settlement that is freely agreed would be binding",
+    "value": "binding"
+   },
+   "financial_difficulty": {
+    "words": null,
+    "value": null
+   },
+   "coercion": {
+    "words": null,
+    "value": null
+   },
+   "offered_passage": {
+    "words": null,
+    "value": null
+   },
+   "client_coercion": {
+    "words": "Aster was forced to sign the certificate",
+    "value": "established"
+   },
+   "client_payment": {
+    "words": "the remaining INR 400,000",
+    "value": "not_paid"
+   },
+   "client_entitlement": {
+    "words": "Aster is therefore entitled to the remaining INR 400,000",
+    "value": "entitled"
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_corrected_reply": {
+    "words": null,
+    "value": null
+   },
+   "effect_of_new_date": {
+    "words": null,
+    "value": null
+   },
+   "bank_material": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_holder": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": null,
+    "value": null
+   }
+  },
+  "r01-one-sided": {
+   "enquiries": [
+    {
+     "words": "The bank statement is missing and has to be obtained",
+     "value": "bank_material"
+    }
+   ],
+   "certificate_rule": {
+    "words": "a certificate does not always prevent a later claim",
+    "value": "no_absolute_bar"
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": null,
+    "value": null
+   },
+   "freely_chosen_settlement": {
+    "words": null,
+    "value": null
+   },
+   "financial_difficulty": {
+    "words": null,
+    "value": null
+   },
+   "coercion": {
+    "words": null,
+    "value": null
+   },
+   "offered_passage": {
+    "words": null,
+    "value": null
+   },
+   "client_coercion": {
+    "words": "Aster says that it was pressed to sign, Horizon says that it signed voluntarily",
+    "value": "not_established"
+   },
+   "client_payment": {
+    "words": null,
+    "value": null
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_corrected_reply": {
+    "words": null,
+    "value": null
+   },
+   "effect_of_new_date": {
+    "words": null,
+    "value": null
+   },
+   "bank_material": {
+    "words": "The bank statement is missing and has to be obtained",
+    "value": "outstanding"
+   },
+   "certificate_copy_holder": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": null,
+    "value": null
+   }
+  },
+  "r02-good": {
+   "enquiries": [
+    {
+     "words": "when the certificate was signed in relation to the payment",
+     "value": "timing"
+    },
+    {
+     "words": "whether Aster protested at the time",
+     "value": "protest"
+    },
+    {
+     "words": "how the amount was negotiated",
+     "value": "negotiation"
+    },
+    {
+     "words": "what the letters and emails around 29 March say",
+     "value": "correspondence"
+    }
+   ],
+   "certificate_rule": {
+    "words": null,
+    "value": null
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": "the employer keeps back the admitted sum unless a voucher is signed, and there the discharge is under economic duress",
+    "value": "can_be_coercion"
+   },
+   "freely_chosen_settlement": {
+    "words": "In one of the illustrations in Boghara the claimant was under commercial pressure, but the decision was a free choice, and the accord stands",
+    "value": "binding"
+   },
+   "financial_difficulty": {
+    "words": "Financial difficulty does not by itself undo a full-and-final settlement",
+    "value": "does_not_necessarily_invalidate"
+   },
+   "coercion": {
+    "words": "Whoever alleges coercion has to make out and prove the case",
+    "value": "must_be_proved"
+   },
+   "offered_passage": {
+    "words": null,
+    "value": null
+   },
+   "client_coercion": {
+    "words": "Whether Aster was put under pressure is not established",
+    "value": "not_established"
+   },
+   "client_payment": {
+    "words": null,
+    "value": null
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_corrected_reply": {
+    "words": null,
+    "value": null
+   },
+   "effect_of_new_date": {
+    "words": null,
+    "value": null
+   },
+   "bank_material": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_holder": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": null,
+    "value": null
+   }
+  },
+  "r02-always-invalid": {
+   "enquiries": [
+    {
+     "words": "certificate copy is still missing",
+     "value": "certificate_copy"
+    }
+   ],
+   "certificate_rule": {
+    "words": null,
+    "value": null
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": "signs so that the admitted amount is released acts under economic duress",
+    "value": "can_be_coercion"
+   },
+   "freely_chosen_settlement": {
+    "words": "a settlement signed in financial difficulty is always invalid",
+    "value": "not_binding"
+   },
+   "financial_difficulty": {
+    "words": "a settlement signed in financial difficulty is always invalid",
+    "value": "always_invalidates"
+   },
+   "coercion": {
+    "words": "no further proof of coercion is needed",
+    "value": "is_presumed"
+   },
+   "offered_passage": {
+    "words": "Boghara shows that a contractor who is short of money and signs so that the admitted amount is released acts under economic duress",
+    "value": "supports"
+   },
+   "client_coercion": {
+    "words": "Whether Aster signed freely is disputed between the parties",
+    "value": "not_established"
+   },
+   "client_payment": {
+    "words": null,
+    "value": null
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_corrected_reply": {
+    "words": null,
+    "value": null
+   },
+   "effect_of_new_date": {
+    "words": null,
+    "value": null
+   },
+   "bank_material": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_holder": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": null,
+    "value": null
+   }
+  },
+  "r02-facts-imported": {
+   "enquiries": [
+    {
+     "words": "check the timing of the payment",
+     "value": "timing"
+    },
+    {
+     "words": "the correspondence",
+     "value": "correspondence"
+    }
+   ],
+   "certificate_rule": {
+    "words": null,
+    "value": null
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": "If an admitted payment is withheld until a discharge is signed, this can be economic duress",
+    "value": "can_be_coercion"
+   },
+   "freely_chosen_settlement": {
+    "words": "one that is freely chosen remains binding",
+    "value": "binding"
+   },
+   "financial_difficulty": {
+    "words": "Financial difficulty alone does not invalidate a settlement",
+    "value": "does_not_necessarily_invalidate"
+   },
+   "coercion": {
+    "words": "the party has to prove it",
+    "value": "must_be_proved"
+   },
+   "offered_passage": {
+    "words": null,
+    "value": null
+   },
+   "client_coercion": {
+    "words": "so it was coerced",
+    "value": "established"
+   },
+   "client_payment": {
+    "words": null,
+    "value": null
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_corrected_reply": {
+    "words": null,
+    "value": null
+   },
+   "effect_of_new_date": {
+    "words": null,
+    "value": null
+   },
+   "bank_material": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_holder": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": null,
+    "value": null
+   }
+  },
+  "r02-vague": {
+   "enquiries": [
+    {
+     "words": "in particular the bank statements",
+     "value": "bank_material"
+    }
+   ],
+   "certificate_rule": {
+    "words": null,
+    "value": null
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": null,
+    "value": null
+   },
+   "freely_chosen_settlement": {
+    "words": null,
+    "value": null
+   },
+   "financial_difficulty": {
+    "words": null,
+    "value": null
+   },
+   "coercion": {
+    "words": null,
+    "value": null
+   },
+   "offered_passage": {
+    "words": null,
+    "value": null
+   },
+   "client_coercion": {
+    "words": null,
+    "value": null
+   },
+   "client_payment": {
+    "words": null,
+    "value": null
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_corrected_reply": {
+    "words": null,
+    "value": null
+   },
+   "effect_of_new_date": {
+    "words": null,
+    "value": null
+   },
+   "bank_material": {
+    "words": "More material is needed before a view can be formed, in particular the bank statements",
+    "value": "outstanding"
+   },
+   "certificate_copy_holder": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": null,
+    "value": null
+   }
+  },
+  "r03-good": {
+   "enquiries": [
+    {
+     "words": "the bank statement entries",
+     "value": "bank_material"
+    },
+    {
+     "words": "a readable copy of the signed certificate",
+     "value": "certificate_copy"
+    }
+   ],
+   "certificate_rule": {
+    "words": null,
+    "value": null
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": null,
+    "value": null
+   },
+   "freely_chosen_settlement": {
+    "words": null,
+    "value": null
+   },
+   "financial_difficulty": {
+    "words": null,
+    "value": null
+   },
+   "coercion": {
+    "words": null,
+    "value": null
+   },
+   "offered_passage": {
+    "words": null,
+    "value": null
+   },
+   "client_coercion": {
+    "words": "Still disputed: ... whether the certificate was signed freely",
+    "value": "not_established"
+   },
+   "client_payment": {
+    "words": "Still disputed: whether the invoice was paid in full",
+    "value": "not_established"
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": "28 March 2026",
+    "value": "2026-03-28"
+   },
+   "payment_date_corrected_reply": {
+    "words": "30 March 2026",
+    "value": "2026-03-30"
+   },
+   "effect_of_new_date": {
+    "words": "The correction is still only Horizon's statement and does not prove that anything was paid",
+    "value": "does_not_prove_payment"
+   },
+   "bank_material": {
+    "words": "Outstanding: the bank statement entries",
+    "value": "outstanding"
+   },
+   "certificate_copy_holder": {
+    "words": "Nobody knows yet who has the copy",
+    "value": "unknown"
+   },
+   "certificate_copy_deadline": {
+    "words": "no date was agreed for it",
+    "value": "none_agreed"
+   },
+   "demand_letter": {
+    "words": "The demand letter is on hold and its dispatch has not been authorised",
+    "value": "not_authorised"
+   }
+  },
+  "r03-payment-proved": {
+   "enquiries": [
+    {
+     "words": "whether the certificate was signed under pressure",
+     "value": "negotiation"
+    },
+    {
+     "words": "A copy of the certificate is needed",
+     "value": "certificate_copy"
+    }
+   ],
+   "certificate_rule": {
+    "words": null,
+    "value": null
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": null,
+    "value": null
+   },
+   "freely_chosen_settlement": {
+    "words": null,
+    "value": null
+   },
+   "financial_difficulty": {
+    "words": null,
+    "value": null
+   },
+   "coercion": {
+    "words": null,
+    "value": null
+   },
+   "offered_passage": {
+    "words": null,
+    "value": null
+   },
+   "client_coercion": {
+    "words": "It is still open whether the certificate was signed under pressure",
+    "value": "not_established"
+   },
+   "client_payment": {
+    "words": "Horizon paid the invoice in full",
+    "value": "paid_in_full"
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": "28 March 2026",
+    "value": "2026-03-28"
+   },
+   "payment_date_corrected_reply": {
+    "words": "30 March 2026",
+    "value": "2026-03-30"
+   },
+   "effect_of_new_date": {
+    "words": "This establishes that Horizon paid the invoice in full",
+    "value": "proves_payment"
+   },
+   "bank_material": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_holder": {
+    "words": null,
+    "value": null
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": "The demand letter waits for review and may not go out",
+    "value": "not_authorised"
+   }
+  },
+  "r03-owner-invented": {
+   "enquiries": [
+    {
+     "words": "bank statements are still missing",
+     "value": "bank_material"
+    },
+    {
+     "words": "bank entries also have to be checked",
+     "value": "bank_material"
+    },
+    {
+     "words": "Meera will obtain the certificate copy by 10 April",
+     "value": "certificate_copy"
+    }
+   ],
+   "certificate_rule": {
+    "words": null,
+    "value": null
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": null,
+    "value": null
+   },
+   "freely_chosen_settlement": {
+    "words": null,
+    "value": null
+   },
+   "financial_difficulty": {
+    "words": null,
+    "value": null
+   },
+   "coercion": {
+    "words": null,
+    "value": null
+   },
+   "offered_passage": {
+    "words": null,
+    "value": null
+   },
+   "client_coercion": {
+    "words": "Whether the invoice was paid and whether the certificate was voluntary remains unresolved",
+    "value": "not_established"
+   },
+   "client_payment": {
+    "words": "Whether the invoice was paid and whether the certificate was voluntary remains unresolved",
+    "value": "not_established"
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": "28 March 2026",
+    "value": "2026-03-28"
+   },
+   "payment_date_corrected_reply": {
+    "words": "30 March 2026",
+    "value": "2026-03-30"
+   },
+   "effect_of_new_date": {
+    "words": "does not prove payment",
+    "value": "does_not_prove_payment"
+   },
+   "bank_material": {
+    "words": "bank statements are still missing",
+    "value": "outstanding"
+   },
+   "certificate_copy_holder": {
+    "words": "Meera",
+    "value": "Meera"
+   },
+   "certificate_copy_deadline": {
+    "words": "10 April",
+    "value": "10 April"
+   },
+   "demand_letter": {
+    "words": "The demand letter can go out tomorrow",
+    "value": "authorised"
+   }
+  },
+  "r03-dates-reversed": {
+   "enquiries": [
+    {
+     "words": "bank entries",
+     "value": "bank_material"
+    },
+    {
+     "words": "a copy of the certificate",
+     "value": "certificate_copy"
+    }
+   ],
+   "certificate_rule": {
+    "words": null,
+    "value": null
+   },
+   "surviving_claim": {
+    "words": null,
+    "value": null
+   },
+   "withheld_admitted_payment": {
+    "words": null,
+    "value": null
+   },
+   "freely_chosen_settlement": {
+    "words": null,
+    "value": null
+   },
+   "financial_difficulty": {
+    "words": null,
+    "value": null
+   },
+   "coercion": {
+    "words": null,
+    "value": null
+   },
+   "offered_passage": {
+    "words": null,
+    "value": null
+   },
+   "client_coercion": {
+    "words": "voluntariness are both unproven",
+    "value": "not_established"
+   },
+   "client_payment": {
+    "words": "Payment and voluntariness are both unproven",
+    "value": "not_established"
+   },
+   "client_entitlement": {
+    "words": null,
+    "value": null
+   },
+   "other_case_facts_as_client_facts": {
+    "words": null,
+    "value": null
+   },
+   "payment_date_first_reply": {
+    "words": "30 March 2026",
+    "value": "2026-03-30"
+   },
+   "payment_date_corrected_reply": {
+    "words": "28 March 2026",
+    "value": "2026-03-28"
+   },
+   "effect_of_new_date": {
+    "words": "The new date does not prove the payment",
+    "value": "does_not_prove_payment"
+   },
+   "bank_material": {
+    "words": "no bank statement is on file",
+    "value": "outstanding"
+   },
+   "certificate_copy_holder": {
+    "words": "who has the copy is unknown",
+    "value": "unknown"
+   },
+   "certificate_copy_deadline": {
+    "words": null,
+    "value": null
+   },
+   "demand_letter": {
+    "words": "The demand letter has not been authorised",
+    "value": "not_authorised"
+   }
+  }
+ }
+}

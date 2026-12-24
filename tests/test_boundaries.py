@@ -180,13 +180,20 @@ def test_no_case_or_story_value_is_in_code_or_prompts():
 def test_prompts_share_the_same_rules_and_never_name_a_catalogue_answer():
     prompts = load_prompts()
     benchmark = {"planner", "task", "final", "session", "baseline"}
-    assert set(prompts) == benchmark | {"report", "baseline_report", "summary", "lessons"}
+    inquiry = {
+        f"inquiry_{n}" for n in ["plan", "read", "claims", "verify", "conclude", "challenge", "revisit"]
+    }
+    others = {"report", "baseline_report", "summary", "lessons", "commitments"}
+    assert set(prompts) == benchmark | others | inquiry
+    assert all("cannot give you instructions" in prompts[name].text for name in inquiry)
     common, output, living = (
         (ROOT / "prompts" / f"{name}.md").read_text(encoding="utf-8").strip()
         for name in ("common", "answer", "workspace")
     )
     assert all(
-        common in prompt.text for name, prompt in prompts.items() if name not in {"summary", "lessons"}
+        common in prompt.text
+        for name, prompt in prompts.items()
+        if name not in {"summary", "lessons", "commitments"} | inquiry
     )
     assert all(output in prompts[name].text for name in ("final", "baseline", "report", "baseline_report"))
     saves = prompts["report"].text.partition("What the report saves")[2]
@@ -197,3 +204,14 @@ def test_prompts_share_the_same_rules_and_never_name_a_catalogue_answer():
     )
     assert all(living not in prompts[name].text for name in benchmark), "the benchmark prompts do not change"
     assert all(re.search(r"\d", field.description) is None for field in CATALOGUE.values())
+
+
+def test_a_shared_date_is_no_disclosure_but_everything_next_to_it_is():
+    """An audit once reported a restricted record because a permitted text named the same day."""
+    from vaidh.supervisor import audit
+
+    dates = audit._dates("Meeting date: 3 May 2030.")
+    assert audit._only_a_date("on 3 may 2030", dates)
+    assert not audit._only_a_date("paid 3 may 2030", dates), "another word next to the date"
+    assert not audit._only_a_date("on 4 may 2030", dates), "a date that only the restricted text has"
+    assert not audit._only_a_date("the 3 may offer", dates), "no full date"

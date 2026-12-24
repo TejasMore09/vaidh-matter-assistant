@@ -25,6 +25,7 @@ from vaidh.core.scope import Scope
 from vaidh.supervisor.faults import Faults
 from vaidh.supervisor.gateway import Llm
 from vaidh.supervisor.run import Options, Supervisor
+from vaidh.testing.fake_model import sections
 
 DATA = Path(__file__).resolve().parents[1] / "VAIDH_Agentic_AI_Data_230"
 needs_data = pytest.mark.skipif(not DATA.exists(), reason="the supplied data folder is not present")
@@ -143,6 +144,34 @@ def fact(field: str, value: str, source: str = "", quote: str = "") -> dict[str,
     return {"field": field, "value": value, "source_id": source, "quote": quote}
 
 
+def request_of(request: dict[str, Any]) -> str:
+    return sections(request["user"]).get("Request", "")
+
+
+def no_commitments(request: dict[str, Any]) -> str:
+    """For tests about something else: every line of the source is marked as no task."""
+    text = next(v for k, v in sections(request["user"]).items() if k.startswith("Text of the source"))
+    return json.dumps({"records": [], "not_commitments": [x for x in text.splitlines() if x.strip()]})
+
+
+def in_words_of(request: dict[str, Any], reply: dict[str, Any]) -> dict[str, Any]:
+    """Scripts that say nothing about the parts of the request mark all of it as answered."""
+    fields, text = request["schema"].get("properties", {}), request_of(request)
+    whole = [{"part": text, "status": "answered", "note": ""}] if text else []
+    if "final" in fields and "parts" not in reply["final"] and "items" in reply["final"]:
+        return {**reply, "final": {**reply["final"], "parts": whole}}
+    if "parts" in fields and "parts" not in reply:
+        return {**reply, "parts": [text] if "tasks" in fields else whole}
+    return reply
+
+
+def say(request: dict[str, Any], reply: dict[str, Any]) -> str:
+    """The reply of a hand-written model function, completed like a script's."""
+    if request["module"] == "commitments":
+        return no_commitments(request)
+    return json.dumps(in_words_of(request, reply))
+
+
 class ScriptedModel:
     """A fake model: for each prompt module, a list of answers used in turn, or a function."""
 
@@ -151,6 +180,8 @@ class ScriptedModel:
         self.requests: list[dict[str, Any]] = []
 
     def __call__(self, request: dict[str, Any]) -> str:
+        if request["module"] == "commitments" and "commitments" not in self.modules:
+            return no_commitments(request)
         self.requests.append(request)
         source = self.modules[request["module"]]
         if callable(source):
@@ -162,6 +193,8 @@ class ScriptedModel:
         last = request["schema"].get("title") in {"Answer", "Report"}
         if last and isinstance(reply, dict) and "final" in reply:
             reply = reply["final"]  # the single agent's last call accepts only a final answer
+        if isinstance(reply, dict):
+            reply = in_words_of(request, reply)
         return reply if isinstance(reply, str) else json.dumps(reply)
 
     def prompts(self, module: str) -> list[str]:

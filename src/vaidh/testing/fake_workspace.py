@@ -23,6 +23,8 @@ def respond(request: dict[str, Any]) -> str:
         return json.dumps(_plan(parts))
     if module == "task":
         return json.dumps(_task(parts))
+    if module == "commitments":
+        return json.dumps(_commitments(parts))
     if module == "summary":
         body = " ".join(parts.values())
         return json.dumps({"summary": body[-1500:]})
@@ -69,7 +71,7 @@ def _plan(parts: dict[str, str]) -> dict[str, Any]:
             "depends_on": ["t1"],
         }
         tasks.append({**act, "tool_calls": [call("apply_action", action_id=i) for i in newest]})
-    return {"tasks": tasks, "stop_condition": "every task is done"}
+    return {"tasks": tasks, "stop_condition": "every task is done", "parts": _asked(parts)}
 
 
 def _reminder(parts: dict[str, str], records: list[dict[str, Any]]) -> dict[str, str] | None:
@@ -200,7 +202,8 @@ def _report(parts: dict[str, str], records: list[dict[str, Any]]) -> dict[str, A
         "deliverables": names or ["scope_check", "matter_review"],
         "items": items,
         "remove_items": [],
-        "followups": _followups(current) if items else [],
+        "followups": [],
+        "parts": [{"part": s, "status": "answered", "note": ""} for s in _asked(parts)],
         "claims": claims,
         "memories": [],
         "apply_actions": [],
@@ -219,28 +222,41 @@ def _item(source_id: str, section: str, label: str, text: str, quote: str) -> di
     }
 
 
-def _followups(records: list[dict[str, Any]]) -> list[dict[str, str]]:
-    """Promises in the first person, with the speaker as owner and a date if the sentence has one."""
-    found = []
-    for record in records:
-        if record["authority"] != "transcript":
+def _commitments(parts: dict[str, str]) -> dict[str, Any]:
+    """Promises in the first person, with the speaker as owner and a date if the sentence has one.
+    Every other line is marked as no task, so that one call is enough."""
+    text = _text_of(parts)
+    found, other = [], []
+    for line in text.splitlines():
+        said = re.match(r"\s*(?:\[[^\]]*\]\s*)?(\w+): (.*(?:I['\u2019]ll|follow-up).*)", line)
+        if not said:
+            if line.strip():
+                other.append(line.strip())
             continue
-        for number, line in enumerate(record["text"].splitlines()):
-            said = re.match(r"\s*(?:\[[^\]]*\]\s*)?(\w+): (.*(?:I['\u2019]ll|follow-up).*)", line)
-            if not said:
-                continue
-            day = re.search(r"by (\d{1,2} \w+)", said[2])
-            year = min(dates_in(record["text"]), default="2000")[:4]
-            due = min(dates_in(f"{day[1]} {year}"), default="") if day else ""
-            found.append(
-                {
-                    "id": f"{record['source_id']}-{number}",
-                    "title": said[2][:120],
-                    "owner": said[1],
-                    "due": due,
-                    "status": "open",
-                    "source_id": record["source_id"],
-                    "quote": said[2],
-                }
-            )
-    return found
+        day = re.search(r"by (\d{1,2} \w+)", said[2])
+        year = min(dates_in(text), default="2000")[:4]
+        due = min(dates_in(f"{day[1]} {year}"), default="") if day else ""
+        mine = bool(re.search(r"\bI['\u2019]ll\b", said[2]))
+        found.append(
+            {
+                "id": "",
+                "change": "new",
+                "title": said[2][:120],
+                "quote": said[2],
+                "owner": said[1] if mine else "not assigned",
+                "owner_quote": said[2] if mine else "",
+                "due": due or "not agreed",
+                "due_quote": said[2] if due else "",
+                "status": "open",
+            }
+        )
+    return {"records": found, "not_commitments": other}
+
+
+def _text_of(parts: dict[str, str]) -> str:
+    return next(v for k, v in parts.items() if k.startswith("Text of the source"))
+
+
+def _asked(parts: dict[str, str]) -> list[str]:
+    """The request, sentence by sentence, in its own words."""
+    return [s.strip() for s in re.split(r"(?<=[.?!])\s+", parts["Request"]) if s.strip()]

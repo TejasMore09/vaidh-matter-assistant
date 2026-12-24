@@ -1,0 +1,20 @@
+{
+ "version": 2,
+ "status": "unreviewed",
+ "used_for": "final runs only. Round 1 keeps version 1 and its scores.",
+ "why": "Both points were asked for by the reviewer after round 1.",
+ "add_items": {
+  "first-brief": [
+   {"id": "respondent-says-paid-in-full", "type": "claimed_payment", "amount": 480000, "source": "matter-a-response v1", "quote": "It states that INR 480,000 was paid on 28 March 2026."}
+  ]
+ },
+ "change_cases": {"first-brief": {"form": "payment_v2"}},
+ "change_items": {
+  "first-brief": {
+   "petitioner-received": {"payments_by_the_other_side": "respondent-says-paid-in-full"}
+  },
+  "hearing-reminder": {
+   "exact-proposal": {"fields": {"remind_at": "2026-04-19T10:00", "hearing_at": "2026-04-20T11:00", "location": "Room 2", "owner": "Nisha"}}
+  }
+ }
+}

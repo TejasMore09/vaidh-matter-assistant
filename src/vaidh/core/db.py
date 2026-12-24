@@ -17,13 +17,18 @@ from typing import Any
 
 from .models import canonical, digest
 
-TEMPORAL = frozenset({"memory", "artifacts", "items", "claims", "proposals", "followups"})
-SCHEMA_VERSION = 2
+TEMPORAL = frozenset({"memory", "artifacts", "items", "claims", "proposals", "followups", "research"})
+SCHEMA_VERSION = 3
+_NEW_COLUMNS = (("followups", "owner_quote"), ("followups", "due_quote"))
 GENESIS = "0" * 64
 
 
 def now() -> str:
     return datetime.now(UTC).isoformat(timespec="milliseconds")
+
+
+def _script(name: str) -> str:
+    return resources.files("vaidh.core").joinpath(name).read_text("utf-8")
 
 
 class Store:
@@ -42,8 +47,17 @@ class Store:
         self.db.execute("PRAGMA foreign_keys = ON")
         self.db.execute("PRAGMA secure_delete = ON")  # a deleted memory leaves no bytes in the file
         if not self.one("SELECT 1 FROM sqlite_master WHERE name = 'documents'"):
-            self.db.executescript(resources.files("vaidh.core").joinpath("schema.sql").read_text("utf-8"))
-            self.db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+            self.db.executescript(_script("schema.sql"))
+        if self.db.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
+            self._upgrade()
+
+    def _upgrade(self) -> None:
+        """Add what newer code needs. Nothing that exists is changed."""
+        self.db.executescript(_script("schema_3.sql"))
+        for table, column in _NEW_COLUMNS:
+            if column not in {row["name"] for row in self.db.execute(f"PRAGMA table_info({table})")}:
+                self.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT")
+        self.db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def close(self) -> None:
         self.db.close()
