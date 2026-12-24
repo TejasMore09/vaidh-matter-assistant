@@ -4,3 +4,11 @@ VAIDH_Agentic_AI_Data_230/
 runs/
 .venv/
 node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.pyright/
+dist/
+*.egg-info/

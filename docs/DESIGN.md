@@ -54,7 +54,7 @@ flowchart TB
   AD --> SUP
   ST --> SUP
   WRK <-->|JSON lines over stdin/stdout| GW
-  LLM --> G[Gemini free tier<br/>fast and strong models]
+  LLM --> G[Gemini free tier<br/>one agent model, separate judge<br/>and optimiser models]
   GW --> WG --> DB
   GW --> DEP --> DB
   GW --> RET --> LIB
@@ -75,7 +75,7 @@ flowchart TB
 The brief requires a real restart. With the worker as a separate process we can kill it at any point, including between commit and response, and prove that state survives. The supervisor keeps the cursor, faults and ledger.
 
 ### Gateway protocol
-Worker request: `{"id": 7, "op": "tool", "name": "read_document", "args": {...}, "task_id": "t2"}`. Reply: `{"id": 7, "ok": true, "result": {...}}` or `{"id": 7, "ok": false, "error": {"code": "...", "retryable": false}}`. Other ops: `llm_reserve` (takes one call from the budget **before** the request, so failed calls and calls lost in a crash still count), `llm_report` (tokens, latency), `emit` (trace event), `finish` (result).
+Worker request: `{"id": 7, "op": "tool", "name": "read_document", "args": {...}, "task_id": "t2"}`. Reply: `{"id": 7, "ok": true, "result": {...}}` or `{"id": 7, "ok": false, "error": {"code": "...", "retryable": false}}`. Other ops: `llm_reserve` (takes one call from the case budget **and** from the model's minute and daily allowance **before** the request, so failed calls and calls lost in a crash still count; a call that would pass the daily limit is refused with `daily_limit_reached`), `llm_report` (tokens, latency), `emit` (trace event), `finish` (result).
 
 ## 3. Tech stack
 
@@ -88,15 +88,26 @@ Worker request: `{"id": 7, "op": "tool", "name": "read_document", "args": {...},
 | Orchestration | Own async engine: typed task graph, parallel execution, checkpoints, replanning | Exact call counts, real kill/restart, every line explainable |
 | State | SQLite in WAL mode, temporal rows, append-only ledger enforced by database triggers | Transactions and invariants held by the database, not only by code |
 | Audit | Hash-chained trace: each row includes the hash of the previous one | Shows that traces were not edited after the run |
-| LLM routing | `gemini-3.5-flash-lite` for routine steps, `gemini-3.8-flash` for planning and challenge, chosen by config | Quality where it matters, and a real model-config experiment |
-| Judge | `gemini-3.1-flash-lite` | Not the model being judged |
+| Agent model | `gemini-3.5-flash-lite` for every agent role. `fast` and `strong` remain separate roles in config, both set to this model | The only free-tier quota that fits the experiments (see the limits below) |
+| Judge and second model config | `gemini-3.1-flash-lite` | The judge is not the model being judged; the same model is the second configuration in the Task 2 comparison |
+| Optimiser proposals | `gemini-3.8-flash`, used for nothing else | Few calls, where a stronger model matters most |
 | Embeddings | `BAAI/bge-m3`, pinned revision, CPU | Only encoder compatible with the saved vectors |
 | Search | Plain vectors + metadata vectors + BM25, rank fusion, then a `bge-reranker-v2-m3` cross-encoder | Better passages in smaller context |
 | Support check | Local NLI cross-encoder beside the LLM verifier | Independent second opinion that uses no API quota |
 | Tests | pytest, Hypothesis stateful tests, Playwright smoke test | Hypothesis generates random event, crash and approval sequences |
 | Delivery | GitHub Actions, gitleaks, one-command start, optional Dockerfile | Reviewer runs it in minutes |
 
-**Measured upgrades.** The reranker, the NLI checker and strong-model routing each have to earn their place. Each is switched on and off on development questions. If it does not improve evidence recall, claim checking or plan quality enough to justify its time, it is removed from the default and reported as a negative finding.
+**Model limits (our free tier).** Kept per model in config and enforced by the supervisor before each request, across all processes. A call that would pass a daily limit is refused with a clear error; it is never sent.
+
+| Model | Roles | Requests/min | Requests/day |
+|---|---|---|---|
+| `gemini-3.5-flash-lite` | agent: `fast`, `strong` | 15 | 500 |
+| `gemini-3.1-flash-lite` | `judge`, second model config | 15 | 500 |
+| `gemini-3.8-flash` | `optimiser` proposals only | 5 | 20 |
+
+Consequences: there is no strong-model routing experiment, because 20 requests/day cannot support one. The judge must not score runs made with the second model config, since it would be judging its own model; those runs are scored by rules and checked references only.
+
+**Measured upgrades.** The reranker and the NLI checker each have to earn their place. Each is switched on and off on development questions. If it does not improve evidence recall, claim checking or plan quality enough to justify its time, it is removed from the default and reported as a negative finding.
 
 ### Choices that look smaller but are not
 | Choice | Reason |
@@ -264,7 +275,7 @@ Each milestone also has one **planted mistake**: break the code on purpose and c
 
 ## 11. Experiments and call budget
 
-Estimates, not results. Free tier in our notes: 15 requests/min, 500/day per model, resetting about 13:30 IST. Check the live values in AI Studio.
+Estimates, not results. Free-tier limits per model are in section 3; the day resets at midnight US Pacific time (13:30 IST in winter). Check the live values in AI Studio.
 
 | Run set | Runs | Est. calls |
 |---|---|---|
@@ -278,6 +289,12 @@ Estimates, not results. Free tier in our notes: 15 requests/min, 500/day per mod
 | Ablation 2, reduced budget 2 | 4 | 45 |
 | Full story, 2 passes | 2 | 100 |
 | **Total for one clean pass** | | **about 660** |
+
+| Model | Share of one clean pass | Daily limit | Effect on the schedule |
+|---|---|---|---|
+| `gemini-3.5-flash-lite` | about 630 | 500 | At least two quota days for one clean pass. Development runs use replay or single cases |
+| `gemini-3.1-flash-lite` | about 20 (second model config, judge) | 500 | No constraint |
+| `gemini-3.8-flash` | at most 6 (3 rounds x 2 candidates) | 20 | One optimiser pass fits in a day; the daily limit leaves little room for retries |
 
 - Results are rows in `results/results.csv`, one metric per run, each linked to its raw trace.
 - Ablation: remove the metadata retrieval profile. This also covers the requirement to compare both profiles.
