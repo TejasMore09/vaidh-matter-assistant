@@ -124,7 +124,7 @@ def _event(raw: dict[str, Any]) -> Event:
     return Event(type="unsupported", text=str(type_))
 
 
-def run_case(case: dict[str, Any], strategy: str, mode: LlmMode) -> RunResult:
+def prepare(case: dict[str, Any], strategy: str, mode: LlmMode) -> tuple[Scenario, Options, Path]:
     config = load_config()
     llm = Llm(mode=mode)
     api_key = None
@@ -143,7 +143,11 @@ def run_case(case: dict[str, Any], strategy: str, mode: LlmMode) -> RunResult:
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
     folder = RUNS_DIR / f"{stamp}-{strategy}-{scenario.scenario_id}-{uuid.uuid4().hex[:6]}"
     options = Options(strategy=strategy, prompts=load_prompts(), config=config, llm=llm, api_key=api_key)
-    return Supervisor(scenario, options, folder).run()
+    return scenario, options, folder
+
+
+def run_case(case: dict[str, Any], strategy: str, mode: LlmMode) -> RunResult:
+    return Supervisor(*prepare(case, strategy, mode)).run()
 
 
 def main(strategy: str) -> None:
