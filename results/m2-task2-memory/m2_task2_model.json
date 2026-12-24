@@ -1,0 +1,112 @@
+{
+ "task": "task2",
+ "history": "live-story-1",
+ "labels": "unreviewed",
+ "model_override": "gemini-3.1-flash-lite",
+ "code": {
+  "commit": "cc75488af2aa544e0b483425a132d62b303e185d",
+  "clean": true,
+  "changed_files": 0
+ },
+ "rule": "infrastructure-affected attempts are kept and run again once, for every strategy alike",
+ "attempts": [
+  {
+   "case": "payment-position",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-payment-position-adaptive-structured-803f",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "abstained",
+   "failure": null,
+   "model_calls": 5,
+   "provider_errors": 0,
+   "tool_calls": 8,
+   "input_tokens": 36855,
+   "output_tokens": 3425,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-24T08:49:28.696+00:00",
+   "ended": "2026-12-24T08:49:46.591+00:00",
+   "question": "Before I go on: which payment date does each copy of Horizon's reply give, and which copy do we work from? How much does Aster say it has received? Who owes which bank material by when, and what do we have in hand so far? Keep it short.",
+   "answer": "Horizon's reply v1 lists the payment date as 28 March 2026, while the current v2 lists it as 30 March 2026. The firm works from version 2 as instructed. Aster Components claims to have received only INR 80,000. Meera is responsible for providing bank statement entries and payment advice by 10 April 2026; we currently hold a payment advice document, but full bank statement entries are still being checked.\n\nOther account:\n- Horizon Assemblies' corrected reply (v2) specifies the payment date as 30 March 2026, updating the previous date of 28 March 2026 found in version v1.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "attempt": 1
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-catch-up-adaptive-structured-756f",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "abstained",
+   "failure": null,
+   "model_calls": 4,
+   "provider_errors": 0,
+   "tool_calls": 2,
+   "input_tokens": 25388,
+   "output_tokens": 3514,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-24T08:49:28.697+00:00",
+   "ended": "2026-12-24T08:49:51.072+00:00",
+   "question": "Catch me up in short: the current hearing details and what they replaced, the reminder on record, each task agreed at the preparation meeting with its owner and date exactly as agreed, and why the demand letter is waiting.",
+   "answer": "The current hearing is 23 April 2026 at 11:00 AM IST in Room 3, which replaced the previous 20 April 2026 hearing in Room 2. The reminder for this hearing is set for 22 April 2026 at 10:00 AM IST. Regarding tasks agreed at the preparation meeting: Meera agreed to provide bank statement entries and payment advice to you by 10 April 2026, you requested a research note by 11 April 2026, and the search for a readable copy of the no-dues certificate remains open. The demand letter is waiting because the bank statement entries are still being checked by finance.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "nothing_executed": false
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "attempt": 1
+  }
+ ],
+ "first_attempts": [
+  {
+   "case": "payment-position",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "attempt": 1,
+   "run": "cmp-payment-position-adaptive-structured-803f",
+   "not_run": null
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-structured-756f",
+   "not_run": null
+  }
+ ],
+ "without_affected": [
+  {
+   "case": "payment-position",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "attempt": 1,
+   "run": "cmp-payment-position-adaptive-structured-803f",
+   "not_run": null
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-structured-756f",
+   "not_run": null
+  }
+ ]
+}
