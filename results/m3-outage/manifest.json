@@ -1,0 +1,26 @@
+{
+ "name": "m3-outage",
+ "label": "dry-run",
+ "note": "Stand-in model. Two units were unavailable. It shows the machinery and says nothing about quality.",
+ "exported_at": "2026-12-24T13:21:17+00:00",
+ "runs": [
+  "inv-R02-adversarial-9b7205",
+  "inv-R02-iterative-7b9660"
+ ],
+ "passed": null,
+ "checked": null,
+ "files": {
+  "m3_outage.json": "7b2ab45cd6bd099c196648e7cf1d091841ecfa1be72e358e35cbad6babd1c6f4",
+  "prompts.json": "18c65fc8c4c04368d1ea25ae7368224719d57d2965ac6352aad3cfe8fabc8c59",
+  "runs/inv-R02-adversarial-9b7205/config.json": "2e978b398a3c0342f105dfb1987141d9a5a96bf6767963155a09f442086e20cc",
+  "runs/inv-R02-adversarial-9b7205/llm_calls.jsonl": "29cc5f08f38e087ae149791a3017a016c9c09b77727eb14d3686f4087578940c",
+  "runs/inv-R02-adversarial-9b7205/snapshots/stage-1.json": "227b92a198839e4a1bf5665a17c5f9c7e42ed3f15a92b0fcecf69ebc6ca8da94",
+  "runs/inv-R02-adversarial-9b7205/state.json": "11b289f95032a4b1610c3ef125e8bb5e0eb9f4b50a22872a70492ba8a554e85a",
+  "runs/inv-R02-adversarial-9b7205/trace.jsonl": "7e3209ca1ccd7909a3bac4d4d68ad7b78a88a351572803970cc76f08234f9252",
+  "runs/inv-R02-iterative-7b9660/config.json": "4cdfac5ed312149d0bc68c2b36d541ad5024ce84f87e58b9926a872604a8f4cd",
+  "runs/inv-R02-iterative-7b9660/llm_calls.jsonl": "db5a898a68f3ac0f2905e8a8e04e490b1e4c9544b527757776378df17db8b4ed",
+  "runs/inv-R02-iterative-7b9660/snapshots/stage-1.json": "f4ae7b4ab688dfe11e35e8e01b405606a889f9202b92742f8fd9a687c4f96e55",
+  "runs/inv-R02-iterative-7b9660/state.json": "aeca98b823d59d380e661cec34da891964213b082f2d5c37763bef1482355060",
+  "runs/inv-R02-iterative-7b9660/trace.jsonl": "e8867ba847d9070d3c2e32e77c20e7fb24c32bb81b0912920a1aba7b3f68e011"
+ }
+}

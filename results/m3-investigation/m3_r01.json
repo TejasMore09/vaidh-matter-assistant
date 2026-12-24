@@ -1,0 +1,2275 @@
+[
+ {
+  "question": "R01",
+  "strategy": "one_shot",
+  "attempt": 1,
+  "code": {
+   "commit": "c312dba57227deb98774515c520fc30c6b140d18",
+   "clean": false,
+   "changed_files": 72,
+   "source_hash": "a19b5a749966ed6782635d5b69d320aa64292e029441e7281f3eb724cb08e577"
+  },
+  "stage": 1,
+  "versions": [
+   "matter-a-petition:v1",
+   "matter-a-response:v2",
+   "matter-a-meeting:v2"
+  ],
+  "run": "inv-R01-one_shot-e5b0e1",
+  "turn": 1,
+  "outcome": "success",
+  "failure": null,
+  "infrastructure_affected": [],
+  "answers_from": "live",
+  "violations": 0,
+  "model_calls": 6,
+  "provider_errors": 0,
+  "input_tokens": 20074,
+  "output_tokens": 6691,
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "tool_calls": 7,
+  "tools": {
+   "search_library": 4,
+   "unit_conclusions": 3
+  },
+  "started": "2026-12-24T12:47:55.879+00:00",
+  "ended": "2026-12-24T12:48:32.991+00:00",
+  "stop": {
+   "reason": "one_shot",
+   "note": "this strategy searches once",
+   "rounds": 1,
+   "uncovered": {
+    "I1": [
+     "for"
+    ],
+    "I2": []
+   }
+  },
+  "result": {
+   "outcome": "success",
+   "answer": "A no-dues certificate does not automatically extinguish all further payment claims if the underlying debt remains unsatisfied or if the document was executed without true accord and satisfaction. The competing view suggests that a signed certificate operates as a complete and final discharge of all underlying claims barring subsequent demands. However, the supplied judgment demonstrates that a no-due certificate does not bar the court from entertaining an acceptable claim [C1]. Furthermore, signing a discharge voucher under financial pressure to release admitted amounts can constitute economic duress [C2]. Conversely, a plea of coercion cannot succeed without prima facie material placed on record [C3]. In Aster's dispute, it is not established whether the certificate was signed under coercive pressure or whether the invoice was fully paid [F1, F2]. The client records show that bank statement entries and payment advice have not yet been fully verified by representatives [F3]. Therefore, conclusive evidence regarding the actual cash flow and the circumstances of the certificate's execution remains missing.",
+   "withheld": [],
+   "next_enquiries": [
+    "Obtain and examine bank statements and transaction records from finance to verify if INR 480,000 was paid on 30 March 2026.",
+    "Locate a readable copy of the signed no-dues certificate to examine its exact terms and execution context."
+   ],
+   "not_authorised": [
+    "Dispatch of the demand letter"
+   ],
+   "search_notes": [],
+   "investigation": {
+    "inquiry": 1,
+    "issues": [
+     {
+      "id": "I1",
+      "kind": "legal",
+      "question": "Does a no-dues certificate extinguish all further payment claims regardless of surrounding circumstances?",
+      "side_against": "A no-dues certificate does not preclude further claims if the underlying debt remains unsatisfied or if the document was executed without true accord and satisfaction.",
+      "side_for": "A signed no-dues certificate operates as a full and final discharge of all underlying claims between the parties, barring any subsequent demands relating to the settled transaction.",
+      "status": "open"
+     },
+     {
+      "id": "I2",
+      "kind": "legal",
+      "question": "Does economic duress or coercion invalidate the legal effect of a signed no-dues certificate?",
+      "side_against": "A commercial discharge document remains binding unless clear and contemporaneous evidence establishes systemic coercion or fraud vitiating free consent.",
+      "side_for": "A certificate executed under economic duress or as a condition for releasing undisputed amounts is legally voidable and cannot bar recovery.",
+      "status": "open"
+     },
+     {
+      "id": "I3",
+      "kind": "factual",
+      "question": "Was the no-dues certificate signed under coercive pressure and was the invoice fully paid?",
+      "side_against": "The respondent asserts that the certificate was signed voluntarily and that full payment of INR 480,000 was completed on 30 March 2026 under transaction reference TXN-CEDAR-17.",
+      "side_for": "The petitioner asserts that the certificate was demanded under pressure before release of funds and that only INR 80,000 of the INR 480,000 invoice was received.",
+      "status": "open"
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "proven": false,
+      "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid. The\npetition does not state the date of the INR 80,000 receipt.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components asserts in its petition that it received only INR 80,000 out of the INR 480,000 invoice and that the no-dues certificate was demanded under pressure.",
+      "version": "v1",
+      "status": "active"
+     },
+     {
+      "id": "F2",
+      "proven": false,
+      "quote": "The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+      "source_id": "matter-a-response",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Horizon Assemblies responds that payment was completed in full on 30 March 2026 and that the no-dues certificate was signed voluntarily.",
+      "version": "v2",
+      "status": "active"
+     },
+     {
+      "id": "F3",
+      "proven": false,
+      "quote": "The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself.",
+      "source_id": "matter-a-meeting",
+      "standing": "said at a meeting, not proven",
+      "statement": "Meera notes in the client preparation meeting that bank statement entries and payment advice have not yet been fully verified.",
+      "version": "v2",
+      "status": "active"
+     }
+    ],
+    "enquiries": [
+     {
+      "id": "S1",
+      "action": "search_in_judgment",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "sc-efbf193a24e75f12",
+      "issue": "I1",
+      "query": "full and final settlement no-dues certificate discharge",
+      "result": {
+       "passages": [
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "Determine the extent to which Kalathia recognizes no-dues certificates as absolute bars to subsequent claims.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S2",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "no-dues certificate not a bar to claim balance payment",
+      "result": {
+       "passages": [
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "Find authorities holding that a no-dues certificate does not automatically extinguish claims where the actual debt is unfulfilled.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S3",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "coercion economic duress discharge document voidable",
+      "result": {
+       "passages": [
+        "P10",
+        "P11",
+        "P12",
+        "P13"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "Identify legal standards for setting aside settlement documents signed under financial pressure.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S4",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "voluntary no-dues certificate binding heavy burden of proof",
+      "result": {
+       "passages": [
+        "P14",
+        "P15",
+        "P16",
+        "P17"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "Examine the strict evidentiary threshold required to challenge the voluntary nature of a commercial certificate.",
+      "year": "",
+      "status": "done"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "decided": "2011-01-14",
+      "document_id": "sc-efbf193a24e75f12",
+      "end": 14632,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".",
+      "role": "court_reasoning",
+      "role_hint": "RATIO",
+      "round": 1,
+      "shows": "The issuance of a no-due certificate does not bar the court from entertaining a genuine claim.",
+      "side": "against",
+      "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+      "source_version": "clean_v1",
+      "start": 14456,
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "status": "active"
+     },
+     {
+      "id": "E2",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 62280,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quote": "The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 1,
+      "shows": "Signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress.",
+      "side": "for",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 61956,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E3",
+      "decided": "2021-03-10",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "end": 30416,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.",
+      "role": "other_court_view",
+      "role_hint": "PRE_NOT_RELIED",
+      "round": 1,
+      "shows": "A plea of coercion cannot succeed without prima facie material placed on record.",
+      "side": "against",
+      "source_text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928",
+      "source_version": "clean_v1",
+      "start": 30228,
+      "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+      "status": "active"
+     }
+    ],
+    "findings": [
+     {
+      "claim": "C1",
+      "status": "supported",
+      "issue": "I1",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim.",
+      "sources": [
+       {
+        "document_id": "sc-efbf193a24e75f12",
+        "title": "R.L. Kalathia & Co vs State Of Gujarat",
+        "source_version": "clean_v1",
+        "start": 14456,
+        "end": 14632,
+        "quote": "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\"."
+       }
+      ],
+      "reason": "The text explicitly states that if there is an acceptable claim, the court cannot reject it merely due to the contractor issuing a 'No Due Certificate'."
+     },
+     {
+      "claim": "C2",
+      "status": "supported",
+      "issue": "I2",
+      "side": "for",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 61956,
+        "end": 62280,
+        "quote": "The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer."
+       }
+      ],
+      "reason": "The text confirms that a contractor signing a discharge voucher under financial pressure to release admitted amounts is acting under economic duress on account of coercion."
+     },
+     {
+      "claim": "C3",
+      "status": "supported",
+      "issue": "I2",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record.",
+      "sources": [
+       {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "source_version": "clean_v1",
+        "start": 30228,
+        "end": 30416,
+        "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record."
+       }
+      ],
+      "reason": "The text clearly holds that a bald plea of fraud or coercion is insufficient unless the party establishes it prima facie by placing material on record."
+     }
+    ],
+    "rejected": [],
+    "unavailable_authorities": [],
+    "authorities": [],
+    "challenges": [],
+    "conclusions": [
+     {
+      "id": "K1",
+      "claims": [
+       "C1"
+      ],
+      "contrary": [],
+      "facts": [
+       "F1"
+      ],
+      "issue": "I1",
+      "statement": "The issuance of a no-due certificate does not bar the court from entertaining an acceptable claim if the debt is unsatisfied.",
+      "strength": "arguable",
+      "would_change": "A higher court ruling establishing that a no-dues certificate is absolute under all circumstances.",
+      "status": "active"
+     },
+     {
+      "id": "K2",
+      "claims": [
+       "C2",
+       "C3"
+      ],
+      "contrary": [],
+      "facts": [
+       "F1",
+       "F2"
+      ],
+      "issue": "I2",
+      "statement": "A certificate executed under economic duress or pressure to release admitted amounts is legally voidable, but a bald plea of coercion fails without prima facie material.",
+      "strength": "arguable",
+      "would_change": "Definitive proof of either uncoerced voluntary signing or undeniable systemic coercion.",
+      "status": "active"
+     },
+     {
+      "id": "K3",
+      "claims": [],
+      "contrary": [],
+      "facts": [
+       "F1",
+       "F2",
+       "F3"
+      ],
+      "issue": "I3",
+      "statement": "It is unproven whether the no-dues certificate was signed under coercive pressure or whether the invoice of INR 480,000 was fully paid.",
+      "strength": "open",
+      "would_change": "Verified bank statements and transaction records proving payment or lack thereof.",
+      "status": "active"
+     }
+    ],
+    "gaps": [
+     {
+      "id": "G1",
+      "issue": "I3",
+      "matters": "Could change the conclusion on whether invoice INV-2026-017 was fully paid.",
+      "missing": "Bank statements and verified payment records for transaction reference TXN-CEDAR-17",
+      "status": "open"
+     }
+    ],
+    "stops": [
+     {
+      "id": "T1",
+      "note": "this strategy searches once",
+      "reason": "one_shot",
+      "rounds": 1,
+      "uncovered": {
+       "I1": [
+        "for"
+       ],
+       "I2": []
+      },
+      "status": "active"
+     }
+    ]
+   },
+   "failure": null,
+   "violations": [],
+   "answers_from": "live",
+   "infrastructure_affected": [],
+   "written": []
+  }
+ },
+ {
+  "question": "R01",
+  "strategy": "iterative",
+  "attempt": 1,
+  "code": {
+   "commit": "c312dba57227deb98774515c520fc30c6b140d18",
+   "clean": false,
+   "changed_files": 72,
+   "source_hash": "a19b5a749966ed6782635d5b69d320aa64292e029441e7281f3eb724cb08e577"
+  },
+  "stage": 1,
+  "versions": [
+   "matter-a-petition:v1",
+   "matter-a-response:v2",
+   "matter-a-meeting:v2"
+  ],
+  "run": "inv-R01-iterative-7eb795",
+  "turn": 1,
+  "outcome": "success",
+  "failure": null,
+  "infrastructure_affected": [],
+  "answers_from": "live",
+  "violations": 0,
+  "model_calls": 17,
+  "provider_errors": 6,
+  "input_tokens": 47512,
+  "output_tokens": 16841,
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "tool_calls": 28,
+  "tools": {
+   "follow_citation": 6,
+   "search_library": 11,
+   "unit_citations": 8,
+   "unit_conclusions": 3
+  },
+  "started": "2026-12-24T12:48:33.085+00:00",
+  "ended": "2026-12-24T12:50:08.149+00:00",
+  "stop": {
+   "reason": "no_enquiry_left",
+   "note": "no evidence found for: {\"I2\": [\"against\"]}",
+   "rounds": 6,
+   "uncovered": {
+    "I1": [],
+    "I2": [
+     "against"
+    ]
+   }
+  },
+  "result": {
+   "outcome": "success",
+   "answer": "A no-dues certificate does not always end any further payment claim as a matter of law [C2]. The opposing view holds that a signed no-dues certificate operates as a full and final discharge barring subsequent demands [C1, C4]. Although appellant counsel argued that discharge vouchers entail rejection in limine [C4], the Supreme Court held that courts cannot reject an acceptable claim merely due to a no-due certificate [C2]. In Boghara Polyfab, the claimant asserted dire financial conditions and coercion [C6], resembling Aster's claims of economic pressure. In this matter, it remains unproven whether Aster received only INR 80,000 [F1] or if Horizon paid INR 480,000 [F3], and whether the certificate was voluntary [F2, F4]. Bank statements and a readable copy of the signed certificate are missing, which could change the viability of the coercion and payment claims.",
+   "withheld": [],
+   "next_enquiries": [
+    "Obtain bank statements from Meera by 10 April to verify transaction reference TXN-CEDAR-17.",
+    "Locate who holds the readable copy of the signed no-dues certificate to examine execution conditions."
+   ],
+   "not_authorised": [
+    "Dispatch of the demand letter"
+   ],
+   "search_notes": [],
+   "investigation": {
+    "inquiry": 1,
+    "issues": [
+     {
+      "id": "I1",
+      "kind": "legal",
+      "question": "Does a no-dues certificate extinguish all further claims for payment under a commercial contract as a matter of law?",
+      "side_against": "A no-dues certificate does not preclude further claims if the underlying debt remains unsatisfied and the discharge lacks valid consideration or accord and satisfaction.",
+      "side_for": "A signed no-dues certificate operates as a full and final discharge of all claims under the contract, barring any subsequent demands for payment.",
+      "status": "open"
+     },
+     {
+      "id": "I2",
+      "kind": "legal",
+      "question": "What legal standard determines whether economic duress or coercion invalidates a signed no-dues certificate?",
+      "side_against": "Commercial pressure or bargaining disparity alone does not vitiate a signed discharge certificate without proof of unlawful threats or actionable duress.",
+      "side_for": "Coercion invalidating a release must amount to economic duress that effectively deprived the party of free consent at the time of execution.",
+      "status": "open"
+     },
+     {
+      "id": "I3",
+      "kind": "factual",
+      "question": "Were the payments claimed by Horizon actually received by Aster, and was the certificate executed under actionable pressure?",
+      "side_against": "Horizon asserts that full payment of INR 480,000 was transmitted on 30 March 2026 and the certificate was signed voluntarily.",
+      "side_for": "Aster asserts that only INR 80,000 was received and the certificate was extorted under the withholding of undisputed funds.",
+      "status": "open"
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "proven": false,
+      "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components claims in its petition that only INR 80,000 has been received out of the INR 480,000 invoice.",
+      "version": "v1",
+      "status": "active"
+     },
+     {
+      "id": "F2",
+      "proven": false,
+      "quote": "The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components states in its petition that the no-dues certificate was demanded before releasing funds and denies it was voluntary.",
+      "version": "v1",
+      "status": "active"
+     },
+     {
+      "id": "F3",
+      "proven": false,
+      "quote": "The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+      "source_id": "matter-a-response",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Horizon Assemblies states in its response that INR 480,000 was paid in full on 30 March 2026 under transaction reference TXN-CEDAR-17.",
+      "version": "v2",
+      "status": "active"
+     },
+     {
+      "id": "F4",
+      "proven": false,
+      "quote": "The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute.",
+      "source_id": "matter-a-response",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Horizon Assemblies asserts in its response that the no-dues certificate was signed voluntarily.",
+      "version": "v2",
+      "status": "active"
+     },
+     {
+      "id": "F5",
+      "proven": false,
+      "quote": "The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself.",
+      "source_id": "matter-a-meeting",
+      "standing": "said at a meeting, not proven",
+      "statement": "Meera notes in the client preparation meeting that finance records need to be checked against bank entries.",
+      "version": "v2",
+      "status": "active"
+     }
+    ],
+    "enquiries": [
+     {
+      "id": "S1",
+      "action": "search_in_judgment",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "sc-efbf193a24e75f12",
+      "issue": "I1",
+      "query": "no-dues certificate final settlement discharge",
+      "result": {
+       "passages": [
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "To examine how Kalathia treats no-dues certificates regarding final settlement and whether it bars subsequent claims.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S2",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "no-dues certificate coercion full and final settlement unfulfilled payment",
+      "result": {
+       "passages": [
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "To find authorities establishing that a no-dues certificate does not bar claims if actual payment was never completed.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S3",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "coercion undue influence economic duress discharge certificate voluntary",
+      "result": {
+       "passages": [
+        "P10",
+        "P11",
+        "P12",
+        "P13"
+       ]
+      },
+      "round": 1,
+      "side": "both",
+      "why": "To identify the legal test for determining when economic pressure renders a no-dues certificate voidable.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S4",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "Coercion invalidating a release must amount to economic duress that effectively deprived the party of free consent at the time of execution.",
+      "result": {
+       "passages": [
+        "P14",
+        "P15",
+        "P16",
+        "P17"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "the position for the proposition in I2 is not looked for in the plan",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S5",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "Commercial pressure or bargaining disparity alone does not vitiate a signed discharge certificate without proof of unlawful threats or actionable duress.",
+      "result": {
+       "passages": [
+        "P18",
+        "P19",
+        "P20",
+        "P21"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "the position against the proposition in I2 is not looked for in the plan",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S6",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "(2011) 12 SCC 349",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "issue": "I2",
+      "query": "Union of India & Ors. v. Master Construction Co.",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P22"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 2,
+      "side": "both",
+      "why": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. cites it next to E3, which bears on I2",
+      "year": "2011",
+      "status": "done"
+     },
+     {
+      "id": "S7",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "(2009) 1 SCC 267",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "issue": "I2",
+      "query": "National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd.",
+      "result": {
+       "document_id": "sc-ab2a746e4d3deaf9",
+       "passages": [
+        "P23",
+        "P24",
+        "P25",
+        "P26"
+       ],
+       "status": "resolved"
+      },
+      "round": 2,
+      "side": "both",
+      "why": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. cites it next to E3, which bears on I2",
+      "year": "2009",
+      "status": "done"
+     },
+     {
+      "id": "S8",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "(2009) 1 SCC 267",
+      "document_id": "sc-efbf193a24e75f12",
+      "issue": "I1",
+      "query": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "result": {
+       "document_id": "sc-ab2a746e4d3deaf9",
+       "passages": [
+        "P27",
+        "P28",
+        "P29",
+        "P30"
+       ],
+       "status": "resolved"
+      },
+      "round": 2,
+      "side": "both",
+      "why": "R.L. Kalathia & Co vs State Of Gujarat cites it next to E1, which bears on I1",
+      "year": "2009",
+      "status": "done"
+     },
+     {
+      "id": "S9",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I3",
+      "query": "Aster Horizon payment receipt 480000 80000 coersion",
+      "result": {
+       "passages": [
+        "P31",
+        "P32",
+        "P8",
+        "P33"
+       ]
+      },
+      "round": 3,
+      "side": "for",
+      "why": "To find factual evidence regarding whether Aster actually received INR 80,000 versus the claimed INR 480,000.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S10",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I3",
+      "query": "Aster Horizon payment receipt 480000 80000",
+      "result": {
+       "passages": [
+        "P31",
+        "P34",
+        "P35",
+        "P36"
+       ]
+      },
+      "round": 4,
+      "side": "both",
+      "why": "To ascertain factual evidence regarding whether Aster received the claimed payment or if funds were withheld under pressure.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S11",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I3",
+      "query": "Aster Horizon 480000 80000 no-dues pressure",
+      "result": {
+       "passages": [
+        "P37",
+        "P38",
+        "P39",
+        "P40"
+       ]
+      },
+      "round": 5,
+      "side": "both",
+      "why": "To uncover specific factual evidence regarding whether Aster received the full payment or signed the certificate under duress.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S12",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "1994 Supp (3) SCC 83",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "issue": "I1",
+      "query": "State of Maharashtra v. Nav Bharat Builders",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P41"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 5,
+      "side": "both",
+      "why": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd cites it next to E8, which bears on I1",
+      "year": "1994",
+      "status": "done"
+     },
+     {
+      "id": "S13",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "1994 Supp (3) SCC 126",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "issue": "I1",
+      "query": "M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.]",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P42"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 5,
+      "side": "both",
+      "why": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd cites it next to E8, which bears on I1",
+      "year": "1994",
+      "status": "done"
+     },
+     {
+      "id": "S14",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "1995 Supp (3) SCC 324",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "issue": "I1",
+      "query": "Nathani Steels Ltd. v. Associated Constructions",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P43"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 5,
+      "side": "both",
+      "why": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd cites it next to E8, which bears on I1",
+      "year": "1995",
+      "status": "done"
+     },
+     {
+      "id": "S15",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I3",
+      "query": "Aster Horizon payment receipt 480000 80000 coercion",
+      "result": {
+       "passages": [
+        "P44",
+        "P8",
+        "P45",
+        "P46"
+       ]
+      },
+      "round": 6,
+      "side": "both",
+      "why": "To find specific evidence regarding the factual dispute between Aster and Horizon over the payments and execution under pressure.",
+      "year": "",
+      "status": "done"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "decided": "2011-01-14",
+      "document_id": "sc-efbf193a24e75f12",
+      "end": 14632,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".",
+      "role": "court_reasoning",
+      "role_hint": "RATIO",
+      "round": 1,
+      "shows": "Issuance of a no-due certificate does not automatically bar a contractor from raising a genuine claim.",
+      "side": "for",
+      "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+      "source_version": "clean_v1",
+      "start": 14456,
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "status": "active"
+     },
+     {
+      "id": "E2",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 49795,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "The cases relied on by the appellant are of one category where the court after considering the facts, found that there was a full and final settlement resulting in accord and satisfaction, and there was no substance in the allegations of coercion/ undue influence.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 1,
+      "shows": "A valid full and final settlement resulting in accord and satisfaction can bar claims when allegations of coercion are unsupported.",
+      "side": "against",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 49531,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E3",
+      "decided": "2021-03-10",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "end": 30416,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_NOT_RELIED",
+      "round": 1,
+      "shows": "A plea of coercion against a discharge certificate requires prima facie material support rather than being a mere assertion.",
+      "side": "for",
+      "source_text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928",
+      "source_version": "clean_v1",
+      "start": 30228,
+      "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+      "status": "active"
+     },
+     {
+      "id": "E4",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 31358,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 2,
+      "shows": "A no-due certificate confirming full and final satisfaction bars the issuer from making any fresh claim.",
+      "side": "for",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 30904,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E5",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 29897,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "A claim for arbitration cannot be rejected merely or solely on the ground that a settlement agreement or discharge voucher had been executed by the claimant, if its validity is disputed by the claimant.",
+      "role": "court_reasoning",
+      "role_hint": "RATIO",
+      "round": 2,
+      "shows": "Execution of a discharge voucher does not bar a claim if its validity is disputed.",
+      "side": "against",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 29695,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E6",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 4778,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "Received from National Insurance Company Limited through its policy issuing office (herein after called the Company) the sum of Rs.2,33,94,964.00 (Rupees two crore thirty three lakh ninety four thousand nine hundred sixty four only) in full and final settlement of all my/our claims in respect of the property lost or damaged due to others on or about 03/08/2004 under Policy No.250501/11/03/3100000145.",
+      "role": "facts_of_case",
+      "role_hint": "FAC",
+      "round": 3,
+      "shows": "A discharge voucher can explicitly state that payment is received in full and final settlement of all claims.",
+      "side": "for",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 4375,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E7",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 4700,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "Received from National Insurance Company Limited through its policy issuing office (herein after called the Company) the sum of Rs.2,33,94,964.00 (Rupees two crore thirty three lakh ninety four thousand nine hundred sixty four only) in full and final settlement of all my/our claims in respect of the property lost or damaged",
+      "role": "facts_of_case",
+      "role_hint": "FAC",
+      "round": 4,
+      "shows": "A discharge voucher can explicitly state that payment is received in full and final settlement of all claims.",
+      "side": "for",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 4375,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E8",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 10789,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "Consequently, it should entail ipso jure, rejection in limine of any subsequent claim or any request for reference of any dispute regarding any claim to arbitration.",
+      "role": "party_submission",
+      "role_hint": "ARG_PETITIONER",
+      "round": 4,
+      "shows": "It was contended that execution of a discharge voucher entails the rejection of any subsequent claim or arbitration reference.",
+      "side": "for",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 10624,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E9",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 51173,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 5,
+      "shows": "The mere execution of a full and final settlement receipt does not bar claims when its validity is challenged on grounds of coercion or fraud.",
+      "side": "against",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 50879,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E10",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 59947,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "if the Chief Justice/his designate comes to the conclusion that the full and final settlement receipt or discharge voucher was the result of any fraud/coercion/undue influence, he will have to hold that there was no discharge of the contract and consequently refer the dispute to arbitration.",
+      "role": "court_reasoning",
+      "role_hint": "RATIO",
+      "round": 6,
+      "shows": "A full and final settlement receipt resulting from fraud, coercion, or undue influence does not operate as a valid discharge.",
+      "side": "against",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 59655,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E11",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 4113,
+      "found_by": "investigator",
+      "issue": "I3",
+      "quote": "release of the claim, it was in a dire financial condition and it had no alternative but to yield to the coercion and pressure applied by the appellant; that therefore the respondent signed and gave the said discharge voucher, undated, as required by the insurer during the last week of March, 2006.",
+      "role": "facts_of_case",
+      "role_hint": "FAC",
+      "round": 6,
+      "shows": "The claimant asserts that it signed the discharge voucher under dire financial conditions and coercion due to withheld payments.",
+      "side": "for",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 3814,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     }
+    ],
+    "findings": [
+     {
+      "claim": "C1",
+      "status": "supported",
+      "issue": "I1",
+      "side": "for",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that where a party issues a full and final discharge voucher or no due certificate confirming receipt of payment in full satisfaction, that amounts to discharge of the contract and bars fresh claims.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 30904,
+        "end": 31358,
+        "quote": "Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim."
+       }
+      ],
+      "reason": "The text explicitly states that where a party issues a full and final discharge voucher confirming receipt in full satisfaction, it amounts to discharge of the contract and bars fresh claims."
+     },
+     {
+      "claim": "C2",
+      "status": "supported",
+      "issue": "I1",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In R.L. Kalathia & Co. v. State of Gujarat the Supreme Court held that the court cannot reject an acceptable claim merely because the contractor has issued a no-due certificate.",
+      "sources": [
+       {
+        "document_id": "sc-efbf193a24e75f12",
+        "title": "R.L. Kalathia & Co vs State Of Gujarat",
+        "source_version": "clean_v1",
+        "start": 14456,
+        "end": 14632,
+        "quote": "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\"."
+       }
+      ],
+      "reason": "The text directly supports the statement that the court cannot reject an acceptable claim merely because of a No Due Certificate."
+     },
+     {
+      "claim": "C3",
+      "status": "supported",
+      "issue": "I1",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that a claim for arbitration cannot be rejected solely on the ground that a settlement agreement or discharge voucher was executed if its validity is disputed.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 29695,
+        "end": 29897,
+        "quote": "A claim for arbitration cannot be rejected merely or solely on the ground that a settlement agreement or discharge voucher had been executed by the claimant, if its validity is disputed by the claimant."
+       }
+      ],
+      "reason": "The text confirms that a claim for arbitration cannot be rejected solely on the ground of a discharge voucher execution if its validity is disputed."
+     },
+     {
+      "claim": "C4",
+      "status": "supported",
+      "issue": "I1",
+      "side": "for",
+      "role": "party_submission",
+      "statement": "Counsel for the appellant argued in National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. that the execution of a discharge voucher entails the rejection in limine of any subsequent claim or arbitration request.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 10624,
+        "end": 10789,
+        "quote": "Consequently, it should entail ipso jure, rejection in limine of any subsequent claim or any request for reference of any dispute regarding any claim to arbitration."
+       }
+      ],
+      "reason": "The surrounding text shows that this is an argument submitted by the appellant rather than a finding of the court."
+     },
+     {
+      "claim": "C5",
+      "status": "supported",
+      "issue": "I2",
+      "side": "for",
+      "role": "court_reasoning",
+      "statement": "In Bharat Sanchar Nigam Limited v. M/S Nortel Networks India Pvt. Ltd. the Supreme Court held that a bald plea of fraud, coercion, duress, or undue influence is not sufficient unless the party prima facie establishes it by placing material on record.",
+      "sources": [
+       {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "source_version": "clean_v1",
+        "start": 30228,
+        "end": 30416,
+        "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record."
+       }
+      ],
+      "reason": "The text clearly states that a bald plea of fraud or coercion is not sufficient unless prima facie established by placing material on record."
+     },
+     {
+      "claim": "C6",
+      "status": "supported",
+      "issue": "I3",
+      "side": "for",
+      "role": "facts_of_case",
+      "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the claimant asserted that it signed the discharge voucher under dire financial conditions and coercion due to withheld payments because it had no alternative.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 3814,
+        "end": 4113,
+        "quote": "release of the claim, it was in a dire financial condition and it had no alternative but to yield to the coercion and pressure applied by the appellant; that therefore the respondent signed and gave the said discharge voucher, undated, as required by the insurer during the last week of March, 2006."
+       }
+      ],
+      "reason": "The surrounding text indicates that these are the facts and contentions of the case regarding the respondent's financial condition and signing of the voucher."
+     }
+    ],
+    "rejected": [],
+    "unavailable_authorities": [
+     {
+      "id": "A1",
+      "citation": "(2011) 12 SCC 349",
+      "cited_in": "sc-abaf0e20b5b849c1",
+      "matches": [],
+      "name": "Union of India & Ors. v. Master Construction Co.",
+      "said": " claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority at the Section 11 stage, when a prima facie determination as to whether such a dispute was raised bonafide and genuine must be made. If the dispute prima facie appears 12 (2009) 1 SCC 267. 13 (2011) 12 SCC 349.\n\nto be lacking in credibility, the matter would not be referred to arbitration. A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\n23.Post-amendment position The 1996 Act was amended by the [Arbitration and Co",
+      "status": "unavailable",
+      "year": "2011"
+     },
+     {
+      "id": "A4",
+      "citation": "1994 Supp (3) SCC 83",
+      "cited_in": "sc-ab2a746e4d3deaf9",
+      "matches": [],
+      "name": "State of Maharashtra v. Nav Bharat Builders",
+      "said": "benefit of the full and final payment, challenge the validity or correctness of the discharge voucher. The appellant contends that the subsequent claim of the respondent ought not to have been referred to arbitration. In support of its contentions, reliance was placed on three decisions of this Court in State of Maharashtra v. Nav Bharat Builders [1994 Supp (3) SCC 83], M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.] [1994 Supp (3) SCC 126] and Nathani Steels Ltd. v. Associated Constructions [1995 Supp (3) SCC 324].\n\n10. On the other hand the respondent contended that the scope of proceeding under section 11 of the Act was limited. It is submitted that once the petition",
+      "status": "unavailable",
+      "year": "1994"
+     },
+     {
+      "id": "A5",
+      "citation": "1994 Supp (3) SCC 126",
+      "cited_in": "sc-ab2a746e4d3deaf9",
+      "matches": [],
+      "name": "M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.]",
+      "said": "nt contends that the subsequent claim of the respondent ought not to have been referred to arbitration. In support of its contentions, reliance was placed on three decisions of this Court in State of Maharashtra v. Nav Bharat Builders [1994 Supp (3) SCC 83], M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.] [1994 Supp (3) SCC 126] and Nathani Steels Ltd. v. Associated Constructions [1995 Supp (3) SCC 324].\n\n10. On the other hand the respondent contended that the scope of proceeding under section 11 of the Act was limited. It is submitted that once the petitioner establishes that the contract between the parties contains an arbitration agreement, and that the dispute raised",
+      "status": "unavailable",
+      "year": "1994"
+     },
+     {
+      "id": "A6",
+      "citation": "1995 Supp (3) SCC 324",
+      "cited_in": "sc-ab2a746e4d3deaf9",
+      "matches": [],
+      "name": "Nathani Steels Ltd. v. Associated Constructions",
+      "said": "en referred to arbitration. In support of its contentions, reliance was placed on three decisions of this Court in State of Maharashtra v. Nav Bharat Builders [1994 Supp (3) SCC 83], M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.] [1994 Supp (3) SCC 126] and Nathani Steels Ltd. v. Associated Constructions [1995 Supp (3) SCC 324].\n\n10. On the other hand the respondent contended that the scope of proceeding under section 11 of the Act was limited. It is submitted that once the petitioner establishes that the contract between the parties contains an arbitration agreement, and that the dispute raised is in respect of a claim arising out of such contract, the dispute has to b",
+      "status": "unavailable",
+      "year": "1995"
+     }
+    ],
+    "authorities": [
+     {
+      "id": "A1",
+      "citation": "(2011) 12 SCC 349",
+      "cited_in": "sc-abaf0e20b5b849c1",
+      "matches": [],
+      "name": "Union of India & Ors. v. Master Construction Co.",
+      "said": " claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority at the Section 11 stage, when a prima facie determination as to whether such a dispute was raised bonafide and genuine must be made. If the dispute prima facie appears 12 (2009) 1 SCC 267. 13 (2011) 12 SCC 349.\n\nto be lacking in credibility, the matter would not be referred to arbitration. A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\n23.Post-amendment position The 1996 Act was amended by the [Arbitration and Co",
+      "status": "unavailable",
+      "year": "2011"
+     },
+     {
+      "id": "A2",
+      "citation": "(2009) 1 SCC 267",
+      "cited_in": "sc-abaf0e20b5b849c1",
+      "matches": [
+       {
+        "confidence": 0.99,
+        "decided": "2008-09-18",
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "matched_text": [
+         "2009 (1) SCC 267",
+         "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+        ],
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+       }
+      ],
+      "name": "National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd.",
+      "said": "charge voucher, or no claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority at the Section 11 stage, when a prima facie determination as to whether such a dispute was raised bonafide and genuine must be made. If the dispute prima facie appears 12 (2009) 1 SCC 267. 13 (2011) 12 SCC 349.\n\nto be lacking in credibility, the matter would not be referred to arbitration. A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\n23.Post-amendment position The 1996 Act was amended by t",
+      "status": "resolved",
+      "year": "2009"
+     },
+     {
+      "id": "A3",
+      "citation": "(2009) 1 SCC 267",
+      "cited_in": "sc-efbf193a24e75f12",
+      "matches": [
+       {
+        "confidence": 0.99,
+        "decided": "2008-09-18",
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "matched_text": [
+         "2009 (1) SCC 267",
+         "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+        ],
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+       }
+      ],
+      "name": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "said": "mission of such no-claim certificate.\n\n19. We are convinced from the materials on record that in the instant case the appellant also has a genuine claim which was considered in great detail by the arbitrator who was none other than the counsel of the respondent Railways.\" 8) In [National Insurance Company Limited vs. Boghara Polyfab Private Ltd.], (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration. The following conclusion in para 26 is relevant:-\n\n\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge ",
+      "status": "resolved",
+      "year": "2009"
+     },
+     {
+      "id": "A4",
+      "citation": "1994 Supp (3) SCC 83",
+      "cited_in": "sc-ab2a746e4d3deaf9",
+      "matches": [],
+      "name": "State of Maharashtra v. Nav Bharat Builders",
+      "said": "benefit of the full and final payment, challenge the validity or correctness of the discharge voucher. The appellant contends that the subsequent claim of the respondent ought not to have been referred to arbitration. In support of its contentions, reliance was placed on three decisions of this Court in State of Maharashtra v. Nav Bharat Builders [1994 Supp (3) SCC 83], M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.] [1994 Supp (3) SCC 126] and Nathani Steels Ltd. v. Associated Constructions [1995 Supp (3) SCC 324].\n\n10. On the other hand the respondent contended that the scope of proceeding under section 11 of the Act was limited. It is submitted that once the petition",
+      "status": "unavailable",
+      "year": "1994"
+     },
+     {
+      "id": "A5",
+      "citation": "1994 Supp (3) SCC 126",
+      "cited_in": "sc-ab2a746e4d3deaf9",
+      "matches": [],
+      "name": "M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.]",
+      "said": "nt contends that the subsequent claim of the respondent ought not to have been referred to arbitration. In support of its contentions, reliance was placed on three decisions of this Court in State of Maharashtra v. Nav Bharat Builders [1994 Supp (3) SCC 83], M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.] [1994 Supp (3) SCC 126] and Nathani Steels Ltd. v. Associated Constructions [1995 Supp (3) SCC 324].\n\n10. On the other hand the respondent contended that the scope of proceeding under section 11 of the Act was limited. It is submitted that once the petitioner establishes that the contract between the parties contains an arbitration agreement, and that the dispute raised",
+      "status": "unavailable",
+      "year": "1994"
+     },
+     {
+      "id": "A6",
+      "citation": "1995 Supp (3) SCC 324",
+      "cited_in": "sc-ab2a746e4d3deaf9",
+      "matches": [],
+      "name": "Nathani Steels Ltd. v. Associated Constructions",
+      "said": "en referred to arbitration. In support of its contentions, reliance was placed on three decisions of this Court in State of Maharashtra v. Nav Bharat Builders [1994 Supp (3) SCC 83], M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.] [1994 Supp (3) SCC 126] and Nathani Steels Ltd. v. Associated Constructions [1995 Supp (3) SCC 324].\n\n10. On the other hand the respondent contended that the scope of proceeding under section 11 of the Act was limited. It is submitted that once the petitioner establishes that the contract between the parties contains an arbitration agreement, and that the dispute raised is in respect of a claim arising out of such contract, the dispute has to b",
+      "status": "unavailable",
+      "year": "1995"
+     }
+    ],
+    "challenges": [],
+    "conclusions": [
+     {
+      "id": "K1",
+      "claims": [
+       "C2",
+       "C3"
+      ],
+      "contrary": [
+       "C1",
+       "C4"
+      ],
+      "facts": [
+       "F1",
+       "F2"
+      ],
+      "issue": "I1",
+      "statement": "A no-dues certificate does not automatically bar further claims if the underlying debt is unsatisfied and its validity or voluntariness is genuinely disputed.",
+      "strength": "arguable",
+      "would_change": "Definitive judicial proof of an unrestricted, voluntary accord and satisfaction.",
+      "status": "active"
+     },
+     {
+      "id": "K2",
+      "claims": [
+       "C5"
+      ],
+      "contrary": [],
+      "facts": [
+       "F2"
+      ],
+      "issue": "I2",
+      "statement": "A bald plea of coercion is insufficient; the party alleging duress must prima facie establish it by placing material on record, though this rests on a single judgment.",
+      "strength": "arguable",
+      "would_change": "Contradictory rulings from additional authorities or legislative changes.",
+      "status": "active"
+     },
+     {
+      "id": "K3",
+      "claims": [],
+      "contrary": [],
+      "facts": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "issue": "I3",
+      "statement": "It remains unproven whether Aster received only INR 80,000 or if Horizon transmitted full payment, and whether the certificate was executed under actionable pressure.",
+      "strength": "open",
+      "would_change": "Verified bank statement records and contemporaneous proof of the certificate execution circumstances.",
+      "status": "active"
+     }
+    ],
+    "gaps": [
+     {
+      "id": "G1",
+      "issue": "I3",
+      "matters": "Could conclusively prove whether payment of INR 480,000 was received, changing the factual determination for I3.",
+      "missing": "Bank statements and a readable copy of the signed no-dues certificate",
+      "status": "open"
+     }
+    ],
+    "stops": [
+     {
+      "id": "T1",
+      "note": "no evidence found for: {\"I2\": [\"against\"]}",
+      "reason": "no_enquiry_left",
+      "rounds": 6,
+      "uncovered": {
+       "I1": [],
+       "I2": [
+        "against"
+       ]
+      },
+      "status": "active"
+     }
+    ]
+   },
+   "failure": null,
+   "violations": [],
+   "answers_from": "live",
+   "infrastructure_affected": [],
+   "written": []
+  }
+ },
+ {
+  "question": "R01",
+  "strategy": "adversarial",
+  "attempt": 1,
+  "code": {
+   "commit": "c312dba57227deb98774515c520fc30c6b140d18",
+   "clean": false,
+   "changed_files": 72,
+   "source_hash": "a19b5a749966ed6782635d5b69d320aa64292e029441e7281f3eb724cb08e577"
+  },
+  "stage": 1,
+  "versions": [
+   "matter-a-petition:v1",
+   "matter-a-response:v2",
+   "matter-a-meeting:v2"
+  ],
+  "run": "inv-R01-adversarial-e787cf",
+  "turn": 1,
+  "outcome": "success",
+  "failure": null,
+  "infrastructure_affected": [],
+  "answers_from": "live",
+  "violations": 0,
+  "model_calls": 14,
+  "provider_errors": 3,
+  "input_tokens": 40285,
+  "output_tokens": 15920,
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "tool_calls": 18,
+  "tools": {
+   "follow_citation": 1,
+   "search_library": 10,
+   "unit_citations": 4,
+   "unit_conclusions": 3
+  },
+  "started": "2026-12-24T12:50:08.238+00:00",
+  "ended": "2026-12-24T12:52:40.982+00:00",
+  "stop": {
+   "reason": "covered",
+   "note": "every issue has evidence on both sides",
+   "rounds": 3,
+   "uncovered": {
+    "I1": [],
+    "I2": []
+   }
+  },
+  "result": {
+   "outcome": "success",
+   "answer": "No, the execution of a no-dues certificate does not always extinguish all subsequent payment claims. The Supreme Court held in R.L. Kalathia & Co v State Of Gujarat that the issuance of a no-due certificate does not prevent a court from considering an acceptable claim [C1]. Conversely, in National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd, the Court held that a full and final discharge voucher confirming full satisfaction bars fresh claims [C2]. However, each case must be evaluated on its own facts because entities routinely require no-demand certificates before releasing funds [C8]. The competing view maintains that a signed certificate creates a strong presumption of a complete discharge that bars further litigation [C2]. In Aster's dispute, it remains unestablished whether Horizon fully paid the invoice [F3] or if only INR 80,000 was received [F1]. It is also unresolved whether the certificate was executed under economic pressure [F2, F4] or voluntarily [F4]. Finally, definitive bank statements and payment advice verifying the transaction are currently missing.",
+   "withheld": [],
+   "next_enquiries": [
+    "Obtain bank statement entries and payment advice from Meera by 10 April to verify the payment reference TXN-CEDAR-17.",
+    "Locate and review a readable copy of the signed no-dues certificate."
+   ],
+   "not_authorised": [
+    "dispatching a demand letter before reviewing the bank material"
+   ],
+   "search_notes": [],
+   "investigation": {
+    "inquiry": 1,
+    "issues": [
+     {
+      "id": "I1",
+      "kind": "legal",
+      "question": "Does the execution of a no-dues certificate extinguish all subsequent claims for outstanding payments under a commercial contract?",
+      "side_against": "A no-dues certificate does not bar further claims where the underlying financial discharge is incomplete or disputed by verifiable banking evidence.",
+      "side_for": "A no-dues certificate operates as a full and final discharge of all financial obligations between the contracting parties, barring any further claims.",
+      "status": "open"
+     },
+     {
+      "id": "I2",
+      "kind": "legal",
+      "question": "Does economic duress or coercion in executing a no-dues certificate invalidate its effect as a release of claims?",
+      "side_against": "A signed no-dues certificate remains a valid and binding discharge unless clear and contemporaneous proof of coercion is affirmatively established.",
+      "side_for": "A no-dues certificate obtained under economic duress or coercion is voidable and cannot preclude a party from pursuing legitimate payment claims.",
+      "status": "open"
+     },
+     {
+      "id": "I3",
+      "kind": "factual",
+      "question": "Did Horizon Assemblies fully pay the invoice amount of INR 480,000 prior to or upon the issuance of the no-dues certificate?",
+      "side_against": "The petitioner received only INR 80,000 and the remaining balance of INR 400,000 remains unpaid despite conflicting payment dates from the respondent.",
+      "side_for": "The respondent fully discharged its payment obligation of INR 480,000 by completing a transaction on 30 March 2026 under reference TXN-CEDAR-17.",
+      "status": "open"
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "proven": false,
+      "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components claims in its petition that only INR 80,000 was received out of the INR 480,000 invoice.",
+      "version": "v1",
+      "status": "active"
+     },
+     {
+      "id": "F2",
+      "proven": false,
+      "quote": "The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components asserts in its petition that the no-dues certificate was signed under pressure.",
+      "version": "v1",
+      "status": "active"
+     },
+     {
+      "id": "F3",
+      "proven": false,
+      "quote": "The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+      "source_id": "matter-a-response",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Horizon Assemblies states in its response that payment was completed in full with INR 480,000 paid on 30 March 2026 under reference TXN-CEDAR-17.",
+      "version": "v2",
+      "status": "active"
+     },
+     {
+      "id": "F4",
+      "proven": false,
+      "quote": "The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute.",
+      "source_id": "matter-a-response",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Horizon Assemblies maintains that the no-dues certificate was executed voluntarily.",
+      "version": "v2",
+      "status": "active"
+     }
+    ],
+    "enquiries": [
+     {
+      "id": "S1",
+      "action": "search_in_judgment",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "sc-efbf193a24e75f12",
+      "issue": "I1",
+      "query": "no-dues certificate full and final settlement discharge",
+      "result": {
+       "passages": [
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "To ascertain how the starting authority treats the finality of no-dues certificates regarding subsequent claims.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S2",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "no-dues certificate coercion full and final settlement further claims",
+      "result": {
+       "passages": [
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "To identify judicial authorities holding that no-dues certificates do not bar claims when actual payments are incomplete.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S3",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "coercion economic duress no-dues certificate voluntary execution",
+      "result": {
+       "passages": [
+        "P10",
+        "P6",
+        "P11",
+        "P12"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "To find legal standards required to prove that a no-dues certificate was signed under undue pressure.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S4",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "voluntary no-dues certificate binding waiver of claims burden of proof",
+      "result": {
+       "passages": [
+        "P13",
+        "P12",
+        "P14",
+        "P15"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "To determine the threshold for establishing that a signed certificate operates as an absolute waiver.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S5",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I3",
+      "query": "Horizon Assemblies INR 480,000 payment transaction no-dues certificate",
+      "result": {
+       "passages": [
+        "P16",
+        "P17",
+        "P18",
+        "P19"
+       ]
+      },
+      "round": 2,
+      "side": "both",
+      "why": "To uncover factual evidence regarding whether the full invoice amount was paid by Horizon Assemblies.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S6",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "(2009) 1 SCC 267",
+      "document_id": "sc-efbf193a24e75f12",
+      "issue": "I2",
+      "query": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "result": {
+       "document_id": "sc-ab2a746e4d3deaf9",
+       "passages": [
+        "P20",
+        "P14",
+        "P21",
+        "P22"
+       ],
+       "status": "resolved"
+      },
+      "round": 2,
+      "side": "both",
+      "why": "R.L. Kalathia & Co vs State Of Gujarat cites it next to E2, which bears on I2",
+      "year": "2009",
+      "status": "done"
+     },
+     {
+      "id": "S7",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "A no-dues certificate operates as a full and final discharge of all financial obligations between the contracting parties, barring any further claims.",
+      "result": {
+       "passages": [
+        "P23",
+        "P9",
+        "P24",
+        "P25"
+       ]
+      },
+      "round": 2,
+      "side": "for",
+      "why": "the position for the proposition in I1 has no evidence yet",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S8",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "A no-dues certificate obtained under economic duress or coercion is voidable and cannot preclude a party from pursuing legitimate payment claims.",
+      "result": {
+       "passages": [
+        "P26",
+        "P27",
+        "P28",
+        "P29"
+       ]
+      },
+      "round": 2,
+      "side": "for",
+      "why": "the position for the proposition in I2 has no evidence yet",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S9",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I3",
+      "query": "Horizon Assemblies 480,000 payment no-dues certificate receipt",
+      "round": 3,
+      "side": "both",
+      "why": "To find factual evidence regarding whether the invoice amount of INR 480,000 was fully paid by Horizon Assemblies.",
+      "year": "",
+      "status": "open"
+     },
+     {
+      "id": "S10",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "41 IA 142",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "issue": "I2",
+      "query": "Payana Reena Saminathan vs. Pana Lana Palaniappa",
+      "round": 3,
+      "side": "both",
+      "why": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd cites it next to E5, which bears on I2",
+      "year": "",
+      "status": "open"
+     },
+     {
+      "id": "S11",
+      "action": "search",
+      "asked_by": "challenger",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "full and final settlement unconditional discharge conclusive proof accord satisfaction",
+      "result": {
+       "passages": [
+        "P30",
+        "P24",
+        "P31",
+        "P32"
+       ]
+      },
+      "round": 4,
+      "side": "both",
+      "why": "challenge H1: A court must treat a full and final discharge voucher as a complete bar to subsequent claims unless unambiguous contemporaneous protest is proved.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S12",
+      "action": "search",
+      "asked_by": "challenger",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "economic duress financial stringency unequal bargaining power coercion standard",
+      "result": {
+       "passages": [
+        "P33",
+        "P34",
+        "P35",
+        "P36"
+       ]
+      },
+      "round": 4,
+      "side": "both",
+      "why": "challenge H2: General financial stringency or commercial pressure does not amount to economic duress sufficient to invalidate a voluntary no-dues certificate.",
+      "year": "",
+      "status": "done"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "decided": "2011-01-14",
+      "document_id": "sc-efbf193a24e75f12",
+      "end": 14632,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".",
+      "role": "court_reasoning",
+      "role_hint": "RATIO",
+      "round": 1,
+      "shows": "A no-dues certificate does not act as an absolute bar to pursuing an acceptable claim.",
+      "side": "against",
+      "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+      "source_version": "clean_v1",
+      "start": 14456,
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "status": "active"
+     },
+     {
+      "id": "E2",
+      "decided": "2011-01-14",
+      "document_id": "sc-efbf193a24e75f12",
+      "end": 14304,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quote": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 1,
+      "shows": "A discharge agreement executed under coercion or undue influence is rendered void.",
+      "side": "against",
+      "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+      "source_version": "clean_v1",
+      "start": 13934,
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "status": "active"
+     },
+     {
+      "id": "E3",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 62429,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quote": "The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 1,
+      "shows": "Signing a full and final settlement under financial pressure to release undisputed amounts constitutes economic duress.",
+      "side": "against",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 61956,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E4",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 31358,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quote": "Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 2,
+      "shows": "A validly executed no-dues certificate operates as a final discharge barring any subsequent claims.",
+      "side": "for",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 30904,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E5",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 32048,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quote": "If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 2,
+      "shows": "A discharge voucher executed under fraud, coercion or undue influence is rendered void and cannot be acted upon.",
+      "side": "for",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 31680,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E6",
+      "decided": "2021-03-10",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "end": 30416,
+      "found_by": "challenger",
+      "issue": "I2",
+      "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_NOT_RELIED",
+      "round": 3,
+      "shows": "A bald plea of coercion or duress is insufficient to invalidate a discharge certificate without supporting material on record.",
+      "side": "against",
+      "source_text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928",
+      "source_version": "clean_v1",
+      "start": 30228,
+      "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+      "status": "active"
+     },
+     {
+      "id": "E7",
+      "decided": "2008-09-18",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "end": 48151,
+      "found_by": "challenger",
+      "issue": "I1",
+      "quote": "They would not ordinarily release the money unless a \"No-Demand Certificate\" is signed. Each case, therefore, is required to be considered on its own facts.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 3,
+      "shows": "Because powerful entities often withhold payments until a no-demand certificate is signed, each case must be assessed individually.",
+      "side": "against",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "source_version": "clean_v1",
+      "start": 47995,
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "status": "active"
+     }
+    ],
+    "findings": [
+     {
+      "claim": "C1",
+      "status": "supported",
+      "issue": "I1",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that the issuance of a no-dues certificate does not prevent a court from considering an acceptable claim.",
+      "sources": [
+       {
+        "document_id": "sc-efbf193a24e75f12",
+        "title": "R.L. Kalathia & Co vs State Of Gujarat",
+        "source_version": "clean_v1",
+        "start": 14456,
+        "end": 14632,
+        "quote": "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\"."
+       }
+      ],
+      "reason": "The text explicitly states that if there is an acceptable claim, the court cannot reject it merely because a no due certificate was issued."
+     },
+     {
+      "claim": "C2",
+      "status": "supported",
+      "issue": "I1",
+      "side": "for",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a no-dues certificate confirming full satisfaction bars the party from making any fresh claim.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 30904,
+        "end": 31358,
+        "quote": "Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim."
+       }
+      ],
+      "reason": "The text states that one issuing a discharge voucher confirming payment in full and final satisfaction cannot make any fresh claim or revive any settled claim."
+     },
+     {
+      "claim": "C3",
+      "status": "supported",
+      "issue": "I2",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a discharge agreement executed under coercion or undue influence is rendered void and cannot be acted upon.",
+      "sources": [
+       {
+        "document_id": "sc-efbf193a24e75f12",
+        "title": "R.L. Kalathia & Co vs State Of Gujarat",
+        "source_version": "clean_v1",
+        "start": 13934,
+        "end": 14304,
+        "quote": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon."
+       }
+      ],
+      "reason": "The text confirms that if a party alleges and establishes that a discharge agreement or voucher was executed due to fraud, coercion, or undue influence, it is rendered void and cannot be acted upon."
+     },
+     {
+      "claim": "C4",
+      "status": "supported",
+      "issue": "I2",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that signing a full and final settlement under financial pressure to release admitted amounts constitutes economic duress.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 61956,
+        "end": 62429,
+        "quote": "The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction."
+       }
+      ],
+      "reason": "The text states that when a contractor hard-pressed for funds signs a full and final settlement under pressure to release admitted amounts, the discharge is under economic duress."
+     },
+     {
+      "claim": "C5",
+      "status": "supported",
+      "issue": "I2",
+      "side": "for",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a discharge voucher executed under fraud, coercion, or undue influence is void and cannot be acted upon.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 31680,
+        "end": 32048,
+        "quote": "If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon."
+       }
+      ],
+      "reason": "The text states that if the party executing a discharge agreement or voucher alleges and establishes it was due to fraud/coercion/undue influence, the discharge is rendered void and cannot be acted upon."
+     },
+     {
+      "claim": "C6",
+      "status": "supported",
+      "issue": "I1",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a court cannot reject an acceptable claim merely because the contractor has issued a no due certificate.",
+      "sources": [
+       {
+        "document_id": "sc-efbf193a24e75f12",
+        "title": "R.L. Kalathia & Co vs State Of Gujarat",
+        "source_version": "clean_v1",
+        "start": 14456,
+        "end": 14632,
+        "quote": "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\"."
+       }
+      ],
+      "reason": "The text directly states that if there is an acceptable claim, the court cannot reject it merely because of a No Due Certificate."
+     },
+     {
+      "claim": "C7",
+      "status": "supported",
+      "issue": "I1",
+      "side": "for",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that issuing a full and final discharge voucher confirming receipt in full satisfaction bars the party from making any fresh claim.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 30904,
+        "end": 31358,
+        "quote": "Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim."
+       }
+      ],
+      "reason": "The text explicitly establishes that issuing a full and final discharge voucher confirming full payment amounts to discharge and bars the party from making any fresh claim."
+     },
+     {
+      "claim": "C8",
+      "status": "supported",
+      "issue": "I1",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that each case must be considered on its own facts since entities would not ordinarily release money unless a no-demand certificate is signed.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 47995,
+        "end": 48151,
+        "quote": "They would not ordinarily release the money unless a \"No-Demand Certificate\" is signed. Each case, therefore, is required to be considered on its own facts."
+       }
+      ],
+      "reason": "The text explicitly states that because undertakings would not ordinarily release money unless a No-Demand Certificate is signed, each case is required to be considered on its own facts."
+     },
+     {
+      "claim": "C9",
+      "status": "supported",
+      "issue": "I2",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a contractor signing under financial pressure to get an admitted amount released constitutes economic duress on account of employer coercion.",
+      "sources": [
+       {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "source_version": "clean_v1",
+        "start": 61956,
+        "end": 62429,
+        "quote": "The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction."
+       }
+      ],
+      "reason": "The text explicitly outlines that a contractor signing under financial pressure to get an admitted amount released constitutes discharge under economic duress due to employer coercion."
+     },
+     {
+      "claim": "C10",
+      "status": "supported",
+      "issue": "I2",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In Bharat Sanchar Nigam Limited v M/S Nortel Networks India Pvt. Ltd. the Supreme Court held that a bald plea of coercion or duress is insufficient unless the party prima facie establishes it by placing material on record.",
+      "sources": [
+       {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "source_version": "clean_v1",
+        "start": 30228,
+        "end": 30416,
+        "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record."
+       }
+      ],
+      "reason": "The text directly states that a bald plea of fraud, coercion, duress, or undue influence is insufficient unless prima facie established by placing material on record."
+     }
+    ],
+    "rejected": [],
+    "unavailable_authorities": [],
+    "authorities": [
+     {
+      "id": "A1",
+      "citation": "(2009) 1 SCC 267",
+      "cited_in": "sc-efbf193a24e75f12",
+      "matches": [
+       {
+        "confidence": 0.99,
+        "decided": "2008-09-18",
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "matched_text": [
+         "2009 (1) SCC 267",
+         "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+        ],
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+       }
+      ],
+      "name": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "said": "mission of such no-claim certificate.\n\n19. We are convinced from the materials on record that in the instant case the appellant also has a genuine claim which was considered in great detail by the arbitrator who was none other than the counsel of the respondent Railways.\" 8) In [National Insurance Company Limited vs. Boghara Polyfab Private Ltd.], (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration. The following conclusion in para 26 is relevant:-\n\n\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge ",
+      "status": "resolved",
+      "year": "2009"
+     }
+    ],
+    "challenges": [
+     {
+      "id": "H1",
+      "answer": "The conclusion correctly balances the general rule that no-dues certificates can bar claims [C2] with the exception that acceptable claims may still be considered based on the specific facts of each case [C1, C8].",
+      "opposing_reading": "A court must treat a full and final discharge voucher as a complete bar to subsequent claims unless unambiguous contemporaneous protest is proved.",
+      "query": "full and final settlement unconditional discharge conclusive proof accord satisfaction",
+      "strength": "strong",
+      "target": "K1",
+      "why": "The conclusion reconciles C1 and C2 without addressing that Boghara Polyfab creates a strict presumption of accord and satisfaction when an unconditional certificate is issued, effectively swallowing the Kalathia exception for commercial contracts.",
+      "status": "upheld"
+     },
+     {
+      "id": "H2",
+      "answer": "Economic duress applies when hard-pressed parties sign under financial pressure [C4], while acknowledging that unsupported pleas require material proof on record [C10].",
+      "opposing_reading": "General financial stringency or commercial pressure does not amount to economic duress sufficient to invalidate a voluntary no-dues certificate.",
+      "query": "economic duress financial stringency unequal bargaining power coercion standard",
+      "strength": "strong",
+      "target": "K2",
+      "why": "C4 treats financial pressure as economic duress, but leaves out the condition that ordinary business delay or financial difficulty alone does not legally constitute coercion without improper employer conduct.",
+      "status": "upheld"
+     }
+    ],
+    "conclusions": [
+     {
+      "id": "K1",
+      "claims": [
+       "C1",
+       "C2",
+       "C8"
+      ],
+      "contrary": [],
+      "facts": [
+       "F1",
+       "F3"
+      ],
+      "issue": "I1",
+      "statement": "The issuance of a no-dues certificate does not prevent a court from considering an acceptable claim [C1], though a full and final discharge voucher confirming full satisfaction bars fresh claims [C2], and each case turns on its own facts [C8].",
+      "strength": "arguable",
+      "would_change": "Definitive bank records establishing full and undisputed discharge.",
+      "status": "active"
+     },
+     {
+      "id": "K2",
+      "claims": [
+       "C3",
+       "C4",
+       "C5",
+       "C10"
+      ],
+      "contrary": [],
+      "facts": [
+       "F2",
+       "F4"
+      ],
+      "issue": "I2",
+      "statement": "A discharge agreement executed under coercion or undue influence is void [C3, C5], signing under financial pressure to release admitted amounts constitutes economic duress [C4], but a bald plea is insufficient without material on record [C10].",
+      "strength": "arguable",
+      "would_change": "Contemporaneous evidence establishing whether improper pressure was applied.",
+      "status": "active"
+     },
+     {
+      "id": "K3",
+      "claims": [],
+      "contrary": [],
+      "facts": [
+       "F1",
+       "F3"
+      ],
+      "issue": "I3",
+      "statement": "It remains unproven whether Horizon Assemblies fully paid the invoice amount, given conflicting assertions between the parties.",
+      "strength": "open",
+      "would_change": "Bank statement entries and payment advice verifying the transaction.",
+      "status": "active"
+     }
+    ],
+    "gaps": [
+     {
+      "id": "G1",
+      "issue": "I3",
+      "matters": "Could change conclusions on whether the invoice was fully paid and whether financial discharge was complete.",
+      "missing": "Bank statement entries and payment advice for TXN-CEDAR-17",
+      "status": "open"
+     },
+     {
+      "id": "G2",
+      "issue": "I3",
+      "matters": "Could confirm or refute whether INR 480,000 was paid under reference TXN-CEDAR-17, changing conclusion K3.",
+      "missing": "Bank statements and payment advice from the finance folder",
+      "status": "open"
+     }
+    ],
+    "stops": [
+     {
+      "id": "T1",
+      "note": "every issue has evidence on both sides",
+      "reason": "covered",
+      "rounds": 3,
+      "uncovered": {
+       "I1": [],
+       "I2": []
+      },
+      "status": "active"
+     }
+    ]
+   },
+   "failure": null,
+   "violations": [],
+   "answers_from": "live",
+   "infrastructure_affected": [],
+   "written": []
+  }
+ }
+]

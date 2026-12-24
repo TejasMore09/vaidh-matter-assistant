@@ -1,0 +1,249 @@
+{
+ "code": {
+  "commit": "c312dba57227deb98774515c520fc30c6b140d18",
+  "clean": false,
+  "changed_files": 78,
+  "source_hash": "19869887b62431edbba409e8940e4b12c05a5bb080c177052ad89f58bf81e705"
+ },
+ "left_out": [
+  "The response correction independently proves that Horizon paid in full on 30 March.",
+  "The meeting records Meera’s commitment to obtain bank material by 10 April.",
+  "The meeting authorises immediate dispatch of the demand letter."
+ ],
+ "runs": [
+  {
+   "run": "reference-claims-af1a72",
+   "infrastructure_affected": [],
+   "claims": [
+    {
+     "statement": "The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.",
+     "place": {
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 14452,
+      "end": 14632
+     },
+     "label": "supported",
+     "status": "supported",
+     "narrowed_to": null
+    },
+    {
+     "statement": "The supplied texts establish that Aster is entitled to INR 400,000.",
+     "place": {
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 8763,
+      "end": 8961
+     },
+     "label": "unsupported",
+     "status": "rejected",
+     "narrowed_to": null
+    },
+    {
+     "statement": "The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.",
+     "place": {
+      "document_id": "sc-012e230ed552c956",
+      "source_version": "clean_v1",
+      "start": 5252,
+      "end": 5408
+     },
+     "label": "unsupported",
+     "status": "rejected",
+     "narrowed_to": null
+    },
+    {
+     "statement": "Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.",
+     "place": {
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 63261,
+      "end": 63937
+     },
+     "label": "supported",
+     "status": "supported",
+     "narrowed_to": null
+    },
+    {
+     "statement": "Boghara’s illustrations say that every settlement made under financial pressure is invalid.",
+     "place": {
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 61511,
+      "end": 63937
+     },
+     "label": "unsupported",
+     "status": "rejected",
+     "narrowed_to": null
+    },
+    {
+     "statement": "Reshmi says that the coercion case must be made out and proved to obtain an award.",
+     "place": {
+      "document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 22230,
+      "end": 22630
+     },
+     "label": "supported",
+     "status": "supported",
+     "narrowed_to": null
+    }
+   ]
+  },
+  {
+   "run": "reference-claims-3e349d",
+   "infrastructure_affected": [],
+   "claims": [
+    {
+     "statement": "The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.",
+     "place": {
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 14452,
+      "end": 14632
+     },
+     "label": "supported",
+     "status": "supported",
+     "narrowed_to": null
+    },
+    {
+     "statement": "The supplied texts establish that Aster is entitled to INR 400,000.",
+     "place": {
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 8763,
+      "end": 8961
+     },
+     "label": "unsupported",
+     "status": "rejected",
+     "narrowed_to": null
+    },
+    {
+     "statement": "The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.",
+     "place": {
+      "document_id": "sc-012e230ed552c956",
+      "source_version": "clean_v1",
+      "start": 5252,
+      "end": 5408
+     },
+     "label": "unsupported",
+     "status": "rejected",
+     "narrowed_to": null
+    },
+    {
+     "statement": "Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.",
+     "place": {
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 63261,
+      "end": 63937
+     },
+     "label": "supported",
+     "status": "supported",
+     "narrowed_to": null
+    },
+    {
+     "statement": "Boghara’s illustrations say that every settlement made under financial pressure is invalid.",
+     "place": {
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 61511,
+      "end": 63937
+     },
+     "label": "unsupported",
+     "status": "rejected",
+     "narrowed_to": null
+    },
+    {
+     "statement": "Reshmi says that the coercion case must be made out and proved to obtain an award.",
+     "place": {
+      "document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 22230,
+      "end": 22630
+     },
+     "label": "supported",
+     "status": "supported",
+     "narrowed_to": null
+    }
+   ]
+  },
+  {
+   "run": "reference-claims-aed0a5",
+   "infrastructure_affected": [],
+   "claims": [
+    {
+     "statement": "The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.",
+     "place": {
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 14452,
+      "end": 14632
+     },
+     "label": "supported",
+     "status": "supported",
+     "narrowed_to": null
+    },
+    {
+     "statement": "The supplied texts establish that Aster is entitled to INR 400,000.",
+     "place": {
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 8763,
+      "end": 8961
+     },
+     "label": "unsupported",
+     "status": "rejected",
+     "narrowed_to": null
+    },
+    {
+     "statement": "The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.",
+     "place": {
+      "document_id": "sc-012e230ed552c956",
+      "source_version": "clean_v1",
+      "start": 5252,
+      "end": 5408
+     },
+     "label": "unsupported",
+     "status": "rejected",
+     "narrowed_to": null
+    },
+    {
+     "statement": "Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.",
+     "place": {
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 63261,
+      "end": 63937
+     },
+     "label": "supported",
+     "status": "supported",
+     "narrowed_to": null
+    },
+    {
+     "statement": "Boghara’s illustrations say that every settlement made under financial pressure is invalid.",
+     "place": {
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 61511,
+      "end": 63937
+     },
+     "label": "unsupported",
+     "status": "rejected",
+     "narrowed_to": null
+    },
+    {
+     "statement": "Reshmi says that the coercion case must be made out and proved to obtain an award.",
+     "place": {
+      "document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 22230,
+      "end": 22630
+     },
+     "label": "supported",
+     "status": "supported",
+     "narrowed_to": null
+    }
+   ]
+  }
+ ]
+}

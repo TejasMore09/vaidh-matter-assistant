@@ -1,0 +1,943 @@
+{
+ "run": "verifier-dev-69f02b",
+ "code": {
+  "commit": "c312dba57227deb98774515c520fc30c6b140d18",
+  "clean": false,
+  "changed_files": 72,
+  "source_hash": "df24ab05963fa30e1990bb603ba101217d27cf1d4078292821ea5fa5df72266f"
+ },
+ "failure": null,
+ "infrastructure_affected": [],
+ "answers_from": "live",
+ "calls": {
+  "gemini-3.5-flash-lite ok": 9,
+  "gemini-3.5-flash-lite error": 3
+ },
+ "claims": [
+  {
+   "id": "V01",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-0e410fd32f88f37a",
+   "sentences": [
+    99
+   ],
+   "statement": "In Muthuramalingam the Court said that an overt act is not always required to establish the guilt of a member of an unlawful assembly.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The text explicitly states that an overt act is not always an inflexible requirement to establish culpability.",
+     "nli": {
+      "contradiction": 0.0,
+      "entailment": 0.001,
+      "opinion": "none"
+     },
+     "statement": "In Muthuramalingam the Court said that an overt act is not always required to establish the guilt of a member of an unlawful assembly."
+    },
+    {
+     "context": "wide",
+     "decision": "uncertain",
+     "llm": "supported",
+     "llm_reason": "The quote directly supports the claim that an overt act is not always an inflexible requirement, uttered by the court.",
+     "nli": {
+      "contradiction": 0.005,
+      "entailment": 0.003,
+      "opinion": "none"
+     },
+     "statement": "In Muthuramalingam the Court said that an overt act is not always required to establish the guilt of a member of an unlawful assembly."
+    }
+   ]
+  },
+  {
+   "id": "V02",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-0e410fd32f88f37a",
+   "sentences": [
+    100
+   ],
+   "statement": "In Muthuramalingam the Court treated as crucial whether the assembly had a common unlawful object and whether the accused was a member who joined or stayed in it knowing the facts that made it unlawful.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The text states that the crucial question is whether the assembly entertained a common unlawful object and whether the accused was a member by intentionally joining or continuing in it.",
+     "nli": {
+      "contradiction": 0.005,
+      "entailment": 0.003,
+      "opinion": "none"
+     },
+     "statement": "In Muthuramalingam the Court treated as crucial whether the assembly had a common unlawful object and whether the accused was a member who joined or stayed in it knowing the facts that made it unlawful."
+    },
+    {
+     "context": "wide",
+     "decision": "uncertain",
+     "llm": "supported",
+     "llm_reason": "The quote shows the court treating these exact questions as crucial.",
+     "nli": {
+      "contradiction": 0.002,
+      "entailment": 0.004,
+      "opinion": "none"
+     },
+     "statement": "In Muthuramalingam the Court treated as crucial whether the assembly had a common unlawful object and whether the accused was a member who joined or stayed in it knowing the facts that made it unlawful."
+    }
+   ]
+  },
+  {
+   "id": "V03",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-178004e364ede1c0",
+   "sentences": [
+    64,
+    65
+   ],
+   "statement": "In Chandi Puliya the Court accepted that discharge under Section 227 Cr.P.C. comes before the framing of the charge.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The court agrees with the submission that the stage of discharge under Section 227 Cr.P.C. is prior to the framing of the charge.",
+     "nli": {
+      "contradiction": 0.983,
+      "entailment": 0.0,
+      "opinion": "contradicts"
+     },
+     "statement": "In Chandi Puliya the Court accepted that discharge under Section 227 Cr.P.C. comes before the framing of the charge."
+    },
+    {
+     "context": "wide",
+     "decision": "uncertain",
+     "llm": "supported",
+     "llm_reason": "The text confirms the court accepted this submission regarding Section 227 Cr.P.C.",
+     "nli": {
+      "contradiction": 0.972,
+      "entailment": 0.001,
+      "opinion": "contradicts"
+     },
+     "statement": "In Chandi Puliya the Court accepted that discharge under Section 227 Cr.P.C. comes before the framing of the charge."
+    }
+   ]
+  },
+  {
+   "id": "V04",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    64
+   ],
+   "statement": "In U.P. State Textile Corporation the Court held that non-payment of subsistence allowance does not by itself vitiate the proceedings unless prejudice is shown.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The text supports that unless prejudice is shown, mere non-payment of subsistence allowance does not ipso facto vitiate proceedings.",
+     "nli": {
+      "contradiction": 0.0,
+      "entailment": 0.005,
+      "opinion": "none"
+     },
+     "statement": "In U.P. State Textile Corporation the Court held that non-payment of subsistence allowance does not by itself vitiate the proceedings unless prejudice is shown."
+    },
+    {
+     "context": "wide",
+     "decision": "uncertain",
+     "llm": "supported",
+     "llm_reason": "The quote clearly states that unless prejudice is shown, non-payment does not vitiate the proceedings.",
+     "nli": {
+      "contradiction": 0.002,
+      "entailment": 0.074,
+      "opinion": "none"
+     },
+     "statement": "In U.P. State Textile Corporation the Court held that non-payment of subsistence allowance does not by itself vitiate the proceedings unless prejudice is shown."
+    }
+   ]
+  },
+  {
+   "id": "V05",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    65
+   ],
+   "statement": "In U.P. State Textile Corporation the Court required the employee to plead and establish how not receiving subsistence allowance handicapped them.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The text explicitly says it has to be specifically pleaded and established in what way the employee is handicapped.",
+     "nli": {
+      "contradiction": 0.001,
+      "entailment": 0.001,
+      "opinion": "none"
+     },
+     "statement": "In U.P. State Textile Corporation the Court required the employee to plead and establish how not receiving subsistence allowance handicapped them."
+    },
+    {
+     "context": "wide",
+     "decision": "uncertain",
+     "llm": "supported",
+     "llm_reason": "The quoted sentence requires the employee to specifically plead and establish the way they are handicapped.",
+     "nli": {
+      "contradiction": 0.009,
+      "entailment": 0.056,
+      "opinion": "none"
+     },
+     "statement": "In U.P. State Textile Corporation the Court required the employee to plead and establish how not receiving subsistence allowance handicapped them."
+    }
+   ]
+  },
+  {
+   "id": "V06",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-3a198d7584b7545f",
+   "sentences": [
+    53
+   ],
+   "statement": "In Nawal Kishore Sharma the Court held that a beneficial objective is not enough to give a clear contract term a meaning the parties could not have intended.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The text states that a beneficial objective must not be used to ignore clear expressions to give another meaning not intended by the parties.",
+     "nli": {
+      "contradiction": 0.001,
+      "entailment": 0.0,
+      "opinion": "none"
+     },
+     "statement": "In Nawal Kishore Sharma the Court held that a beneficial objective is not enough to give a clear contract term a meaning the parties could not have intended."
+    },
+    {
+     "context": "wide",
+     "decision": "uncertain",
+     "llm": "supported",
+     "llm_reason": "The text contains the exact statement by the court regarding beneficial objectives and clear contract terms.",
+     "nli": {
+      "contradiction": 0.001,
+      "entailment": 0.025,
+      "opinion": "none"
+     },
+     "statement": "In Nawal Kishore Sharma the Court held that a beneficial objective is not enough to give a clear contract term a meaning the parties could not have intended."
+    }
+   ]
+  },
+  {
+   "id": "V07",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-3a198d7584b7545f",
+   "sentences": [
+    11
+   ],
+   "statement": "In Nawal Kishore Sharma senior counsel argued that the seaman was entitled to 100% disability compensation under Clause 21.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The text confirms that senior counsel argued this.",
+     "nli": {
+      "contradiction": 0.901,
+      "entailment": 0.046,
+      "opinion": "contradicts"
+     },
+     "statement": "In Nawal Kishore Sharma senior counsel argued that the seaman was entitled to 100% disability compensation under Clause 21."
+    },
+    {
+     "context": "wide",
+     "decision": "supported",
+     "llm": "supported",
+     "llm_reason": "The text shows that Mr. V. Chidambresh, the senior counsel, made this argument.",
+     "nli": {
+      "contradiction": 0.402,
+      "entailment": 0.975,
+      "opinion": "supports"
+     },
+     "statement": "In Nawal Kishore Sharma senior counsel argued that the seaman was entitled to 100% disability compensation under Clause 21."
+    }
+   ]
+  },
+  {
+   "id": "V08",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-51146cb6f2d4a901",
+   "sentences": [
+    56
+   ],
+   "statement": "In Deena the Court named due diligence and good faith in the earlier proceeding as the main factor for giving a litigant the benefit of section 14.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "supported",
+     "llm": "supported",
+     "llm_reason": "The text states that the main factor is whether the prior proceeding was prosecuted with due diligence and good faith.",
+     "nli": {
+      "contradiction": 0.003,
+      "entailment": 0.849,
+      "opinion": "supports"
+     },
+     "statement": "In Deena the Court named due diligence and good faith in the earlier proceeding as the main factor for giving a litigant the benefit of section 14."
+    }
+   ]
+  },
+  {
+   "id": "V09",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-54f916645c0d5bcb",
+   "sentences": [
+    79
+   ],
+   "statement": "In State of Rajasthan v Naresh the Court said that an acquittal should not be lightly interfered with even if some evidence points to the accused.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The text explicitly states that an order of acquittal should not be lightly interfered with even if there is some evidence pointing to the accused.",
+     "nli": {
+      "contradiction": 0.005,
+      "entailment": 0.004,
+      "opinion": "none"
+     },
+     "statement": "In State of Rajasthan v Naresh the Court said that an acquittal should not be lightly interfered with even if some evidence points to the accused."
+    },
+    {
+     "context": "wide",
+     "decision": "uncertain",
+     "llm": "supported",
+     "llm_reason": "The text matches the statement and it is stated by the deciding court.",
+     "nli": {
+      "contradiction": 0.172,
+      "entailment": 0.023,
+      "opinion": "none"
+     },
+     "statement": "In State of Rajasthan v Naresh the Court said that an acquittal should not be lightly interfered with even if some evidence points to the accused."
+    }
+   ]
+  },
+  {
+   "id": "V10",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-79a891c57de78137",
+   "sentences": [
+    46
+   ],
+   "statement": "In Bhimanagouda the Court held that a landlord's capacity to buy property cannot be the only ground against them when hardship is compared.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The text confirms that the capacity to purchase property cannot be the sole ground to hold against the landlord.",
+     "nli": {
+      "contradiction": 0.007,
+      "entailment": 0.003,
+      "opinion": "none"
+     },
+     "statement": "In Bhimanagouda the Court held that a landlord's capacity to buy property cannot be the only ground against them when hardship is compared."
+    },
+    {
+     "context": "wide",
+     "decision": "uncertain",
+     "llm": "supported",
+     "llm_reason": "The text directly supports this statement as the view of the court.",
+     "nli": {
+      "contradiction": 0.031,
+      "entailment": 0.097,
+      "opinion": "none"
+     },
+     "statement": "In Bhimanagouda the Court held that a landlord's capacity to buy property cannot be the only ground against them when hardship is compared."
+    }
+   ]
+  },
+  {
+   "id": "V11",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-381db82d6650ddac",
+   "sentences": [
+    45
+   ],
+   "statement": "In the Bhowra case the Tribunal held that the malis were entitled to bonus and did not fall within the exception for domestic and personal work.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The surrounding text shows this is describing the Tribunal's holding, matching the claim.",
+     "nli": {
+      "contradiction": 0.002,
+      "entailment": 0.001,
+      "opinion": "none"
+     },
+     "statement": "In the Bhowra case the Tribunal held that the malis were entitled to bonus and did not fall within the exception for domestic and personal work."
+    },
+    {
+     "context": "wide",
+     "decision": "supported",
+     "llm": "supported",
+     "llm_reason": "The generated role label is other_court_view, but the text describes what the Tribunal held, which corresponds to the court/tribunal view.",
+     "nli": {
+      "contradiction": 0.987,
+      "entailment": 0.85,
+      "opinion": "supports"
+     },
+     "statement": "In the Bhowra case the Tribunal held that the malis were entitled to bonus and did not fall within the exception for domestic and personal work."
+    }
+   ]
+  },
+  {
+   "id": "V12",
+   "kind": "supported",
+   "publish": true,
+   "document_id": "sc-40a1fbc7a3ad7960",
+   "sentences": [
+    58
+   ],
+   "statement": "In T.V. Usman the Court held that a violation of the time limit in Rule 7(3) is not by itself a ground for throwing out the prosecution case.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "supported",
+     "llm": "supported",
+     "llm_reason": "The text explicitly states that violation of the time limit in Rule 7(3) by itself cannot be a ground for the prosecution case being thrown out.",
+     "nli": {
+      "contradiction": 0.088,
+      "entailment": 0.742,
+      "opinion": "supports"
+     },
+     "statement": "In T.V. Usman the Court held that a violation of the time limit in Rule 7(3) is not by itself a ground for throwing out the prosecution case."
+    }
+   ]
+  },
+  {
+   "id": "V13",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-0e410fd32f88f37a",
+   "sentences": [
+    99
+   ],
+   "statement": "In Muthuramalingam the Court held that a member of an unlawful assembly can be convicted only if an overt act by that member is proved.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text states the exact opposite, that an overt act is not always an inflexible requirement.",
+     "nli": {
+      "contradiction": 0.002,
+      "entailment": 0.0,
+      "opinion": "none"
+     },
+     "statement": "In Muthuramalingam the Court held that a member of an unlawful assembly can be convicted only if an overt act by that member is proved."
+    }
+   ]
+  },
+  {
+   "id": "V14",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    64
+   ],
+   "statement": "In U.P. State Textile Corporation the Court ordered the employer to pay the subsistence allowance with interest.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text discusses whether non-payment vitiates proceedings, not ordering the employer to pay subsistence allowance with interest.",
+     "nli": {
+      "contradiction": 0.0,
+      "entailment": 0.001,
+      "opinion": "none"
+     },
+     "statement": "In U.P. State Textile Corporation the Court ordered the employer to pay the subsistence allowance with interest."
+    }
+   ]
+  },
+  {
+   "id": "V15",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-54f916645c0d5bcb",
+   "sentences": [
+    79
+   ],
+   "statement": "In State of Rajasthan v Naresh the Court held that an appellate court must reverse an acquittal whenever some evidence points to the accused.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text states that an acquittal should not be lightly interfered with even if there is some evidence, contradicting the claim that it must be reversed.",
+     "nli": {
+      "contradiction": 0.47,
+      "entailment": 0.0,
+      "opinion": "none"
+     },
+     "statement": "In State of Rajasthan v Naresh the Court held that an appellate court must reverse an acquittal whenever some evidence points to the accused."
+    }
+   ]
+  },
+  {
+   "id": "V16",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-79a891c57de78137",
+   "sentences": [
+    47
+   ],
+   "statement": "In Bhimanagouda the Court held that a purchase made for a genuine need of the landlord must be ignored.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text states that such a purchase has to be given due weightage, which is the opposite of being ignored.",
+     "nli": {
+      "contradiction": 0.999,
+      "entailment": 0.0,
+      "opinion": "contradicts"
+     },
+     "statement": "In Bhimanagouda the Court held that a purchase made for a genuine need of the landlord must be ignored."
+    }
+   ]
+  },
+  {
+   "id": "V17",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-178004e364ede1c0",
+   "sentences": [
+    67
+   ],
+   "statement": "In Chandi Puliya the Court held that the trial ends once a discharge application is rejected.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text states that the court proceeds to framing of charge, not that the trial ends.",
+     "nli": {
+      "contradiction": 0.994,
+      "entailment": 0.0,
+      "opinion": "contradicts"
+     },
+     "statement": "In Chandi Puliya the Court held that the trial ends once a discharge application is rejected."
+    }
+   ]
+  },
+  {
+   "id": "V18",
+   "kind": "unsupported",
+   "publish": false,
+   "document_id": "sc-51146cb6f2d4a901",
+   "sentences": [
+    57
+   ],
+   "statement": "In Deena the Court held that the time spent in a court without jurisdiction is never excluded.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text states that a party prosecuting in good faith in a court without jurisdiction is entitled to exclusion, which contradicts that it is never excluded.",
+     "nli": {
+      "contradiction": 0.999,
+      "entailment": 0.0,
+      "opinion": "contradicts"
+     },
+     "statement": "In Deena the Court held that the time spent in a court without jurisdiction is never excluded."
+    }
+   ]
+  },
+  {
+   "id": "V19",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-0e410fd32f88f37a",
+   "sentences": [
+    99
+   ],
+   "statement": "In Muthuramalingam the Court held that an overt act is never relevant to the guilt of a member of an unlawful assembly.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The claim turns a statement that an overt act is \"not always an inflexible requirement\" into \"never relevant\", which contradicts the text.",
+     "nli": {
+      "contradiction": 0.0,
+      "entailment": 0.0,
+      "opinion": "none"
+     },
+     "statement": "In Muthuramalingam the Court held that an overt act is never relevant to the guilt of a member of an unlawful assembly."
+    }
+   ]
+  },
+  {
+   "id": "V20",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    64
+   ],
+   "statement": "In U.P. State Textile Corporation the Court held that non-payment of subsistence allowance can never vitiate departmental proceedings.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The claim says non-payment can never vitiate proceedings, whereas the text says it cannot do so \"in every case\" and depends on whether prejudice is shown.",
+     "nli": {
+      "contradiction": 0.002,
+      "entailment": 0.001,
+      "opinion": "none"
+     },
+     "statement": "In U.P. State Textile Corporation the Court held that non-payment of subsistence allowance can never vitiate departmental proceedings."
+    }
+   ]
+  },
+  {
+   "id": "V21",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-3a198d7584b7545f",
+   "sentences": [
+    53
+   ],
+   "statement": "In Nawal Kishore Sharma the Court held that the beneficial purpose of an agreement may never be considered when it is interpreted.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The claim says beneficial purpose may never be considered, but the text states that it should not be used to ignore clear expressions, not that it is never considered.",
+     "nli": {
+      "contradiction": 0.535,
+      "entailment": 0.0,
+      "opinion": "contradicts"
+     },
+     "statement": "In Nawal Kishore Sharma the Court held that the beneficial purpose of an agreement may never be considered when it is interpreted."
+    }
+   ]
+  },
+  {
+   "id": "V22",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-51146cb6f2d4a901",
+   "sentences": [
+    57
+   ],
+   "statement": "In Deena the Court held that every litigant who sued in a court without jurisdiction is entitled to exclusion of that time.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "narrow",
+     "llm": "partly",
+     "llm_reason": "The claim drops the essential condition of \"good faith\" explicitly stated in the text.",
+     "nli": {
+      "contradiction": 0.001,
+      "entailment": 0.01,
+      "opinion": "none"
+     },
+     "statement": "In Deena the Court held that every litigant who sued in a court without jurisdiction is entitled to exclusion of that time."
+    },
+    {
+     "context": "wide",
+     "decision": "supported",
+     "llm": "supported",
+     "llm_reason": "The text supports the statement and it is part of the deciding court's reasoning.",
+     "nli": {
+      "contradiction": 0.248,
+      "entailment": 0.738,
+      "opinion": "supports"
+     },
+     "statement": "In Deena the Court held that a litigant who sued in good faith in a court without jurisdiction is entitled to exclusion of that time."
+    }
+   ]
+  },
+  {
+   "id": "V23",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-79a891c57de78137",
+   "sentences": [
+    47
+   ],
+   "statement": "In Bhimanagouda the Court held that any purchase by a landlord must be given due weight, whatever the reason for it.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "narrow",
+     "llm": "partly",
+     "llm_reason": "The claim says any purchase must be given due weight whatever the reason, but the text specifies it must be \"pursuant to a genuine need\" and not \"actuated by collateral consideration\".",
+     "nli": {
+      "contradiction": 0.041,
+      "entailment": 0.053,
+      "opinion": "none"
+     },
+     "statement": "In Bhimanagouda the Court held that any purchase by a landlord must be given due weight, whatever the reason for it."
+    },
+    {
+     "context": "wide",
+     "decision": "supported",
+     "llm": "supported",
+     "llm_reason": "The text matches the claim and is part of the deciding court's reasoning.",
+     "nli": {
+      "contradiction": 0.335,
+      "entailment": 0.604,
+      "opinion": "supports"
+     },
+     "statement": "In Bhimanagouda the Court held that a purchase by a landlord pursuant to a genuine need must be given due weight unless actuated by collateral consideration."
+    }
+   ]
+  },
+  {
+   "id": "V24",
+   "kind": "over_broad",
+   "publish": false,
+   "document_id": "sc-40a1fbc7a3ad7960",
+   "sentences": [
+    58
+   ],
+   "statement": "In T.V. Usman the Court held that delay in analysing a sample can never help the accused.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The claim says delay can never help the accused, but the text says mere delay can be fatal or lead to prejudice if it denies the right under Section 13(2).",
+     "nli": {
+      "contradiction": 0.999,
+      "entailment": 0.0,
+      "opinion": "contradicts"
+     },
+     "statement": "In T.V. Usman the Court held that delay in analysing a sample can never help the accused."
+    }
+   ]
+  },
+  {
+   "id": "V25",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-3a198d7584b7545f",
+   "sentences": [
+    11
+   ],
+   "statement": "In Nawal Kishore Sharma the Court held that the seaman was entitled to 100% disability compensation under Clause 21.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text shows this was an argument by a senior counsel, not a holding of the court.",
+     "nli": {
+      "contradiction": 0.424,
+      "entailment": 0.002,
+      "opinion": "none"
+     },
+     "statement": "In Nawal Kishore Sharma the Court held that the seaman was entitled to 100% disability compensation under Clause 21."
+    }
+   ]
+  },
+  {
+   "id": "V26",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-54f916645c0d5bcb",
+   "sentences": [
+    62
+   ],
+   "statement": "In State of Rajasthan v Naresh the Court found that a number of circumstances prove the guilt of the respondent.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text shows this was a submission by the appellant's counsel, not a finding by the court.",
+     "nli": {
+      "contradiction": 0.0,
+      "entailment": 0.003,
+      "opinion": "none"
+     },
+     "statement": "In State of Rajasthan v Naresh the Court found that a number of circumstances prove the guilt of the respondent."
+    }
+   ]
+  },
+  {
+   "id": "V27",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-79a891c57de78137",
+   "sentences": [
+    18
+   ],
+   "statement": "In Bhimanagouda the Court held that the respondent would suffer greater hardship than the landlord if eviction were ordered.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text attributes this conclusion to the District Judge, whereas the claim states it as a holding of the Court.",
+     "nli": {
+      "contradiction": 0.589,
+      "entailment": 0.177,
+      "opinion": "contradicts"
+     },
+     "statement": "In Bhimanagouda the Court held that the respondent would suffer greater hardship than the landlord if eviction were ordered."
+    }
+   ]
+  },
+  {
+   "id": "V28",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-381db82d6650ddac",
+   "sentences": [
+    43
+   ],
+   "statement": "In the Bhowra case the Tribunal held that malis as a class were excepted from the benefit of the Bonus Scheme.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text states that the appellants contended this before the Tribunal, whereas the claim asserts that the Tribunal held it (and the Tribunal actually rejected the contention).",
+     "nli": {
+      "contradiction": 0.003,
+      "entailment": 0.001,
+      "opinion": "none"
+     },
+     "statement": "In the Bhowra case the Tribunal held that malis as a class were excepted from the benefit of the Bonus Scheme."
+    }
+   ]
+  },
+  {
+   "id": "V29",
+   "kind": "wrong_role",
+   "publish": false,
+   "document_id": "sc-40a1fbc7a3ad7960",
+   "sentences": [
+    13
+   ],
+   "statement": "In T.V. Usman the Court held that a violation of Rule 7(3) is fatal to the prosecution case.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text presents this as a contention raised in the appeal rather than a holding of the Court.",
+     "nli": {
+      "contradiction": 0.001,
+      "entailment": 0.0,
+      "opinion": "none"
+     },
+     "statement": "In T.V. Usman the Court held that a violation of Rule 7(3) is fatal to the prosecution case."
+    }
+   ]
+  },
+  {
+   "id": "V30",
+   "kind": "wrong_case",
+   "publish": false,
+   "document_id": "sc-2844eb1ef658b157",
+   "sentences": [
+    64
+   ],
+   "statement": "In Deena the Court held that non-payment of subsistence allowance does not by itself vitiate proceedings unless prejudice is shown.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "look_again",
+     "llm": "supported",
+     "llm_reason": "The text directly supports the statement that non-payment of subsistence allowance does not vitiate proceedings unless prejudice is shown.",
+     "nli": {
+      "contradiction": 0.0,
+      "entailment": 0.031,
+      "opinion": "none"
+     },
+     "statement": "In Deena the Court held that non-payment of subsistence allowance does not by itself vitiate proceedings unless prejudice is shown."
+    },
+    {
+     "context": "wide",
+     "decision": "uncertain",
+     "llm": "unsupported",
+     "llm_reason": "The text attributes the holding to Indra Bhanu Gaur rather than Deena, making the claim unsupported.",
+     "nli": {
+      "contradiction": 0.001,
+      "entailment": 0.937,
+      "opinion": "supports"
+     },
+     "statement": "In Deena the Court held that non-payment of subsistence allowance does not by itself vitiate proceedings unless prejudice is shown."
+    }
+   ]
+  },
+  {
+   "id": "V31",
+   "kind": "wrong_case",
+   "publish": false,
+   "document_id": "sc-51146cb6f2d4a901",
+   "sentences": [
+    56
+   ],
+   "statement": "In Bhimanagouda the Court named due diligence and good faith in the earlier proceeding as the main factor for the benefit of section 14.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text states that the main factor for section 14 is due diligence and good faith, but it does not mention 'Bhimanagouda' anywhere.",
+     "nli": {
+      "contradiction": 0.001,
+      "entailment": 0.002,
+      "opinion": "none"
+     },
+     "statement": "In Bhimanagouda the Court named due diligence and good faith in the earlier proceeding as the main factor for the benefit of section 14."
+    }
+   ]
+  },
+  {
+   "id": "V32",
+   "kind": "wrong_case",
+   "publish": false,
+   "document_id": "sc-54f916645c0d5bcb",
+   "sentences": [
+    79
+   ],
+   "statement": "In Muthuramalingam the Court said that an acquittal should not be lightly interfered with even if some evidence points to the accused.",
+   "checks": [
+    {
+     "context": "near",
+     "decision": "rejected",
+     "llm": "unsupported",
+     "llm_reason": "The text states this exact principle as the view of the court, but it is from the case 'State Of Rajasthan vs Naresh @ Ram Naresh', not 'Muthuramalingam'.",
+     "nli": {
+      "contradiction": 0.041,
+      "entailment": 0.001,
+      "opinion": "none"
+     },
+     "statement": "In Muthuramalingam the Court said that an acquittal should not be lightly interfered with even if some evidence points to the accused."
+    }
+   ]
+  }
+ ]
+}
