@@ -1,0 +1,29 @@
+{
+ "seed": 20261225,
+ "histories": 500,
+ "steps_each": 30,
+ "steps": 15000,
+ "steps_by_kind": {
+  "apply": 1687,
+  "approve": 1338,
+  "carry_out": 950,
+  "document": 1657,
+  "forget": 337,
+  "kill": 689,
+  "no_tool": 326,
+  "old_worker": 665,
+  "person": 969,
+  "prepare": 983,
+  "read": 1022,
+  "remember": 674,
+  "reopen": 355,
+  "request": 677,
+  "review": 991,
+  "timeout": 631,
+  "window": 1049
+ },
+ "crashes_that_hit": 173,
+ "approved_effects": 183,
+ "failed": 0,
+ "seconds": 40.6
+}
