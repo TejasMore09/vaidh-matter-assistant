@@ -15,6 +15,7 @@ from typing import Any
 
 from vaidh.core.config import ROOT, RUNS_DIR
 from vaidh.core.db import Store
+from vaidh.core.version import file_at
 from vaidh.supervisor.process import load_api_key
 
 RESULTS_DIR = ROOT / "results"
@@ -90,10 +91,31 @@ def run_files(folder: Path) -> tuple[dict[str, str], dict[str, str]]:
         result.pop("trace", None)
         files["result.json"] = _json(result)
         config["metadata"] = result.get("metadata")
+        config["code"] = (result.get("metadata") or {}).get("code")
+    for name in ("story.json", "story_check.json"):
+        if (folder / name).exists():
+            files[name] = (folder / name).read_text(encoding="utf-8")
+    saved = {name: json.loads(value) for name, value in map(dict.values, state.get("run_state", []))}
+    if "options" in saved:
+        config["options"] = saved["options"]
+    if saved.get("code"):  # a living run notes each version of the code that worked on it
+        config["code"] = [entry["version"] for entry in saved["code"]]
+    config["rows"] = {"trace": len(trace), "llm_calls": len(calls)}
     for path in sorted((folder / "snapshots").glob("*.json")):
         files[f"snapshots/{path.name}"] = path.read_text(encoding="utf-8")
     files["config.json"] = _json(config)
     return files, prompts
+
+
+def settings_files(code: Any) -> dict[str, str]:
+    """The settings file of every commit that a run used. A run that started from uncommitted code has none,
+    because the file at that commit may not be the one that was used."""
+    versions = code if isinstance(code, list) else [code]
+    found = {}
+    for version in versions:
+        if version and version["clean"] and (text := file_at(version["commit"], "config/default.toml")):
+            found[f"settings/{version['commit'][:12]}.toml"] = text
+    return found
 
 
 def export(
@@ -105,8 +127,10 @@ def export(
     out: Path = RESULTS_DIR,
     runs_dir: Path = RUNS_DIR,
     own_key: str | None = None,
+    include: list[Path] | None = None,
 ) -> Path:
-    """Write one evidence bundle. `checkers` are saved checker outputs; their runs are included."""
+    """Write one evidence bundle. `checkers` are saved checker outputs; their runs are included. `include`
+    names further result files, such as saved answers and scores, which are copied as they are."""
     if label not in LABELS:
         raise ValueError(f"label must be one of {', '.join(LABELS)}")
     files: dict[str, str] = {}
@@ -129,6 +153,9 @@ def export(
         texts, used = run_files(runs_dir / run)
         prompts |= used
         files |= {f"runs/{run}/{file}": text for file, text in texts.items()}
+        files |= settings_files(json.loads(texts["config.json"]).get("code"))
+    for path in include or []:
+        files[path.name] = path.read_text(encoding="utf-8")
     files["prompts.json"] = _json(dict(sorted(prompts.items())))
     if index:
         files["checks.json"] = _json(index)
@@ -167,7 +194,15 @@ def verify(folder: Path) -> list[str]:
 
 def main_export(args: Any) -> int:
     try:
-        target = export(args.name, args.label, args.note, args.checker, args.run, own_key=load_api_key())
+        target = export(
+            args.name,
+            args.label,
+            args.note,
+            args.checker,
+            args.run,
+            own_key=load_api_key(),
+            include=args.include,
+        )
     except SecretFound as error:
         print(f"export refused: {error}")
         return 1

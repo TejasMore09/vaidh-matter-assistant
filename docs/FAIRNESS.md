@@ -19,6 +19,9 @@ The proposed system and the baseline must differ only in how they organise the w
 | M2 live story | Text that a person saved is not rewritten by the memory tool | `tools/memory.py` | yes | yes |
 | M2 live story | Opening a lawyer-private record is an explicit second step that names the consequence | `tools/memory.py`, `prompts/workspace.md` | yes | yes |
 | M2 live story | A busy model provider is tried again after waits that double up to 60 s and vary at random. When 3 of the last 5 calls fail, new calls pause for 60 s and then one call tests the provider. Every attempt counts | `worker/llm.py`, `supervisor/quota.py` | yes | yes |
+| M2 full live story 1 | Our own wording saved as an artifact field gets at least the class of team work, as memory values already did | `tools/memory.py` | yes | yes |
+| M2 full live story 1 | A saved task that comes back with its full name is updated, not stored twice | `supervisor/workspace.py` | yes | yes |
+| M2 full live story 1 | One message can hold several tasks, and the person who accepts a task owns it | `prompts/report.md`, `prompts/baseline_report.md` | yes | yes |
 
 The two rows marked "since M2" mean that the M1 full-run numbers gave the proposed system two checks that the baseline did not have. The post-fix runs in M2 are the first with equal checks. They cover C07, C09 and C11 only.
 

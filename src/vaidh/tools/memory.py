@@ -310,7 +310,9 @@ def _write_artifact(ctx: ToolContext, args: Args) -> ToolResult:
             body=canonical(body),
             org=org,
             matter=matter,
-            visibility=strictest([source["visibility"], *([old["visibility"]] if old else [])]),
+            visibility=strictest(
+                [_value_class(ctx, source, name, value, quote), *([old["visibility"]] if old else [])]
+            ),
             status="active" if _agrees_with_memory(ctx.store, org, matter, body) else "stale",
         )
         parents = [(Node("document", source["uid"]), int(source["version"]))]

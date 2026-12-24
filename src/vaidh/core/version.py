@@ -29,6 +29,14 @@ def uncommitted(paths: tuple[str, ...]) -> list[str]:
     return [line[3:] for line in lines]
 
 
+def file_at(commit: str, path: str) -> str | None:
+    """A file as it was at a commit, or None if git does not know it."""
+    try:
+        return _git("show", f"{commit}:{path}")
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def _git(*args: str) -> str:
     command = ["git", "--no-optional-locks", "-C", str(ROOT), *args]
     return subprocess.run(command, capture_output=True, text=True, check=True, timeout=20).stdout

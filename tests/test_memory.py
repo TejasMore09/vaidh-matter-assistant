@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 
 import pytest
-from conftest import call
+from conftest import call, plan, step, task
 from stories import (
     MOVED,
     NOTICE,
@@ -131,6 +131,40 @@ def test_every_context_says_what_went_in_what_was_left_out_and_why(living):
 
 
 # --- visibility of derived work ---------------------------------------------------------------------
+@pytest.mark.parametrize(
+    ("value", "seen_by_client"),
+    [("Parties must bring their papers.", True), ("We should argue that the papers came late.", False)],
+)
+def test_our_own_wording_saved_as_an_artifact_field_stays_with_the_team(living, value, seen_by_client):
+    """Found by the first full live story: the field took the class of its source."""
+    quote = "Parties must bring their papers."
+    save = call(
+        "write_memory", artifact_id="point", key="text", value=value, source_id="larch-notice", quote=quote
+    )
+    model = reads(call("read_document", doc_id="larch-notice"), save, reports=[report(), report()])
+    run = living(model)
+    serve(run, "tomasz", "Note the point about the papers.")
+    saved = run.store.one("SELECT visibility FROM artifacts WHERE artifact_id = 'point'")
+    assert saved["visibility"] == ("matter_shared" if seen_by_client else "team_internal")
+    model.modules["planner"] = [plan(task("t1", call("read_memory")))]
+    model.modules["task"] = [step()]
+    serve(run, "olga", "What do you have for me?")
+    given = run.store.all("SELECT request FROM llm_calls WHERE turn = 2")
+    assert given and not any("came late" in row["request"] for row in given)
+
+
+def test_a_saved_task_sent_back_with_its_full_name_is_the_same_task(living):
+    """Found by the first full live story: every open task was stored twice."""
+    copy = {"title": "Copy the lease", "owner": "Tomasz", "due": "", "status": "open"}
+    entry = {**copy, "source_id": "larch-note", "quote": "Tomasz agreed to copy the lease."}
+    first, again = {**entry, "id": "1"}, {**entry, "id": "followup-1", "status": "done"}
+    run = living(reads(*READ_BOTH, reports=[report(followups=[first]), report(followups=[again])]))
+    serve(run, "tomasz", "List the tasks.")
+    serve(run, "tomasz", "The lease is copied.")
+    rows = run.store.all("SELECT uid, version, status FROM followups WHERE valid_to_seq IS NULL")
+    assert [(r["version"], r["status"]) for r in rows] == [(2, "done")]
+
+
 def test_an_answer_built_on_a_private_note_is_private_itself(living):
     learned = "The ceiling is high."
     model = reads(

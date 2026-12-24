@@ -427,7 +427,8 @@ def _save_followup(ctx: ToolContext, item: dict[str, Any], visibility: str) -> d
     """A commitment needs a quote. Its owner and date are kept only when the quote states them."""
     store = ctx.store
     evidence = find_evidence(ctx, _text(item, "source_id"), _text(item, "quote"))
-    title, item_id = _text(item, "title")[:300], _slug(item.get("id"))
+    # Saved tasks are shown with their full name, so an id may come back with the prefix or without it.
+    title, item_id = _text(item, "title")[:300], _slug(item.get("id")).removeprefix("followup-")
     if evidence is None or evidence.type != "document" or not title or not item_id:
         store.trace("report", "followup_refused", input={"id": item_id}, status="no_evidence")
         return None

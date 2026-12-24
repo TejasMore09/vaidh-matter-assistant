@@ -97,6 +97,7 @@ def _parser() -> argparse.ArgumentParser:
     export.add_argument("name", help="folder name under results/")
     export.add_argument("--checker", type=Path, nargs="*", default=[], help="saved checker output files")
     export.add_argument("--run", nargs="*", default=[], help="run folders under runs/")
+    export.add_argument("--include", type=Path, nargs="*", default=[], help="further result files to copy")
     export.add_argument("--label", choices=evidence.LABELS, required=True)
     export.add_argument("--note", default="")
     export.set_defaults(action=evidence.main_export)
