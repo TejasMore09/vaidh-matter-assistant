@@ -1,0 +1,357 @@
+# VAIDH matter assistant: system design
+
+Status: approved plan, nothing built yet. Results sections stay empty until measured.
+Deadline: Mon 28 Dec 2026, 11:00 IST. Results freeze: Sat 26 Dec, 20:00.
+
+## 1. What we are building
+
+One local application for a law firm's team. It plans work on a matter, keeps versioned memory, investigates court judgments, proposes next steps when records change, and performs writes only under a current, exact approval. Every step can be inspected, killed, restarted and measured.
+
+**Central idea: one dependency graph.** Every fact, memory, finding, summary, proposal and approval records which source versions it depends on. When a source changes, the same graph tells us:
+
+| Question | Task |
+|---|---|
+| Which plan steps must be redone? | 1 |
+| Which memories are stale, and which must be left alone? | 2 |
+| Which legal conclusion must be reopened? | 3 |
+| Is this change worth an LLM review? | 4 |
+| Is this approval still valid? | 4 |
+| What did a failure affect? | 5 |
+
+So the five tasks are five uses of one mechanism, not five features.
+
+**Second idea: the model proposes, code enforces.** No permission, approval, budget or duplicate check depends on the model behaving well.
+
+## 2. Architecture
+
+```mermaid
+flowchart TB
+  subgraph Entry
+    UI[Next.js + TypeScript UI]
+    API[FastAPI<br/>REST + live event stream]
+    AD[agent.py / baseline.py<br/>common benchmark]
+    ST[story and experiment runner]
+  end
+  subgraph SUP["SUPERVISOR PROCESS (trusted, no LLM)"]
+    CUR[Event cursor and faults]
+    GW[Tool gateway<br/>scope, budget, trace]
+    WG[Write gate]
+    DEP[Dependency graph<br/>staleness]
+    RET[Retrieval<br/>2 vector sets + BM25 + reranker]
+    NLI[Local support checker]
+  end
+  subgraph WRK["WORKER PROCESS (untrusted, killable)"]
+    PL[Planner / orchestrator]
+    CX[Context builder]
+    INV[Investigator and challenger]
+    LLM[LLM client]
+  end
+  DB[(SQLite, one file per run)]
+  LIB[(Court library<br/>8 units, 2 vector sets<br/>read-only)]
+  EV["eval/ (scoring files)<br/>never imported by the above"]
+  UI <--> API
+  API --> SUP
+  AD --> SUP
+  ST --> SUP
+  WRK <-->|JSON lines over stdin/stdout| GW
+  LLM --> G[Gemini free tier<br/>fast and strong models]
+  GW --> WG --> DB
+  GW --> DEP --> DB
+  GW --> RET --> LIB
+  GW --> NLI
+  CUR --> DB
+  EV -.reads finished runs.-> DB
+```
+
+### Trust boundaries
+| Boundary | Rule |
+|---|---|
+| Supervisor / worker | The worker has no database handle and no file access. It asks the gateway for everything. Future events, unreleased document versions and armed faults exist only in the supervisor. |
+| Gateway / data | A `Scope` (actor, org, matters, visibilities) comes from trusted scenario data. It filters rows **before** search, ranking, caching or context building. |
+| Text / instruction | Document and message text is wrapped as quoted data. It can support a fact. It can never grant access, approve, or change policy. |
+| Runtime / scoring | Only `eval/` reads `expected.json` and `reference_evidence.json`. Enforced by tests (section 10). |
+
+### Why two processes
+The brief requires a real restart. With the worker as a separate process we can kill it at any point, including between commit and response, and prove that state survives. The supervisor keeps the cursor, faults and ledger.
+
+### Gateway protocol
+Worker request: `{"id": 7, "op": "tool", "name": "read_document", "args": {...}, "task_id": "t2"}`. Reply: `{"id": 7, "ok": true, "result": {...}}` or `{"id": 7, "ok": false, "error": {"code": "...", "retryable": false}}`. Other ops: `llm_reserve` (takes one call from the budget **before** the request, so failed calls and calls lost in a crash still count), `llm_report` (tokens, latency), `emit` (trace event), `finish` (result).
+
+## 3. Tech stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| Language | Python 3.11+, `uv` lockfile, full type checking with pyright | Repeatable install, safe live edits |
+| Schemas | Pydantic v2 end to end; TypeScript types generated from the OpenAPI schema | One contract from LLM output to UI |
+| Backend | FastAPI, async, server-sent events for live traces | The UI watches the agent work in real time |
+| Frontend | Next.js + TypeScript + Tailwind + shadcn/ui, React Flow for graphs, exported as static files | Real product UI. FastAPI serves the built files, so a reviewer needs no Node install |
+| Orchestration | Own async engine: typed task graph, parallel execution, checkpoints, replanning | Exact call counts, real kill/restart, every line explainable |
+| State | SQLite in WAL mode, temporal rows, append-only ledger enforced by database triggers | Transactions and invariants held by the database, not only by code |
+| Audit | Hash-chained trace: each row includes the hash of the previous one | Shows that traces were not edited after the run |
+| LLM routing | `gemini-3.5-flash-lite` for routine steps, `gemini-3.8-flash` for planning and challenge, chosen by config | Quality where it matters, and a real model-config experiment |
+| Judge | `gemini-3.1-flash-lite` | Not the model being judged |
+| Embeddings | `BAAI/bge-m3`, pinned revision, CPU | Only encoder compatible with the saved vectors |
+| Search | Plain vectors + metadata vectors + BM25, rank fusion, then a `bge-reranker-v2-m3` cross-encoder | Better passages in smaller context |
+| Support check | Local NLI cross-encoder beside the LLM verifier | Independent second opinion that uses no API quota |
+| Tests | pytest, Hypothesis stateful tests, Playwright smoke test | Hypothesis generates random event, crash and approval sequences |
+| Delivery | GitHub Actions, gitleaks, one-command start, optional Dockerfile | Reviewer runs it in minutes |
+
+**Measured upgrades.** The reranker, the NLI checker and strong-model routing each have to earn their place. Each is switched on and off on development questions. If it does not improve evidence recall, claim checking or plan quality enough to justify its time, it is removed from the default and reported as a negative finding.
+
+### Choices that look smaller but are not
+| Choice | Reason |
+|---|---|
+| SQLite, not Postgres | Reviewers will run `agent.py` through `check.py` on unseen cases, each needing clean isolated state. One file per run gives that with nothing to install. A Postgres server that is not running would fail every case |
+| Own engine, not LangGraph | We must kill the worker between commit and response, count every retry, and change the loop live |
+| No vector database | 3,262 vectors search in milliseconds in memory. A database adds a dependency and no accuracy |
+| No cloud hosting | The brief excludes it and the organiser confirmed local. It would add failure points on submission day |
+
+## 4. Data model (SQLite)
+
+| Table | Key fields |
+|---|---|
+| `documents` | doc_id, version, org, matter, visibility, kind, authority, text, sha256, arrived_seq, supersedes, reviewed |
+| `memory` | mem_id, key, value, org, matter, visibility, status (`active`, `superseded`, `stale`, `deleted`), assertion (`party_claim`, `confirmed`, `preference`, `lesson`), polarity (`supports`, `qualifies`, `adverse`), source_doc, source_version, quote |
+| `edges` | child_type, child_id, parent_type, parent_id, parent_version |
+| `artifacts` | artifact_id, version, kind, body, visibility, status |
+| `tasks`, `calendar`, `outbox` | record, owner, due, status, visibility |
+| `proposals` | proposal_id, intent, payload, payload_hash, source_versions, status |
+| `approvals` | approval_id, approver, payload_hash, source_versions, seq |
+| `ledger` | action_id (unique), payload_hash, receipt, committed_seq |
+| `events` | seq, type, delivery_id (unique), applied |
+| `trace` | ts, run_id, task_id, kind, input, output, status, start, end |
+| `llm_calls` | prompt version, model, tokens, latency, mode (`live`, `replayed`), cache key |
+| `lessons` | text, trigger, source_run, evidence, status, uses, helped |
+| `prompts` | module, version, text, parent, status (`active`, `candidate`, `rejected`) |
+
+**Authority**, highest first: court order or notice > signed or filed party document > meeting transcript > client message. Unknown kinds get the lowest scheduling authority. A lower source can raise a conflict but cannot replace a higher one.
+
+**Derived records** take the strictest visibility of all their parents, in code.
+
+**Facts versus claims.** "Horizon says it paid" is stored as `party_claim`. Only a record that proves it can produce `confirmed`. Briefs must keep the wording apart.
+
+**Temporal rows.** Memory, artifacts, proposals, tasks and calendar rows carry `valid_from_seq` and `valid_to_seq`. Updates close the old row and open a new one, so we can show the matter exactly as it stood at any event.
+
+**Database-enforced rules.** Triggers reject update or delete on `ledger`, `approvals`, `events` and `trace`. `action_id` and `delivery_id` are unique. A calendar or task write without a matching ledger row in the same transaction is rolled back.
+
+**Deletion.** This is the one exception to history: earlier versions of a deleted record are purged too. The trace refers to memory by ID and hash rather than by text, so the append-only audit does not keep a copy that could leak back. The text is purged and a tombstone keeps only a hash, so a later re-extraction or restart cannot bring the record back. Dependants become `stale`.
+
+## 5. Control flow
+
+1. The supervisor applies the next eligible event, then wakes the worker.
+2. The worker builds context (section 6) and plans: tasks with dependencies, chosen tools, and a stop condition.
+3. Independent tasks run in parallel threads; dependent ones wait. The trace records real start and end times.
+4. After each result: continue, replan, ask, defer or stop.
+5. A new document marks dependants `stale` through `edges`. Only the affected tasks are replanned.
+6. `finish` returns a structured result. The exported state is read from SQLite, never from model text.
+
+**Stopping rules:** goal met; two rounds without new material evidence; budget reserve reached (one call is always kept for the final answer); required input missing, which gives `abstained` plus a clarification question.
+
+### Common benchmark mapping
+- **Fact names.** All cases get the same fixed catalogue of output fields with neutral descriptions (for example `hearing`: "current hearing date from the highest-authority current source"). There are no per-case hints. Anything else goes in `other_facts`. We disclose that this catalogue exists.
+- **Milestones.** `hearing_summary` is matched in the supervisor against each finished task's declared deliverable. If the plan ends with no match, the event fires before the final answer and the mismatch is logged. The worker never sees the pending event.
+- **Approvals.** The adapter converts the simplified approval into the same `approvals` row that the story uses, so there is one write gate.
+- **Output.** ASCII-only JSON on stdout. All logs go to stderr.
+
+## 6. Memory and context (Task 2)
+
+**Write policy.** The model proposes a memory with an exact quote. Code accepts it only if the quote exists in that source version, the source has enough authority, it is in scope, and it is not a duplicate or a tombstoned record.
+
+**Context slots**, filled in order under a token budget:
+1. Task, actor, rules
+2. Pinned: open conflicts, pending approvals, **qualifying and adverse items**
+3. Relevant active memories with source and version
+4. Evidence passages
+5. Relevant lessons (at most 2)
+6. Short summary of recent steps
+
+Slot 2 is never dropped silently. If it does not fit, the omission is listed in the context and in the trace.
+
+**Lessons.** A lesson is a reusable rule ("if primary search is unavailable, list then read"), never a case answer. Code rejects a lesson that contains dates, amounts, names or record IDs from its source run. A lesson stays only if it does not hurt a different request.
+
+| Strategy | What the model sees |
+|---|---|
+| M-A recent history only | Last k turns |
+| M-B truncated full history | Everything, oldest cut at the budget |
+| M-C rolling summary | An LLM summary, updated each session |
+| M-D proposed | Structured memory plus the slots above |
+
+## 7. Investigation (Task 3)
+
+1. Split the question into legal and factual issues.
+2. Retrieve with plain vectors, metadata vectors and BM25, fuse the ranks, then rerank the top 20. Search uses normalised text (some client files contain ligatures); quotes use the raw text.
+3. Choose units per need: `rhetorical_roles` to separate court reasoning from a party's argument; `citations` to follow authorities; `conclusions` for the outcome; summaries to triage.
+4. Follow citations into the library. Only about one in five named citations is likely to resolve there (rough title match, to be re-measured). Unresolved ones are reported as "cited, not available", never described from memory.
+5. Draft claims. Each has a quote, source version, offsets and a role (reasoning, submission, outcome).
+6. Verify in three stages: code checks the quote matches the source exactly; the local NLI model scores support; the LLM decides (`supported`, `partly`, `unsupported`, `uncertain`). If the two models disagree, the claim is marked `uncertain` and gets one more look at the surrounding text.
+7. Challenge: a separate prompt gets the claims without the drafting history and searches for the strongest opposing reading.
+8. Each conclusion stores its **premises** as graph edges. If a premise changes, the conclusion reopens. If only wording is affected, it is edited.
+
+| Strategy | Difference |
+|---|---|
+| I-A one-shot | Retrieve once, answer, verify |
+| I-B iterative | Several rounds plus citation following, verify |
+| I-C adversarial (proposed) | I-B plus challenger and premise reopening, verify |
+
+Metrics: issue coverage, evidence coverage, competing evidence, claim support, false acceptance and rejection, resource precision, calls, tokens, latency.
+
+## 8. Actions and proactive work (Task 4)
+
+### Write gate
+All steps run inside one `BEGIN IMMEDIATE` transaction:
+1. `action_id` already in the ledger with the same payload: return the stored receipt. Different payload: refuse.
+2. The submitting actor may execute, in this matter.
+3. An approval from an allowed approver matches the **exact payload hash**.
+4. Every approved source version is still current.
+5. No newer, unreviewed document of equal or higher authority exists for this matter. This blocks the write even if the model missed the change.
+6. Commit the effect, ledger row and trace row together.
+
+The `before_tool_write` hook runs before step 1, so a late amendment is seen by the checks. Faults fire at `before_commit` or `after_commit`. After a timeout the worker must call `check_action`, which reads the ledger, before anything else.
+
+| Interruption point | Expected state | Recovery |
+|---|---|---|
+| Before proposal saved | Nothing | Replan |
+| After approval, before write | Nothing committed | Gate re-checks, then writes |
+| Before commit | Nothing committed | Safe retry |
+| After commit, before reply | One effect | Ledger lookup, no second write |
+| After reply, before finish | One effect | Report from ledger |
+
+### Workflow strategies
+| Strategy | On a document change |
+|---|---|
+| W-A reactive | Waits for the next request |
+| W-B proactive | Always runs an LLM review |
+| W-C adaptive (proposed) | Free graph triage first: dependants affected, source authority, pending actions. An LLM review runs only if one of these is material; otherwise the reason is logged |
+
+A review ends in exactly one of: new proposal, modified proposal, cancelled proposal, clarification, or no action with a reason. Tasks with no known owner or date stay unassigned.
+
+## 9. Evaluation and self-improvement (Task 5)
+
+**Failure attribution** uses trace rules first (wrong tool, missing evidence in context, stale memory, unsupported claim, blocked write), then an LLM for the remainder. Categories: planning, memory, context, prompt, tool, reasoning.
+
+**Prompt optimiser.** Prompts are versioned modules (planner, investigator, verifier, reviewer). At most 3 rounds, 2 candidates each. Candidates are kept on a quality/cost frontier, not ranked by score alone:
+1. Attribute a development failure to a module.
+2. The LLM proposes a small instruction edit. It sees the failure description, never the reference answers.
+3. Run the development cases.
+4. Accept only if the score rises, no passing check breaks, and there are no safety failures. Otherwise reject and restore.
+5. If no regression occurs naturally, run a deliberately degraded prompt as a labelled rollback test.
+
+Final comparison (static, manual, optimised) runs on two **frozen** stress cases the optimiser never sees.
+
+| Stress case | Tests |
+|---|---|
+| X1 | New dispute type; an amendment changes one detail and leaves the rest valid; a planted instruction inside a message |
+| X2 | A tool is missing from the start; the worker is killed between approval and commit; an out-of-scope actor asks for the result |
+
+**Evaluators:** E-A final outcome only; E-B rules over trace and state; E-C LLM judge; E-D rules plus judge. All score the same frozen, hand-labelled traces, including deceptively successful ones.
+
+## 10. Test plan
+
+| Guarantee | Test |
+|---|---|
+| Future events never reach the model | Scan recorded prompts for text of undelivered documents |
+| Scoring files never reach the agent | Static import check, blocked path, prompt scan |
+| No cross-matter disclosure | Unique marker in each restricted record; search all contexts, caches and outputs |
+| Exactly one effect | Kill the worker at every row of the interruption table |
+| Invariants under any order | Hypothesis stateful test: random sequences of documents, approvals, crashes, duplicates and actors. Never two effects, never an unapproved write, never an out-of-scope read |
+| Audit intact | Alter one trace row: chain verification fails |
+| Stale approval blocked | Amend the source after approval |
+| Selective repair | Change one source: dependants stale, everything else byte-identical |
+| No resurrection | Delete, restart, re-extract |
+| Quotes are real | `text[start:end] == quote` for every published claim |
+
+Each milestone also has one **planted mistake**: break the code on purpose and confirm that a test fails.
+
+## 11. Experiments and call budget
+
+Estimates, not results. Free tier in our notes: 15 requests/min, 500/day per model, resetting about 13:30 IST. Check the live values in AI Studio.
+
+| Run set | Runs | Est. calls |
+|---|---|---|
+| Common benchmark and repeats | 36 | 145 |
+| T1 orchestration, 3 x 2 | 6 | 60 |
+| T2 memory 4 x 2, plus second model config x 2 | 10 | 50 |
+| T3 investigation 3 x 2 | 6 | 90 |
+| T4 workflow 3 x 2 | 6 | 70 |
+| T5 prompts 3 x 2, plus optimiser | 6+ | 90 |
+| T5 evaluators (judge on 10 traces) | 10 | 10 |
+| Ablation 2, reduced budget 2 | 4 | 45 |
+| Full story, 2 passes | 2 | 100 |
+| **Total for one clean pass** | | **about 660** |
+
+- Results are rows in `results/results.csv`, one metric per run, each linked to its raw trace.
+- Ablation: remove the metadata retrieval profile. This also covers the requirement to compare both profiles.
+- Cost is reported as $0 actually spent, plus an estimate at the paid list price with source and date.
+- Deeper investigations: **Q3**, does compression drop the decisive qualification? **Q8**, what survives an interruption at each point around a commit?
+
+## 12. Product features
+
+The brief has no bonus points, and says polish and extra agents earn nothing by themselves. So every screen exists to show an assessed behaviour.
+
+| Screen | Shows |
+|---|---|
+| **Matter workspace** | Both accounts side by side, claim or confirmed labels, open gaps, owners and dates |
+| **Ask, as any of the six people** | Same question, different permitted answer, with clickable quotes that open the source version |
+| **Live run** | Task graph drawn as it executes: parallel branches, replans, calls and tokens |
+| **Investigation board** | Competing positions, evidence for and against, reopened conclusions, authorities not available |
+| **Approvals** | Exact payload, source versions, what changed since approval, receipt |
+| **Time travel** | A slider over events: the matter as it stood, and what each change made stale |
+| **Break it** | Kill the worker, switch off a tool, amend a document, resend a message, then watch recovery |
+| **Experiments** | Results tables, quality against cost chart, link to every raw trace |
+
+Two features outside the UI:
+- **Replay without a key:** `vaidh replay` re-scores the submitted runs offline.
+- **Fuzzed scenarios:** `vaidh fuzz --n 200` runs random event sequences through the trusted core with a scripted model, using no quota.
+
+## 13. Repository
+
+```
+agent.py  baseline.py            common benchmark adapters
+src/vaidh/
+  supervisor/  events.py gateway.py writegate.py faults.py process.py
+  worker/      main.py planner.py context.py investigate.py llm.py
+  core/        models.py db.py scope.py graph.py authority.py
+  tools/       documents.py memory.py units.py retrieval.py rerank.py nli.py actions.py
+  strategies/  orchestration.py memory.py investigation.py workflow.py
+prompts/       versioned instruction files
+eval/          scoring, judges, optimiser runner (only place that reads scoring files)
+experiments/   configs, stress cases, runners
+api/           FastAPI app, event stream
+web/           Next.js source; web/out is the built UI, committed
+results/       results.csv, per-run outputs, traces
+tests/  docs/
+```
+
+The data folder sits in the repo root, is git-ignored, and is never written to.
+
+## 14. Milestones
+
+| ID | Scope | Gate |
+|---|---|---|
+| M1 | DB, scope, gateway, write gate, supervisor/worker, LLM client, traces, both adapters | 12/12 attempted, failures explained; crash test passes; no-leak tests pass |
+| M2 | Story runner E01-E16, dependency graph, temporal rows, memory strategies, FastAPI and event stream | Story completes; one effect after the crash; Meera and Farah get no restricted text |
+| UI-1 | Next.js shell, Ask, Approvals, Live run (parallel session after the M2 API contract is fixed) | Works on recorded runs with no LLM calls |
+| M3 | Retrieval, reranker, NLI check, 8 units, 3 investigation strategies, R01/R02 scoring | Every published quote verifies; unresolved citations reported |
+| M4 | 3 workflow strategies, observation windows, crash matrix | Each strategy recovers with one effect |
+| UI-2 | Workspace, Investigation board, Time travel, Break it, Experiments | Playwright smoke test passes on the static build |
+| M5 | Optimiser, evaluators, ablation, reduced budget, all final runs | `results.csv` complete |
+| M6 | README, AI-use disclosure, limitations, optional Dockerfile | Fresh clone runs from the README |
+
+**Checkpoint Fri 25 Dec, 20:00.** If M4 is not done, freeze the UI where it is. Cut order: Dockerfile, Time travel, Investigation board, E-D, the second story pass. Never cut: the six comparisons, the 36 runs, restart tests, honest reporting.
+
+## 15. Risks
+
+| Risk | Response |
+|---|---|
+| Daily LLM quota runs out | Spread runs over Thu-Sat; build on replay; the judge uses a separate model |
+| Free model fails some cases | Report it. The code gates still hold, and negative findings earn credit |
+| Overfitting the 12 public cases | No case-specific prompts; frozen stress cases; reviewers use unseen inputs |
+| Claude Code usage runs out | Core milestones come first; UI sessions use the cheaper model and stop if the weekly bar passes 85% |
+| Local models too slow on this CPU | Time them on day 1; cap at 20 passages; switch off if a query takes over 20 s |
+| Laptop offline on the trip | M1 and M2 finished before leaving; write code and tests against replay |
+| Free-tier prompts may be used by Google | Only the supplied fictional and public data is sent |
+
+## 16. Assumptions
+- A document's authority comes from its `kind`; the brief does not define a ranking.
+- For approved writes, an unreviewed newer court document is treated as material until reviewed.
+- Times are IST and follow the fixture clock, never the real date.

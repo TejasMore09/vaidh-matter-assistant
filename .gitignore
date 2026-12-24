@@ -1,0 +1,6 @@
+.env
+.private/
+VAIDH_Agentic_AI_Data_230/
+runs/
+.venv/
+node_modules/
