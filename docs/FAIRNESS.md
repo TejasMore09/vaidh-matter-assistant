@@ -117,7 +117,25 @@ Written on 24 December 2026, before the first run on a research question.
 - No strategy said anything about the passage that was offered with R01, although it does not support the proposition.
 - The call limit was not reached by any of the six runs, so no strategy was cut short.
 
+**Default.** Since 25 December `iterative` is the default, for now, because the challenger cost more calls and changed no conclusion. The final runs with three trials decide. The changes made that day (`results/m3_postfix.md`) sit in steps that all three strategies share, except the search for a side without an accepted claim, which `one_shot` does not have.
+
 **Two questions with one trial each.** This can show how the strategies work and where they differ. It cannot show that one is better in general.
+
+## Workflow strategies: hypothesis and fixed settings
+
+Written on 25 December 2026, after the runs with the scripted model and before any live run.
+
+**Hypothesis.** The adaptive strategy proposes the same needed changes as the proactive one before the next request, with fewer reviews. The reactive one gets there too, but only after the person asks. The price of the adaptive one is a miss: a document that touches nothing saved and no open question gets no review.
+
+**The same for all three:** model, tools, memory policy, limits, prompts, starting snapshot, faults and labels. The triage reasons are written down for every strategy that looks at the document. The review prompt does not know which strategy called it.
+
+**Different on purpose:** only whether a review runs in the window.
+
+**Labels.** `eval/labels/task4_*.json` were written from the source documents alone and frozen at 04:30 IST, before the first run of any kind. They are unreviewed.
+
+**Already known from the scripted runs.** Triage finds nothing material in the meeting transcript, so the adaptive strategy does not review it although the labels name tasks in it. The rule was not changed for that: with a changed rule the labels would no longer be a test. The two cases with a fault are the main result; the meeting is shown beside them.
+
+**Provider errors** follow the rule above, the same for each strategy. A complete set of three comes before the next case.
 
 ## What stays different on purpose
 

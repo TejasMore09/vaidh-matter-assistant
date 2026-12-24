@@ -10,7 +10,8 @@ import sqlite3
 from typing import Any
 
 from vaidh.core.db import Store
-from vaidh.core.graph import document
+from vaidh.core.graph import document, is_current
+from vaidh.core.models import SourceRef
 from vaidh.core.scope import Scope
 
 from .workspace import source_name, turn_visibility
@@ -30,6 +31,80 @@ def _plain(row: sqlite3.Row, *leave_out: str) -> dict[str, Any]:
 def _permits(scope: Scope | None, row: Any) -> bool:
     """With no scope, everything: that is the reviewer reading the snapshots."""
     return scope is None or scope.permits(row["org"], row["matter"], row["visibility"])
+
+
+def _table(store: Store, name: str) -> bool:
+    return store.one("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", name) is not None
+
+
+def proposals(store: Store, scope: Scope | None) -> list[dict[str, Any]]:
+    """Every proposal, whatever became of it, with the exact sources that it rests on."""
+    found = []
+    for row in store.all("SELECT * FROM proposals WHERE valid_to_seq IS NULL ORDER BY valid_from_seq, uid"):
+        if not _permits(scope, row):
+            continue
+        refs = [document(store, s["uid"], s["version"]) for s in json.loads(row["source_versions"])]
+        names = [
+            {
+                "doc_id": r["doc_id"],
+                "label": r["label"],
+                "current": is_current(store, SourceRef(uid=r["uid"], version=r["version"])),
+            }
+            for r in refs
+            if r and _permits(scope, r)
+        ]
+        line = _plain(row, "source_versions", "about")
+        about = json.loads(row["about"]) if "about" in row.keys() and row["about"] else {}  # noqa: SIM118
+        fields = line["fields"]
+        due = fields.get("due") or fields.get("due_date") or fields.get("hearing_at")
+        found.append(
+            {**line, "owner": fields.get("owner") or None, "due": due, "about": about, "sources": names}
+        )
+    return found
+
+
+def windows(store: Store, scope: Scope | None) -> list[dict[str, Any]]:
+    """Every observation window: what the workflow strategy decided, why, and how each review ended."""
+    if not _table(store, "windows"):
+        return []
+    found = []
+    for row in store.all("SELECT * FROM windows ORDER BY window_id"):
+        if not _permits(scope, row):
+            continue
+        looked, seen = json.loads(row["documents"]), []
+        for line in looked:
+            doc = document(store, line["uid"], line["version"])
+            if doc is not None and _permits(scope, doc):
+                about = {"doc_id": doc["doc_id"], "label": doc["label"], "reviewed": line["review"]}
+                seen.append({**about, "reasons": line.get("reasons", [])})
+        if looked and not seen:
+            continue
+        ended = []
+        for saved in store.all(
+            "SELECT * FROM document_reviews WHERE turn = ? ORDER BY review_id", row["turn"]
+        ):
+            doc = document(store, saved["uid"], saved["version"])
+            if doc is None or not _permits(scope, saved) or not _permits(scope, doc):
+                continue
+            names = ("outcome", "what_changed", "quote", "reason", "question")
+            line = {"doc_id": doc["doc_id"], "label": doc["label"], **{n: saved[n] for n in names}}
+            line |= {n: json.loads(saved[n]) for n in ("affected", "proposals", "corrected")}
+            ended.append(line)
+        kept = (
+            "window_id",
+            "event_id",
+            "strategy",
+            "actor_id",
+            "turn",
+            "decision",
+            "seq",
+            "opened",
+            "closed",
+        )
+        # The reason speaks of every document of the window, so it is only shown with all of them.
+        reason = row["reason"] if len(seen) == len(looked) else None
+        found.append({**{k: row[k] for k in kept}, "reason": reason, "documents": seen, "reviews": ended})
+    return found
 
 
 def event_numbers(store: Store) -> dict[str, int]:

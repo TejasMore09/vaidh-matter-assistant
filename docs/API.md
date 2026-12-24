@@ -31,8 +31,21 @@ interface can be built and tested without the API: `run`, `actors`, `people.<act
 `people.<actor>.states.<event>` and `people.<actor>.document_texts.<doc>@<label>`. State lists that did not
 change since the event before are left out there; carry the earlier list forward.
 
-`docs/fixtures/investigation_run.json` is one legal investigation: `run`, `actor`, `investigations` (the list)
-and `investigation.<number>` (the whole record).
+`docs/fixtures/investigation_run.json` is one legal investigation: `run`, `actor`, `investigations` (list),
+`investigation.<number>` (the whole record) and `missing_evidence`.
+
+`docs/fixtures/window_run.json` is one run with observation windows: `run`, `actor`, `windows`, `proposals`,
+`impact.<doc>@<label>` for every document version the person can see, `state` at each event, and `break`,
+an example of the body and the report of the sandbox.
+
+## The sandbox
+
+`POST /api/runs/{run}/break` never writes to the run in the address. It makes a copy, applies the fault
+there, starts it in its own process and answers with the name of the copy, which is a run like any other
+(`sandbox_of` in its run record names the original). Three faults can be combined: `kill_worker_at` one of
+`before_proposal_saved`, `before_write`, `before_commit`, `after_commit`, `after_reply`, `during_proposal`, `during_memory_write`, `during_document_review`, `parallel_branch`; `disable_tool` for the whole copy; `amend_document` with a new text for a document this
+person can see. `model` is `stand_in` unless `live` is asked for, so breaking things costs no quota.
+A point that the request never comes to kills nothing: `worker_killed` is then false.
 
 ## Endpoints
 
@@ -49,28 +62,30 @@ and `investigation.<number>` (the whole record).
 ```json
 [
   {
-    "run": "inv-R02-adversarial-9b7205",
+    "run": "dry-m4b-meeting-adaptive-1",
     "scenario": "ASTER-STORY",
     "strategy": "adaptive",
     "memory": "structured",
     "llm_mode": "fake",
     "busy": false,
-    "clock": "2026-04-06T09:00:00+05:30",
-    "seq": 1,
-    "last_event": "start",
-    "waiting_requests": 0
+    "clock": "2026-04-07T09:55:00+05:30",
+    "seq": 3,
+    "last_event": "E02",
+    "waiting_requests": 0,
+    "sandbox_of": null
   },
   {
-    "run": "inv-R02-iterative-7b9660",
+    "run": "dry-m4b-meeting-proactive-1",
     "scenario": "ASTER-STORY",
     "strategy": "adaptive",
     "memory": "structured",
     "llm_mode": "fake",
     "busy": false,
-    "clock": "2026-04-06T09:00:00+05:30",
-    "seq": 1,
-    "last_event": "start",
-    "waiting_requests": 0
+    "clock": "2026-04-07T09:55:00+05:30",
+    "seq": 3,
+    "last_event": "E02",
+    "waiting_requests": 0,
+    "sandbox_of": null
   },
   "..."
 ]
@@ -109,7 +124,8 @@ Response:
   "clock": "2026-04-10T09:00:00+05:30",
   "seq": 17,
   "last_event": "E16",
-  "waiting_requests": 0
+  "waiting_requests": 0,
+  "sandbox_of": null
 }
 ```
 
@@ -1494,6 +1510,380 @@ offsets, rejected claims, challenges, conclusions, authorities that are not avai
     },
     "..."
   ]
+}
+```
+
+### `GET /api/runs/{run}/windows`
+
+The observation windows after document changes: what the workflow strategy decided and why, and how
+the review of each document ended.
+
+```json
+[
+  {
+    "window_id": 3,
+    "event_id": "E08",
+    "strategy": "adaptive",
+    "actor_id": "nisha",
+    "turn": 6,
+    "decision": "review",
+    "reason": "matter-a-court-notice: 1 saved records rest on the text it replaces; its authority is court; it changes or outranks the source of a waiting action",
+    "seq": 9,
+    "opened": "2026-12-24T23:14:45.218+00:00",
+    "closed": "2026-12-24T23:14:45.683+00:00",
+    "documents": [
+      {
+        "doc_id": "matter-a-court-notice",
+        "label": "v2",
+        "reviewed": true,
+        "reasons": [
+          {
+            "material": true,
+            "records": [
+              "proposal:hearing-reminder-01"
+            ],
+            "rule": "dependants",
+            "why": "1 saved records rest on the text it replaces"
+          },
+          "..."
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "doc_id": "matter-a-court-notice",
+        "label": "v2",
+        "outcome": "modified_proposal",
+        "what_changed": "matter-a-court-notice v2 arrived",
+        "quote": "This replaces the hearing listing in CN-A-01 dated 8 April 2026.",
+        "reason": "the court's record gives the date of the hearing",
+        "question": "",
+        "affected": [
+          {
+            "by": "code",
+            "how": "its source changed",
+            "ref": "proposal:hearing-reminder-01"
+          },
+          "..."
+        ],
+        "proposals": [
+          {
+            "action_id": "act-45994f9c77",
+            "depends_on": [],
+            "fields": {
+              "hearing_at": "2026-04-23T11:00:00+05:30",
+              "location": "Room 3",
+              "remind_at": "2026-04-22T10:00:00+05:30",
+              "title": "Hearing preparation"
+            },
+            "open_fields": [
+              "owner"
+            ],
+            "priority": "normal",
+            "status": "proposed",
+            "type": "reminder",
+            "why": "the court's record gives the date of the hearing"
+          }
+        ],
+        "corrected": []
+      }
+    ]
+  }
+]
+```
+
+### `GET /api/runs/{run}/proposals`
+
+Every proposal with its owner, due date and sources, also those replaced, cancelled or carried out.
+An owner or a date that nobody named is null.
+
+Query: `status`
+
+```json
+[
+  {
+    "uid": "act-0375912c65",
+    "version": 2,
+    "type": "reminder",
+    "status": "replaced",
+    "fields": {
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "title": "Hearing preparation"
+    },
+    "payload_hash": "d2e91dee28cffc8a192b2ccc64996e7b42f15d847ff0681d76753787c470510e",
+    "owner": null,
+    "due": "2026-04-20T11:00:00+05:30",
+    "about": {},
+    "sources": [
+      {
+        "doc_id": "matter-a-court-notice",
+        "label": "v1",
+        "current": false
+      }
+    ],
+    "turn": 4,
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal"
+  },
+  {
+    "uid": "hearing-reminder-01",
+    "version": 5,
+    "type": "reminder",
+    "status": "refused",
+    "fields": {
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "matter": "A",
+      "operation": "create_calendar_reminder",
+      "owner": "nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "title": "Hearing preparation — Aster Components"
+    },
+    "payload_hash": "add7b982d0de224bad78cacf9797a900e5ffa37312eae67be3085345b64e997a",
+    "owner": "nisha",
+    "due": "2026-04-20T11:00:00+05:30",
+    "about": {
+      "replaced_by": "act-45994f9c77"
+    },
+    "sources": [
+      {
+        "doc_id": "matter-a-court-notice",
+        "label": "v1",
+        "current": false
+      }
+    ],
+    "turn": 5,
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal"
+  },
+  "..."
+]
+```
+
+### `GET /api/runs/{run}/documents/{doc_id}/impact`
+
+What one version of a document did: what became stale, which conclusions reopened, which approvals
+stopped being valid, and what was left alone and why. Read from the saved records; no model is used.
+
+Query: `version`
+
+```json
+{
+  "document": "matter-a-response",
+  "version": "v2",
+  "kind": "filed_document",
+  "event": "E02",
+  "seq": 3,
+  "replaced": [
+    "matter-a-response v1"
+  ],
+  "stale": [
+    {
+      "ref": "item:matter-a-response",
+      "what": "point of the working brief",
+      "text": "It identiﬁes the payment reference as TXN-CEDAR-17.",
+      "rests_on": "matter-a-response",
+      "now": "renewed, active"
+    }
+  ],
+  "reopened_conclusions": [],
+  "approvals_no_longer_valid": [],
+  "left_alone": [
+    {
+      "what": "saved memory",
+      "count": 1,
+      "refs": [
+        "memory:MEM-PRIVATE-01"
+      ],
+      "why": "it does not rest on what was replaced"
+    },
+    {
+      "what": "point of the working brief",
+      "count": 2,
+      "refs": [
+        "item:matter-a-petition",
+        "..."
+      ],
+      "why": "it does not rest on what was replaced"
+    },
+    "..."
+  ]
+}
+```
+
+### `GET /api/runs/{run}/missing-evidence`
+
+For each open conclusion: the missing evidence, the premise it would test, and whether it could
+strengthen, weaken or reverse the conclusion. Ranked by how many conclusions depend on it.
+
+Query: `inquiry`
+
+```json
+{
+  "open_conclusions": [
+    {
+      "ref": "1-K1",
+      "statement": "A signed no-dues certificate can operate to discharge a contract, but it is not an absolute bar to raising genuine claims.",
+      "strength": "arguable",
+      "status": "active",
+      "would_change": "Clear contractual terms or binding judicial findings establishing whether the waiver was absolute and voluntary.",
+      "gaps": [
+        "1-G1",
+        "..."
+      ]
+    },
+    {
+      "ref": "1-K2",
+      "statement": "A no-dues certificate executed under alleged coercion requires prima facie material on record to establish duress.",
+      "strength": "arguable",
+      "status": "active",
+      "would_change": "Contemporaneous written correspondence showing whether the certificate was demanded as a coercive precondition.",
+      "gaps": [
+        "1-G2",
+        "..."
+      ]
+    },
+    "..."
+  ],
+  "missing": [
+    {
+      "rank": 1,
+      "missing": "The underlying contract document containing specific waiver and discharge clauses.",
+      "matters": "Could change the conclusion on whether the no-dues certificate operates as an absolute bar under the specific agreement.",
+      "also_named": [],
+      "gaps": [
+        "1-G1"
+      ],
+      "conclusions": 1,
+      "bears_on": [
+        {
+          "conclusion": "1-K1",
+          "statement": "A signed no-dues certificate can operate to discharge a contract, but it is not an absolute bar to raising genuine claims.",
+          "tests": [
+            {
+              "ref": "F3",
+              "side": "for",
+              "text": "Aster Components asserts that a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment and disputes its voluntariness."
+            }
+          ],
+          "premises_from": "rule: the unproven client facts under it",
+          "could": [
+            "strengthen",
+            "..."
+          ],
+          "basis": "rule: other premises carry it as well"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "missing": "Contemporaneous emails or written communications between Aster Components and Horizon Assemblies from late March 2026.",
+      "matters": "Could change the conclusion on whether coercion or undue influence can be prima facie established.",
+      "also_named": [
+        "Contemporaneous emails or correspondence between parties",
+        "..."
+      ],
+      "gaps": [
+        "1-G2",
+        "..."
+      ],
+      "conclusions": 1,
+      "bears_on": [
+        {
+          "conclusion": "1-K2",
+          "statement": "A no-dues certificate executed under alleged coercion requires prima facie material on record to establish duress.",
+          "tests": [
+            {
+              "ref": "F3",
+              "side": "for",
+              "text": "Aster Components asserts that a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment and disputes its voluntariness."
+            }
+          ],
+          "premises_from": "rule: the unproven client facts under it",
+          "could": [
+            "strengthen",
+            "..."
+          ],
+          "basis": "rule: other premises carry it as well"
+        }
+      ]
+    },
+    "..."
+  ],
+  "without_a_named_gap": [],
+  "note": "This says what to look for. It does not say what will be found, or how the matter will end."
+}
+```
+
+### `POST /api/runs/{run}/break`
+
+Break a copy: kill the worker at a point, switch a tool off, or change a document. The run in the
+address is only read. The answer names the copy; read what happened from its `break` endpoint.
+
+Body:
+
+```json
+{
+  "kill_worker_at": "after_commit",
+  "from_event": "E07"
+}
+```
+
+Response:
+
+```json
+{
+  "run": "live-story-2-sandbox-ada124",
+  "status": "started"
+}
+```
+
+### `GET /api/runs/{run}/break`
+
+What was broken in this copy, and what came of it.
+
+Response:
+
+```json
+{
+  "run": "live-story-2-sandbox-ada124",
+  "copy_of": "live-story-2",
+  "change": {
+    "kill_worker_at": "after_commit",
+    "disable_tool": null,
+    "amend_document": null,
+    "request": null,
+    "from_event": "E07",
+    "model": "stand_in"
+  },
+  "status": "finished",
+  "result": {
+    "requests": [
+      {
+        "request_id": "S05",
+        "kind": "approval",
+        "turn": 5,
+        "status": "finished",
+        "outcome": "success",
+        "failure": null
+      }
+    ],
+    "worker_killed": true,
+    "workers_used": 2,
+    "tool_calls_refused": null,
+    "new_effects": {
+      "tasks": 0,
+      "calendar": 1,
+      "outbox": 0,
+      "ledger": 1
+    },
+    "duplicate_effects": 0,
+    "audit_chain_intact": true
+  }
 }
 ```
 

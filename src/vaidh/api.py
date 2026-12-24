@@ -26,9 +26,11 @@ from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
+from vaidh import sandbox
 from vaidh.core.config import ROOT, RUNS_DIR
 from vaidh.core.db import Store
 from vaidh.core.scope import Scope
+from vaidh.insight import impact, missing
 from vaidh.session import approve_proposal, branch_name, desk, forget_memory, new_folder, queue
 from vaidh.storyformat import Actor, World
 from vaidh.supervisor import investigation, view
@@ -56,6 +58,7 @@ class RunInfo(BaseModel):
     seq: int
     last_event: str | None
     waiting_requests: int
+    sandbox_of: str | None = None
 
 
 class PersonInfo(BaseModel):
@@ -247,6 +250,62 @@ class Investigation(BaseModel):
     conclusions: list[dict[str, Any]]
     gaps: list[dict[str, Any]]
     stops: list[dict[str, Any]]
+
+
+class WindowView(BaseModel):
+    window_id: int
+    event_id: str
+    strategy: str
+    actor_id: str
+    turn: int | None
+    decision: Literal["wait", "review", "no_review"]
+    reason: str | None
+    seq: int
+    opened: str
+    closed: str | None
+    documents: list[dict[str, Any]]
+    reviews: list[dict[str, Any]]
+
+
+class ProposalLine(Model):
+    uid: str
+    version: int
+    type: str
+    status: str
+    fields: dict[str, Any]
+    payload_hash: str
+    owner: str | None
+    due: str | None
+    about: dict[str, Any]
+    sources: list[dict[str, Any]]
+
+
+class Impact(BaseModel):
+    document: str
+    version: str
+    kind: str
+    event: str | None
+    seq: int
+    replaced: list[str]
+    stale: list[dict[str, Any]]
+    reopened_conclusions: list[dict[str, Any]]
+    approvals_no_longer_valid: list[dict[str, Any]]
+    left_alone: list[dict[str, Any]]
+
+
+class MissingEvidence(BaseModel):
+    open_conclusions: list[dict[str, Any]]
+    missing: list[dict[str, Any]]
+    without_a_named_gap: list[str]
+    note: str
+
+
+class BreakReport(BaseModel):
+    run: str
+    copy_of: str
+    change: dict[str, Any]
+    status: Literal["waiting", "working", "finished"]
+    result: dict[str, Any] | None
 
 
 class Node(BaseModel):
@@ -574,6 +633,66 @@ def _reading(me: Session) -> ToolContext:
     return ToolContext(me.store, me.scope, Faults(), frozenset())
 
 
+@router.get("/api/runs/{run}/windows", response_model=list[WindowView])
+def windows(me: As) -> list[dict[str, Any]]:
+    """The observation windows after document changes: what the workflow strategy decided and why, and how
+    the review of each document ended."""
+    return view.windows(me.store, me.scope)
+
+
+@router.get("/api/runs/{run}/proposals", response_model=list[ProposalLine])
+def proposals(me: As, status: str | None = None) -> list[dict[str, Any]]:
+    """Every proposal with its owner, due date and sources, also those replaced, cancelled or carried out.
+    An owner or a date that nobody named is null."""
+    return [p for p in view.proposals(me.store, me.scope) if status in {None, p["status"]}]
+
+
+@router.get("/api/runs/{run}/documents/{doc_id}/impact", response_model=Impact)
+def document_impact(doc_id: str, me: As, version: str | None = None) -> dict[str, Any]:
+    """What one version of a document did: what became stale, which conclusions reopened, which approvals
+    stopped being valid, and what was left alone and why. Read from the saved records; no model is used."""
+    try:
+        return impact.change_impact(me.store, doc_id, version, me.scope)
+    except impact.NoDocument:
+        raise HTTPException(404, "no such document") from None
+
+
+@router.get("/api/runs/{run}/missing-evidence", response_model=MissingEvidence)
+def missing_evidence(me: As, inquiry: int | None = None) -> dict[str, Any]:
+    """For each open conclusion: the missing evidence, the premise it would test, and whether it could
+    strengthen, weaken or reverse the conclusion. Ranked by how many conclusions depend on it."""
+    return missing.missing_evidence(me.store, me.scope, inquiry)
+
+
+# --- the sandbox -------------------------------------------------------------------------
+@router.post("/api/runs/{run}/break", response_model=Started, status_code=202)
+def break_it(body: sandbox.Break, me: As, folder: Folder, http: HttpRequest) -> Started:
+    """Break a copy: kill the worker at a point, switch a tool off, or change a document. The run in the
+    address is only read. The answer names the copy; read what happened from its `break` endpoint."""
+    if body.from_event and body.from_event not in view.event_numbers(me.store):
+        raise HTTPException(404, "the run has no such event")
+    _refuse_if_busy(folder)
+    try:
+        copy = sandbox.make_copy(folder, body, me.actor.actor_id)
+    except sandbox.CannotBreak as error:
+        raise HTTPException(422, str(error)) from None
+    http.app.state.launch(["sandbox-serve", copy.name], copy.name)
+    return Started(run=copy.name)
+
+
+@router.get("/api/runs/{run}/break", response_model=BreakReport)
+def break_report(me: As, folder: Folder) -> BreakReport:
+    """What was broken in this copy, and what came of it."""
+    about = sandbox.is_copy(me.store)
+    if about is None or about["by"] != me.actor.actor_id:
+        raise HTTPException(404, "this run is not a sandbox copy of yours")
+    result = me.store.load_state("sandbox_result")
+    status = "finished" if result else "working" if is_busy(folder) else "waiting"
+    return BreakReport(
+        run=folder.name, copy_of=about["copy_of"], change=about["change"], status=status, result=result
+    )
+
+
 @router.get("/api/runs/{run}/graph", response_model=Graph)
 def graph(me: As) -> dict[str, Any]:
     return view.graph(me.store, me.scope)
@@ -676,6 +795,7 @@ def _info(folder: Path, store: Store) -> RunInfo:
         seq=store.seq,
         last_event=max(numbers, key=lambda name: numbers[name]) if numbers else None,
         waiting_requests=int(waiting["n"]) if waiting else 0,
+        sandbox_of=(sandbox.is_copy(store) or {}).get("copy_of"),
     )
 
 

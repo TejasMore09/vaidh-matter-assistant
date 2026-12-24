@@ -197,20 +197,21 @@ Slot 2 is never dropped silently. If it does not fit, the omission is listed in 
 
 An investigation is a request of its own kind (`investigation`) in a living matter. Person, scope, budget, trace and the kill-and-restart rules are the same as for any other request. The model proposes steps, evidence, claims and conclusions; `supervisor/inquiry.py` decides what is stored and published.
 
-1. **Plan.** Two to four issues, each with the position for the proposition and the strongest competing position. Client facts with a quote, a version and a standing that comes from the kind of record: what a party files is "asserted, not proven" and never marked as proven. Enquiries, each with its reason; one without a reason is refused. If the plan looks for only one side of a legal issue, code adds a search for the other.
+1. **Plan.** Two to four issues, each with the position for the proposition and the strongest competing position. Client facts with a quote, a version and a standing that comes from the kind of record: what a party files is "asserted, not proven" and never marked as proven. Enquiries, each with its reason; one without a reason is refused. If the plan looks for only one side of a legal issue, code adds a search for the other. A disputed client fact is never looked up in the court library: it becomes a gap that names the document or witness that would settle it.
+   A passage that the request offers as support is always checked, and the answer always states the result.
 2. **Search.** `search_library` joins rankings by rank, can read the best 20 again with a second model, merges neighbouring chunks and limits the hits per case. Stages are switched in `config/default.toml`; the measure behind the defaults is `results/search_dev.md`. A stage whose model is missing or slow is left out and the result says so. A hit is mapped to `clean_v1` by finding its words there; if they are not there, the search edition is cited and named.
 3. **Citations.** `follow_citation` matches name, reporter citation, year and court, with a confidence and the text that matched. No match or an unclear one gives `cited, not available in the library`. A claim about such a case is refused unless it rests on the judgment that cites it.
    Cases cited within 1,200 characters of saved evidence are followed by code, at most three per round, so following a citation does not depend on the model thinking of it.
-4. **Evidence.** The quote must be in a passage that this request was shown, word for word; only layout may differ. The stored words are cut from the source. Role: court's reasoning, party's submission, another court's view, outcome, facts. The generated `rhetorical_roles` label is only a hint.
-5. **Claims** are verified in up to two looks: local entailment model and language model read the claim with 400 characters around the quote, and with 1,600 when they disagree or are unsure. The entailment model is switched off by default, because it did not help on the labelled claims. Code refuses a claim that names another case than the one its quote comes from, and a claim that repeats one already checked from the same evidence. Partly supported claims are narrowed and checked again. What is not supported is listed as rejected with the reason. The rule in use was chosen on labelled claims, `results/verifier_dev.md`.
-6. **Conclusions** rest on verified claims and client facts, as graph edges. "Settled in the supplied texts" needs at least two judgments and no verified claim to the contrary; otherwise it is lowered to "arguable". Code sends a conclusion back once if it names anything unverified, leaves an issue out or leaves a challenge open. Sentences of the answer that carry only unverified claims, or name a case without a finding, are withheld.
+4. **Evidence.** The quote must be in a passage that this request was shown, word for word; only layout may differ. The stored words are cut from the source. Role: court's reasoning, party's submission, another court's view, outcome, facts. The generated `rhetorical_roles` label is only a hint. Code notes when the words stand inside a longer quotation or in a report of an earlier ruling (`research/quotation.py`).
+5. **Claims** are verified in up to two looks: local entailment model and language model read the claim with 400 characters around the quote, and with 1,600 when they disagree or are unsure. The entailment model is switched off by default, because it did not help on the labelled claims. Code refuses a claim that names another case than the one its quote comes from, and a claim that repeats one already checked from the same evidence. Partly supported claims are narrowed and checked again. The verifier also says whose words the quote is: this court, an earlier judgment, a party or a lower court. A claim that gives them to somebody else is reworded to name the source and read again, or refused. The same finding twice is one finding with two places. What is not supported is listed as rejected with the reason. The rule in use was chosen on labelled claims, `results/verifier_dev.md`.
+6. **Conclusions** rest on verified claims and client facts, as graph edges. "Settled in the supplied texts" needs at least two judgments and no verified claim to the contrary, also not among those it rests on; otherwise it is lowered to "arguable". Code sends a conclusion back once if it names anything unverified, leaves an issue out or leaves a challenge open. Sentences of the answer that carry only unverified claims, or name a case without a finding, are withheld.
 7. **Reopening.** When a client record changes, its facts and the conclusions on them become stale. The next request says for each one whether the change touches the substance or only the wording, and why, and looks up only what the change needs.
-8. **Stopping.** The reason is recorded: both sides of every issue have evidence (after at least two rounds), two rounds without new material evidence, the budget reserve, or nothing left to look up.
+8. **Stopping.** The reason is recorded: both sides of every legal issue have an accepted claim, the budget reserve, or no legal issue to look up. While a side has no accepted claim, the search is widened for it.
 
 | Strategy | Mechanism |
 |---|---|
 | I-A `one_shot` | One round of searches, no citations followed, answer, verify |
-| I-B `iterative` | Rounds, citation following, a search for each side that is missing, verify |
+| I-B `iterative` (default) | Rounds, citation following, a search for each side that is missing, verify |
 | I-C `adversarial` | I-B, then a challenger that sees claims, quotes and conclusions but not how they came up. It searches for the strongest opposing reading, and can reopen conclusions |
 
 All three use the same prompts for the steps they share, and the same model, tools, budget and verifier.
@@ -239,6 +240,21 @@ The `before_tool_write` hook runs before step 1, so a late amendment is seen by 
 | Before commit | Nothing committed | Safe retry |
 | After commit, before reply | One effect | Ledger lookup, no second write |
 | After reply, before finish | One effect | Report from ledger |
+| During a proposal, a memory write or a document review | The whole step or none of it | The step is done again; the same proposal twice is one proposal |
+| While a parallel branch runs | The other branches keep their saved results | Only the lost branch runs again |
+
+### How this is proved, and what is not guaranteed
+`vaidh crash-matrix` kills a real worker process at each point, for each workflow strategy and both write faults (`results/m4_crash_matrix.md`). `vaidh fuzz` plays random orders of documents, approvals, amendments, crashes, repeats, people and missing tools against the trusted core and cuts a failure down to its smallest sequence (`results/m4_fuzz.json`). Neither uses a model.
+
+Not guaranteed:
+- **Effects outside our database.** The effect and its receipt commit together because both are rows in one SQLite file. A real calendar or mail service would need its own idempotency key or a lookup before a retry.
+- **A lost or damaged disk.** A process crash is covered. A power cut depends on SQLite and the disk; there is no second copy. The trace chain shows that a file was changed, it does not bring it back.
+- **A killed supervisor in the middle of a cell.** The matrix kills the worker. A stopped supervisor is covered by the resume tests, not at every point.
+- **Model calls.** A call whose answer was lost is sent again and uses quota again. The second answer can be worded differently.
+- **One supervisor for each run folder.** A lock refuses a second one. It protects one computer, not a shared network drive.
+- **Random histories are a sample.** They found one real leak (below) that the written tests had missed, and another seed may find more. They act on the gateway without a worker process, so process timing is covered only by the matrix.
+
+Found by the random histories in M4: a review of a new public version showed the earlier version beside it, also when that one was private to a lawyer. The earlier version is now shown only to people who may read it.
 
 ### Workflow strategies
 | Strategy | On a document change |
@@ -249,7 +265,20 @@ The `before_tool_write` hook runs before step 1, so a late amendment is seen by 
 
 A review ends in exactly one of: new proposal, modified proposal, cancelled proposal, clarification, or no action with a reason. Tasks with no known owner or date stay unassigned.
 
+**Observation window.** It opens after a document change and before the next request, under the identity and scope of the last active person. It has its own small limits (`[workflow]` in `config/default.toml`), no tools and no way to write: an approval cannot be given or used in it. If a request is in the middle of its work, that request waits with its worker, and the window gets a worker of its own with a higher number.
+
+**What code decides, not the model:**
+- Triage: records that rest on the replaced text, the authority of the source, a pending proposal or approval of the same kind, an open question that the text could answer, and a different date for something already known. Each rule gives its reason, also when it finds nothing.
+- An informal message can raise a question or a conflict. It cannot change or cancel what a court notice supports.
+- An owner or a date needs a quote from the document. Otherwise it stays unknown.
+- The same act proposed twice is one proposal, also when it is worded differently. A cancelled one comes back only from a newer source.
+- What a review says it affected is completed from the dependency graph.
+
+Tables: `windows` (decision and reason) and `document_reviews` (one row for each reviewed version, never edited).
+
 ## 9. Evaluation and self-improvement (Task 5)
+
+**Golden set.** `eval/golden/manifest.json` lists every label we can check against, with its source quote, version, difficulty, split and reviewer. Frozen labels are referenced by file, never copied. `vaidh golden check` looks up each quote in its source and refuses duplicates and a matter event or judgment family that is in both splits. Every real defect found so far is a regression item. An item is `unreviewed` until a person has read it.
 
 **Failure attribution** uses trace rules first (wrong tool, missing evidence in context, stale memory, unsupported claim, blocked write), then an LLM for the remainder. Categories: planning, memory, context, prompt, tool, reasoning.
 
@@ -330,26 +359,45 @@ The brief has no bonus points, and says polish and extra agents earn nothing by 
 | **Break it** | Kill the worker, switch off a tool, amend a document, resend a message, then watch recovery |
 | **Experiments** | Results tables, quality against cost chart, link to every raw trace |
 
-Two features outside the UI:
-- **Replay without a key:** `vaidh replay` re-scores the submitted runs offline.
-- **Fuzzed scenarios:** `vaidh fuzz --n 200` runs random event sequences through the trusted core with a scripted model, using no quota.
+**Two answers a lawyer asks for** (`src/vaidh/insight/`). Both read saved records only; no model is called.
+- **Change impact** (`vaidh impact RUN DOCUMENT[:VERSION]`): what one version made stale, which conclusions reopened, which approvals stopped being valid, and what was left alone and why. It walks the dependency graph as the change itself did, and a test holds it against the write gate for every approval.
+- **What would change this conclusion** (`vaidh missing RUN`): the recorded gaps for each open conclusion, the premise each would test, and whether it could strengthen, weaken or reverse the conclusion, ranked by the number of conclusions that depend on it. If the record names no premise or direction, a fixed rule fills it in and the output says so. It never says what will be found. Gaps in similar words are shown as one, with every wording visible; two different documents could be joined by mistake.
+
+**For a reviewer, one command each:**
+
+| Command | Does |
+|---|---|
+| `vaidh doctor` | Python, data, key (present or not, never its value), local models, port and free quota, with a fix for each problem |
+| `vaidh try CASE.json [--without TOOL] [--kill-at POINT] [--strategy S]` | Runs an unseen case and says what happened and why it stopped. `--dry-run` needs no key |
+| `vaidh replay RUN` | Re-scores a submitted run without a key and checks the audit chain |
+| `vaidh state RUN --at EVENT` | The matter as it stood at any event |
+| `vaidh fuzz --n 500 --seed 7` | Random histories against the trusted core, without quota |
+| `vaidh crash-matrix` | Kills a real worker at every point |
+| `vaidh golden check` | Checks the labels themselves |
+
+**Break it** (`POST /api/runs/{run}/break`) works on a copy. The original is opened read-only, the copy is marked, and only a marked copy can be broken. The stand-in model is the default.
 
 ## 13. Repository
 
 ```
 agent.py  baseline.py            common benchmark adapters
 src/vaidh/
-  supervisor/  events.py gateway.py writegate.py faults.py process.py
-  worker/      main.py planner.py context.py investigate.py llm.py
-  core/        models.py db.py scope.py graph.py authority.py
-  tools/       documents.py memory.py units.py retrieval.py rerank.py nli.py actions.py
-  strategies/  orchestration.py memory.py investigation.py workflow.py
-prompts/       versioned instruction files
-eval/          scoring, judges, optimiser runner (only place that reads scoring files)
-experiments/   configs, stress cases, runners
-api/           FastAPI app, event stream
-web/           Next.js source; web/out is the built UI, committed
-results/       results.csv, per-run outputs, traces
+  core/        models db graph scope authority text prompts config version guard catalogue deliverables
+  supervisor/  engine living story run gateway writegate process proctree faults quota recorder
+               workspace commitments windows triage inquiry investigation coverage statements view forget audit
+  worker/      main client planner single_agent context toolbox llm schemas inquiry_schemas answers
+  strategies/  orchestration investigation workflow
+  tools/       documents memory actions proposals reviews library citations
+  research/    search models verify quotation host
+  checks/      doctor trycase bundle history
+  insight/     impact missing
+  testing/     stand-in models and a small story of our own
+  api.py cli.py session.py sandbox.py crash.py fuzz.py adapter.py lessons.py
+prompts/       instruction files
+eval/          scoring, labels and the golden set (the only place that reads scoring files)
+examples/      a case to try
+web/           Next.js source; web/out is the built UI
+results/       exported runs, scores and reports
 tests/  docs/
 ```
 

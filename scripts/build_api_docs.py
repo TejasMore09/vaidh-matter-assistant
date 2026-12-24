@@ -1,6 +1,6 @@
 """Writes docs/openapi.json, docs/API.md and the recorded run the web interface can start from.
 
-uv run python scripts/build_api_docs.py RUN [INVESTIGATION_RUN]      finished runs under runs/
+uv run python scripts/build_api_docs.py RUN [INVESTIGATION_RUN [WINDOW_RUN]]      finished runs under runs/
 """
 
 from __future__ import annotations
@@ -12,10 +12,15 @@ from typing import Any
 
 from fastapi.testclient import TestClient
 
+from vaidh.supervisor.faults import ALL_POINTS
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 
-INTRO = """# API
+POINT_NAMES = ", ".join(f"`{point}`" for point in ALL_POINTS)
+
+INTRO = (
+    """# API
 
 Start it with `uv run vaidh api` (http://127.0.0.1:8765). It also serves `web/out` at `/` if that folder
 exists. This file and `openapi.json` are written by `scripts/build_api_docs.py`; the examples come from a
@@ -48,9 +53,25 @@ interface can be built and tested without the API: `run`, `actors`, `people.<act
 `people.<actor>.states.<event>` and `people.<actor>.document_texts.<doc>@<label>`. State lists that did not
 change since the event before are left out there; carry the earlier list forward.
 
-`docs/fixtures/investigation_run.json` is one legal investigation: `run`, `actor`, `investigations` (the list)
-and `investigation.<number>` (the whole record).
+`docs/fixtures/investigation_run.json` is one legal investigation: `run`, `actor`, `investigations` (list),
+`investigation.<number>` (the whole record) and `missing_evidence`.
+
+`docs/fixtures/window_run.json` is one run with observation windows: `run`, `actor`, `windows`, `proposals`,
+`impact.<doc>@<label>` for every document version the person can see, `state` at each event, and `break`,
+an example of the body and the report of the sandbox.
+
+## The sandbox
+
+`POST /api/runs/{run}/break` never writes to the run in the address. It makes a copy, applies the fault
+there, starts it in its own process and answers with the name of the copy, which is a run like any other
+(`sandbox_of` in its run record names the original). Three faults can be combined: `kill_worker_at` one of
 """
+    + POINT_NAMES
+    + """; `disable_tool` for the whole copy; `amend_document` with a new text for a document this
+person can see. `model` is `stand_in` unless `live` is asked for, so breaking things costs no quota.
+A point that the request never comes to kills nothing: `worker_killed` is then false.
+"""
+)
 
 
 def main() -> int:
@@ -67,10 +88,14 @@ def main() -> int:
     if research:
         text = json.dumps(research, ensure_ascii=False, separators=(",", ":"))
         (DOCS / "fixtures" / "investigation_run.json").write_text(text, "utf-8", newline="\n")
+    changes = record_windows(client, sys.argv[3]) if len(sys.argv) > 3 else None
+    if changes:
+        text = json.dumps(changes, ensure_ascii=False, separators=(",", ":"))
+        (DOCS / "fixtures" / "window_run.json").write_text(text, "utf-8", newline="\n")
     path = DOCS / "fixtures" / "story_run.json"
     path.write_text(json.dumps(fixture, ensure_ascii=False, separators=(",", ":")), "utf-8", newline="\n")
     (DOCS / "API.md").write_text(
-        describe(app.openapi(), client, run, fixture, research), "utf-8", newline="\n"
+        describe(app.openapi(), client, run, fixture, research, changes), "utf-8", newline="\n"
     )
     print(f"{path.name}: {path.stat().st_size / 1e6:.2f} MB")
     return 0
@@ -122,8 +147,71 @@ def record_investigations(client: TestClient, run: str) -> dict[str, Any]:
         if listed and listed[0]["request_id"] in asked:
             one = {str(x["inquiry"]): f"{base}/investigations/{x['inquiry']}" for x in listed}
             found = {number: client.get(url, headers=headers).json() for number, url in one.items()}
-            return {"run": run, "actor": actor["actor_id"], "investigations": listed, "investigation": found}
+            about = {"run": run, "actor": actor["actor_id"], "investigations": listed, "investigation": found}
+            about["missing_evidence"] = client.get(f"{base}/missing-evidence", headers=headers).json()
+            return about
     raise SystemExit(f"{run} has no investigation")
+
+
+def record_windows(client: TestClient, run: str) -> dict[str, Any]:
+    """The windows of one run and what each document changed, as the person sees it who was active."""
+    base = f"/api/runs/{run}"
+    for actor in client.get(f"{base}/actors").json():
+
+        def get(path: str, who: str = actor["actor_id"], **params: Any) -> Any:
+            reply = client.get(f"{base}/{path}", headers={"X-Actor-Id": who}, params=params)
+            reply.raise_for_status()
+            return reply.json()
+
+        windows = get("windows")
+        if not any(w["reviews"] and w["actor_id"] == actor["actor_id"] for w in windows):
+            continue
+        info = client.get(base).json()
+        found = {"run": info, "actor": actor["actor_id"], "windows": windows, "proposals": get("proposals")}
+        found["impact"] = {
+            f"{d['doc_id']}@{d['label']}": get(f"documents/{d['doc_id']}/impact", version=d["label"])
+            for d in get("documents")
+        }
+        found["state"] = {e["event_id"]: get("state", event=e["event_id"]) for e in get("events")}
+        return {**found, "break": BREAK}
+    raise SystemExit(f"{run} has no reviewed window")
+
+
+# Recorded once with the stand-in model: the worker dies right after the approved action was saved.
+BREAK = {
+    "body": {"kill_worker_at": "after_commit", "from_event": "E07"},
+    "report": {
+        "run": "live-story-2-sandbox-ada124",
+        "copy_of": "live-story-2",
+        "change": {
+            "kill_worker_at": "after_commit",
+            "disable_tool": None,
+            "amend_document": None,
+            "request": None,
+            "from_event": "E07",
+            "model": "stand_in",
+        },
+        "status": "finished",
+        "result": {
+            "requests": [
+                {
+                    "request_id": "S05",
+                    "kind": "approval",
+                    "turn": 5,
+                    "status": "finished",
+                    "outcome": "success",
+                    "failure": None,
+                }
+            ],
+            "worker_killed": True,
+            "workers_used": 2,
+            "tool_calls_refused": None,
+            "new_effects": {"tasks": 0, "calendar": 1, "outbox": 0, "ledger": 1},
+            "duplicate_effects": 0,
+            "audit_chain_intact": True,
+        },
+    },
+}
 
 
 def shorten(value: Any, depth: int = 0) -> Any:
@@ -143,6 +231,7 @@ def describe(
     run: str,
     fixture: dict[str, Any],
     research: dict[str, Any] | None,
+    changes: dict[str, Any] | None,
 ) -> str:
     lead = next(a["actor_id"] for a in fixture["actors"] if a["may_approve"])
     mine = fixture["people"][lead]
@@ -184,6 +273,11 @@ def describe(
             "recorded_responses_removed": 1,
         },
     )
+    bodies["POST /api/runs/{run}/break"] = (
+        BREAK["body"],
+        {"run": BREAK["report"]["run"], "status": "started"},
+    )
+    bodies["GET /api/runs/{run}/break"] = (None, BREAK["report"])
     parts = [INTRO, "## Endpoints\n"]
     for path, methods in schema["paths"].items():
         for method, about in methods.items():
@@ -205,6 +299,16 @@ def describe(
                 every = research or {"investigations": [], "investigation": {}}
                 one = next(iter(every["investigation"].values()), {})
                 reply = shorten(one if "{inquiry}" in path else every["investigations"])
+            elif path.endswith("/missing-evidence"):
+                reply = shorten((research or {}).get("missing_evidence"))
+            elif changes and path.endswith("/windows"):
+                reviewed = [w for w in changes["windows"] if w["reviews"]]
+                reply = shorten(reviewed[-1:])
+            elif changes and path.endswith("/proposals"):
+                reply = shorten(changes["proposals"])
+            elif changes and path.endswith("/impact"):
+                full = max(changes["impact"].values(), key=lambda i: len(i["replaced"]) + len(i["stale"]))
+                reply = shorten(full)
             else:
                 url = path.replace("{run}", run).replace("{request_id}", first)
                 url = url.replace("{doc_id}", newest["doc_id"])

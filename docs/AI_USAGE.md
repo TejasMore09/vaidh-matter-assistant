@@ -125,7 +125,7 @@ CI ran for commit `c312dba`. It passed on Linux and failed on Windows in 8 cases
 - If a worker cannot be confirmed as gone within 10 s, no new one starts, and the run is reported as failed.
 - Each worker has a generation number, stamped on the supervisor's side of the pipe. The gateway refuses every request of another generation. A test lets a worker survive on purpose and try to write.
 
-**Status.** Confirmed on the development machine only. It counts as confirmed for CI after the next CI run on GitHub has passed.
+**Status.** Confirmed. CI run 51679442134 for commit `bd31306` passed on Windows and Linux, with Python 3.11 and 3.13.
 
 The CI actions were moved from the deprecated Node 20 runtime to versions that run on Node 24.
 
@@ -155,4 +155,17 @@ One labelled claim named the wrong case and was accepted by the model. A check i
 
 **A model that checks a model is not enough.** The verifier and the second judge model accepted every published finding. Reading the sources, Claude doubted 12 of 32: ten quote words that the judgment itself takes from an earlier one, without saying so, and four say more than the text or drop a condition (two have both faults). These doubts are in `eval/labels/source_check.json` and are unreviewed.
 
-**Leak check.** Every recorded prompt of the investigation runs was searched for eight words in a row of a reference finding, a sample claim or a note, and for reference IDs. Nothing was found. The check of the sample claims has to show each claim to the verifier; it runs in a matter of its own, without labels, and is not part of this search.
+### After M3: seven changes to the investigation (25 Dec 2026)
+
+The author asked for them after reading the M3 report. Claude had seen the reference file by then. The rules are general, the new test questions come from other judgments, and no question of the assignment was run again. What was changed and what it did is in `results/m3_postfix.md`. Two of the rules were extended after seeing their own first results, and the table there says so.
+
+**Leak check.** Every recorded prompt of the M3 investigation runs was searched for eight words in a row of a reference finding, a sample claim or a note, and for reference IDs. Nothing was found. The check of the sample claims has to show each claim to the verifier; it runs in a matter of its own, without labels, and is not part of this search.
+
+## M4: proactive work, reliability, golden set and reviewer tools (25 Dec 2026)
+
+The author wrote the milestone and was away while it was built. Claude (through Claude Code) designed and wrote the code, tests, labels and documents. The author has not reviewed the labels or the golden set.
+
+- **Labels before runs.** Claude wrote the Task 4 labels from the source documents and froze them before the first run. The same model family wrote the labels and the code, which is a weakness until a person has read them.
+- **Random histories found a real leak**, described in `docs/DESIGN.md` section 8. They also raised one false alarm: a rule of the test itself joined equal proposals of two matters. The rule was corrected, not the system.
+- **Reused work.** No new package was added. The crash matrix, the random histories and the tools use the existing gateway, write gate and stand-in model.
+- **Limits.** The stand-in model follows rules, so the crash matrix and the random histories say nothing about the quality of answers.

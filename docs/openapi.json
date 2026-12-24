@@ -1045,6 +1045,415 @@
         }
       }
     },
+    "/api/runs/{run}/windows": {
+      "get": {
+        "summary": "Windows",
+        "description": "The observation windows after document changes: what the workflow strategy decided and why, and how\nthe review of each document ended.",
+        "operationId": "windows_api_runs__run__windows_get",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WindowView"
+                  },
+                  "title": "Response Windows Api Runs  Run  Windows Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run}/proposals": {
+      "get": {
+        "summary": "Proposals",
+        "description": "Every proposal with its owner, due date and sources, also those replaced, cancelled or carried out.\nAn owner or a date that nobody named is null.",
+        "operationId": "proposals_api_runs__run__proposals_get",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProposalLine"
+                  },
+                  "title": "Response Proposals Api Runs  Run  Proposals Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run}/documents/{doc_id}/impact": {
+      "get": {
+        "summary": "Document Impact",
+        "description": "What one version of a document did: what became stale, which conclusions reopened, which approvals\nstopped being valid, and what was left alone and why. Read from the saved records; no model is used.",
+        "operationId": "document_impact_api_runs__run__documents__doc_id__impact_get",
+        "parameters": [
+          {
+            "name": "doc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Doc Id"
+            }
+          },
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Impact"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run}/missing-evidence": {
+      "get": {
+        "summary": "Missing Evidence",
+        "description": "For each open conclusion: the missing evidence, the premise it would test, and whether it could\nstrengthen, weaken or reverse the conclusion. Ranked by how many conclusions depend on it.",
+        "operationId": "missing_evidence_api_runs__run__missing_evidence_get",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "inquiry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Inquiry"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MissingEvidence"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run}/break": {
+      "post": {
+        "summary": "Break It",
+        "description": "Break a copy: kill the worker at a point, switch a tool off, or change a document. The run in the\naddress is only read. The answer names the copy; read what happened from its `break` endpoint.",
+        "operationId": "break_it_api_runs__run__break_post",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Break"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Started"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Break Report",
+        "description": "What was broken in this copy, and what came of it.",
+        "operationId": "break_report_api_runs__run__break_get",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BreakReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/runs/{run}/graph": {
       "get": {
         "summary": "Graph",
@@ -1287,6 +1696,27 @@
   },
   "components": {
     "schemas": {
+      "Amendment": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 200000,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "doc_id",
+          "text"
+        ],
+        "title": "Amendment"
+      },
       "ApprovalList": {
         "properties": {
           "proposals": {
@@ -1446,6 +1876,137 @@
           "text"
         ],
         "title": "AskBody"
+      },
+      "Break": {
+        "properties": {
+          "kill_worker_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "before_proposal_saved",
+                  "during_proposal",
+                  "before_write",
+                  "before_commit",
+                  "after_commit",
+                  "after_reply",
+                  "during_memory_write",
+                  "during_document_review",
+                  "parallel_branch"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kill Worker At"
+          },
+          "disable_tool": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disable Tool"
+          },
+          "amend_document": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amendment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "request": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request",
+            "description": "asked in the copy; else what waits there, or the last one again"
+          },
+          "from_event": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Event",
+            "description": "copy the state saved at this event"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "stand_in",
+              "live"
+            ],
+            "title": "Model",
+            "default": "stand_in"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Break",
+        "description": "At least one of the three faults. They can be combined."
+      },
+      "BreakReport": {
+        "properties": {
+          "run": {
+            "type": "string",
+            "title": "Run"
+          },
+          "copy_of": {
+            "type": "string",
+            "title": "Copy Of"
+          },
+          "change": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Change"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "working",
+              "finished"
+            ],
+            "title": "Status"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run",
+          "copy_of",
+          "change",
+          "status",
+          "result"
+        ],
+        "title": "BreakReport"
       },
       "Deleted": {
         "properties": {
@@ -1778,6 +2339,90 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "Impact": {
+        "properties": {
+          "document": {
+            "type": "string",
+            "title": "Document"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "event": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "replaced": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Replaced"
+          },
+          "stale": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Stale"
+          },
+          "reopened_conclusions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Reopened Conclusions"
+          },
+          "approvals_no_longer_valid": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Approvals No Longer Valid"
+          },
+          "left_alone": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Left Alone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "document",
+          "version",
+          "kind",
+          "event",
+          "seq",
+          "replaced",
+          "stale",
+          "reopened_conclusions",
+          "approvals_no_longer_valid",
+          "left_alone"
+        ],
+        "title": "Impact"
+      },
       "Investigation": {
         "properties": {
           "inquiry": {
@@ -2003,6 +2648,45 @@
         ],
         "title": "MemoryView"
       },
+      "MissingEvidence": {
+        "properties": {
+          "open_conclusions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Open Conclusions"
+          },
+          "missing": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Missing"
+          },
+          "without_a_named_gap": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Without A Named Gap"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "open_conclusions",
+          "missing",
+          "without_a_named_gap",
+          "note"
+        ],
+        "title": "MissingEvidence"
+      },
       "Node": {
         "properties": {
           "id": {
@@ -2073,6 +2757,85 @@
           "may_execute"
         ],
         "title": "PersonInfo"
+      },
+      "ProposalLine": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "fields": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Fields"
+          },
+          "payload_hash": {
+            "type": "string",
+            "title": "Payload Hash"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner"
+          },
+          "due": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due"
+          },
+          "about": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "About"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "uid",
+          "version",
+          "type",
+          "status",
+          "fields",
+          "payload_hash",
+          "owner",
+          "due",
+          "about",
+          "sources"
+        ],
+        "title": "ProposalLine"
       },
       "ProposalView": {
         "properties": {
@@ -2381,6 +3144,17 @@
           "waiting_requests": {
             "type": "integer",
             "title": "Waiting Requests"
+          },
+          "sandbox_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sandbox Of"
           }
         },
         "type": "object",
@@ -2776,6 +3550,108 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "WindowView": {
+        "properties": {
+          "window_id": {
+            "type": "integer",
+            "title": "Window Id"
+          },
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "strategy": {
+            "type": "string",
+            "title": "Strategy"
+          },
+          "actor_id": {
+            "type": "string",
+            "title": "Actor Id"
+          },
+          "turn": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turn"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "wait",
+              "review",
+              "no_review"
+            ],
+            "title": "Decision"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "opened": {
+            "type": "string",
+            "title": "Opened"
+          },
+          "closed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed"
+          },
+          "documents": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Documents"
+          },
+          "reviews": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Reviews"
+          }
+        },
+        "type": "object",
+        "required": [
+          "window_id",
+          "event_id",
+          "strategy",
+          "actor_id",
+          "turn",
+          "decision",
+          "reason",
+          "seq",
+          "opened",
+          "closed",
+          "documents",
+          "reviews"
+        ],
+        "title": "WindowView"
       }
     }
   }

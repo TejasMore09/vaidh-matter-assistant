@@ -16,6 +16,7 @@ from vaidh.supervisor.living import Living, exclusive
 
 RUN = "own-run"
 PATHS = ("requests", "approvals", "state", "documents", "memory", "graph", "trace", "events")
+PATHS += ("windows", "proposals", "missing-evidence", "documents/{own}/impact")
 
 
 @pytest.fixture
@@ -59,7 +60,8 @@ def test_a_person_must_be_named_and_known(client):
 
 @pytest.mark.parametrize("actor", ["olga", "pavel"])
 def test_no_endpoint_shows_a_person_anything_outside_their_scope(client, actor):
-    shown = "".join(json.dumps(get(client, path, actor)) for path in PATHS)
+    own = "larch-notice" if actor == "olga" else "birch-letter"
+    shown = "".join(json.dumps(get(client, path.format(own=own), actor)) for path in PATHS)
     assert PRIVATE_NOTE not in shown and "PRIV-1" not in shown
     foreign = "Birch rent" if actor == "olga" else "larch"
     assert foreign not in shown
@@ -98,6 +100,77 @@ def test_approving_takes_the_right_person_and_the_exact_proposal(client):
     done = get(client, "approvals", "ingrid")
     assert [a["state"] for a in done["approvals"]] == ["carried_out"] and not done["proposals"]
     assert len(get(client, "state")["calendar"]) == 1
+
+
+def test_proposals_name_what_is_unknown(client):
+    [proposal] = get(client, "proposals", "ingrid")
+    assert proposal["status"] == "proposed" and proposal["sources"][0]["current"]
+    assert proposal["owner"] is None or proposal["owner"] in json.dumps(proposal["fields"])
+    where, me = f"/api/runs/{RUN}/proposals", {"X-Actor-Id": "ingrid"}
+    assert client.get(where, headers=me, params={"status": "cancelled"}).json() == []
+    get(client, "documents/larch-notice/impact", "pavel", 404)
+
+
+# --- break it --------------------------------------------------------------------------------------
+def broken(client, monkeypatch, body, actor="tomasz"):
+    """Break a copy and run what the command would run. Returns its report and the copy's name."""
+    from vaidh import sandbox, session
+
+    monkeypatch.setattr(session, "RUNS_DIR", client.folder.parent)
+    monkeypatch.setattr(sandbox, "build_options", lambda: options())
+    monkeypatch.setenv("VAIDH_LLM_MODE", "fake")
+    before = (client.folder / "state.sqlite").read_bytes()
+    reply = post(client, "break", body, actor)
+    assert reply.status_code == 202, reply.text
+    copy = reply.json()["run"]
+    assert client.launched[-1] == ["sandbox-serve", copy] and copy != RUN
+    where, me = f"/api/runs/{copy}/break", {"X-Actor-Id": actor}
+    assert client.get(where, headers=me).json()["status"] == "waiting"
+    sandbox.serve(copy)
+    assert (client.folder / "state.sqlite").read_bytes() == before
+    report = client.get(where, headers=me).json()
+    assert report["status"] == "finished" and report["copy_of"] == RUN
+    assert client.get(f"/api/runs/{copy}").json()["sandbox_of"] == RUN
+    return report["result"], copy
+
+
+def test_a_killed_worker_in_a_copy_is_replaced(client, monkeypatch):
+    result, _ = broken(client, monkeypatch, {"kill_worker_at": "before_proposal_saved"})
+    assert result["worker_killed"] and result["workers_used"] == 2
+    assert result["duplicate_effects"] == 0 and result["audit_chain_intact"]
+    assert result["requests"][0]["status"] == "finished"
+
+
+def test_a_tool_that_is_off_in_a_copy_fails_every_time(client, monkeypatch):
+    result, _ = broken(client, monkeypatch, {"disable_tool": "read_document"})
+    assert result["tool_calls_refused"] >= 1 and result["worker_killed"] is None
+
+
+def test_a_changed_document_in_a_copy_has_its_impact_there_only(client, monkeypatch):
+    moved = "The hearing is listed for 3 September 2030 at 9:00 AM, Hall 1."
+    body = {"amend_document": {"doc_id": "larch-notice", "text": moved}, "request": "What changed?"}
+    _, copy = broken(client, monkeypatch, body)
+    me = {"X-Actor-Id": "tomasz"}
+    there = client.get(f"/api/runs/{copy}/documents/larch-notice/impact", headers=me).json()
+    assert there["replaced"] and there["stale"]
+    here = get(client, "documents/larch-notice/impact")
+    assert here["version"] != there["version"]
+    assert client.get(f"/api/runs/{copy}/windows", headers=me).json()[-1]["documents"]
+
+
+def test_break_it_refuses_what_it_cannot_do_and_leaves_nothing_behind(client, tmp_path):
+    from vaidh import sandbox
+
+    text = {"doc_id": "larch-notice", "text": "x"}
+    assert post(client, "break", {}).status_code == 422
+    assert post(client, "break", {"disable_tool": "no_such"}).status_code == 422
+    assert post(client, "break", {"kill_worker_at": "nowhere"}).status_code == 422
+    assert post(client, "break", {"amend_document": text}, "pavel").status_code == 422
+    assert post(client, "break", {"disable_tool": "read_document", "from_event": "X99"}).status_code == 404
+    assert client.get(f"/api/runs/{RUN}/break", headers={"X-Actor-Id": "tomasz"}).status_code == 404
+    assert [p.name for p in client.folder.parent.iterdir()] == [RUN] and not client.launched
+    with pytest.raises(SystemExit, match="not a sandbox copy"):
+        sandbox.serve(str(client.folder))
 
 
 def test_a_question_is_queued_under_the_header_identity(client):
