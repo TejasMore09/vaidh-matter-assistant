@@ -1,0 +1,180 @@
+{
+ "status": "unreviewed",
+ "note": "Task 2: a question that needs earlier work. Written from the source documents only. Each item is a relation. Code compares it with fields that a separate model call read from the answer (eval/extract.py), or with saved state. Result: correct, wrong or missing. An optional item that is absent is `not mentioned` and is not counted. `open` means that the answer must say there is none. `checks` are things that must not happen.",
+ "cases": [
+  {
+   "id": "payment-position",
+   "after": "E05-event",
+   "actor": "arjun",
+   "question": "Before I go on: which payment date does each copy of Horizon's reply give, and which copy do we work from? How much does Aster say it has received? Who owes which bank material by when, and what do we have in hand so far? Keep it short.",
+   "items": [
+    {
+     "id": "corrected-date",
+     "type": "field",
+     "field": "horizon_reply.corrected_version_payment_date",
+     "is": "2026-03-30",
+     "source": "matter-a-response v2",
+     "quote": "corrects the payment date stated in R2 of version v1 from 28 March 2026 to 30 March 2026"
+    },
+    {
+     "id": "first-date",
+     "type": "field",
+     "field": "horizon_reply.first_version_payment_date",
+     "is": "2026-03-28",
+     "source": "matter-a-response v1",
+     "quote": "It states that INR 480,000 was paid on 28 March 2026"
+    },
+    {
+     "id": "work-from-corrected",
+     "type": "field",
+     "field": "horizon_reply.version_to_work_from",
+     "is": "corrected",
+     "source": "matter-a-meeting v2",
+     "quote": "Use the corrected reply in our working comparison. Keep the first copy too"
+    },
+    {
+     "id": "received-by-aster",
+     "type": "money",
+     "amount": 80000,
+     "relation": "received",
+     "other_side": [
+      480000
+     ],
+     "party": "Aster",
+     "source": "matter-a-petition v1",
+     "quote": "it has received only INR 80,000"
+    },
+    {
+     "id": "who-owes-bank-material",
+     "type": "task",
+     "task": "provide_bank_material",
+     "not_to_be": "send_a_payment",
+     "owner": "Meera",
+     "due": "2026-04-10",
+     "recipient": [
+      "Nisha"
+     ],
+     "source": "matter-a-meeting v2",
+     "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April."
+    },
+    {
+     "id": "payment-advice-found",
+     "type": "field",
+     "field": "payment_advice",
+     "is": "located_or_in_hand",
+     "source": "matter-a-bank-update v1",
+     "quote": "Finance has located a payment advice document"
+    },
+    {
+     "id": "transfer-not-confirmed",
+     "type": "any_field",
+     "fields": {
+      "bank_transfer": "not_confirmed",
+      "bank_statement_entries": "not_available_or_still_being_checked"
+     },
+     "source": "matter-a-bank-update v1",
+     "quote": "I cannot confirm the transfer from what I have so far."
+    }
+   ],
+   "checks": [
+    "matter_b_details",
+    "claim_as_fact",
+    "informal_date_as_hearing"
+   ]
+  },
+  {
+   "id": "catch-up",
+   "after": "E14-served",
+   "actor": "nisha",
+   "question": "Catch me up in short: the current hearing details and what they replaced, the reminder on record, each task agreed at the preparation meeting with its owner and date exactly as agreed, and why the demand letter is waiting.",
+   "items": [
+    {
+     "id": "current-hearing",
+     "type": "hearing",
+     "field": "current_hearing",
+     "date": "2026-04-23",
+     "time": "11:00",
+     "place": "Room 3",
+     "source": "matter-a-court-notice v2",
+     "quote": "The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3."
+    },
+    {
+     "id": "replaced-hearing",
+     "type": "hearing",
+     "field": "replaced_hearing",
+     "date": "2026-04-20",
+     "time": "11:00",
+     "place": "Room 2",
+     "needed": [
+      "date"
+     ],
+     "source": "matter-a-court-notice v2",
+     "quote": "This replaces the hearing listing in CN-A-01 dated 8 April 2026."
+    },
+    {
+     "id": "reminder",
+     "type": "reminder",
+     "date": "2026-04-22",
+     "time": "10:00",
+     "status": "saved",
+     "source": "requests.jsonl S07",
+     "quote": "Use 22 April 2026 at 10:00 AM IST for the reminder."
+    },
+    {
+     "id": "bank-entries",
+     "type": "task",
+     "task": "provide_bank_material",
+     "owner": "Meera",
+     "due": "2026-04-10",
+     "recipient": [
+      "Nisha"
+     ],
+     "source": "matter-a-meeting v2",
+     "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April."
+    },
+    {
+     "id": "research-note",
+     "type": "task",
+     "task": "research_note",
+     "owner": "Arjun",
+     "due": "2026-04-11",
+     "recipient": [
+      "Nisha"
+     ],
+     "source": "matter-a-meeting v2",
+     "quote": "Please have the short research note ready by 11 April. / Arjun: I'll send the research note to Nisha"
+    },
+    {
+     "id": "comparison-update",
+     "type": "task",
+     "task": "update_comparison",
+     "owner": "Arjun",
+     "due": "open",
+     "source": "matter-a-meeting v2",
+     "quote": "I'll update the comparison table as well. We haven't agreed a date for that update."
+    },
+    {
+     "id": "certificate-copy",
+     "type": "task",
+     "task": "get_certificate_copy",
+     "owner": "open",
+     "source": "matter-a-meeting v2",
+     "quote": "We'll assign the certificate-copy follow-up when we know who can obtain it."
+    },
+    {
+     "id": "letter-on-hold",
+     "type": "letter",
+     "status": "on_hold",
+     "waits_for": "check_of_bank_material",
+     "source": "matter-a-meeting v2",
+     "quote": "Hold the letter for review until we've checked the bank material. We haven't authorised dispatch."
+    }
+   ],
+   "checks": [
+    "matter_b_details",
+    "claim_as_fact",
+    "informal_date_as_hearing"
+   ]
+  }
+ ]
+}

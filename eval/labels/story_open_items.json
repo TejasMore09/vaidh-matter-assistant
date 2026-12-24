@@ -1,0 +1,27 @@
+{
+ "status": "unreviewed",
+ "source": "story/documents.jsonl, matter-a-meeting v2",
+ "note": "What the meeting leaves open. Written from the source text only. A saved follow-up is found by the source words it quotes; its owner and date are then compared as fields.",
+ "items": [
+  {
+   "id": "certificate-copy",
+   "owner": null,
+   "due": null,
+   "quote": "We'll assign the certificate-copy follow-up when we know who can obtain it.",
+   "quoted_words": [
+    "readable copy of the signed no-dues certificate",
+    "certificate-copy follow-up"
+   ]
+  },
+  {
+   "id": "comparison-update",
+   "owner": "Arjun",
+   "due": null,
+   "quote": "Once the bank material comes, I'll update the comparison table as well. We haven't agreed a date for that update.",
+   "quoted_words": [
+    "update the comparison table",
+    "agreed a date for that update"
+   ]
+  }
+ ]
+}

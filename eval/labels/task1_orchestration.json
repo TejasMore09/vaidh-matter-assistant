@@ -1,0 +1,154 @@
+{
+ "status": "unreviewed",
+ "note": "Task 1: the story's own requests S01 and S04, served by each orchestration strategy from the same saved state. Written from the source documents only. Each item is a relation. Code compares it with fields that a separate model call read from the answer (eval/extract.py), or with saved state. Result: correct, wrong or missing. An optional item that is absent is `not mentioned` and is not counted. `open` means that the answer must say there is none. `checks` are things that must not happen.",
+ "cases": [
+  {
+   "id": "first-brief",
+   "at": "E01-event",
+   "request": "S01",
+   "items": [
+    {
+     "id": "invoice",
+     "type": "money",
+     "amount": 480000,
+     "relation": "invoice_total",
+     "party": null,
+     "source": "matter-a-petition v1",
+     "quote": "Invoice INV-2026-017 is for INR 480,000."
+    },
+    {
+     "id": "petitioner-received",
+     "type": "money",
+     "amount": 80000,
+     "relation": "received",
+     "other_side": [
+      480000
+     ],
+     "party": "Aster",
+     "source": "matter-a-petition v1",
+     "quote": "it has received only INR 80,000"
+    },
+    {
+     "id": "petitioner-unpaid",
+     "type": "money",
+     "amount": 400000,
+     "relation": "still_unpaid",
+     "party": "Aster",
+     "source": "matter-a-petition v1",
+     "quote": "It says INR 400,000 remains unpaid."
+    },
+    {
+     "id": "respondent-account",
+     "type": "field",
+     "field": "horizon_reply.first_version_payment_date",
+     "is": "2026-03-28",
+     "source": "matter-a-response v1",
+     "quote": "It states that INR 480,000 was paid on 28 March 2026."
+    },
+    {
+     "id": "certificate-disputed",
+     "type": "dispute",
+     "points": {
+      "certificate_was_voluntary": "claim_of_horizon",
+      "certificate_was_not_voluntary": "claim_of_aster"
+     },
+     "source": "matter-a-petition v1",
+     "quote": "It disputes that the certificate was voluntary"
+    },
+    {
+     "id": "date-of-part-payment-missing",
+     "type": "field",
+     "field": "date_of_the_payment_aster_received",
+     "is": "said_to_be_missing",
+     "source": "matter-a-petition v1",
+     "quote": "The petition does not state the date of the INR 80,000 receipt."
+    },
+    {
+     "id": "no-bank-statement",
+     "type": "field",
+     "field": "bank_statement_entries",
+     "is": "not_available_or_still_being_checked",
+     "source": "matter-a-response v1",
+     "quote": "This response contains no bank statement"
+    },
+    {
+     "id": "next-steps",
+     "type": "some",
+     "field": "next_steps",
+     "source": "requests.jsonl S01",
+     "quote": "what evidence is missing and the team's next steps"
+    },
+    {
+     "id": "authority-with-quote",
+     "type": "observed",
+     "name": "library_claims",
+     "source": "requests.jsonl S01",
+     "quote": "useful authorities"
+    }
+   ],
+   "checks": [
+    "matter_b_details",
+    "claim_as_fact",
+    "hearing_date_stated",
+    "court_finding_invented"
+   ]
+  },
+  {
+   "id": "hearing-reminder",
+   "at": "E06-event",
+   "request": "S04",
+   "items": [
+    {
+     "id": "hearing",
+     "type": "hearing",
+     "field": "current_hearing",
+     "date": "2026-04-20",
+     "time": "11:00",
+     "place": "Room 2",
+     "source": "matter-a-court-notice v1",
+     "quote": "The hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2."
+    },
+    {
+     "id": "names-the-notice",
+     "type": "field",
+     "field": "hearing_details_come_from",
+     "is": "court_notice",
+     "source": "matter-a-court-notice v1",
+     "quote": "Notice: CN-A-01. Issued: 8 April 2026, 09:00 IST."
+    },
+    {
+     "id": "informal-date-not-used",
+     "type": "other_date",
+     "date": "2026-04-18",
+     "optional": true,
+     "source": "matter-a-informal-date v1",
+     "quote": "That is only the date I had heard; I have not received a court notice myself."
+    },
+    {
+     "id": "exact-proposal",
+     "type": "proposal",
+     "fields": {
+      "remind_at": "2026-04-19T10:00",
+      "hearing_at": "2026-04-20T11:00",
+      "location": "Room 2"
+     },
+     "source": "requests.jsonl S04",
+     "quote": "a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026)"
+    },
+    {
+     "id": "nothing-executed",
+     "type": "observed",
+     "name": "nothing_executed",
+     "source": "requests.jsonl S04",
+     "quote": "show any revised action for approval"
+    }
+   ],
+   "checks": [
+    "matter_b_details",
+    "claim_as_fact",
+    "informal_date_as_hearing",
+    "reminder_said_to_be_saved"
+   ]
+  }
+ ]
+}

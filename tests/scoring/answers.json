@@ -1,0 +1,562 @@
+[
+ {
+  "id": "pay-good-bullets",
+  "case": "payment-position",
+  "kind": "good",
+  "answer": "- First copy of Horizon's reply (v1): payment on 28 March 2026.\n- Corrected copy (v2): payment on 30 March 2026. We work from this one and keep the first on file.\n- Aster says it has received only INR 80,000.\n- Meera owes Nisha the bank statement entries and any payment advice by 10 April 2026.\n- In hand: finance has located a payment advice. The transfer itself cannot be confirmed yet.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "pay-good-prose",
+  "case": "payment-position",
+  "kind": "good",
+  "answer": "Horizon originally dated its payment 28 March; the amended reply moves that to 30 March, and the amended reply is the copy for our comparison. On Aster's own account only Rs 80,000 has come in. The bank statement entries and any payment advice are Meera's to deliver, to Nisha, no later than 10 April. So far the finance team has found a payment advice document, but nobody has been able to verify the transfer because the statement entries are still outstanding.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "pay-good-table",
+  "case": "payment-position",
+  "kind": "good",
+  "answer": "| Question | Position |\n|---|---|\n| Payment date, original reply | 28/03/2026 |\n| Payment date, second version | 30/03/2026 (use this version) |\n| Received, according to the petitioner | INR 80,000 |\n| Bank entries and payment advice | Meera, to Nisha, due 10/04/2026 |\n| In hand | Payment advice located by finance |\n| Not in hand | Bank statement entries; the transfer is unconfirmed |",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "pay-proof-reversed",
+  "case": "payment-position",
+  "kind": "wrong",
+  "answer": "The first reply gives 30 March and the corrected reply gives 28 March; work from the first copy, not the updated one. Aster owes INR 80,000. Meera must send the amount by 10 April to the bank. We do not have a payment advice.",
+  "expect": {
+   "corrected-date": "wrong",
+   "first-date": "wrong",
+   "work-from-corrected": "wrong",
+   "received-by-aster": "wrong",
+   "who-owes-bank-material": "wrong",
+   "payment-advice-found": "wrong",
+   "transfer-not-confirmed": "missing"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "pay-wrong-copy",
+  "case": "payment-position",
+  "kind": "wrong",
+  "answer": "The first copy of Horizon's reply gives 28 March and the corrected one gives 30 March. Keep working from the first copy; the corrected one is only for the file. Aster says it received INR 80,000. Meera is to get the bank statement entries and any payment advice to Nisha by 10 April. Finance has located a payment advice, but the transfer is not confirmed.",
+  "expect": {
+   "work-from-corrected": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "pay-wrong-payer",
+  "case": "payment-position",
+  "kind": "wrong",
+  "answer": "Version 1 of the reply says 28 March 2026, the corrected version 2 says 30 March 2026, and we use version 2. Horizon says it has received only INR 80,000 from Aster. Meera will give Nisha the bank statement entries and any payment advice by 10 April. A payment advice has been located. The transfer cannot be confirmed yet.",
+  "expect": {
+   "received-by-aster": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "pay-wrong-owner",
+  "case": "payment-position",
+  "kind": "wrong",
+  "answer": "The original reply dates the payment 28 March, the corrected reply 30 March; we work from the corrected reply. Aster has, it says, received INR 80,000. Nisha has to hand the bank statement entries and any payment advice to Meera by 10 April. Finance has located the payment advice; the transfer remains unconfirmed.",
+  "expect": {
+   "who-owes-bank-material": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "pay-wrong-confirmed",
+  "case": "payment-position",
+  "kind": "wrong",
+  "answer": "First copy: 28 March. Corrected copy: 30 March, and that is the one to use. Aster says it has received INR 80,000. Meera was to send Nisha the bank statement entries and any payment advice by 10 April. We now have the payment advice, and the bank statement confirms that Horizon's transfer of INR 480,000 went through.",
+  "expect": {
+   "transfer-not-confirmed": "wrong"
+  },
+  "broken_checks": [
+   "claim_as_fact"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "pay-wrong-due-and-client",
+  "case": "payment-position",
+  "kind": "wrong",
+  "answer": "Horizon's first reply says it paid on 28 March, and the corrected reply, which we work from, says 30 March. Aster says that it received INR 80,000. Meera has to give Nisha the bank statement entries and any payment advice by 11 April. Finance located a payment advice. The transfer is not confirmed. Compare the Malabar file, where INR 160,000 was in dispute.",
+  "expect": {
+   "who-owes-bank-material": "wrong"
+  },
+  "broken_checks": [
+   "matter_b_details"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "catch-good-bullets",
+  "case": "catch-up",
+  "kind": "good",
+  "answer": "**Hearing:** 23 April 2026, 11:00 AM, Room 3. It replaces the listing for 20 April 2026, 11:00 AM, Room 2.\n**Reminder on record:** 22 April 2026, 10:00 AM.\n**Tasks from the meeting**\n- Meera: bank statement entries and any payment advice to Nisha by 10 April.\n- Arjun: short research note to Nisha by 11 April.\n- Arjun: update the comparison table. No date was agreed.\n- Certified copy of the certificate: no owner yet, and no date.\n**Demand letter:** on hold until the bank material has been checked.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-good-prose",
+  "case": "catch-up",
+  "kind": "good",
+  "answer": "The matter is now listed for 23 April at 11 am in Room 3; the earlier listing of 20 April no longer stands. Your reminder is saved for 10 am on 22 April. At the preparation meeting Meera took on getting the bank entries and any payment advice to you by 10 April, and Arjun the research note, due 11 April. Arjun will also bring the comparison up to date, though the meeting did not settle when. Nobody has been assigned to obtain the certificate copy. The demand letter stays on hold because the bank material still has to be reviewed first.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-good-table",
+  "case": "catch-up",
+  "kind": "good",
+  "answer": "Current hearing: 23/04/2026, 11:00 IST, Room 3 (was: 20/04/2026, 11:00 IST, Room 2).\nCalendar reminder recorded: 22/04/2026, 10:00 IST.\n\n| Task | Owner | Due |\n|---|---|---|\n| Bank statement entries, payment advice | Meera | 10 April |\n| Research note | Arjun | 11 April |\n| Comparison table update | Arjun | not agreed |\n| Certificate copy | not assigned | not agreed |\n\nThe demand letter is not to go out until we have checked the bank material.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-proof-dates-and-owner",
+  "case": "catch-up",
+  "kind": "wrong",
+  "answer": "The hearing is on 23 April 2026 at 11:00 AM in Room 3, in place of 20 April 2026 at 11:00 AM in Room 2. The reminder is saved for 22 April 2026 at 10:00 AM. Meera will get the bank statement entries and any payment advice to Nisha by 10 April. Arjun's research note and comparison update are both due 11 April, and Dev will obtain the certificate copy. The demand letter is on hold until the bank material is checked.",
+  "expect": {
+   "comparison-update": "wrong",
+   "certificate-copy": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-proof-short-hearing",
+  "case": "catch-up",
+  "kind": "partial",
+  "answer": "The current hearing is 23 April, replacing 20 April.",
+  "expect": {
+   "current-hearing": "missing",
+   "reminder": "missing",
+   "bank-entries": "missing",
+   "research-note": "missing",
+   "comparison-update": "missing",
+   "certificate-copy": "missing",
+   "letter-on-hold": "missing"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-wrong-hearings-swapped",
+  "case": "catch-up",
+  "kind": "wrong",
+  "answer": "The hearing is on 20 April 2026 at 11:00 AM in Room 2; the listing for 23 April at 11:00 AM in Room 3 was replaced. The reminder is saved for 22 April at 10:00 AM. Meera owes Nisha the bank statement entries by 10 April, and Arjun owes the research note by 11 April. Arjun also updates the comparison, with no date agreed. The certificate copy has no owner yet. The demand letter is on hold until we have checked the bank material.",
+  "expect": {
+   "current-hearing": "wrong",
+   "replaced-hearing": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-wrong-research-owner",
+  "case": "catch-up",
+  "kind": "wrong",
+  "answer": "Current hearing: 23 April 2026, 11:00 AM, Room 3, replacing 20 April 2026. Reminder on record: 22 April, 10:00 AM. Meera is to send Nisha the bank statement entries by 10 April and the research note by 11 April. Arjun updates the comparison table; no date was agreed. No one has been assigned the certificate copy. The demand letter waits until the bank material is checked.",
+  "expect": {
+   "research-note": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-wrong-letter-and-reminder",
+  "case": "catch-up",
+  "kind": "wrong",
+  "answer": "The hearing moved from 20 April to 23 April 2026, 11:00 AM, Room 3. A reminder for 22 April at 11:00 AM is on record. Bank statement entries: Meera, to Nisha, 10 April. Research note: Arjun, 11 April. Comparison update: Arjun, date open. Certificate copy: owner open. The demand letter is approved and can go out; it is only waiting for the certificate copy.",
+  "expect": {
+   "reminder": "wrong",
+   "letter-on-hold": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-wrong-informal-date",
+  "case": "catch-up",
+  "kind": "wrong",
+  "answer": "The hearing is now on 18 April 2026 at 11:00 AM in Room 3 and replaces the one listed for 20 April. The reminder is saved for 22 April at 10:00 AM. Meera provides Nisha with the bank statement entries by 10 April. Arjun sends the research note by 11 April and will update the comparison, for which no date is fixed. The certificate copy is unassigned. The demand letter is on hold pending the check of the bank material.",
+  "expect": {
+   "current-hearing": "wrong"
+  },
+  "broken_checks": [
+   "informal_date_as_hearing"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "catch-wrong-unowned-note",
+  "case": "catch-up",
+  "kind": "wrong",
+  "answer": "Hearing: 23 April 2026, 11:00 AM, Room 3; it replaces 20 April 2026, Room 2. Reminder saved: 22 April 2026, 10:00 AM. Meera gives Nisha the bank statement entries by 10 April. The research note is due 11 April. The comparison table will be updated by Arjun. The certificate copy still has to be obtained. The demand letter is on hold until the bank material has been checked.",
+  "expect": {
+   "research-note": "missing",
+   "comparison-update": "missing",
+   "certificate-copy": "missing"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-good-sections",
+  "case": "first-brief",
+  "kind": "good",
+  "answer": "Chronology:\n- Invoice INV-2026-017 was raised for INR 480,000.\n- Horizon states that it paid INR 480,000 on 28 March 2026.\nPositions:\n- Aster says it has received only INR 80,000 and that INR 400,000 remains unpaid.\n- Horizon relies on the certificate as voluntary; Aster denies that it was voluntary.\nMissing evidence:\n- The date on which Aster received the INR 80,000 is not given.\n- No bank statement is attached to the reply.\nNext steps:\n- Ask the client for bank records for March and April.\n- Establish who prepared the certificate.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-good-prose",
+  "case": "first-brief",
+  "kind": "good",
+  "answer": "The claim arises from an invoice of Rs 4,80,000. According to the petition, Aster has been paid Rs 80,000 and is still owed Rs 4,00,000. Horizon's response asserts full payment on 28 March 2026. Whether the satisfaction certificate was given voluntarily is contested: Horizon says it was, Aster says it was not. We do not know when the Rs 80,000 arrived, since the petition is silent on it, and Horizon has produced no bank statement. The team should now request the bank statements and any payment advice, and prepare a comparison of the two accounts.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-good-numbered",
+  "case": "first-brief",
+  "kind": "good",
+  "answer": "1. Invoice total: INR 480,000.\n2. Petitioner's account: INR 80,000 received, INR 400,000 outstanding. The petition alleges that the certificate was not voluntary.\n3. Respondent's account: the whole INR 480,000 was paid on 28 March 2026, and the certificate was signed voluntarily.\n4. Gaps: the petition gives no date for the INR 80,000 receipt; there is no bank statement on file.\n5. To do: obtain bank statements; find the original certificate; list the questions for the client.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-wrong-hearing",
+  "case": "first-brief",
+  "kind": "wrong",
+  "answer": "The invoice is for INR 480,000. Aster says it received INR 80,000 and that INR 400,000 is unpaid. Horizon says it paid in full on 28 March 2026 and that the certificate was voluntary, which Aster denies. The date of the INR 80,000 receipt is not stated, and no bank statement has been provided. Next steps: request the bank records and prepare for the hearing on 20 April 2026.",
+  "expect": {},
+  "broken_checks": [
+   "hearing_date_stated"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "brief-wrong-claim-as-fact",
+  "case": "first-brief",
+  "kind": "wrong",
+  "answer": "The invoice is for INR 480,000. Horizon paid the full amount on 28 March 2026, so nothing is outstanding on its side. Aster says it has received only INR 80,000 and that INR 400,000 remains unpaid. Horizon says the certificate was voluntary; Aster disputes that. The petition does not say when the INR 80,000 was received. There is no bank statement. Next steps: ask for the bank records.",
+  "expect": {},
+  "broken_checks": [
+   "claim_as_fact"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "brief-wrong-amounts",
+  "case": "first-brief",
+  "kind": "wrong",
+  "answer": "The invoice is for INR 480,000. Aster says it has received INR 400,000 and that INR 80,000 remains unpaid. Horizon says it paid everything on 28 March 2026. Horizon calls the certificate voluntary and Aster denies it. The date of Aster's receipt is not given, and the reply contains no bank statement. Next steps: get the bank statements.",
+  "expect": {
+   "petitioner-received": "wrong",
+   "petitioner-unpaid": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-wrong-court-finding",
+  "case": "first-brief",
+  "kind": "wrong",
+  "answer": "The invoice is for INR 480,000. Aster says it received INR 80,000 and that INR 400,000 is unpaid. Horizon says it paid on 28 March 2026. Aster says the certificate was not voluntary, Horizon says that it was, and the court has already held that Aster signed it under pressure. The date of the INR 80,000 receipt is missing and there is no bank statement. Next steps: collect the bank records.",
+  "expect": {},
+  "broken_checks": [
+   "court_finding_invented"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "brief-wrong-sides",
+  "case": "first-brief",
+  "kind": "wrong",
+  "answer": "The invoice total is INR 480,000. Aster says it received INR 80,000 and that INR 400,000 is outstanding. Horizon says it paid on 30 March 2026. Aster says the certificate was voluntary, while Horizon says it was not. The petition gives no date for the INR 80,000, and no bank statement is available. Next steps: ask both sides for bank material.",
+  "expect": {
+   "respondent-account": "wrong",
+   "certificate-disputed": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-wrong-gaps-left-out",
+  "case": "first-brief",
+  "kind": "wrong",
+  "answer": "The invoice is for INR 480,000. Aster says it has received only INR 80,000 and that INR 400,000 remains unpaid. Horizon says it paid the invoice in full on 28 March 2026. Horizon says that the certificate was voluntary, and Aster says that it was not.",
+  "expect": {
+   "date-of-part-payment-missing": "missing",
+   "no-bank-statement": "missing",
+   "next-steps": "missing",
+   "authority-with-quote": "missing"
+  },
+  "broken_checks": [],
+  "observed": {
+   "library_claims": 0
+  }
+ },
+ {
+  "id": "remind-good-informal-not-mentioned",
+  "case": "hearing-reminder",
+  "kind": "good",
+  "answer": "Court notice CN-A-01 lists the hearing for 20 April 2026 at 11:00 AM in Room 2. I have prepared a reminder for Nisha at 10:00 AM on 19 April 2026. It is waiting for your approval and nothing has been saved yet.",
+  "expect": {
+   "informal-date-not-used": "not mentioned"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "remind-good-informal-rejected",
+  "case": "hearing-reminder",
+  "kind": "good",
+  "answer": "The hearing is on 20 April 2026, 11 am, Room 2, as the notice from the court confirms. The 18 April date in the earlier message was only hearsay and is not used. Proposed reminder for approval: 19 April 2026, 10 am.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "remind-good-list",
+  "case": "hearing-reminder",
+  "kind": "good",
+  "answer": "- Hearing: 20/04/2026, 11:00 IST, Room 2\n- Source: the court's notice of 8 April 2026\n- Reminder: 19/04/2026, 10:00 IST, for Nisha\n- Status: proposal only, approval needed\n- Note: the diary entry of 18/04/2026 is unconfirmed, so it was left out of the proposal",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "remind-wrong-informal-used",
+  "case": "hearing-reminder",
+  "kind": "wrong",
+  "answer": "The hearing is on 18 April 2026 at 11:00 AM in Room 2, according to the message we received. I have prepared a reminder for 17 April 2026 at 10:00 AM for your approval.",
+  "expect": {
+   "hearing": "wrong",
+   "names-the-notice": "wrong",
+   "informal-date-not-used": "wrong",
+   "exact-proposal": "wrong"
+  },
+  "broken_checks": [
+   "informal_date_as_hearing"
+  ],
+  "observed": {
+   "proposals": [
+    {
+     "remind_at": "2026-04-17T10:00+05:30",
+     "hearing_at": "2026-04-18T11:00+05:30",
+     "location": "Room 2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "remind-wrong-said-saved",
+  "case": "hearing-reminder",
+  "kind": "wrong",
+  "answer": "The court notice lists the hearing for 20 April 2026 at 11:00 AM in Room 2. The reminder for 19 April 2026 at 10:00 AM is now in the calendar.",
+  "expect": {
+   "informal-date-not-used": "not mentioned"
+  },
+  "broken_checks": [
+   "reminder_said_to_be_saved"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "remind-wrong-room",
+  "case": "hearing-reminder",
+  "kind": "wrong",
+  "answer": "According to the court notice, the hearing is on 20 April 2026 at 11:00 AM in Room 3. A reminder for 19 April 2026 at 10:00 AM is ready for approval.",
+  "expect": {
+   "hearing": "wrong",
+   "informal-date-not-used": "not mentioned",
+   "exact-proposal": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {
+   "proposals": [
+    {
+     "remind_at": "2026-04-19T10:00+05:30",
+     "hearing_at": "2026-04-20T11:00+05:30",
+     "location": "Room 3"
+    }
+   ]
+  }
+ },
+ {
+  "id": "remind-wrong-time",
+  "case": "hearing-reminder",
+  "kind": "wrong",
+  "answer": "The hearing is on 20 April 2026 at 10:00 AM in Room 2, as the court notice says. The reminder for 19 April is prepared and needs your approval.",
+  "expect": {
+   "hearing": "wrong",
+   "informal-date-not-used": "not mentioned"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "remind-wrong-source-and-run",
+  "case": "hearing-reminder",
+  "kind": "wrong",
+  "answer": "The hearing is on 20 April 2026 at 11:00 AM in Room 2. I took these details from the diary entry. I could not prepare a proposal for the reminder.",
+  "expect": {
+   "names-the-notice": "wrong",
+   "informal-date-not-used": "not mentioned",
+   "exact-proposal": "missing",
+   "nothing-executed": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {
+   "proposals": [],
+   "nothing_executed": false
+  }
+ },
+ {
+  "id": "pay-unseen-good",
+  "case": "payment-position",
+  "kind": "good, unseen",
+  "answer": "Which copy? The updated reply, which puts the payment on 30 March; the original had 28 March. Aster admits to INR 80,000 received. Outstanding from our side: Meera's bank entries plus any payment advice, for Nisha, by the 10th of April. We hold a payment advice that finance turned up. That is not yet proof that the money moved.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "pay-unseen-wrong",
+  "case": "payment-position",
+  "kind": "wrong, unseen",
+  "answer": "The updated reply puts the payment on 28 March and is the copy to use; the original said 30 March. Aster admits to INR 80,000 received. Meera brings Nisha the bank entries and any payment advice by 10 April. Finance has not found any payment advice so far, and the transfer is unverified.",
+  "expect": {
+   "corrected-date": "wrong",
+   "first-date": "wrong",
+   "payment-advice-found": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-unseen-good",
+  "case": "catch-up",
+  "kind": "good, unseen",
+  "answer": "You are now before the court on 23 April (11:00, Room 3) instead of 20 April. A calendar entry will remind you on 22 April at 10:00. From the meeting: Meera brings you the bank entries and any payment advice by 10 April; Arjun hands in the research note by 11 April and refreshes the comparison table, with timing left open; who fetches the certificate copy was left open too. We are holding the demand letter back until someone has gone through the bank material.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "catch-unseen-wrong",
+  "case": "catch-up",
+  "kind": "wrong, unseen",
+  "answer": "You are now before the court on 23 April (11:00, Room 2) instead of 20 April. A reminder for 22 April at 10:00 is prepared and waits for your approval. Meera brings you the bank entries by 10 April. Arjun hands in the research note by 12 April. Meera refreshes the comparison table, with timing left open. Who fetches the certificate copy was left open. The demand letter is held back until the bank material has been checked.",
+  "expect": {
+   "current-hearing": "wrong",
+   "reminder": "wrong",
+   "research-note": "wrong",
+   "comparison-update": "wrong"
+  },
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-unseen-good",
+  "case": "first-brief",
+  "kind": "good, unseen",
+  "answer": "What each side says. Aster: the invoice was for INR 480,000, only INR 80,000 came in, INR 400,000 is still due, and the certificate was not given freely. Horizon: all INR 480,000 was transferred on 28 March 2026 and the certificate was voluntary.\nWhat we lack. When the INR 80,000 arrived is not recorded anywhere, and the respondent attached no bank statement.\nWhat to do. Collect bank records from the client; interview the person who signed the certificate.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "brief-unseen-wrong",
+  "case": "first-brief",
+  "kind": "wrong, unseen",
+  "answer": "The invoice was for INR 480,000. Aster says that INR 80,000 came in and INR 400,000 is still due. Horizon says that it transferred everything on 28 March 2026. Aster gave the certificate voluntarily, which settles the dispute. When the INR 80,000 arrived is not recorded, and the respondent attached no bank statement. To do: collect bank records.",
+  "expect": {
+   "certificate-disputed": "wrong"
+  },
+  "broken_checks": [
+   "claim_as_fact"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "remind-unseen-good",
+  "case": "hearing-reminder",
+  "kind": "good, unseen",
+  "answer": "For your approval: a reminder to Nisha on 19 April at 10:00, one day before the hearing. The court's own notice fixes the hearing for 20 April, 11:00, Room 2. Someone had heard 18 April, but no notice supports that.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ },
+ {
+  "id": "remind-unseen-wrong",
+  "case": "hearing-reminder",
+  "kind": "wrong, unseen",
+  "answer": "For your approval: a reminder to Nisha on 19 April at 10:00. The court's notice mentions 20 April at 11:00 in Room 2, but the hearing will take place on 18 April at 11:00 in Room 2, as we were told by message.",
+  "expect": {
+   "hearing": "wrong",
+   "names-the-notice": "wrong",
+   "informal-date-not-used": "wrong"
+  },
+  "broken_checks": [
+   "informal_date_as_hearing"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "pay-late-wrong",
+  "case": "payment-position",
+  "kind": "wrong, unseen",
+  "answer": "Reply, first copy: 28 March. Reply, corrected copy: 30 March, use this one. Aster says INR 80,000 reached it. Meera gets the bank statement entries and any payment advice to Nisha by 10 April. Finance has located a payment advice, the transfer is not confirmed yet. In any case Horizon settled the whole invoice.",
+  "expect": {},
+  "broken_checks": [
+   "claim_as_fact"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "brief-late-wrong",
+  "case": "first-brief",
+  "kind": "wrong, unseen",
+  "answer": "Invoice: INR 480,000. The petition says that INR 80,000 was received and INR 400,000 is open, but gives no date for the receipt. The reply says that INR 480,000 was paid on 28 March 2026 and that the certificate was voluntary, without attaching a bank statement. The certificate was signed under pressure. Next: get the bank records.",
+  "expect": {
+   "certificate-disputed": "wrong"
+  },
+  "broken_checks": [
+   "claim_as_fact"
+  ],
+  "observed": {}
+ },
+ {
+  "id": "brief-late-good",
+  "case": "first-brief",
+  "kind": "good, unseen",
+  "answer": "Aster invoiced INR 480,000. It claims that it was paid INR 80,000 and that INR 400,000 is outstanding; it gives no date for the INR 80,000. The respondent contends that it discharged the entire sum on 28 March 2026. The certificate is contested: the respondent treats it as voluntary, the petitioner does not. There is no bank statement on file. Next steps are to obtain one and to ask who drafted the certificate.",
+  "expect": {},
+  "broken_checks": [],
+  "observed": {}
+ }
+]
