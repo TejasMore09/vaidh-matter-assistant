@@ -7,14 +7,40 @@ an investigation and on the labelled development set.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any, Literal
+
+from vaidh.core.text import search_form
+from vaidh.tools.citations import name_words
 
 from .models import LocalModels, ModelProblem
 
 LlmVerdict = Literal["supported", "partly", "unsupported", "uncertain"]
 Opinion = Literal["supports", "contradicts", "none", "not_run"]
 CONFIDENT = 0.5
+ROLE_OF = {
+    "earlier_judgment": "other_court_view",
+    "court_below": "other_court_view",
+    "party": "party_submission",
+}
+_COURT_SAYS = r"\bcourt (?:has |had |also )?(?:held|reasoned|ruled|found|concluded|observed|laid down)\b"
+_EARLIER = (
+    r"\bquot|\bearlier (?:judgment|decision|case|ruling)|\bprecedent|\breli(?:ed|es) on|\bsum(?:s|med) up"
+    r"|\brefer|\brepeat"
+)
+_BELOW = (
+    r"\bhigh court|\btribunal|\btrial|\bcourt below|\bappellate|\barbitrator|\bsessions|\bsingle judge"
+    r"|\bdivision bench|\blabour court|\bdistrict|\bmagistrate|\bcommission|\bcourts below|\bcity civil"
+)
+_PARTY = (
+    r"\bconten|\bargu|\bsubmi|\bassert|\bclaim|\bstat(?:e|ed|es|ing)\b|\baccording to|\bcounsel|\bplead"
+    r"|\balleg|\bletter|\bwrote|\burged|\bcomplain"
+)
+_TEXT = (
+    r"\bact\b|\bsection|\brule|\barticle|\bclause|\border|\bregulation|\bcontract|\bagreement|\bletter"
+    r"|\bnotice|\bcertificate|\bcode\b|\bstatut|\bprovi|\bdeed|\bconstitution|\bcircular|\bdocument"
+)
 
 
 @dataclass(frozen=True)
@@ -48,6 +74,41 @@ def nli(models: LocalModels | None, pairs: list[tuple[list[str], str]]) -> list[
         opinion: Opinion = "supports" if yes >= CONFIDENT else "contradicts" if no >= CONFIDENT else "none"
         found.append(Nli(opinion, yes, no))
     return found
+
+
+def speaker_problem(statement: str, speaker: str, source: str) -> str:
+    """What is wrong with the voice that a claim gives to its words, or an empty string. `source` is the
+    original source as the judgment names it, if it does."""
+    said = search_form(statement)
+
+    def has(pattern: str) -> bool:
+        return re.search(pattern, said) is not None
+
+    if speaker == "unclear":
+        return "the text does not show whose words these are"
+    if speaker == "earlier_judgment":
+        if source:
+            named = name_words(source) & name_words(statement)
+            return "" if named else f"the words come from {source}, and the claim does not say so"
+        return (
+            "" if has(_EARLIER) else "the words come from an earlier judgment, and the claim does not say so"
+        )
+    if speaker == "party" and (has(_COURT_SAYS) or not has(_PARTY)):
+        return "the words are a party's, and the claim does not present them as that party's"
+    if speaker == "court_below" and not has(_BELOW):
+        return "the words are those of the court or authority below, and the claim does not say so"
+    if speaker == "statute_or_document" and (has(_COURT_SAYS) or not has(_TEXT)):
+        return "the words are quoted from a statute or a document, and the claim does not say so"
+    return ""
+
+
+def name_the_source(statement: str, speaker: str, source: str) -> str:
+    """The claim with its real speaker, where that takes no more than naming it. It is checked again."""
+    form = r"(In .+?),? the (?:Supreme )?Court (?:\w+ )?(?:held|reasoned|observed|noted|ruled|stated) that "
+    found = re.match(form, statement) if speaker == "earlier_judgment" and source else None
+    return (
+        f"{found[1]}, the Court repeats {source}, which says that {statement[found.end() :]}" if found else ""
+    )
 
 
 def disagree(llm: LlmVerdict, reading: Nli, silence_counts: bool) -> bool:

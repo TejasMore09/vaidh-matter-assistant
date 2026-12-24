@@ -1,0 +1,1305 @@
+{
+ "run": "speaker-dev-1374b7",
+ "label": "post-fix",
+ "code": {
+  "commit": "bd31306024b335236fa8827ce068278d9f4f994e",
+  "clean": false,
+  "changed_files": 18,
+  "source_hash": "20950cac2b7fb56021c69b3bf984d4fd4a00243b6f35f70c1274d92fb192b761"
+ },
+ "calls": 4,
+ "infrastructure_affected": [],
+ "failure": null,
+ "claims": [
+  {
+   "from": "R01 one_shot C1",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim.",
+   "place": {
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14456,
+    "end": 14632
+   },
+   "now": {
+    "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text states the court's principle that the issuance of a No Due Certificate does not prevent the court from considering an acceptable claim.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 one_shot C2",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 61956,
+    "end": 62280
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows this court reasoning that a contractor hard pressed for funds who signs under pressure is under economic duress.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 one_shot C3",
+   "role": "court_reasoning",
+   "doubts": [
+    "A"
+   ],
+   "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record.",
+   "place": {
+    "document_id": "sc-abaf0e20b5b849c1",
+    "source_version": "clean_v1",
+    "start": 30228,
+    "end": 30416
+   },
+   "now": {
+    "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text explicitly states that this Court held that a bald plea of fraud, coercion, duress, or undue influence was not sufficient unless prima facie established by placing material on record.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 iterative C1",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that where a party issues a full and final discharge voucher or no due certificate confirming receipt of payment in full satisfaction, that amounts to discharge of the contract and bars fresh claims.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 30904,
+    "end": 31358
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that where a party issues a full and final discharge voucher or no due certificate confirming receipt of payment in full satisfaction, that amounts to discharge of the contract and bars fresh claims.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text confirms the court's holding that issuing a full and final discharge voucher amounts to discharge of the contract and bars fresh claims.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that where a party issues a full and final discharge voucher or no due certificate confirming receipt of payment in full satisfaction, that amounts to discharge of the contract and bars fresh claims."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 iterative C2",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In R.L. Kalathia & Co. v. State of Gujarat the Supreme Court held that the court cannot reject an acceptable claim merely because the contractor has issued a no-due certificate.",
+   "place": {
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14456,
+    "end": 14632
+   },
+   "now": {
+    "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text states the court's principle that the issuance of a No Due Certificate does not prevent the court from considering an acceptable claim.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 iterative C3",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that a claim for arbitration cannot be rejected solely on the ground that a settlement agreement or discharge voucher was executed if its validity is disputed.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 29695,
+    "end": 29897
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that a claim for arbitration cannot be rejected solely on the ground that a settlement agreement or discharge voucher was executed if its validity is disputed.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text explicitly states that a claim for arbitration cannot be rejected solely on the ground of an executed discharge voucher if its validity is disputed.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that a claim for arbitration cannot be rejected solely on the ground that a settlement agreement or discharge voucher was executed if its validity is disputed."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 iterative C4",
+   "role": "party_submission",
+   "doubts": [],
+   "statement": "Counsel for the appellant argued in National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. that the execution of a discharge voucher entails the rejection in limine of any subsequent claim or arbitration request.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 10624,
+    "end": 10789
+   },
+   "now": {
+    "statement": "Counsel for the appellant argued in National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. that the execution of a discharge voucher entails the rejection in limine of any subsequent claim or arbitration request.",
+    "speaker": "party",
+    "original_source": "Learned counsel for the appellant",
+    "role": "party_submission",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text confirms that counsel for the appellant contended that the execution of a discharge voucher entails rejection in limine of subsequent claims.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Learned counsel for the appellant",
+      "speaker": "party",
+      "speaker_problem": "",
+      "statement": "Counsel for the appellant argued in National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. that the execution of a discharge voucher entails the rejection in limine of any subsequent claim or arbitration request."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 iterative C5",
+   "role": "court_reasoning",
+   "doubts": [
+    "A"
+   ],
+   "statement": "In Bharat Sanchar Nigam Limited v. M/S Nortel Networks India Pvt. Ltd. the Supreme Court held that a bald plea of fraud, coercion, duress, or undue influence is not sufficient unless the party prima facie establishes it by placing material on record.",
+   "place": {
+    "document_id": "sc-abaf0e20b5b849c1",
+    "source_version": "clean_v1",
+    "start": 30228,
+    "end": 30416
+   },
+   "now": {
+    "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text explicitly states that this Court held that a bald plea of fraud, coercion, duress, or undue influence was not sufficient unless prima facie established by placing material on record.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 iterative C6",
+   "role": "facts_of_case",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the claimant asserted that it signed the discharge voucher under dire financial conditions and coercion due to withheld payments because it had no alternative.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 3814,
+    "end": 4113
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the claimant asserted that it signed the discharge voucher under dire financial conditions and coercion due to withheld payments because it had no alternative.",
+    "speaker": "party",
+    "original_source": "The respondent",
+    "role": "party_submission",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text details the respondent's allegations that it signed the discharge voucher under dire financial conditions and coercion with no alternative.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "The respondent",
+      "speaker": "party",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the claimant asserted that it signed the discharge voucher under dire financial conditions and coercion due to withheld payments because it had no alternative."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C1",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that the issuance of a no-dues certificate does not prevent a court from considering an acceptable claim.",
+   "place": {
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14456,
+    "end": 14632
+   },
+   "now": {
+    "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text states the court's principle that the issuance of a No Due Certificate does not prevent the court from considering an acceptable claim.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C2",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a no-dues certificate confirming full satisfaction bars the party from making any fresh claim.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 30904,
+    "end": 31358
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that where a party issues a full and final discharge voucher or no due certificate confirming receipt of payment in full satisfaction, that amounts to discharge of the contract and bars fresh claims.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text confirms the court's holding that issuing a full and final discharge voucher amounts to discharge of the contract and bars fresh claims.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that where a party issues a full and final discharge voucher or no due certificate confirming receipt of payment in full satisfaction, that amounts to discharge of the contract and bars fresh claims."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C3",
+   "role": "court_reasoning",
+   "doubts": [
+    "A",
+    "B"
+   ],
+   "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a discharge agreement executed under coercion or undue influence is rendered void and cannot be acted upon.",
+   "place": {
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 13934,
+    "end": 14304
+   },
+   "now": {
+    "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a discharge agreement executed under coercion or undue influence is rendered void and cannot be acted upon.",
+    "speaker": "earlier_judgment",
+    "original_source": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+    "role": "other_court_view",
+    "status": "rejected",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "rejected",
+      "llm": "unsupported",
+      "llm_reason": "The text shows that the deciding court in R.L. Kalathia & Co. is quoting an earlier judgment (National Insurance Company Limited vs. Boghara Polyfab Private Ltd.), so the speaker is earlier_judgment, not this_court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "the words come from National Insurance Company Limited vs. Boghara Polyfab Private Ltd., and the claim does not say so",
+      "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a discharge agreement executed under coercion or undue influence is rendered void and cannot be acted upon."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C4",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that signing a full and final settlement under financial pressure to release admitted amounts constitutes economic duress.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 61956,
+    "end": 62429
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows this court reasoning that a contractor hard pressed for funds who signs under pressure is under economic duress.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C5",
+   "role": "court_reasoning",
+   "doubts": [
+    "B"
+   ],
+   "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a discharge voucher executed under fraud, coercion, or undue influence is void and cannot be acted upon.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 31680,
+    "end": 32048
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a discharge voucher executed under fraud, coercion, or undue influence is void and cannot be acted upon.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text states the court's holding that a discharge voucher executed under fraud, coercion, or undue influence is rendered void and cannot be acted upon.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a discharge voucher executed under fraud, coercion, or undue influence is void and cannot be acted upon."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C6",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a court cannot reject an acceptable claim merely because the contractor has issued a no due certificate.",
+   "place": {
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14456,
+    "end": 14632
+   },
+   "now": {
+    "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text states the court's principle that the issuance of a No Due Certificate does not prevent the court from considering an acceptable claim.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Court held that the issuance of a no-due certificate does not bar the court from entertaining an acceptable claim."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C7",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that issuing a full and final discharge voucher confirming receipt in full satisfaction bars the party from making any fresh claim.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 30904,
+    "end": 31358
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that where a party issues a full and final discharge voucher or no due certificate confirming receipt of payment in full satisfaction, that amounts to discharge of the contract and bars fresh claims.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text confirms the court's holding that issuing a full and final discharge voucher amounts to discharge of the contract and bars fresh claims.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd v. M/S. Boghara Polyfab Pvt. Ltd. the Supreme Court held that where a party issues a full and final discharge voucher or no due certificate confirming receipt of payment in full satisfaction, that amounts to discharge of the contract and bars fresh claims."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C8",
+   "role": "court_reasoning",
+   "doubts": [
+    "A"
+   ],
+   "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that each case must be considered on its own facts since entities would not ordinarily release money unless a no-demand certificate is signed.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 47995,
+    "end": 48151
+   },
+   "now": {
+    "statement": "In Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, quoted in National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt. Ltd, the Court held that each case must be considered on its own facts since entities would not ordinarily release money unless a no-demand certificate is signed.",
+    "speaker": "earlier_judgment",
+    "original_source": "Reshmi Constructions",
+    "role": "other_court_view",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "narrow",
+      "llm": "partly",
+      "llm_reason": "The claim attributes this to National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd, but the surrounding text shows these words (\"They would not ordinarily release the money unless a 'No-Demand Certificate' is signed. Each case, therefore, is required to be considered on its own facts.\") are actually a quotation from an earlier judgment (Chairman & M.D., N.T.P.C. Ltd. v. Reshmi Constructions) cited within the Boghara Polyfab judgment. Thus, the speaker is earlier_judgment.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "the words come from Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, and the claim does not say so",
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that each case must be considered on its own facts since entities would not ordinarily release money unless a no-demand certificate is signed."
+     },
+     {
+      "context": "wide",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt. Ltd quotes Reshmi Constructions holding that entities would not ordinarily release money unless a No-Demand Certificate is signed and each case must be considered on its own facts.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Reshmi Constructions",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "",
+      "statement": "In Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, quoted in National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt. Ltd, the Court held that each case must be considered on its own facts since entities would not ordinarily release money unless a no-demand certificate is signed."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C9",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a contractor signing under financial pressure to get an admitted amount released constitutes economic duress on account of employer coercion.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 61956,
+    "end": 62429
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows this court reasoning that a contractor hard pressed for funds who signs under pressure is under economic duress.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R01 adversarial C10",
+   "role": "court_reasoning",
+   "doubts": [
+    "A"
+   ],
+   "statement": "In Bharat Sanchar Nigam Limited v M/S Nortel Networks India Pvt. Ltd. the Supreme Court held that a bald plea of coercion or duress is insufficient unless the party prima facie establishes it by placing material on record.",
+   "place": {
+    "document_id": "sc-abaf0e20b5b849c1",
+    "source_version": "clean_v1",
+    "start": 30228,
+    "end": 30416
+   },
+   "now": {
+    "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text explicitly states that this Court held that a bald plea of fraud, coercion, duress, or undue influence was not sufficient unless prima facie established by placing material on record.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 one_shot C1",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Supreme Court held that financial compulsions or commercial pressure do not invalidate a settlement where the decision was a free choice without respondent coercion.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 63579,
+    "end": 63937
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Supreme Court held that financial compulsions or commercial pressure do not invalidate a settlement where the decision was a free choice without respondent coercion.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows this court explaining a scenario where financial compulsions do not invalidate the settlement, matching the claim.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Supreme Court held that financial compulsions or commercial pressure do not invalidate a settlement where the decision was a free choice without respondent coercion."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 one_shot C2",
+   "role": "court_reasoning",
+   "doubts": [
+    "A"
+   ],
+   "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Supreme Court held that necessity knows no law and a person may sometimes have to succumb to the pressure of the other party to the bargain who is in a stronger position.",
+   "place": {
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 10470,
+    "end": 10681
+   },
+   "now": {
+    "statement": "In R.L. Kalathia & Co vs State Of Gujarat, the Court repeats Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, which says that necessity knows no law and a person may sometimes have to succumb to the pressure of the other party to the bargain who is in a stronger position.",
+    "speaker": "earlier_judgment",
+    "original_source": "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+    "role": "other_court_view",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "narrow",
+      "llm": "supported",
+      "llm_reason": "The text shows this was said by this_court (Supreme Court) quoting/referring back to Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, but wait: looking at the surrounding text, paragraphs 27-28 are part of the judgment quoting an earlier case or summarizing it. Actually, looking closely, paragraphs 27 and 28 are quoted from Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions in the National Insurance case, so the speaker is earlier_judgment.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "the words come from Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, and the claim does not say so",
+      "statement": "In R.L. Kalathia & Co vs State Of Gujarat the Supreme Court held that necessity knows no law and a person may sometimes have to succumb to the pressure of the other party to the bargain who is in a stronger position."
+     },
+     {
+      "context": "wide",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows the Court in R.L. Kalathia quoting Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions for the proposition that necessity knows no law and a person may have to succumb to a stronger party's pressure.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "",
+      "statement": "In R.L. Kalathia & Co vs State Of Gujarat, the Court repeats Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, which says that necessity knows no law and a person may sometimes have to succumb to the pressure of the other party to the bargain who is in a stronger position."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 one_shot C3",
+   "role": "court_reasoning",
+   "doubts": [
+    "A"
+   ],
+   "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Supreme Court held that a bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.",
+   "place": {
+    "document_id": "sc-abaf0e20b5b849c1",
+    "source_version": "clean_v1",
+    "start": 30228,
+    "end": 30416
+   },
+   "now": {
+    "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text explicitly states that this Court held that a bald plea of fraud, coercion, duress, or undue influence was not sufficient unless prima facie established by placing material on record.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. the Court held that a plea of coercion cannot succeed without prima facie material placed on record."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 iterative C1",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Supreme Court held that financial compulsions alone do not invalidate a settlement if the party made a free choice without improper threats or coercion from the counterparty.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 63579,
+    "end": 63937
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Supreme Court held that financial compulsions or commercial pressure do not invalidate a settlement where the decision was a free choice without respondent coercion.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows this court explaining a scenario where financial compulsions do not invalidate the settlement, matching the claim.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Supreme Court held that financial compulsions or commercial pressure do not invalidate a settlement where the decision was a free choice without respondent coercion."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 iterative C2",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Supreme Court noted that financial distress combined with an employer withholding admitted amounts constitutes economic duress vitiating a full-and-final settlement.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 61956,
+    "end": 62280
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows this court reasoning that a contractor hard pressed for funds who signs under pressure is under economic duress.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 iterative C3",
+   "role": "court_reasoning",
+   "doubts": [
+    "A",
+    "B"
+   ],
+   "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Supreme Court observed that unbalanced bargaining power and the withholding of funds until a certificate is signed points to improper counterparty conduct.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 47917,
+    "end": 48151
+   },
+   "now": {
+    "statement": "In Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, quoted in National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt. Ltd, the Court held that each case must be considered on its own facts since entities would not ordinarily release money unless a no-demand certificate is signed.",
+    "speaker": "earlier_judgment",
+    "original_source": "Reshmi Constructions",
+    "role": "other_court_view",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "narrow",
+      "llm": "partly",
+      "llm_reason": "The claim attributes this to National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd, but the surrounding text shows these words (\"They would not ordinarily release the money unless a 'No-Demand Certificate' is signed. Each case, therefore, is required to be considered on its own facts.\") are actually a quotation from an earlier judgment (Chairman & M.D., N.T.P.C. Ltd. v. Reshmi Constructions) cited within the Boghara Polyfab judgment. Thus, the speaker is earlier_judgment.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "the words come from Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, and the claim does not say so",
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that each case must be considered on its own facts since entities would not ordinarily release money unless a no-demand certificate is signed."
+     },
+     {
+      "context": "wide",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt. Ltd quotes Reshmi Constructions holding that entities would not ordinarily release money unless a No-Demand Certificate is signed and each case must be considered on its own facts.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Reshmi Constructions",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "",
+      "statement": "In Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, quoted in National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt. Ltd, the Court held that each case must be considered on its own facts since entities would not ordinarily release money unless a no-demand certificate is signed."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 iterative C4",
+   "role": "court_reasoning",
+   "doubts": [
+    "B"
+   ],
+   "statement": "In Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ... it was shown that contemporaneous written protests detailing the circumstances of compulsion serve as evidentiary material to support a claim of economic duress.",
+   "place": {
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 20990,
+    "end": 21320
+   },
+   "now": {
+    "statement": "In Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ... it was shown that contemporaneous written protests detailing the circumstances of compulsion serve as evidentiary material to support a claim of economic duress.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text supports that the respondent stated in its letter dated 20.12.1990 the circumstances of compulsion and that it was filed before the trial court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ... it was shown that contemporaneous written protests detailing the circumstances of compulsion serve as evidentiary material to support a claim of economic duress."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 adversarial C1",
+   "role": "court_reasoning",
+   "doubts": [],
+   "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a contractor hard pressed for funds who signs a full and final settlement to get admitted amounts released is discharging the contract under economic duress amounting to coercion.",
+   "place": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 61956,
+    "end": 62280
+   },
+   "now": {
+    "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress.",
+    "speaker": "this_court",
+    "original_source": "",
+    "role": "court_reasoning",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows this court reasoning that a contractor hard pressed for funds who signs under pressure is under economic duress.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd the Court reasoned that signing a discharge voucher under financial pressure to release admitted amounts constitutes economic duress."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 adversarial C3",
+   "role": "court_reasoning",
+   "doubts": [
+    "A"
+   ],
+   "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that where a party establishes that a discharge agreement was executed due to fraud, coercion, or undue influence, the discharge is rendered void and cannot be acted upon.",
+   "place": {
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 13934,
+    "end": 14304
+   },
+   "now": {
+    "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a discharge agreement executed under coercion or undue influence is rendered void and cannot be acted upon.",
+    "speaker": "earlier_judgment",
+    "original_source": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+    "role": "other_court_view",
+    "status": "rejected",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "rejected",
+      "llm": "unsupported",
+      "llm_reason": "The text shows that the deciding court in R.L. Kalathia & Co. is quoting an earlier judgment (National Insurance Company Limited vs. Boghara Polyfab Private Ltd.), so the speaker is earlier_judgment, not this_court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "the words come from National Insurance Company Limited vs. Boghara Polyfab Private Ltd., and the claim does not say so",
+      "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a discharge agreement executed under coercion or undue influence is rendered void and cannot be acted upon."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 adversarial C4",
+   "role": "party_submission",
+   "doubts": [],
+   "statement": "The contractor stated in a letter in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments.",
+   "place": {
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 2946,
+    "end": 3253
+   },
+   "now": {
+    "statement": "The contractor stated in a letter in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments.",
+    "speaker": "party",
+    "original_source": "respondent",
+    "role": "party_submission",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text confirms that the contractor stated this in their letter to NTPC.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "respondent",
+      "speaker": "party",
+      "speaker_problem": "",
+      "statement": "The contractor stated in a letter in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 adversarial C5",
+   "role": "court_reasoning",
+   "doubts": [
+    "A"
+   ],
+   "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that if a party executing a discharge agreement alleges that its execution was on account of coercion practised by the other party and is able to establish the same, the discharge is rendered void and cannot be acted upon.",
+   "place": {
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 13934,
+    "end": 14304
+   },
+   "now": {
+    "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a discharge agreement executed under coercion or undue influence is rendered void and cannot be acted upon.",
+    "speaker": "earlier_judgment",
+    "original_source": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+    "role": "other_court_view",
+    "status": "rejected",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "rejected",
+      "llm": "unsupported",
+      "llm_reason": "The text shows that the deciding court in R.L. Kalathia & Co. is quoting an earlier judgment (National Insurance Company Limited vs. Boghara Polyfab Private Ltd.), so the speaker is earlier_judgment, not this_court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "the words come from National Insurance Company Limited vs. Boghara Polyfab Private Ltd., and the claim does not say so",
+      "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that a discharge agreement executed under coercion or undue influence is rendered void and cannot be acted upon."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 adversarial C6",
+   "role": "party_submission",
+   "doubts": [],
+   "statement": "The contractor stated in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that they were signing the alleged final bill under coercion, under undue influence, and under protest only without prejudice to their rights and claims whatsoever.",
+   "place": {
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 3882,
+    "end": 4036
+   },
+   "now": {
+    "statement": "The contractor stated in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that they were signing the alleged final bill under coercion, under undue influence, and under protest only without prejudice to their rights and claims whatsoever.",
+    "speaker": "party",
+    "original_source": "respondent",
+    "role": "party_submission",
+    "status": "supported",
+    "merged": false,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text directly supports that the contractor stated this in a letter, making it a statement by a party.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "respondent",
+      "speaker": "party",
+      "speaker_problem": "",
+      "statement": "The contractor stated in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that they were signing the alleged final bill under coercion, under undue influence, and under protest only without prejudice to their rights and claims whatsoever."
+     }
+    ]
+   }
+  },
+  {
+   "from": "R02 adversarial C7",
+   "role": "party_submission",
+   "doubts": [],
+   "statement": "The contractor stated in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that they had no other way than budging to the coercion of the authorities out of sheer helplessness and necessity for survival in order to receive payment.",
+   "place": {
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 2946,
+    "end": 3253
+   },
+   "now": {
+    "statement": "The contractor stated in a letter in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments.",
+    "speaker": "party",
+    "original_source": "respondent",
+    "role": "party_submission",
+    "status": "supported",
+    "merged": true,
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text confirms that the contractor stated this in their letter to NTPC.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "respondent",
+      "speaker": "party",
+      "speaker_problem": "",
+      "statement": "The contractor stated in a letter in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments."
+     }
+    ]
+   }
+  }
+ ]
+}

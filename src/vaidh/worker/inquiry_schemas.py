@@ -10,10 +10,16 @@ Side = Literal["for", "against", "qualifies", "background"]
 Role = Literal["court_reasoning", "party_submission", "other_court_view", "outcome", "facts_of_case"]
 
 
+Speaker = Literal["this_court", "earlier_judgment", "court_below", "party", "statute_or_document", "unclear"]
+
+
 class Issue(BaseModel):
     id: str = Field(description="I1, I2, ...")
     question: str
     kind: Literal["legal", "factual"]
+    needed: str = Field(
+        description="factual: the document or witness that would settle it; empty for a legal issue"
+    )
     side_for: str = Field(description="the position that supports the tested proposition, as one sentence")
     side_against: str = Field(description="the strongest competing position, as one sentence")
 
@@ -50,6 +56,22 @@ class EvidenceItem(BaseModel):
     shows: str = Field(description="what these words show, in one sentence, no more than they say")
 
 
+class OfferedCheck(BaseModel):
+    proposition: str = Field(description="what the passage was offered for, as one sentence")
+    about: str = Field(description="what this judgment and this passage are about, in one sentence")
+    speaker: Speaker = Field(description="whose words the passage is")
+    original_source: str = Field(
+        description="the case, party or court, if these are not this court's own words"
+    )
+    why: str = Field(description="what in the passage decides it, in one sentence")
+    quote: str = Field(description="the words of the passage that decide it, copied word for word")
+    verdict: Literal["supports", "partly", "does_not_support", "contradicts"]
+
+
+class Widening(BaseModel):
+    enquiries: list[Enquiry]
+
+
 class Reading(BaseModel):
     evidence: list[EvidenceItem]
     enquiries: list[Enquiry]
@@ -71,7 +93,11 @@ class Verdict(BaseModel):
     claim: str = Field(description="C number")
     reason: str
     verdict: Literal["supported", "partly", "unsupported", "uncertain"]
-    role: Role = Field(description="whose words the quote are, judged from the surrounding text")
+    speaker: Speaker = Field(description="who first said the quoted words, judged from the text around them")
+    original_source: str = Field(
+        description="unless it is this court: the case, party, court or document, named as in the text"
+    )
+    role: Role
     narrower: str = Field(description="for partly: the claim cut down to what is fully supported; else empty")
 
 
@@ -106,6 +132,10 @@ class Gap(BaseModel):
     issue: str = Field(description="only the I number of the issue, such as I1")
     missing: str = Field(description="the document, fact or authority that is missing")
     matters: str = Field(description="which conclusion it could change, and how")
+    tests: list[str] = Field(description="the F, C and K numbers that it would test")
+    could: Literal["strengthen", "weaken", "reverse", "either_way"] = Field(
+        description="what it could do to that conclusion if it is found"
+    )
 
 
 class ChallengeAnswer(BaseModel):

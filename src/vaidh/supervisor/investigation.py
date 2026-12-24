@@ -12,6 +12,7 @@ import sqlite3
 from typing import TYPE_CHECKING, Any
 
 from vaidh.core.graph import Node, link, turn_node
+from vaidh.core.text import locate
 from vaidh.tools.base import ToolContext
 from vaidh.tools.citations import title_of
 from vaidh.tools.documents import visible_documents
@@ -50,7 +51,7 @@ def assignment(living: Living, row: sqlite3.Row) -> dict[str, Any]:
             for d in records
         ],
         "seeds": _seeds(ctx, given.get("seed_document_ids") or []),
-        "offered": _offered(ctx, given.get("offered_passage")),
+        "offered": _offered_with(ctx, given.get("offered_passage"), row["text"]),
         "check_only": bool(given.get("claims_to_check")),
     }
 
@@ -102,6 +103,42 @@ def _seeds(ctx: ToolContext, ids: list[str]) -> list[dict[str, Any]]:
     return found
 
 
+QUOTED = re.compile(r"[\"\u201c]([^\"\u201c\u201d]{40,})[\"\u201d]")
+
+
+def _offered_with(ctx: ToolContext, place: dict[str, Any] | None, question: str) -> list[dict[str, Any]]:
+    """The passages that came with a request as support: a place in the library, and words that the
+    request itself quotes from a judgment. Each has text around it, so that it can be read in context."""
+    found = [p for p in [_offered(ctx, place)] if p]
+    for quote in QUOTED.findall(question):
+        if ctx.library is None or len(quote.split()) < 8 or inquiry.client_quote(ctx, "", quote):
+            continue
+        spot = _find_words(ctx, quote)
+        found.append(spot if spot else {"text": quote, "not_found": True})
+    for passage in found:
+        if not passage.get("not_found") and ctx.library is not None:
+            text = ctx.library.text(passage["document_id"], passage["source_version"])
+            before, after = max(0, passage["start"] - 1500), passage["end"] + 1500
+            passage["surrounding_text"] = text[before:after]
+            passage["opening_of_the_judgment"] = text[:1200]
+    return found
+
+
+def _find_words(ctx: ToolContext, quote: str) -> dict[str, Any] | None:
+    library = ctx.library
+    if library is None:
+        return None
+    try:
+        for hit in library.find(quote, k=10, stages=("bm25",))["passages"]:
+            if span := locate(quote, library.text(hit["document_id"], "clean_v1")):
+                passage = library.passage(hit["document_id"], "clean_v1", *span)
+                _remember(ctx, [passage])
+                return passage
+    except LibraryError:
+        return None
+    return None
+
+
 def _offered(ctx: ToolContext, place: dict[str, Any] | None) -> dict[str, Any] | None:
     if not place or ctx.library is None:
         return None
@@ -134,6 +171,7 @@ def settle(ctx: ToolContext, result: dict[str, Any]) -> dict[str, Any]:
     outcome = "success" if good else "abstained"
     if not good:
         answer = "No finding could be verified in the supplied library. " + answer
+    answer = " ".join([answer.strip(), *on_offered(ctx, number)])
     keep = {k: result.get(k) or [] for k in ("next_enquiries", "not_authorised", "search_notes")}
     return {
         "outcome": outcome,
@@ -142,6 +180,51 @@ def settle(ctx: ToolContext, result: dict[str, Any]) -> dict[str, Any]:
         **keep,
         "investigation": released,
     }
+
+
+_SUPPORT = {
+    "supports": "supports the proposition",
+    "partly": "supports the proposition only in part",
+    "does_not_support": "does not support the proposition",
+    "contradicts": "speaks against the proposition",
+    "not_shown": "was not shown to support the proposition",
+}
+
+
+def on_offered(ctx: ToolContext, number: int) -> list[str]:
+    """One plain statement for each passage that somebody offered as support. It is written from the saved
+    check, so it is there whether or not the answer mentions the passage."""
+    row = ctx.store.one("SELECT text, attachments FROM turns WHERE turn = ?", ctx.store.turn)
+    if row is None:
+        return []
+    checks = inquiry.shown(ctx, number, "offered")
+    said = []
+    for passage in _offered_with(ctx, json.loads(row["attachments"]).get("offered_passage"), row["text"]):
+        if passage.get("not_found"):
+            words = " ".join(passage["text"].split()[:8])
+            said.append(
+                f'The words quoted in the request ("{words} ...") were not found in the library, so nobody '
+                "could check whether they support the proposition."
+            )
+            continue
+        place = [passage[k] for k in ("document_id", "source_version", "start", "end")]
+        name = f"The passage offered as support ({passage['title']}, {passage['decided']})"
+        done = [
+            c for c in checks if [c[k] for k in ("document_id", "source_version", "start", "end")] == place
+        ]
+        if not done:
+            said.append(f"{name} was not checked, so it must not be relied on.")
+            continue
+        check = done[-1]
+        source = f" The words are those of {check['original_source']}." if check["original_source"] else ""
+        reasons = " ".join(_sentence(check[part]) for part in ("about", "why"))
+        said.append(f"{name} {_SUPPORT[check['status']]}. {reasons}{source}")
+    return said
+
+
+def _sentence(text: str) -> str:
+    text = text.strip().rstrip(".")
+    return f"{text[:1].upper()}{text[1:]}." if text else ""
 
 
 def _inquiry_of(ctx: ToolContext) -> int:
@@ -203,6 +286,7 @@ def view(ctx: ToolContext, number: int) -> dict[str, Any]:
         "facts": rows("fact"),
         "enquiries": rows("enquiry"),
         "evidence": rows("evidence"),
+        "offered": rows("offered"),
         "findings": [f for f in found if f["status"] == "supported"],
         "rejected": [f for f in found if f["status"] in {"rejected", "uncertain"}],
         "unavailable_authorities": [a for a in rows("authority") if a["status"] == "unavailable"],

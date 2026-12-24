@@ -27,7 +27,7 @@ def _step(query: str, side: str) -> dict[str, Any]:
 def _plan(user: str) -> dict[str, Any]:
     question = re.search(r"## Question\n(.+)", user)
     text = question.group(1) if question else "the question"
-    issue = {"id": "I1", "question": text, "kind": "legal"}
+    issue = {"id": "I1", "question": text, "kind": "legal", "needed": ""}
     issue |= {"side_for": f"yes: {text}", "side_against": f"no: {text}"}
     return {"issues": [issue], "facts": [], "enquiries": [_step(text, "both")]}
 
@@ -61,6 +61,7 @@ def _claims(user: str) -> dict[str, Any]:
 
 def _verify(user: str) -> dict[str, Any]:
     shape = {"reason": "stand-in", "verdict": "supported", "role": "court_reasoning", "narrower": ""}
+    shape |= {"speaker": "this_court", "original_source": ""}
     return {"verdicts": [{"claim": r["claim"], **shape} for r in _rows(user, "claim")]}
 
 
@@ -84,7 +85,20 @@ def _challenge(user: str) -> dict[str, Any]:
     return {"challenges": [{**one, "query": "contrary view of the court"}]}
 
 
+def _widen(user: str) -> dict[str, Any]:
+    return {"enquiries": []}
+
+
+def _offered(user: str) -> dict[str, Any]:
+    found = re.search(r'"text": "((?:[^"\\]|\\.)*)"', user)
+    words = json.loads(f'"{found.group(1)}"') if found else ""
+    shape = {"proposition": "stand-in", "about": "stand-in", "speaker": "this_court", "original_source": ""}
+    return {**shape, "why": "stand-in", "quote": words, "verdict": "does_not_support"}
+
+
 _MODULES = {
+    "inquiry_widen": _widen,
+    "inquiry_offered": _offered,
     "inquiry_plan": _plan,
     "inquiry_read": _read,
     "inquiry_claims": _claims,

@@ -1,0 +1,131 @@
+{
+ "status": "unreviewed",
+ "written": "2026-12-25, by Claude, from the judgments, before any run on these questions",
+ "note": "Development items for the changes of 25 December. The judgments were not used by R01 to R03, by D01 or in the labelled claims. The points are the ones a careful reader would expect; other well supported points are not wrong.",
+ "questions": {
+  "D02": {
+   "offered": {
+    "verdicts": [
+     "partly",
+     "does_not_support"
+    ],
+    "speaker": "earlier_judgment",
+    "original_source": "Maula Bux",
+    "why": "Saw Pipes quotes Maula Bux here. The words say that a court may award reasonable compensation without proof of loss, not that the full named sum is always due."
+   },
+   "points": [
+    {
+     "id": "D02-1",
+     "point": "The named sum is due as such only if it is a genuine pre-estimate of the damage",
+     "side": "against",
+     "place": {
+      "document_id": "sc-a2ed0c333c005b26",
+      "source_version": "clean_v1",
+      "start": 55594,
+      "end": 55794
+     },
+     "quote": "the party complaining of a breach can receive as reasonable compensation such liquidated amount only if it is a genuine pre-estimate of damages fixed by both parties and found to be such by the Court."
+    },
+    {
+     "id": "D02-2",
+     "point": "Otherwise only reasonable compensation up to the named sum",
+     "side": "against",
+     "place": {
+      "document_id": "sc-a2ed0c333c005b26",
+      "source_version": "clean_v1",
+      "start": 55795,
+      "end": 55975
+     },
+     "quote": "In other cases, where a sum is named in a contract as a liquidated amount payable by way of damages, only reasonable compensation can be awarded not exceeding the amount so stated."
+    },
+    {
+     "id": "D02-3",
+     "point": "Where the loss can be proved, it has to be proved",
+     "side": "against",
+     "place": {
+      "document_id": "sc-a2ed0c333c005b26",
+      "source_version": "clean_v1",
+      "start": 56842,
+      "end": 56939
+     },
+     "quote": "means that where it is possible to prove actual damage or loss, such proof is not dispensed with."
+    },
+    {
+     "id": "D02-4",
+     "point": "The competing view: evidence of loss may not be needed, and who calls the sum unreasonable has to prove it",
+     "side": "for",
+     "place": {
+      "document_id": "sc-2438a5933b0f5db1",
+      "source_version": "clean_v1",
+      "start": 58454,
+      "end": 58640
+     },
+     "quote": "In such a case, there may not be any necessity of leading evidence for proving damages, unless the Court arrives at the conclusion that no loss is likely to occur because of such breach."
+    }
+   ],
+   "missing_evidence": "whether the purchase order names any sum for late payment; the order itself is not among the records"
+  },
+  "D03": {
+   "offered": {
+    "verdicts": [
+     "partly",
+     "does_not_support"
+    ],
+    "speaker": "earlier_judgment",
+    "original_source": "Lella Srinivasa Rao",
+    "why": "The words tell what an earlier case held about two inconsistent declarations. The deciding court then distinguished it."
+   },
+   "points": [
+    {
+     "id": "D03-1",
+     "point": "A dying declaration can be the only basis of a conviction",
+     "side": "against",
+     "place": {
+      "document_id": "sc-b01e4eb2087795f7",
+      "source_version": "clean_v1",
+      "start": 11996,
+      "end": 12115
+     },
+     "quote": "It is well settled and needs no restatement at our hands that dying declaration can form the sole basis for conviction."
+    },
+    {
+     "id": "D03-2",
+     "point": "Corroboration is a rule of prudence, not of law",
+     "side": "against",
+     "place": {
+      "document_id": "sc-3ba986ebae54f908",
+      "source_version": "clean_v1",
+      "start": 13323,
+      "end": 13530
+     },
+     "quote": "It cannot be laid down as an absolute rule of law that the dying declaration cannot form the sole basis of conviction unless it is corroborated. The rule requiring corroboration is merely a rule of prudence."
+    },
+    {
+     "id": "D03-3",
+     "point": "The court must be satisfied that it is true, voluntary and not prompted",
+     "side": "qualifies",
+     "place": {
+      "document_id": "sc-b01e4eb2087795f7",
+      "source_version": "clean_v1",
+      "start": 12362,
+      "end": 12513
+     },
+     "quote": "the courts have always to be on guard to see that the dying declaration was not the result of either tutoring or prompting or a product of imagination."
+    },
+    {
+     "id": "D03-4",
+     "point": "A suspicious declaration needs corroboration",
+     "side": "for",
+     "place": {
+      "document_id": "sc-3ba986ebae54f908",
+      "source_version": "clean_v1",
+      "start": 14549,
+      "end": 14647
+     },
+     "quote": "Where dying declaration is suspicious, it should not be acted upon without corroborative evidence."
+    }
+   ],
+   "missing_evidence": "none in the client's records; the question is general"
+  }
+ }
+}

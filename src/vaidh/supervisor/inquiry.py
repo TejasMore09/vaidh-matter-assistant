@@ -18,19 +18,19 @@ from vaidh.core.graph import Node, link
 from vaidh.core.models import canonical
 from vaidh.core.text import locate, search_form
 from vaidh.research import verify
+from vaidh.research.quotation import CASE, quotation, reported
 from vaidh.tools.base import ToolContext, ToolError
 from vaidh.tools.citations import ABSENT, name_words
 from vaidh.tools.documents import visible_documents
 from vaidh.tools.library import Library, LibraryError
 
 SETTLED = "settled_in_supplied_texts"
-NEAR, WIDE = 400, 1600  # characters of surrounding text on each side: first look, second look
+# Characters of surrounding text before and after a quote. What comes before it tells whose words they are.
+NEAR, WIDE = (1000, 400), (2400, 1600)  # first look, second look
+SPEAKER_REACH = 9000  # characters before a quote in which its original source has to be named
 SIDES = ("for", "against")
 SAME_WORDS = 0.85  # share of its words that a claim has in common with one it repeats
-_CASE = re.compile(
-    r"\b([A-Z][\w.&'\u2019()-]*(?:\s+(?:[A-Z][\w.&'\u2019()-]*|of|and|the|&)){0,7})\s+v(?:s|ersus)?\.?\s+"
-    r"([A-Z][\w.&'\u2019()-]*(?:\s+(?:[A-Z][\w.&'\u2019()-]*|of|and|the|&)){0,7})"
-)
+SAME_PLACE, ALIKE = 0.6, 0.5  # the same for two claims whose quotes overlap by this share of the shorter
 HINTS = {
     "ANALYSIS": "court_reasoning",
     "RATIO": "court_reasoning",
@@ -144,9 +144,27 @@ def _dicts(message: dict[str, Any], name: str) -> list[dict[str, Any]]:
 
 
 def _issues(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[str, Any]:
+    """A question about what happened between the client's own parties is answered by evidence that is
+    missing, not by a judgment. So it becomes a gap at once, and nothing is searched for it."""
     for issue in _dicts(message, "issues"):
-        save(ctx, inquiry, "issue", f"I{_next(ctx, inquiry, 'I')}", issue, "open")
-    return {"issues": shown(ctx, inquiry, "issue")}
+        item = f"I{_next(ctx, inquiry, 'I')}"
+        save(ctx, inquiry, "issue", item, issue, "open")
+        if issue.get("kind") == "factual":
+            needed = (
+                str(issue.get("needed") or "").strip() or f"evidence that settles: {issue.get('question')}"
+            )
+            gap = {"issue": item, "missing": needed, "matters": f"It would settle: {issue.get('question')}"}
+            gap |= {"tests": [], "could": "either_way", "listed_by": "rule: disputed client fact"}
+            _save_gap(ctx, inquiry, gap)
+    return {"issues": shown(ctx, inquiry, "issue"), "gaps": shown(ctx, inquiry, "gap")}
+
+
+def _save_gap(ctx: ToolContext, inquiry: int, gap: dict[str, Any]) -> None:
+    known = {search_form(str(body_of(r)["missing"])) for r in current(ctx, inquiry, "gap")}
+    if search_form(str(gap.get("missing"))) not in known:
+        used = [str(gap.get("issue")), *(str(t) for t in gap.get("tests") or [])]
+        parents = [p for x in dict.fromkeys(used) for p in _parent(ctx, inquiry, x)]
+        save(ctx, inquiry, "gap", f"G{_next(ctx, inquiry, 'G')}", gap, "open", parents)
 
 
 def _facts(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[str, Any]:
@@ -199,12 +217,18 @@ def standing(row: sqlite3.Row) -> str:
 
 
 def _steps(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[str, Any]:
-    """New enquiries. One without a reason, or one that was made before, is not taken."""
+    """New enquiries. One without a reason, one that was made before, or one that looks in the court
+    library for what happened between the client's own parties is not taken."""
     known = {_step_key(body_of(r)) for r in current(ctx, inquiry, "enquiry")}
+    factual = {r["item"] for r in current(ctx, inquiry, "issue") if body_of(r).get("kind") == "factual"}
     saved, refused = [], []
     for step in _dicts(message, "steps"):
         if not str(step.get("why") or "").strip() or not str(step.get("query") or "").strip():
             refused.append({"query": step.get("query"), "reason": "no query or no reason given"})
+            continue
+        if step.get("issue") in factual:
+            reason = "a judgment cannot show what happened in this matter; it is listed as missing evidence"
+            refused.append({"query": step.get("query"), "reason": reason})
             continue
         if _step_key(step) in known:
             refused.append({"query": step.get("query"), "reason": "this enquiry was made before"})
@@ -263,6 +287,8 @@ def _evidence(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[s
             "source_text_sha256": about["source_text_sha256"],
             "quote": quote,
             "role_hint": role_hint(library, document_id, version, start, end),
+            "quotation": quotation(library.text(document_id, version), start, end),
+            "reported": reported(library.text(document_id, version), start),
             "round": message.get("round"),
             "found_by": message.get("by", "investigator"),
         }
@@ -271,7 +297,8 @@ def _evidence(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[s
         save(ctx, inquiry, "evidence", item, body, parents=parents + _parent(ctx, inquiry, piece["issue"]))
         new[item] = body
     material = sum(1 for body in new.values() if body["side"] != "background")
-    return {"saved": new, "material": material, "refused": refused, "covered": coverage(ctx, inquiry)}
+    sides = {"without_evidence": coverage(ctx, inquiry, "evidence"), "open_sides": coverage(ctx, inquiry)}
+    return {"saved": new, "material": material, "refused": refused, **sides}
 
 
 def exact_quote(
@@ -314,17 +341,19 @@ def role_hint(library: Library, document_id: str, version: str, start: int, end:
     return max(found, key=lambda k: found[k]) if found else None
 
 
-def coverage(ctx: ToolContext, inquiry: int) -> dict[str, list[str]]:
-    """For each issue the sides that still have no evidence. A limit on a position speaks against it.
-    What happened between the client's own parties is not in any judgment, so a factual issue is left to
-    the client facts and the gaps."""
+def coverage(ctx: ToolContext, inquiry: int, by: str = "finding") -> dict[str, list[str]]:
+    """For each issue the sides that no accepted claim covers yet, or, with by="evidence", the sides that
+    nothing was found for. A limit on a position speaks against it. What happened between the client's own
+    parties is not in any judgment, so a factual issue is left to the client facts and the gaps."""
     issues = {r["item"]: body_of(r) for r in current(ctx, inquiry, "issue")}
     sides: dict[str, set[str]] = {i: set() for i, body in issues.items() if body.get("kind") != "factual"}
-    for row in current(ctx, inquiry, "evidence"):
+    for row in current(ctx, inquiry, by):
+        if by == "finding" and row["status"] != "supported":
+            continue
         body = body_of(row)
-        side = "against" if body["side"] == "qualifies" else body["side"]
-        if body["issue"] in sides:
-            sides[body["issue"]].add(side)
+        for place in (body, *body.get("also", [])):
+            if place["issue"] in sides:
+                sides[place["issue"]].add("against" if place["side"] == "qualifies" else place["side"])
     return {issue: [s for s in SIDES if s not in found] for issue, found in sides.items()}
 
 
@@ -333,7 +362,7 @@ def _claims(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[str
     """Draft claims. Code refuses those without saved evidence, and those that describe a case nobody has
     read from anything but the judgment that cites it."""
     pieces = {r["item"]: body_of(r) for r in current(ctx, inquiry, "evidence")}
-    saved, refused = [], []
+    saved, refused, merged = [], [], []
     for claim in _dicts(message, "claims"):
         used = [e for e in dict.fromkeys(claim.get("evidence") or []) if e in pieces][:3]
         reason = None if used else "it rests on no saved evidence"
@@ -348,12 +377,64 @@ def _claims(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[str
         if reason:
             refused.append({"statement": claim.get("statement"), "reason": reason})
             continue
+        if same := _same_point(ctx, inquiry, pieces, claim, used):
+            merged.append({"statement": claim.get("statement"), "into": _merge(ctx, inquiry, same, claim)})
+            continue
         item = f"C{_next(ctx, inquiry, 'C')}"
         body = {**claim, "evidence": used, "round": message.get("round"), "checks": []}
         parents = [p for e in used for p in _parent(ctx, inquiry, e)]
         save(ctx, inquiry, "finding", item, body, "draft", parents)
         saved.append(item)
-    return {"to_check": to_check(ctx, inquiry, saved, NEAR), "refused": refused}
+    findings_now = findings(ctx, inquiry)
+    return {
+        "to_check": to_check(ctx, inquiry, saved, NEAR),
+        "refused": refused,
+        "merged": merged,
+        "findings": findings_now,
+        "open_sides": coverage(ctx, inquiry),
+    }
+
+
+def _words(text: Any) -> set[str]:
+    return set(re.findall(r"\w+", search_form(str(text))))
+
+
+def _same_point(
+    ctx: ToolContext, inquiry: int, pieces: dict[str, dict[str, Any]], claim: dict[str, Any], used: list[str]
+) -> sqlite3.Row | None:
+    """An accepted or new claim that makes this one's point: largely the same words of the same judgment,
+    on the same side, said in a similar sentence."""
+
+    def group(side: Any) -> str:
+        return "against" if side == "qualifies" else str(side)
+
+    def overlap(a: dict[str, Any], b: dict[str, Any]) -> float:
+        if (a["document_id"], a["source_version"]) != (b["document_id"], b["source_version"]):
+            return 0.0
+        shared = min(a["end"], b["end"]) - max(a["start"], b["start"])
+        return shared / min(a["end"] - a["start"], b["end"] - b["start"])
+
+    words = _words(claim.get("statement"))
+    for row in current(ctx, inquiry, "finding"):
+        body = body_of(row)
+        if row["status"] not in {"supported", "draft"} or group(body["side"]) != group(claim.get("side")):
+            continue
+        near = any(overlap(pieces[a], pieces[b]) >= SAME_PLACE for a in used for b in body["evidence"])
+        said = _words(body["statement"])
+        if near and words and len(words & said) / min(len(words), len(said)) >= ALIKE:
+            return row
+    return None
+
+
+def _merge(ctx: ToolContext, inquiry: int, row: sqlite3.Row, claim: dict[str, Any]) -> str:
+    """The earlier claim stays as it was checked. It also counts for the issue of the repeated one."""
+    body = body_of(row)
+    body["merged"] = [*body.get("merged", []), str(claim.get("statement"))]
+    place = {"issue": claim.get("issue"), "side": claim.get("side")}
+    if place["issue"] != body["issue"] and place not in body.get("also", []):
+        body["also"] = [*body.get("also", []), place]
+    save(ctx, inquiry, "finding", row["item"], body, row["status"], _links(ctx, row))
+    return str(row["item"])
 
 
 def _another_case(pieces: dict[str, dict[str, Any]], used: list[str], statement: str) -> bool:
@@ -391,7 +472,9 @@ def unavailable_named(ctx: ToolContext, inquiry: int, text: str) -> list[dict[st
     return found
 
 
-def contexts(ctx: ToolContext, inquiry: int, items: list[str], width: int) -> list[dict[str, Any]]:
+def contexts(
+    ctx: ToolContext, inquiry: int, items: list[str], width: tuple[int, int]
+) -> list[dict[str, Any]]:
     library, found = _library(ctx), []
     for item in items:
         row = _get(ctx, inquiry, item)
@@ -399,20 +482,25 @@ def contexts(ctx: ToolContext, inquiry: int, items: list[str], width: int) -> li
             continue
         e = body_of(row)
         text = library.text(e["document_id"], e["source_version"])
-        start, end = max(0, e["start"] - width), min(len(text), e["end"] + width)
-        found.append(
-            {
-                "case": e["title"],
-                "decided": e["decided"],
-                "quote": e["quote"],
-                "surrounding_text": text[start:end],
-                "generated_role_label": HINTS.get(e["role_hint"] or "", "none"),
-            }
-        )
+        start, end = max(0, e["start"] - width[0]), min(len(text), e["end"] + width[1])
+        source = {
+            "case": e["title"],
+            "decided": e["decided"],
+            "quote": e["quote"],
+            "surrounding_text": text[start:end],
+            "generated_role_label": HINTS.get(e["role_hint"] or "", "none"),
+        }
+        if inside := e.get("quotation"):
+            source["seems_to_stand_in_a_quotation_introduced_by"] = inside["introduced_by"]
+        elif told := e.get("reported"):
+            source["the_same_paragraph_reports_before_it"] = told["said_as"]
+        found.append(source)
     return found
 
 
-def to_check(ctx: ToolContext, inquiry: int, items: list[str], width: int) -> list[dict[str, Any]]:
+def to_check(
+    ctx: ToolContext, inquiry: int, items: list[str], width: tuple[int, int]
+) -> list[dict[str, Any]]:
     """Claims as the verifier sees them: the statement and its sources, and nothing about how it came up."""
     found = []
     for item in items:
@@ -420,7 +508,8 @@ def to_check(ctx: ToolContext, inquiry: int, items: list[str], width: int) -> li
         if row:
             body = body_of(row)
             sources = contexts(ctx, inquiry, body["evidence"], width)
-            found.append({"claim": item, "statement": body["statement"], "sources": sources})
+            note = {"look_at": body["look_at"]} if body.get("look_at") else {}
+            found.append({"claim": item, "statement": body["statement"], "sources": sources, **note})
     return found
 
 
@@ -446,19 +535,27 @@ def _verdicts(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[s
         body, said = body_of(row), given.get(row["item"])
         verdict = said["verdict"] if said else "uncertain"
         decision = verify.decide(verdict, reading, last, rules.nli_silence_counts)
+        voice = _voice(ctx, inquiry, body, said or {}, last)
+        body.pop("look_at", None)
+        if voice["problem"] and said and (verdict in {"supported", "partly"} or voice["original_source"]):
+            decision = _correct_speaker(body, voice, said or {}, decision, last)
         check = {
             "statement": body["statement"],
             "context": "wide" if last else "near",
             "llm": verdict,
             "llm_reason": said.get("reason") if said else "no verdict was returned",
             "nli": reading.body(),
+            "speaker": voice["speaker"],
+            "original_source": voice["original_source"],
+            "speaker_problem": voice["problem"],
             "decision": decision,
         }
         body["checks"] = [*body["checks"], check]
         if said:
-            body["role"] = said.get("role") or body["role"]
+            body["role"] = verify.ROLE_OF.get(voice["speaker"]) or said.get("role") or body["role"]
+            body |= {"speaker": voice["speaker"], "original_source": voice["original_source"]}
         if decision == "narrow":
-            narrower = str((said or {}).get("narrower") or "").strip()
+            narrower = body.pop("corrected", "") or str((said or {}).get("narrower") or "").strip()
             if narrower and narrower != body["statement"]:
                 body |= {"first_statement": body["statement"], "statement": narrower}
             else:
@@ -469,7 +566,51 @@ def _verdicts(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[s
     return {
         "to_check": to_check(ctx, inquiry, again, WIDE),
         "findings": findings(ctx, inquiry),
+        "open_sides": coverage(ctx, inquiry),
     }
+
+
+def _voice(
+    ctx: ToolContext, inquiry: int, body: dict[str, Any], said: dict[str, Any], last: bool
+) -> dict[str, Any]:
+    """Whose words the quote is, and what is wrong with the way the claim presents them. The original
+    source counts only if the judgment names it before or in the quote."""
+    speaker = str(said.get("speaker") or "this_court")
+    source, library = str(said.get("original_source") or "").strip(), _library(ctx)
+    pieces = [body_of(row) for e in body["evidence"] if (row := _get(ctx, inquiry, e))]
+    before = ""
+    for piece in pieces:
+        text = library.text(piece["document_id"], piece["source_version"])
+        before += " " + text[max(0, piece["start"] - SPEAKER_REACH) : piece["end"] + WIDE[1]]
+    if source and not name_words(source) & name_words(before):
+        source = ""
+    if speaker == "this_court":
+        source = ""
+    problem = verify.speaker_problem(str(body["statement"]), speaker, source)
+    quoted = [p["quotation"] for p in pieces if p.get("quotation") and p["quotation"]["firm"]]
+    if not problem and speaker == "this_court" and len(quoted) == len(pieces):
+        problem = f"the words stand in a quotation that is introduced by: {quoted[0]['introduced_by'][-200:]}"
+    told = [p["reported"] for p in pieces if p.get("reported")]
+    if not problem and not last and speaker == "this_court" and told:
+        # Without quotation marks this is only a doubt. The second reading settles it.
+        problem = f"the paragraph reports an earlier ruling just before them: {told[0]['said_as'][-200:]}"
+    return {"speaker": speaker, "original_source": source, "problem": problem}
+
+
+def _correct_speaker(
+    body: dict[str, Any], voice: dict[str, Any], said: dict[str, Any], decision: str, last: bool
+) -> str:
+    """A claim with the wrong speaker is put right and read once more, or it is not accepted."""
+    if last:
+        return "uncertain" if voice["speaker"] in {"this_court", "unclear"} else "rejected"
+    offered = str(said.get("narrower") or "").strip()
+    if offered and not verify.speaker_problem(offered, voice["speaker"], voice["original_source"]):
+        return "narrow"
+    if fixed := verify.name_the_source(str(body["statement"]), voice["speaker"], voice["original_source"]):
+        body["corrected"] = fixed
+        return "narrow"
+    body["look_at"] = f"Whose words are these? {voice['problem']}"
+    return "look_again"
 
 
 def _links(ctx: ToolContext, row: sqlite3.Row) -> list[tuple[Node, int]]:
@@ -493,6 +634,11 @@ def findings(ctx: ToolContext, inquiry: int) -> list[dict[str, Any]]:
                 "claim": row["item"],
                 "status": row["status"],
                 **{k: body.get(k) for k in ("issue", "side", "role", "statement")},
+                "speaker": body.get("speaker"),
+                "original_source": body.get("original_source") or None,
+                "also": body.get("also", []),
+                "merged": body.get("merged", []),
+                "evidence": body["evidence"],
                 "sources": [
                     {k: s[k] for k in ("document_id", "title", "source_version", "start", "end", "quote")}
                     for s in sources
@@ -548,10 +694,22 @@ def conclusion_problems(ctx: ToolContext, inquiry: int, message: dict[str, Any])
 
 
 def _settled(ctx: ToolContext, inquiry: int, conclusion: dict[str, Any]) -> bool:
-    """Agreement needs at least two judgments, and nothing verified that points the other way."""
+    """Agreement needs at least two judgments, and nothing verified that points the other way, also not
+    among the claims that the conclusion itself rests on."""
     used = conclusion.get("claims") or []
-    sources = [s for f in findings(ctx, inquiry) if f["claim"] in used for s in f["sources"]]
-    return not conclusion.get("contrary") and len({s["document_id"] for s in sources}) >= 2
+    voices: list[set[str]] = []
+    sides = {f["side"] for f in findings(ctx, inquiry) if f["claim"] in used} - {"background"}
+    if "for" in sides and len(sides) > 1:
+        return False
+    for f in findings(ctx, inquiry):
+        if f["speaker"] == "earlier_judgment" and not f["original_source"]:
+            continue
+        for source in f["sources"] if f["claim"] in used else []:
+            # A judgment that repeats another one is not a second authority for the same words.
+            words = name_words(f["original_source"] or source["title"])
+            if not any(len(words & v) >= min(2, len(words), len(v)) for v in voices):
+                voices.append(words)
+    return not conclusion.get("contrary") and len(voices) >= 2
 
 
 def unknown_cases(ctx: ToolContext, inquiry: int, text: str) -> list[str]:
@@ -560,7 +718,7 @@ def unknown_cases(ctx: ToolContext, inquiry: int, text: str) -> list[str]:
     known += [name_words(str(body_of(r).get("name"))) for r in current(ctx, inquiry, "authority")]
     client = set().union(*(name_words(r["text"]) for r in visible_documents(ctx)), set())
     found = []
-    for match in _CASE.finditer(text):
+    for match in CASE.finditer(text):
         words = name_words(match.group())
         if words and not words <= client and not any(len(words & k) >= min(2, len(words)) for k in known):
             found.append(f"the answer names {match.group()!r}, but no finding comes from that case")
@@ -607,10 +765,7 @@ def _conclusions(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dic
             body = {**body_of(row), "answer": answer.get("why")}
             save(ctx, inquiry, "challenge", row["item"], body, str(answer.get("result")), _links(ctx, row))
     for gap in _dicts(message, "gaps"):
-        same = [r for r in current(ctx, inquiry, "gap") if body_of(r)["missing"] == gap.get("missing")]
-        if not same:
-            parents = _parent(ctx, inquiry, str(gap.get("issue")))
-            save(ctx, inquiry, "gap", f"G{_next(ctx, inquiry, 'G')}", gap, "open", parents)
+        _save_gap(ctx, inquiry, gap)
     return {"problems": [], "conclusions": shown(ctx, inquiry, "conclusion")}
 
 
@@ -665,10 +820,38 @@ def _state(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[str,
             NEAR,
         ),
         "conclusions": shown(ctx, inquiry, "conclusion"),
+        "gaps": shown(ctx, inquiry, "gap"),
+        "offered": shown(ctx, inquiry, "offered"),
+        "open_sides": coverage(ctx, inquiry),
     }
 
 
+def _offered(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[str, Any]:
+    """Whether a passage that came with the request supports what it was offered for. An answer that it
+    does has to show the words that do; without them it is not shown."""
+    library = _library(ctx)
+    for check in _dicts(message, "checks"):
+        place = check.get("place") or {}
+        found = exact_quote(ctx, library, place, str(check.get("quote") or ""))
+        verdict = str(check.get("verdict"))
+        if verdict in {"supports", "partly"} and found is None:
+            verdict = "not_shown"
+        about = library.passage(
+            str(place["document_id"]), str(place["source_version"]), int(place["start"]), int(place["end"])
+        )
+        body = {k: about[k] for k in ("document_id", "title", "decided", "source_version", "start", "end")}
+        body |= {
+            k: str(check.get(k) or "").strip() for k in ("proposition", "about", "why", "original_source")
+        }
+        body |= {"speaker": check.get("speaker"), "quote": found[2] if found else ""}
+        parents = [(Node("passage", f"{body['document_id']}:{body['source_version']}:{place['start']}:"
+                         f"{place['end']}"), 1)]  # fmt: skip
+        save(ctx, inquiry, "offered", f"O{_next(ctx, inquiry, 'O')}", body, verdict, parents)
+    return {"offered": shown(ctx, inquiry, "offered")}
+
+
 _ACTS = {
+    "offered": _offered,
     "state": _state,
     "issues": _issues,
     "facts": _facts,

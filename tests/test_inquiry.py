@@ -72,7 +72,7 @@ def step(query: str, **changes: Any) -> dict[str, Any]:
 
 
 def plan(request: dict[str, Any]) -> dict[str, Any]:
-    issue = {"id": "I1", "question": "When does a receipt end a claim?", "kind": "legal"}
+    issue = {"id": "I1", "question": "When does a receipt end a claim?", "kind": "legal", "needed": ""}
     issue |= {
         "side_for": "a receipt signed under a threat does not",
         "side_against": "a receipt signed freely does",
@@ -129,6 +129,7 @@ def claims(request: dict[str, Any]) -> dict[str, Any]:
 def verdicts(request: dict[str, Any], verdict: str = "supported", narrower: str = "") -> dict[str, Any]:
     asked = re.findall(r'"claim": "(C\d+)"', request["user"])
     shape = {"reason": "read", "verdict": verdict, "role": "court_reasoning", "narrower": narrower}
+    shape |= {"speaker": "this_court", "original_source": ""}
     return {"verdicts": [{"claim": c, **shape} for c in asked]}
 
 
@@ -146,7 +147,15 @@ def conclude(request: dict[str, Any]) -> dict[str, Any]:
     return {
         "answer": f"Olga says she signed under a threat. If proven, it may not bind her ({', '.join(good)}).",
         "conclusions": [conclusion],
-        "gaps": [{"issue": "I1", "missing": "proof of the threat", "matters": "the whole conclusion"}],
+        "gaps": [
+            {
+                "issue": "I1",
+                "missing": "proof of the threat",
+                "matters": "the whole conclusion",
+                "tests": facts,
+                "could": "reverse",
+            }
+        ],
         "next_enquiries": [],
         "not_authorised": [],
         "challenge_answers": [{"challenge": h, "result": "upheld", "why": "it is answered"} for h in held],
@@ -162,9 +171,13 @@ def challenge(request: dict[str, Any]) -> dict[str, Any]:
     return {"challenges": [{**one, "strength": "strong", "query": "ordinary commercial pressure settlement"}]}
 
 
+def widen(request: dict[str, Any]) -> dict[str, Any]:
+    return {"enquiries": []}
+
+
 def model(**changes: Any) -> ScriptedModel:
     parts = {"plan": plan, "read": read, "claims": claims, "verify": verdicts, "conclude": conclude}
-    parts |= {"challenge": challenge, **changes}
+    parts |= {"challenge": challenge, "widen": widen, **changes}
     return ScriptedModel(**{f"inquiry_{name}": part for name, part in parts.items()})
 
 
@@ -308,6 +321,7 @@ def test_a_factual_issue_does_not_keep_the_search_going(tmp_path, library):
     def two(request):
         reply = plan(request)
         about = {"id": "I2", "kind": "factual", "question": "Was there a threat?", "side_for": "yes"}
+        about["needed"] = "the letter that Olga says she got"
         reply["issues"].append({**about, "side_against": "no"})
         return reply
 

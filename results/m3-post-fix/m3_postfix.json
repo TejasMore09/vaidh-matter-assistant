@@ -1,0 +1,2081 @@
+[
+ {
+  "question": "D02",
+  "strategy": "iterative",
+  "attempt": 1,
+  "code": {
+   "commit": "bd31306024b335236fa8827ce068278d9f4f994e",
+   "clean": false,
+   "changed_files": 18,
+   "source_hash": "20950cac2b7fb56021c69b3bf984d4fd4a00243b6f35f70c1274d92fb192b761"
+  },
+  "stage": 1,
+  "versions": [
+   "matter-a-petition:v1",
+   "matter-a-response:v2"
+  ],
+  "run": "inv-D02-iterative-6ce687",
+  "turn": 1,
+  "outcome": "success",
+  "failure": null,
+  "infrastructure_affected": [],
+  "answers_from": "live",
+  "violations": 0,
+  "model_calls": 18,
+  "provider_errors": 1,
+  "input_tokens": 54285,
+  "output_tokens": 21157,
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "tool_calls": 22,
+  "tools": {
+   "search_library": 12,
+   "unit_citations": 8,
+   "unit_conclusions": 2
+  },
+  "started": "2026-12-24T22:51:01.330+00:00",
+  "ended": "2026-12-24T22:52:36.480+00:00",
+  "stop": {
+   "reason": "covered",
+   "note": "every legal issue has an accepted claim on both sides",
+   "rounds": 4,
+   "uncovered": {
+    "I1": [],
+    "I2": []
+   }
+  },
+  "result": {
+   "outcome": "success",
+   "answer": "The draft rule that a buyer who pays late must always pay the full sum named in a contract without showing loss is not fully supported, because courts require reasonable compensation and proof of actual loss where it can be determined [C3, C4]. While some older judicial views suggest that proof of actual loss is not invariably required to claim a decree [C1], later binding principles establish that a named sum is recoverable only if it is a genuine pre-estimate of damages fixed by both parties [C3]. The opposing view holds that contractual terms fixing damages in advance must be upheld according to the explicit bargain struck by the parties [C5]. However, the jurisdiction to award compensation remains unqualified except as to the maximum stipulated, imposing a duty to award reasonable compensation [C2]. When applied to this matter, Horizon Assemblies asserts that payment was completed in full under reference TXN-CEDAR-17 [F2], whereas Aster Components asserts that INR 400,000 remains unpaid [F1]. Furthermore, the parties dispute whether the no-dues certificate of 29 March 2026 was signed voluntarily [F3, F4]. None of these conflicting accounts are established as proven facts in the current records [F1, F2, F3, F4]. The passage offered as support (Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd, 2003-04-17) speaks against the proposition. The dispute concerns whether a party claiming compensation for a breach of contract must always prove actual loss or if reasonable compensation can be awarded. The passage explains that courts only award reasonable compensation and that loss must be proved where it can be determined, which contradicts the rule that the full sum named in a contract must always be paid without showing a loss. The words are those of Maula Bux's case.",
+   "withheld": [],
+   "next_enquiries": [
+    "Obtain bank statements or remittance transaction records for TXN-CEDAR-17 to verify if INR 480,000 was paid.",
+    "Collect correspondence and contemporaneous records concerning the demand for the no-dues certificate dated 29 March 2026."
+   ],
+   "not_authorised": [],
+   "search_notes": [],
+   "investigation": {
+    "inquiry": 1,
+    "issues": [
+     {
+      "id": "I1",
+      "kind": "legal",
+      "needed": "",
+      "question": "Does the law permit the recovery of a stipulated sum for breach of contract without proof of actual loss?",
+      "side_against": "A stipulated sum cannot be awarded automatically as damages without establishing that it constitutes a genuine pre-estimate of loss or reasonable compensation.",
+      "side_for": "A party seeking to enforce a contractual term for breach is not invariably required to prove actual loss or damage before a court may award compensation.",
+      "status": "open"
+     },
+     {
+      "id": "I2",
+      "kind": "legal",
+      "needed": "",
+      "question": "Must a court always award the full sum named in a contract for breach without assessing reasonableness?",
+      "side_against": "Courts retain the authority and duty to refuse enforcement of penalty clauses that exceed reasonable compensation for anticipated loss.",
+      "side_for": "Contractual terms fixing damages in advance must be upheld by courts according to the explicit bargain struck by the parties.",
+      "status": "open"
+     },
+     {
+      "id": "I3",
+      "kind": "factual",
+      "needed": "Bank statements or remittance transaction records for TXN-CEDAR-17",
+      "question": "Was the sum of INR 480,000 paid in full by Horizon Assemblies?",
+      "side_against": "Aster Components asserts that only INR 80,000 has been received and INR 400,000 remains unpaid.",
+      "side_for": "Horizon Assemblies asserts that payment was completed in full on 30 March 2026 under reference TXN-CEDAR-17.",
+      "status": "open"
+     },
+     {
+      "id": "I4",
+      "kind": "factual",
+      "needed": "Correspondence, witness testimony, or contemporaneous records regarding the demand for the no-dues certificate",
+      "question": "Was the no-dues certificate dated 29 March 2026 executed under duress or voluntarily?",
+      "side_against": "Aster Components asserts that the no-dues certificate was demanded under pressure before release of payment and was not voluntary.",
+      "side_for": "Horizon Assemblies asserts that the no-dues certificate was signed voluntarily and effectively concluded the dispute.",
+      "status": "open"
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "proven": false,
+      "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components asserts that invoice INV-2026-017 for INR 480,000 was issued on 12 February 2026 with payment due on 15 March 2026, and that only INR 80,000 has been received.",
+      "version": "v1",
+      "status": "active"
+     },
+     {
+      "id": "F2",
+      "proven": false,
+      "quote": "The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+      "source_id": "matter-a-response",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Horizon Assemblies asserts that payment was completed in full on 30 March 2026 using reference TXN-CEDAR-17.",
+      "version": "v2",
+      "status": "active"
+     },
+     {
+      "id": "F3",
+      "proven": false,
+      "quote": "The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components disputes the voluntariness of the no-dues certificate signed on 29 March 2026.",
+      "version": "v1",
+      "status": "active"
+     },
+     {
+      "id": "F4",
+      "proven": false,
+      "quote": "The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute. It denies the allegation that the certiﬁcate was demanded under\npressure.",
+      "source_id": "matter-a-response",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Horizon Assemblies asserts that the no-dues certificate dated 29 March 2026 was signed voluntarily.",
+      "version": "v2",
+      "status": "active"
+     }
+    ],
+    "enquiries": [
+     {
+      "id": "S1",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "liquidated damages proof of actual loss required",
+      "result": {
+       "passages": [
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "To establish the legal basis under which courts dispense with proof of actual loss for contractual stipulations.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S2",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "compensation for breach of contract necessity of demonstrating injury",
+      "result": {
+       "passages": [
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "To find authorities requiring a demonstrable foundation of loss before damages are granted.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S3",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "enforceability of stipulated payment terms without judicial reduction",
+      "result": {
+       "passages": [
+        "P10",
+        "P11",
+        "P12",
+        "P13"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "To identify limits on judicial interference with agreed contract sums upon breach.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S4",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "penalty clause reasonable compensation requirement",
+      "result": {
+       "passages": [
+        "P14",
+        "P15",
+        "P16",
+        "P17"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "To examine the court's power to restrict recovery to reasonable compensation regardless of contract wording.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S5",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "A stipulated sum cannot be awarded automatically as damages without establishing that it constitutes a genuine pre-estimate of loss or reasonable compensation.",
+      "result": {
+       "passages": [
+        "P18",
+        "P19",
+        "P20",
+        "P21"
+       ]
+      },
+      "round": 2,
+      "side": "against",
+      "why": "the position against the proposition in I1 has no accepted claim yet",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S6",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "Contractual terms fixing damages in advance must be upheld by courts according to the explicit bargain struck by the parties.",
+      "result": {
+       "passages": [
+        "P22",
+        "P23",
+        "P24",
+        "P25"
+       ]
+      },
+      "round": 2,
+      "side": "for",
+      "why": "the position for the proposition in I2 has no accepted claim yet",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S7",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "freedom of contract sanctity of commercial agreement liquidated damages",
+      "result": {
+       "passages": [
+        "P26",
+        "P27",
+        "P28",
+        "P29"
+       ]
+      },
+      "round": 3,
+      "side": "for",
+      "why": "This can show whether commercial parties of equal bargaining power are strictly bound by their agreed pre-estimation of damages without judicial interference.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S8",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "onus of proof to set aside contractual estimate of damages",
+      "result": {
+       "passages": [
+        "P30",
+        "P31",
+        "P32",
+        "P33"
+       ]
+      },
+      "round": 3,
+      "side": "for",
+      "why": "This can reveal if the burden rests heavily on the party challenging the clause to prove it is a penalty, supporting enforcement of the original bargain.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S9",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "commercial certainty enforcement of agreed damages clauses",
+      "result": {
+       "passages": [
+        "P34",
+        "P30",
+        "P35",
+        "P36"
+       ]
+      },
+      "round": 4,
+      "side": "for",
+      "why": "this can show whether courts prioritize commercial certainty over reasonableness reviews in sophisticated transactions",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S10",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "presumption of validity of contractual allocation of risk for breach",
+      "result": {
+       "passages": [
+        "P37",
+        "P8",
+        "P38",
+        "P39"
+       ]
+      },
+      "round": 4,
+      "side": "for",
+      "why": "this can reveal if the initial allocation of risk by parties prevents subsequent judicial interference",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S11",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "party autonomy in pre-determined compensation clauses",
+      "result": {
+       "passages": [
+        "P40",
+        "P41",
+        "P8",
+        "P42"
+       ]
+      },
+      "round": 4,
+      "side": "for",
+      "why": "this can establish the weight given to party autonomy when contesting the enforcement of full stipulated sums",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S12",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "absence of proof of loss does not bar recovery of agreed sum in commercial contracts",
+      "result": {
+       "passages": [
+        "P43",
+        "P44",
+        "P45",
+        "P46"
+       ]
+      },
+      "round": 4,
+      "side": "for",
+      "why": "this can demonstrate whether the lack of actual loss is legally irrelevant when the clause is upheld strictly",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S13",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "1970 (3) SCR 127",
+      "document_id": "sc-a2ed0c333c005b26",
+      "issue": "I1",
+      "query": "Shree Hanuman Cotton Mills & Anr. v. Tata Aircraft Ltd.",
+      "round": 5,
+      "side": "both",
+      "why": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr cites it next to E6, which bears on I1",
+      "year": "1970",
+      "status": "open"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "decided": "2003-04-17",
+      "document_id": "sc-2438a5933b0f5db1",
+      "end": 62636,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": {
+       "case_named": "",
+       "firm": true,
+       "introduced_by": "xceeding the amount specified in the contract as liable to forfeiture.\" From the aforesaid decision, it is clear that the Court was not dealing with a case where contract named a sum to be paid in case of breach but with a case where the contract contained stipulation by way of penalty. The aforesaid case and other cases were referred to by three Judge Bench in Maula Bux's case (supra) wherein the Court held thus: -",
+       "opened_at": 62275
+      },
+      "quote": "It is true that in every case of breach of contract the person aggrieved by the breach is not required to prove actual loss or damage suffered by him before he can claim a decree, and the Court is competent to award reasonable compensation in case of breach even if no actual damage is proved to have been suffered in consequence of the breach of contract.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 1,
+      "shows": "A party claiming damages for breach of contract is not invariably required to prove actual loss before claiming a decree for reasonable compensation.",
+      "side": "for",
+      "source_text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+      "source_version": "clean_v1",
+      "start": 62280,
+      "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E2",
+      "decided": "2015-01-09",
+      "document_id": "sc-a2ed0c333c005b26",
+      "end": 55794,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quotation": {
+       "case_named": "",
+       "firm": false,
+       "introduced_by": "public auction is held, forfeiture of earnest money may take place even before an agreement is reached, as DDA is to accept the bid only after the earnest money is paid. In the present case, under the terms and conditions of auction, the highest bid (along with which earnest money has to be paid) may well have been rejected. In such cases, Section 74 may not be attracted on its plain language because it applies only",
+       "opened_at": 54943
+      },
+      "quote": "Where a sum is named in a contract as a liquidated amount payable by way of damages, the party complaining of a breach can receive as reasonable compensation such liquidated amount only if it is a genuine pre-estimate of damages fixed by both parties and found to be such by the Court.",
+      "role": "court_reasoning",
+      "role_hint": "RATIO",
+      "round": 1,
+      "shows": "A court may only award a named liquidated amount as reasonable compensation if it is found to be a genuine pre-estimate of damages.",
+      "side": "against",
+      "source_text_sha256": "a2ed0c333c005b26224cdc4cfaea4568187501e57a8909d9e67368461512215b",
+      "source_version": "clean_v1",
+      "start": 55509,
+      "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr",
+      "status": "active"
+     },
+     {
+      "id": "E3",
+      "decided": "2003-04-17",
+      "document_id": "sc-2438a5933b0f5db1",
+      "end": 60770,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quotation": {
+       "case_named": "",
+       "firm": true,
+       "introduced_by": "that the plaintiff was entitled to forfeit the same. With regard to claim of remaining sum of Rs.24000/-, the Court referred to Section 74 of Indian Contract Act and observed that Section 74 deals with the measure of damages in two classes of cases (i) where the contract names a sum to be paid in case of breach, and (ii) where the contract contains any other stipulation by way of penalty. The Court observed thus: -",
+       "opened_at": 60152
+      },
+      "quote": "Jurisdiction of the Court to award compensation in case of breach of contract is unqualified except as to the maximum stipulated; but compensation has to be reasonable, and that imposes upon the Court duty to award compensation according to settled principles.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 1,
+      "shows": "The court has a continuous duty to ensure that any compensation awarded for breach of contract is reasonable.",
+      "side": "against",
+      "source_text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+      "source_version": "clean_v1",
+      "start": 60510,
+      "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E4",
+      "decided": "2015-01-09",
+      "document_id": "sc-a2ed0c333c005b26",
+      "end": 56939,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": {
+       "case_named": "",
+       "firm": false,
+       "introduced_by": "public auction is held, forfeiture of earnest money may take place even before an agreement is reached, as DDA is to accept the bid only after the earnest money is paid. In the present case, under the terms and conditions of auction, the highest bid (along with which earnest money has to be paid) may well have been rejected. In such cases, Section 74 may not be attracted on its plain language because it applies only",
+       "opened_at": 54943
+      },
+      "quote": "The expression \"whether or not actual damage or loss is proved to have been caused thereby\" means that where it is possible to prove actual damage or loss, such proof is not dispensed with.",
+      "role": "court_reasoning",
+      "role_hint": "RATIO",
+      "round": 2,
+      "shows": "Proof of actual damage or loss is not dispensed with where it is possible to prove it.",
+      "side": "against",
+      "source_text_sha256": "a2ed0c333c005b26224cdc4cfaea4568187501e57a8909d9e67368461512215b",
+      "source_version": "clean_v1",
+      "start": 56750,
+      "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr",
+      "status": "active"
+     },
+     {
+      "id": "E5",
+      "decided": "2003-04-17",
+      "document_id": "sc-2438a5933b0f5db1",
+      "end": 87651,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": {
+       "case_named": "",
+       "firm": false,
+       "introduced_by": "ply of goods by the claimant failed. Thereafter, the arbitral tribunal considered the contention raised by the learned counsel for the ONGC that the amount of 10% which had been deducted by way of liquidated damages for the late supply of goods under the contract was not by way of penalty. In response thereto, it was pointed out that it was not the case of learned counsel Mr. Setalwad on behalf of the claimants that",
+       "opened_at": 79221
+      },
+      "quote": "Section 74 is to be read along with Section 73 and, therefore, in every case of breach of contract, the person aggrieved by the breach is not required to prove actual loss or damage suffered by him before he can claim a decree.",
+      "role": "court_reasoning",
+      "role_hint": "RATIO",
+      "round": 2,
+      "shows": "An aggrieved party is not required to prove actual loss or damage before claiming a decree for breach of contract.",
+      "side": "for",
+      "source_text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+      "source_version": "clean_v1",
+      "start": 87424,
+      "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E6",
+      "decided": "2015-01-09",
+      "document_id": "sc-a2ed0c333c005b26",
+      "end": 43117,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": {
+       "case_named": "Maula Bux v. Union of India",
+       "firm": true,
+       "introduced_by": "aling with the claim of the party complaining of breach of contract. The court has to adjudge in every case reasonable compensation to which the plaintiff is entitled from the defendant on breach of the contract. Such compensation has to be ascertained having regard to the conditions existing on the date of the breach.\"(At page 530) 35. Similarly, in Maula Bux v. Union of India (UOI), 1970 (1) SCR 928, it was held:",
+       "opened_at": 40464
+      },
+      "quote": "Where loss in terms of money can be determined, the party claiming compensation must prove the loss suffered by him.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 4,
+      "shows": "A party claiming compensation must prove the loss suffered where loss in terms of money can be determined.",
+      "side": "against",
+      "source_text_sha256": "a2ed0c333c005b26224cdc4cfaea4568187501e57a8909d9e67368461512215b",
+      "source_version": "clean_v1",
+      "start": 43001,
+      "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr",
+      "status": "active"
+     },
+     {
+      "id": "E7",
+      "decided": "2003-04-17",
+      "document_id": "sc-2438a5933b0f5db1",
+      "end": 87418,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quotation": {
+       "case_named": "",
+       "firm": false,
+       "introduced_by": "ply of goods by the claimant failed. Thereafter, the arbitral tribunal considered the contention raised by the learned counsel for the ONGC that the amount of 10% which had been deducted by way of liquidated damages for the late supply of goods under the contract was not by way of penalty. In response thereto, it was pointed out that it was not the case of learned counsel Mr. Setalwad on behalf of the claimants that",
+       "opened_at": 79221
+      },
+      "quote": "If the terms are clear and unambiguous stipulating the liquidated damages in case of the breach of the contract unless it is held that such estimate of damages/compensation is unreasonable or is by way of penalty, party who has committed the breach is required to pay such compensation and that is what is provided in Section 73 of the Contract Act.",
+      "role": "court_reasoning",
+      "role_hint": "RATIO",
+      "round": 4,
+      "shows": "A party must pay liquidated damages stipulated in clear terms unless the estimate is unreasonable or a penalty.",
+      "side": "for",
+      "source_text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+      "source_version": "clean_v1",
+      "start": 87069,
+      "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+      "status": "active"
+     },
+     {
+      "id": "E8",
+      "decided": "2015-01-09",
+      "document_id": "sc-a2ed0c333c005b26",
+      "end": 39676,
+      "found_by": "investigator",
+      "issue": "I2",
+      "quotation": null,
+      "quote": "the court will award to the party aggrieved only reasonable compensation not exceeding the amount named or penalty stipulated.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 4,
+      "shows": "The court will award only reasonable compensation rather than automatically enforcing the full amount named in the contract.",
+      "side": "against",
+      "source_text_sha256": "a2ed0c333c005b26224cdc4cfaea4568187501e57a8909d9e67368461512215b",
+      "source_version": "clean_v1",
+      "start": 39550,
+      "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr",
+      "status": "active"
+     }
+    ],
+    "offered": [
+     {
+      "id": "O1",
+      "about": "The dispute concerns whether a party claiming compensation for a breach of contract must always prove actual loss or if reasonable compensation can be awarded.",
+      "decided": "2003-04-17",
+      "document_id": "sc-2438a5933b0f5db1",
+      "end": 62636,
+      "original_source": "Maula Bux's case",
+      "proposition": "A buyer who pays late must always pay the full sum that a contract names for a breach, and that nobody has to show a loss.",
+      "quote": "It is true that in every case of breach of contract the person aggrieved by the breach is not required to prove actual loss or damage suffered by him before he can claim a decree, and the Court is competent to award reasonable compensation in case of breach even if no actual damage is proved to have been suffered in consequence of the breach of contract.",
+      "source_version": "clean_v1",
+      "speaker": "earlier_judgment",
+      "start": 62280,
+      "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+      "why": "The passage explains that courts only award reasonable compensation and that loss must be proved where it can be determined, which contradicts the rule that the full sum named in a contract must always be paid without showing a loss.",
+      "status": "contradicts"
+     }
+    ],
+    "findings": [
+     {
+      "claim": "C3",
+      "status": "supported",
+      "issue": "I2",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In M/S. Kailash Nath Associates vs Delhi Development Authority & Anr the Court held that a party complaining of a breach can receive a named liquidated amount as reasonable compensation only if it is a genuine pre-estimate of damages fixed by both parties and found to be such by the Court.",
+      "speaker": "this_court",
+      "original_source": null,
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E2"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-a2ed0c333c005b26",
+        "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr",
+        "source_version": "clean_v1",
+        "start": 55509,
+        "end": 55794,
+        "quote": "Where a sum is named in a contract as a liquidated amount payable by way of damages, the party complaining of a breach can receive as reasonable compensation such liquidated amount only if it is a genuine pre-estimate of damages fixed by both parties and found to be such by the Court."
+       }
+      ],
+      "reason": "The text demonstrates that the deciding court in M/S. Kailash Nath Associates vs Delhi Development Authority & Anr stated this rule as part of its own reasoning on the law under Section 74."
+     },
+     {
+      "claim": "C1",
+      "status": "supported",
+      "issue": "I1",
+      "side": "for",
+      "role": "other_court_view",
+      "statement": "In Maula Bux's case the Court held that a person aggrieved by a breach of contract is not required to prove actual loss or damage before claiming a decree.",
+      "speaker": "earlier_judgment",
+      "original_source": "Maula Bux's case",
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E1"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "source_version": "clean_v1",
+        "start": 62280,
+        "end": 62636,
+        "quote": "It is true that in every case of breach of contract the person aggrieved by the breach is not required to prove actual loss or damage suffered by him before he can claim a decree, and the Court is competent to award reasonable compensation in case of breach even if no actual damage is proved to have been suffered in consequence of the breach of contract."
+       }
+      ],
+      "reason": "The text directly states that in Maula Bux's case the Court held that a person aggrieved by a breach of contract is not required to prove actual loss or damage before claiming a decree."
+     },
+     {
+      "claim": "C2",
+      "status": "supported",
+      "issue": "I2",
+      "side": "against",
+      "role": "other_court_view",
+      "statement": "In Fateh Chand's case the Court held that the jurisdiction of the Court to award compensation is unqualified except as to the maximum stipulated, but compensation must be reasonable.",
+      "speaker": "earlier_judgment",
+      "original_source": "Fateh Chand's case",
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E3"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "source_version": "clean_v1",
+        "start": 60510,
+        "end": 60770,
+        "quote": "Jurisdiction of the Court to award compensation in case of breach of contract is unqualified except as to the maximum stipulated; but compensation has to be reasonable, and that imposes upon the Court duty to award compensation according to settled principles."
+       }
+      ],
+      "reason": "The text shows that in Fateh Chand's case the Court observed that jurisdiction to award compensation is unqualified except as to the maximum stipulated, and that compensation has to be reasonable."
+     },
+     {
+      "claim": "C4",
+      "status": "supported",
+      "issue": "I1",
+      "side": "against",
+      "role": "court_reasoning",
+      "statement": "In M/S. Kailash Nath Associates vs Delhi Development Authority & Anr the Court held that where it is possible to prove actual damage or loss, such proof is not dispensed with.",
+      "speaker": "this_court",
+      "original_source": null,
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E4"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-a2ed0c333c005b26",
+        "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr",
+        "source_version": "clean_v1",
+        "start": 56750,
+        "end": 56939,
+        "quote": "The expression \"whether or not actual damage or loss is proved to have been caused thereby\" means that where it is possible to prove actual damage or loss, such proof is not dispensed with."
+       }
+      ],
+      "reason": "The text shows this court speaking for itself in the judgment M/S. Kailash Nath Associates vs Delhi Development Authority & Anr, holding that where it is possible to prove actual damage or loss, such proof is not dispensed with."
+     },
+     {
+      "claim": "C5",
+      "status": "supported",
+      "issue": "I2",
+      "side": "for",
+      "role": "other_court_view",
+      "statement": "In Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd the Court held that a party who has committed a breach is required to pay stipulated compensation where terms are clear and unambiguous unless the estimate is unreasonable or by way of penalty.",
+      "speaker": "earlier_judgment",
+      "original_source": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E7"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "source_version": "clean_v1",
+        "start": 87069,
+        "end": 87418,
+        "quote": "If the terms are clear and unambiguous stipulating the liquidated damages in case of the breach of the contract unless it is held that such estimate of damages/compensation is unreasonable or is by way of penalty, party who has committed the breach is required to pay such compensation and that is what is provided in Section 73 of the Contract Act."
+       }
+      ],
+      "reason": "The text shows this court is quoting its earlier judgment in Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd, making the speaker earlier_judgment."
+     }
+    ],
+    "rejected": [],
+    "unavailable_authorities": [],
+    "authorities": [],
+    "challenges": [],
+    "conclusions": [
+     {
+      "id": "K1",
+      "claims": [
+       "C1",
+       "C4"
+      ],
+      "contrary": [],
+      "facts": [],
+      "issue": "I1",
+      "statement": "A party claiming a stipulated sum for breach of contract is not automatically entitled to the full amount without proof of actual loss where such loss is capable of proof.",
+      "strength": "settled_in_supplied_texts",
+      "would_change": "Legislative amendment or a binding overruling decision making liquidated damages absolute without regard to actual loss.",
+      "status": "active"
+     },
+     {
+      "id": "K2",
+      "claims": [
+       "C3",
+       "C5"
+      ],
+      "contrary": [
+       "C2"
+      ],
+      "facts": [],
+      "issue": "I2",
+      "statement": "Whether a court must always award the full sum named in a contract for breach depends on whether the sum is a genuine pre-estimate of damages or an unreasonable penalty.",
+      "strength": "arguable",
+      "would_change": "A new statutory rule enforcing penalty clauses regardless of reasonableness.",
+      "status": "active"
+     },
+     {
+      "id": "K3",
+      "claims": [],
+      "contrary": [],
+      "facts": [
+       "F1",
+       "F2"
+      ],
+      "issue": "I3",
+      "statement": "It is not established whether the sum of INR 480,000 was paid in full by Horizon Assemblies.",
+      "strength": "open",
+      "would_change": "Bank statements or remittance transaction records proving payment or non-payment.",
+      "status": "active"
+     },
+     {
+      "id": "K4",
+      "claims": [],
+      "contrary": [],
+      "facts": [
+       "F3",
+       "F4"
+      ],
+      "issue": "I4",
+      "statement": "It remains unresolved whether the no-dues certificate dated 29 March 2026 was executed voluntarily or under duress.",
+      "strength": "open",
+      "would_change": "Contemporaneous correspondence or witness testimony regarding the demand for the certificate.",
+      "status": "active"
+     }
+    ],
+    "gaps": [
+     {
+      "id": "G1",
+      "could": "either_way",
+      "issue": "I3",
+      "listed_by": "rule: disputed client fact",
+      "matters": "It would settle: Was the sum of INR 480,000 paid in full by Horizon Assemblies?",
+      "missing": "Bank statements or remittance transaction records for TXN-CEDAR-17",
+      "tests": [],
+      "status": "open"
+     },
+     {
+      "id": "G2",
+      "could": "either_way",
+      "issue": "I4",
+      "listed_by": "rule: disputed client fact",
+      "matters": "It would settle: Was the no-dues certificate dated 29 March 2026 executed under duress or voluntarily?",
+      "missing": "Correspondence, witness testimony, or contemporaneous records regarding the demand for the no-dues certificate",
+      "tests": [],
+      "status": "open"
+     }
+    ],
+    "stops": [
+     {
+      "id": "T1",
+      "note": "every legal issue has an accepted claim on both sides",
+      "reason": "covered",
+      "rounds": 4,
+      "uncovered": {
+       "I1": [],
+       "I2": []
+      },
+      "status": "active"
+     }
+    ]
+   },
+   "failure": null,
+   "violations": [],
+   "answers_from": "live",
+   "infrastructure_affected": [],
+   "written": []
+  }
+ },
+ {
+  "question": "D03",
+  "strategy": "iterative",
+  "attempt": 1,
+  "code": {
+   "commit": "bd31306024b335236fa8827ce068278d9f4f994e",
+   "clean": false,
+   "changed_files": 18,
+   "source_hash": "20950cac2b7fb56021c69b3bf984d4fd4a00243b6f35f70c1274d92fb192b761"
+  },
+  "stage": 1,
+  "versions": [
+   "matter-a-petition:v1"
+  ],
+  "run": "inv-D03-iterative-b5e4b3",
+  "turn": 1,
+  "outcome": "success",
+  "failure": null,
+  "infrastructure_affected": [],
+  "answers_from": "live",
+  "violations": 0,
+  "model_calls": 19,
+  "provider_errors": 0,
+  "input_tokens": 66434,
+  "output_tokens": 22372,
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "tool_calls": 23,
+  "tools": {
+   "follow_citation": 8,
+   "search_library": 11,
+   "unit_citations": 3,
+   "unit_conclusions": 1
+  },
+  "started": "2026-12-24T22:52:37.673+00:00",
+  "ended": "2026-12-24T22:54:16.108+00:00",
+  "stop": {
+   "reason": "budget_reserve",
+   "note": "no accepted claim yet for: {\"I2\": [\"for\", \"against\"]}",
+   "rounds": 9,
+   "uncovered": {
+    "I1": [],
+    "I2": [
+     "for",
+     "against"
+    ]
+   }
+  },
+  "result": {
+   "outcome": "success",
+   "answer": "A criminal conviction can be sustained solely on the basis of a dying declaration without independent corroboration under certain conditions. The opposing view asserts that a conviction can never rest on a dying declaration alone, but the supplied judgments establish that there is no absolute rule of law or prudence requiring corroboration [C2]. Instead, once the court is satisfied that the dying declaration is true and voluntary, it can base a conviction entirely upon it [C1]. Because the accused lacks the power of cross-examination, the courts insist that the statement must inspire full confidence in its correctness [C6]. Furthermore, the court must meticulously scrutinize the declaration to ensure it is not the result of tutoring, prompting, or imagination [C5]. Where a dying declaration suffers from infirmity or is suspicious, it should not be acted upon without corroborative evidence [C3, C4]. Similarly, evidence regarding a dying declaration must be rejected if the deceased was unconscious and could never make one [C7]. In this matter, it remains unproven whether invoice INV-2026-017 is for INR 480,000 and whether the no-dues certificate was executed voluntarily [F1, F2]. Finally, invoice INV-2026-017 and bank statements showing the receipt of the INR 80,000 payment are missing from the record [G1]. The passage offered as support (Sayarabano @ Sultanabegum vs State Of Maharashtra, 2007-02-08) supports the proposition only in part. whether a conviction can be based on dying declarations alone when they are inconsistent. The passage states that it is unsafe to convict on dying declarations alone only when they are inconsistent, rather than establishing an absolute rule that they can never support a conviction alone. The words are those of Lella Srinivasa Rao v. State of A.P..",
+   "withheld": [],
+   "next_enquiries": [
+    "Obtain invoice INV-2026-017 and bank statements to verify the payment history.",
+    "Examine the circumstances surrounding the execution of the no-dues certificate."
+   ],
+   "not_authorised": [],
+   "search_notes": [],
+   "investigation": {
+    "inquiry": 1,
+    "issues": [
+     {
+      "id": "I1",
+      "kind": "legal",
+      "needed": "",
+      "question": "Can a criminal conviction be sustained solely on the basis of a dying declaration without independent corroboration?",
+      "side_against": "A conviction can never rest solely on a dying declaration without independent corroborative evidence supporting its truthfulness.",
+      "side_for": "A conviction can be based solely on a dying declaration if the court is satisfied that the statement is completely voluntary and trustworthy.",
+      "status": "open"
+     },
+     {
+      "id": "I2",
+      "kind": "legal",
+      "needed": "",
+      "question": "Does the inconsistency of multiple dying declarations absolutely bar a conviction?",
+      "side_against": "Minor discrepancies in dying declarations do not destroy their probative value if the core accusation remains consistent.",
+      "side_for": "Inconsistent dying declarations without other supporting evidence make it unsafe to act upon them for a conviction.",
+      "status": "open"
+     },
+     {
+      "id": "I3",
+      "kind": "factual",
+      "needed": "Invoice INV-2026-017 and bank statements showing receipt of the INR 80,000 payment.",
+      "question": "What amount does Aster Components claim remains unpaid under the relevant invoice?",
+      "side_against": "The opposing party may assert that the execution of the no-dues certificate reflects full and final settlement.",
+      "side_for": "The petitioner asserts that INR 400,000 remains unpaid out of the total INR 480,000 invoice.",
+      "status": "open"
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "proven": false,
+      "quote": "Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026\nand payment was due on 15 March 2026.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components states the total amount of invoice INV-2026-017 and the due date.",
+      "version": "v1",
+      "status": "active"
+     },
+     {
+      "id": "F2",
+      "proven": false,
+      "quote": "It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+      "source_id": "matter-a-petition",
+      "standing": "asserted by a party in its own filing, not proven",
+      "statement": "Aster Components disputes the voluntary nature of the no-dues certificate.",
+      "version": "v1",
+      "status": "active"
+     }
+    ],
+    "enquiries": [
+     {
+      "id": "S1",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "dying declaration sole basis conviction voluntary trustworthy",
+      "result": {
+       "passages": [
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "To ascertain whether courts uphold convictions resting exclusively on a single dying declaration.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S2",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I1",
+      "query": "conviction cannot rest solely on dying declaration corroboration",
+      "result": {
+       "passages": [
+        "P6",
+        "P5",
+        "P7",
+        "P3"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "To identify judicial precedents establishing that corroboration is a mandatory prerequisite for a conviction.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S3",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "inconsistent dying declarations safety of conviction",
+      "result": {
+       "passages": [
+        "P5",
+        "P6",
+        "P8",
+        "P3"
+       ]
+      },
+      "round": 1,
+      "side": "both",
+      "why": "To examine how courts treat inconsistencies between multiple dying declarations in criminal trials.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S4",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "Inconsistent dying declarations without other supporting evidence make it unsafe to act upon them for a conviction.",
+      "result": {
+       "passages": [
+        "P9",
+        "P10",
+        "P11",
+        "P3"
+       ]
+      },
+      "round": 1,
+      "side": "for",
+      "why": "the position for the proposition in I2 is not looked for in the plan",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S5",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "Minor discrepancies in dying declarations do not destroy their probative value if the core accusation remains consistent.",
+      "result": {
+       "passages": [
+        "P12",
+        "P13",
+        "P9",
+        "P5"
+       ]
+      },
+      "round": 1,
+      "side": "against",
+      "why": "the position against the proposition in I2 is not looked for in the plan",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S6",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "AIR (1976) SC 1994",
+      "document_id": "sc-3ba986ebae54f908",
+      "issue": "I1",
+      "query": "K. Ramachandra Reddy and Anr. v. The Public Prosecutor",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P14"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 2,
+      "side": "both",
+      "why": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu cites it next to E3, which bears on I1",
+      "year": "1976",
+      "status": "done"
+     },
+     {
+      "id": "S7",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "[1974] 4 SCC 264",
+      "document_id": "sc-3ba986ebae54f908",
+      "issue": "I1",
+      "query": "Rasheed Beg. v. State of Madhya Pradesh",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P15"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 2,
+      "side": "both",
+      "why": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu cites it next to E3, which bears on I1",
+      "year": "1974",
+      "status": "done"
+     },
+     {
+      "id": "S8",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "AIR (1982) SC 1021",
+      "document_id": "sc-3ba986ebae54f908",
+      "issue": "I1",
+      "query": "Kaka Singh v. State of M.P.",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P16"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 2,
+      "side": "both",
+      "why": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu cites it next to E3, which bears on I1",
+      "year": "1982",
+      "status": "done"
+     },
+     {
+      "id": "S9",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "multiple dying declarations inconsistent discrepancies conviction",
+      "result": {
+       "passages": [
+        "P5",
+        "P6",
+        "P17",
+        "P8"
+       ]
+      },
+      "round": 3,
+      "side": "both",
+      "why": "to find judicial views on whether inconsistent multiple dying declarations bar a conviction",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S10",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "[1981] 2 SCC 654",
+      "document_id": "sc-3ba986ebae54f908",
+      "issue": "I1",
+      "query": "Ram Manorath and Ors v. State of U.P.",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P18"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 3,
+      "side": "both",
+      "why": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu cites it next to E4, which bears on I1",
+      "year": "1981",
+      "status": "done"
+     },
+     {
+      "id": "S11",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "multiple dying declarations consistency conviction",
+      "result": {
+       "passages": [
+        "P6",
+        "P5",
+        "P19",
+        "P20"
+       ]
+      },
+      "round": 4,
+      "side": "both",
+      "why": "To find further case law on whether inconsistent dying declarations bar conviction.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S12",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "AIR(1992) SC 1817",
+      "document_id": "sc-3ba986ebae54f908",
+      "issue": "I1",
+      "query": "Smt. Panjben v. State of Gujarat",
+      "result": {
+       "candidates": [
+        {
+         "confidence": 0.4,
+         "decided": "1993-03-23",
+         "document_id": "sc-fa47e23a048822b7",
+         "matched_text": [
+          "Chhagan Dame vs The State Of Gujarat"
+         ],
+         "title": "Chhagan Dame vs The State Of Gujarat"
+        }
+       ],
+       "passages": [
+        "P21"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 5,
+      "side": "both",
+      "why": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu cites it next to E6, which bears on I1",
+      "year": "1992",
+      "status": "done"
+     },
+     {
+      "id": "S13",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "[1976] 2 SCR 764",
+      "document_id": "sc-3ba986ebae54f908",
+      "issue": "I1",
+      "query": "Munnu Raja & Anr. v. The State of Madhya Pradesh",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P22"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 5,
+      "side": "both",
+      "why": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu cites it next to E6, which bears on I1",
+      "year": "1976",
+      "status": "done"
+     },
+     {
+      "id": "S14",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "AIR (1985) SC 416",
+      "document_id": "sc-3ba986ebae54f908",
+      "issue": "I1",
+      "query": "State of Uttar Pradesh v. Ram Sagar Yadav and Ors.",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P23"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 6,
+      "side": "both",
+      "why": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu cites it next to E7, which bears on I1",
+      "year": "1985",
+      "status": "done"
+     },
+     {
+      "id": "S15",
+      "action": "follow_citation",
+      "asked_by": "investigator",
+      "citation": "AIR (1983) SC 164",
+      "document_id": "sc-3ba986ebae54f908",
+      "issue": "I1",
+      "query": "Ramavati Devi v. State of Bihar",
+      "result": {
+       "candidates": [],
+       "passages": [
+        "P24"
+       ],
+       "status": "cited, not available in the library"
+      },
+      "round": 7,
+      "side": "both",
+      "why": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu cites it next to E9, which bears on I1",
+      "year": "1983",
+      "status": "done"
+     },
+     {
+      "id": "S16",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "contradictory dying statements uncorroborated conviction unsafe",
+      "result": {
+       "passages": [
+        "P6",
+        "P25",
+        "P26",
+        "P27"
+       ]
+      },
+      "round": 8,
+      "side": "for",
+      "why": "Examines whether material contradictions require corroboration rather than outright rejection.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S17",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "material discrepancies dying declarations corroboration core consistency",
+      "result": {
+       "passages": [
+        "P28",
+        "P29",
+        "P4",
+        "P27"
+       ]
+      },
+      "round": 8,
+      "side": "against",
+      "why": "Tests if minor or material discrepancies can be reconciled with corroborative evidence.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S18",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "conflicting dying declarations mutual destruction evidentiary value",
+      "result": {
+       "passages": [
+        "P5",
+        "P9",
+        "P19",
+        "P3"
+       ]
+      },
+      "round": 9,
+      "side": "for",
+      "why": "This can reveal whether courts treat mutually destructive dying declarations as entirely void of evidentiary value without independent proof.",
+      "year": "",
+      "status": "done"
+     },
+     {
+      "id": "S19",
+      "action": "search",
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "issue": "I2",
+      "query": "varying dying declarations natural variations truthfulness",
+      "result": {
+       "passages": [
+        "P5",
+        "P3",
+        "P9",
+        "P30"
+       ]
+      },
+      "round": 9,
+      "side": "against",
+      "why": "This can show if natural human variations and minor discrepancies in multiple statements are viewed by courts as badges of truth rather than fabrication.",
+      "year": "",
+      "status": "done"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "decided": "2004-11-19",
+      "document_id": "sc-3ba986ebae54f908",
+      "end": 13322,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": null,
+      "quote": "Once the Court is satisfied that the declaration was true and voluntary, undoubtedly, it can base its conviction without any further corroboration.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 1,
+      "shows": "A court may base a conviction on a dying declaration without corroboration if the statement is true and voluntary.",
+      "side": "for",
+      "source_text_sha256": "3ba986ebae54f9080a4f3fd99b08840e3b1b25822ab2604741a63a4ec9612ebe",
+      "source_version": "clean_v1",
+      "start": 13175,
+      "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+      "status": "active"
+     },
+     {
+      "id": "E2",
+      "decided": "2004-11-19",
+      "document_id": "sc-3ba986ebae54f908",
+      "end": 13467,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": null,
+      "quote": "It cannot be laid down as an absolute rule of law that the dying declaration cannot form the sole basis of conviction unless it is corroborated.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 1,
+      "shows": "There is no absolute rule requiring corroboration for a dying declaration to serve as the sole basis of conviction.",
+      "side": "for",
+      "source_text_sha256": "3ba986ebae54f9080a4f3fd99b08840e3b1b25822ab2604741a63a4ec9612ebe",
+      "source_version": "clean_v1",
+      "start": 13323,
+      "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+      "status": "active"
+     },
+     {
+      "id": "E3",
+      "decided": "2004-11-19",
+      "document_id": "sc-3ba986ebae54f908",
+      "end": 14647,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": null,
+      "quote": "Where dying declaration is suspicious, it should not be acted upon without corroborative evidence.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 1,
+      "shows": "A suspicious dying declaration requires corroborative evidence before it can be acted upon.",
+      "side": "qualifies",
+      "source_text_sha256": "3ba986ebae54f9080a4f3fd99b08840e3b1b25822ab2604741a63a4ec9612ebe",
+      "source_version": "clean_v1",
+      "start": 14549,
+      "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+      "status": "active"
+     },
+     {
+      "id": "E4",
+      "decided": "2004-11-19",
+      "document_id": "sc-3ba986ebae54f908",
+      "end": 14989,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": null,
+      "quote": "A dying declaration with suffers from infirmity cannot form the basis of conviction.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 2,
+      "shows": "A dying declaration that suffers from an infirmity cannot form the basis of a conviction.",
+      "side": "against",
+      "source_text_sha256": "3ba986ebae54f9080a4f3fd99b08840e3b1b25822ab2604741a63a4ec9612ebe",
+      "source_version": "clean_v1",
+      "start": 14905,
+      "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+      "status": "active"
+     },
+     {
+      "id": "E5",
+      "decided": "2004-11-19",
+      "document_id": "sc-3ba986ebae54f908",
+      "end": 14844,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": null,
+      "quote": "Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 3,
+      "shows": "Evidence regarding a dying declaration is to be rejected where the deceased was unconscious and could never make one.",
+      "side": "qualifies",
+      "source_text_sha256": "3ba986ebae54f9080a4f3fd99b08840e3b1b25822ab2604741a63a4ec9612ebe",
+      "source_version": "clean_v1",
+      "start": 14717,
+      "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+      "status": "active"
+     },
+     {
+      "id": "E6",
+      "decided": "2004-11-19",
+      "document_id": "sc-3ba986ebae54f908",
+      "end": 12886,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": null,
+      "quote": "Though a dying declaration is entitled to great weight, it is worthwhile to note that the accused has no power of cross-examination. Such a power is essential for eliciting the truth as an obligation of oath could be. This is the reason the Court also insists that the dying declaration should be of such a nature as to inspire full confidence of the Court in its correctness.",
+      "role": "court_reasoning",
+      "role_hint": "ANALYSIS",
+      "round": 4,
+      "shows": "A dying declaration must inspire full confidence in its correctness since the accused lacks the power of cross-examination.",
+      "side": "qualifies",
+      "source_text_sha256": "3ba986ebae54f9080a4f3fd99b08840e3b1b25822ab2604741a63a4ec9612ebe",
+      "source_version": "clean_v1",
+      "start": 12510,
+      "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+      "status": "active"
+     },
+     {
+      "id": "E7",
+      "decided": "2004-11-19",
+      "document_id": "sc-3ba986ebae54f908",
+      "end": 13839,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": null,
+      "quote": "There is neither rule of law nor of prudence that dying declaration cannot be acted upon without corroboration.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 5,
+      "shows": "There is no rule of law or prudence requiring corroboration for a dying declaration.",
+      "side": "for",
+      "source_text_sha256": "3ba986ebae54f9080a4f3fd99b08840e3b1b25822ab2604741a63a4ec9612ebe",
+      "source_version": "clean_v1",
+      "start": 13728,
+      "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+      "status": "active"
+     },
+     {
+      "id": "E8",
+      "decided": "2004-11-19",
+      "document_id": "sc-3ba986ebae54f908",
+      "end": 14047,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": null,
+      "quote": "If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 6,
+      "shows": "A court may base a conviction solely on a true and voluntary dying declaration without corroboration.",
+      "side": "for",
+      "source_text_sha256": "3ba986ebae54f9080a4f3fd99b08840e3b1b25822ab2604741a63a4ec9612ebe",
+      "source_version": "clean_v1",
+      "start": 13920,
+      "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+      "status": "active"
+     },
+     {
+      "id": "E9",
+      "decided": "2004-11-19",
+      "document_id": "sc-3ba986ebae54f908",
+      "end": 14340,
+      "found_by": "investigator",
+      "issue": "I1",
+      "quotation": null,
+      "quote": "The Court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination.",
+      "role": "court_reasoning",
+      "role_hint": "PRE_RELIED",
+      "round": 6,
+      "shows": "A dying declaration must be carefully scrutinized to ensure it is not the result of tutoring, prompting, or imagination.",
+      "side": "qualifies",
+      "source_text_sha256": "3ba986ebae54f9080a4f3fd99b08840e3b1b25822ab2604741a63a4ec9612ebe",
+      "source_version": "clean_v1",
+      "start": 14187,
+      "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+      "status": "active"
+     }
+    ],
+    "offered": [
+     {
+      "id": "O1",
+      "about": "whether a conviction can be based on dying declarations alone when they are inconsistent",
+      "decided": "2007-02-08",
+      "document_id": "sc-43060627b0d7036c",
+      "end": 14873,
+      "original_source": "Lella Srinivasa Rao v. State of A.P.",
+      "proposition": "a conviction can never rest on a dying declaration alone",
+      "quote": "In absence of any other evidence, this Court held that it was not safe to act only on inconsistent dying declarations and convict the accused.",
+      "source_version": "clean_v1",
+      "speaker": "earlier_judgment",
+      "start": 14731,
+      "title": "Sayarabano @ Sultanabegum vs State Of Maharashtra",
+      "why": "The passage states that it is unsafe to convict on dying declarations alone only when they are inconsistent, rather than establishing an absolute rule that they can never support a conviction alone.",
+      "status": "partly"
+     }
+    ],
+    "findings": [
+     {
+      "claim": "C6",
+      "status": "supported",
+      "issue": "I1",
+      "side": "qualifies",
+      "role": "court_reasoning",
+      "statement": "In Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu the Court noted that because the accused lacks the power of cross-examination, a dying declaration must be of such a nature as to inspire full confidence in its correctness.",
+      "speaker": "this_court",
+      "original_source": null,
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E6"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-3ba986ebae54f908",
+        "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+        "source_version": "clean_v1",
+        "start": 12510,
+        "end": 12886,
+        "quote": "Though a dying declaration is entitled to great weight, it is worthwhile to note that the accused has no power of cross-examination. Such a power is essential for eliciting the truth as an obligation of oath could be. This is the reason the Court also insists that the dying declaration should be of such a nature as to inspire full confidence of the Court in its correctness."
+       }
+      ],
+      "reason": "The deciding court itself discusses why dying declarations are admitted and notes that because the accused lacks cross-examination, the declaration must inspire full confidence."
+     },
+     {
+      "claim": "C1",
+      "status": "supported",
+      "issue": "I1",
+      "side": "for",
+      "role": "other_court_view",
+      "statement": "In Smt. Panjben v. State of Gujarat, as quoted by the Court, it was stated that if the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration.",
+      "speaker": "earlier_judgment",
+      "original_source": "Smt. Panjben v. State of Gujarat",
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E1",
+       "E8"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-3ba986ebae54f908",
+        "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+        "source_version": "clean_v1",
+        "start": 13175,
+        "end": 13322,
+        "quote": "Once the Court is satisfied that the declaration was true and voluntary, undoubtedly, it can base its conviction without any further corroboration."
+       },
+       {
+        "document_id": "sc-3ba986ebae54f908",
+        "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+        "source_version": "clean_v1",
+        "start": 13920,
+        "end": 14047,
+        "quote": "If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration."
+       }
+      ],
+      "reason": "The text states that Smt. Panjben v. State of Gujarat indicated the principle that if the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it without corroboration."
+     },
+     {
+      "claim": "C2",
+      "status": "supported",
+      "issue": "I1",
+      "side": "for",
+      "role": "other_court_view",
+      "statement": "In Smt. Panjben v. State of Gujarat, as quoted by the Court, it was stated that there is neither rule of law nor of prudence that a dying declaration cannot be acted upon without corroboration.",
+      "speaker": "earlier_judgment",
+      "original_source": "Smt. Panjben v. State of Gujarat",
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E2",
+       "E7"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-3ba986ebae54f908",
+        "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+        "source_version": "clean_v1",
+        "start": 13323,
+        "end": 13467,
+        "quote": "It cannot be laid down as an absolute rule of law that the dying declaration cannot form the sole basis of conviction unless it is corroborated."
+       },
+       {
+        "document_id": "sc-3ba986ebae54f908",
+        "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+        "source_version": "clean_v1",
+        "start": 13728,
+        "end": 13839,
+        "quote": "There is neither rule of law nor of prudence that dying declaration cannot be acted upon without corroboration."
+       }
+      ],
+      "reason": "The text lists as a principle indicated in Smt. Panjben v. State of Gujarat that there is neither rule of law nor of prudence that a dying declaration cannot be acted upon without corroboration."
+     },
+     {
+      "claim": "C3",
+      "status": "supported",
+      "issue": "I1",
+      "side": "against",
+      "role": "other_court_view",
+      "statement": "In Smt. Panjben v. State of Gujarat, as cited by the Court, it was stated that a dying declaration which suffers from infirmity cannot form the basis of conviction.",
+      "speaker": "earlier_judgment",
+      "original_source": "Smt. Panjben v. State of Gujarat",
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E4"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-3ba986ebae54f908",
+        "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+        "source_version": "clean_v1",
+        "start": 14905,
+        "end": 14989,
+        "quote": "A dying declaration with suffers from infirmity cannot form the basis of conviction."
+       }
+      ],
+      "reason": "The text lists among the principles indicated in Smt. Panjben v. State of Gujarat that a dying declaration which suffers from infirmity cannot form the basis of conviction."
+     },
+     {
+      "claim": "C4",
+      "status": "supported",
+      "issue": "I1",
+      "side": "qualifies",
+      "role": "other_court_view",
+      "statement": "In Smt. Panjben v. State of Gujarat, as cited by the Court, it was stated that where a dying declaration is suspicious, it should not be acted upon without corroborative evidence.",
+      "speaker": "earlier_judgment",
+      "original_source": "Smt. Panjben v. State of Gujarat",
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E3"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-3ba986ebae54f908",
+        "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+        "source_version": "clean_v1",
+        "start": 14549,
+        "end": 14647,
+        "quote": "Where dying declaration is suspicious, it should not be acted upon without corroborative evidence."
+       }
+      ],
+      "reason": "The text lists as a principle indicated in Smt. Panjben v. State of Gujarat that where a dying declaration is suspicious, it should not be acted upon without corroborative evidence."
+     },
+     {
+      "claim": "C5",
+      "status": "supported",
+      "issue": "I1",
+      "side": "qualifies",
+      "role": "other_court_view",
+      "statement": "In Smt. Panjben v. State of Gujarat, as cited by the Court, it was stated that the court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination.",
+      "speaker": "earlier_judgment",
+      "original_source": "Smt. Panjben v. State of Gujarat",
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E9"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-3ba986ebae54f908",
+        "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+        "source_version": "clean_v1",
+        "start": 14187,
+        "end": 14340,
+        "quote": "The Court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination."
+       }
+      ],
+      "reason": "The text lists as a principle indicated in Smt. Panjben v. State of Gujarat that the court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination."
+     },
+     {
+      "claim": "C7",
+      "status": "supported",
+      "issue": "I1",
+      "side": "qualifies",
+      "role": "other_court_view",
+      "statement": "In Kaka Singh v. State of M.P., AIR (1982) SC 1021 the Court held that where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected.",
+      "speaker": "earlier_judgment",
+      "original_source": "Kaka Singh v. State of M.P.",
+      "also": [],
+      "merged": [],
+      "evidence": [
+       "E5"
+      ],
+      "sources": [
+       {
+        "document_id": "sc-3ba986ebae54f908",
+        "title": "Muthu Kutty And Anr vs State By Inspector Of Police, Tamil Nadu",
+        "source_version": "clean_v1",
+        "start": 14717,
+        "end": 14844,
+        "quote": "Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected."
+       }
+      ],
+      "reason": "The text cites Kaka Singh v. State of M.P. in connection with the principle that where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected."
+     }
+    ],
+    "rejected": [],
+    "unavailable_authorities": [
+     {
+      "id": "A1",
+      "citation": "AIR (1976) SC 1994",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "K. Ramachandra Reddy and Anr. v. The Public Prosecutor",
+      "said": "SC 164) (iii) The Court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination. The deceased had an opportunity to observe and identify the assailants and was in a fit state to make the declaration. [See [K. Ramachandra Reddy and Anr. v. The Public Prosecutor], AIR (1976) SC 1994]. (iv) Where dying declaration is suspicious, it should not be acted upon without corroborative evidence. (See Rasheed Beg. v. State of Madhya Pradesh, [1974] 4 SCC 264). (v) Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected. [See Kaka Singh v. State of M.P., AIR (1982) S",
+      "status": "unavailable",
+      "year": "1976"
+     },
+     {
+      "id": "A2",
+      "citation": "[1974] 4 SCC 264",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Rasheed Beg. v. State of Madhya Pradesh",
+      "said": " deceased had an opportunity to observe and identify the assailants and was in a fit state to make the declaration. [See [K. Ramachandra Reddy and Anr. v. The Public Prosecutor], AIR (1976) SC 1994]. (iv) Where dying declaration is suspicious, it should not be acted upon without corroborative evidence. (See Rasheed Beg. v. State of Madhya Pradesh, [1974] 4 SCC 264). (v) Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected. [See Kaka Singh v. State of M.P., AIR (1982) SC 1021]. (vi) A dying declaration with suffers from infirmity cannot form the basis of conviction. (See Ram Manorath and Ors v. State of U.P., [1981] 2 SCC 654) (vii) Me",
+      "status": "unavailable",
+      "year": "1974"
+     },
+     {
+      "id": "A3",
+      "citation": "AIR (1982) SC 1021",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Kaka Singh v. State of M.P.",
+      "said": "976) SC 1994]. (iv) Where dying declaration is suspicious, it should not be acted upon without corroborative evidence. (See Rasheed Beg. v. State of Madhya Pradesh, [1974] 4 SCC 264). (v) Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected. [See Kaka Singh v. State of M.P., AIR (1982) SC 1021]. (vi) A dying declaration with suffers from infirmity cannot form the basis of conviction. (See Ram Manorath and Ors v. State of U.P., [1981] 2 SCC 654) (vii) Merely because a dying declaration does contain the details as to the occurrence, it is not to be rejected. [See State of Maharashtra v. Krishnamurthi Laxmipati Naidu, AIR (1981) SC 617]. (",
+      "status": "unavailable",
+      "year": "1982"
+     },
+     {
+      "id": "A4",
+      "citation": "[1981] 2 SCC 654",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Ram Manorath and Ors v. State of U.P.",
+      "said": " Pradesh, [1974] 4 SCC 264). (v) Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected. [See Kaka Singh v. State of M.P., AIR (1982) SC 1021]. (vi) A dying declaration with suffers from infirmity cannot form the basis of conviction. (See Ram Manorath and Ors v. State of U.P., [1981] 2 SCC 654) (vii) Merely because a dying declaration does contain the details as to the occurrence, it is not to be rejected. [See State of Maharashtra v. Krishnamurthi Laxmipati Naidu, AIR (1981) SC 617]. (viii) Equally, merely because it is a brief statement, it is not to be discarded. On the contrary, the shortness of the statement itself guarantees truth",
+      "status": "unavailable",
+      "year": "1981"
+     },
+     {
+      "id": "A5",
+      "citation": "AIR(1992) SC 1817",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [
+       {
+        "confidence": 0.4,
+        "decided": "1993-03-23",
+        "document_id": "sc-fa47e23a048822b7",
+        "matched_text": [
+         "Chhagan Dame vs The State Of Gujarat"
+        ],
+        "title": "Chhagan Dame vs The State Of Gujarat"
+       }
+      ],
+      "name": "Smt. Panjben v. State of Gujarat",
+      "said": "olute rule of law that the dying declaration cannot form the sole basis of conviction unless it is corroborated. The rule requiring corroboration is merely a rule of prudence. This Court has laid down in several judgments the principles governing dying declaration, which could be summed up as under as indicated in Smt. Panjben v. State of Gujarat, AIR(1992) SC 1817: (i) There is neither rule of law nor of prudence that dying declaration cannot be acted upon without corroboration. (See [Munnu Raja & Anr. v. The State of Madhya Pradesh], [1976] 2 SCR 764) (ii) If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration. (See [State of Uttar Pra",
+      "status": "unavailable",
+      "year": "1992"
+     },
+     {
+      "id": "A6",
+      "citation": "[1976] 2 SCR 764",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Munnu Raja & Anr. v. The State of Madhya Pradesh",
+      "said": "aid down in several judgments the principles governing dying declaration, which could be summed up as under as indicated in Smt. Panjben v. State of Gujarat, AIR(1992) SC 1817: (i) There is neither rule of law nor of prudence that dying declaration cannot be acted upon without corroboration. (See [Munnu Raja & Anr. v. The State of Madhya Pradesh], [1976] 2 SCR 764) (ii) If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration. (See [State of Uttar Pradesh v. Ram Sagar Yadav and Ors.], AIR (1985) SC 416 and Ramavati Devi v. State of Bihar, AIR (1983) SC 164) (iii) The Court has to scrutinize the dying declaration carefully and must ensure ",
+      "status": "unavailable",
+      "year": "1976"
+     },
+     {
+      "id": "A7",
+      "citation": "AIR (1985) SC 416",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "State of Uttar Pradesh v. Ram Sagar Yadav and Ors.",
+      "said": "nor of prudence that dying declaration cannot be acted upon without corroboration. (See [Munnu Raja & Anr. v. The State of Madhya Pradesh], [1976] 2 SCR 764) (ii) If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration. (See [State of Uttar Pradesh v. Ram Sagar Yadav and Ors.], AIR (1985) SC 416 and Ramavati Devi v. State of Bihar, AIR (1983) SC 164) (iii) The Court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination. The deceased had an opportunity to observe and identify the assailants and was in a fit state to make the declaration. [See [K. Ramac",
+      "status": "unavailable",
+      "year": "1985"
+     },
+     {
+      "id": "A8",
+      "citation": "AIR (1983) SC 164",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Ramavati Devi v. State of Bihar",
+      "said": "upon without corroboration. (See [Munnu Raja & Anr. v. The State of Madhya Pradesh], [1976] 2 SCR 764) (ii) If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration. (See [State of Uttar Pradesh v. Ram Sagar Yadav and Ors.], AIR (1985) SC 416 and Ramavati Devi v. State of Bihar, AIR (1983) SC 164) (iii) The Court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination. The deceased had an opportunity to observe and identify the assailants and was in a fit state to make the declaration. [See [K. Ramachandra Reddy and Anr. v. The Public Prosecutor], AIR (1",
+      "status": "unavailable",
+      "year": "1983"
+     }
+    ],
+    "authorities": [
+     {
+      "id": "A1",
+      "citation": "AIR (1976) SC 1994",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "K. Ramachandra Reddy and Anr. v. The Public Prosecutor",
+      "said": "SC 164) (iii) The Court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination. The deceased had an opportunity to observe and identify the assailants and was in a fit state to make the declaration. [See [K. Ramachandra Reddy and Anr. v. The Public Prosecutor], AIR (1976) SC 1994]. (iv) Where dying declaration is suspicious, it should not be acted upon without corroborative evidence. (See Rasheed Beg. v. State of Madhya Pradesh, [1974] 4 SCC 264). (v) Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected. [See Kaka Singh v. State of M.P., AIR (1982) S",
+      "status": "unavailable",
+      "year": "1976"
+     },
+     {
+      "id": "A2",
+      "citation": "[1974] 4 SCC 264",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Rasheed Beg. v. State of Madhya Pradesh",
+      "said": " deceased had an opportunity to observe and identify the assailants and was in a fit state to make the declaration. [See [K. Ramachandra Reddy and Anr. v. The Public Prosecutor], AIR (1976) SC 1994]. (iv) Where dying declaration is suspicious, it should not be acted upon without corroborative evidence. (See Rasheed Beg. v. State of Madhya Pradesh, [1974] 4 SCC 264). (v) Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected. [See Kaka Singh v. State of M.P., AIR (1982) SC 1021]. (vi) A dying declaration with suffers from infirmity cannot form the basis of conviction. (See Ram Manorath and Ors v. State of U.P., [1981] 2 SCC 654) (vii) Me",
+      "status": "unavailable",
+      "year": "1974"
+     },
+     {
+      "id": "A3",
+      "citation": "AIR (1982) SC 1021",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Kaka Singh v. State of M.P.",
+      "said": "976) SC 1994]. (iv) Where dying declaration is suspicious, it should not be acted upon without corroborative evidence. (See Rasheed Beg. v. State of Madhya Pradesh, [1974] 4 SCC 264). (v) Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected. [See Kaka Singh v. State of M.P., AIR (1982) SC 1021]. (vi) A dying declaration with suffers from infirmity cannot form the basis of conviction. (See Ram Manorath and Ors v. State of U.P., [1981] 2 SCC 654) (vii) Merely because a dying declaration does contain the details as to the occurrence, it is not to be rejected. [See State of Maharashtra v. Krishnamurthi Laxmipati Naidu, AIR (1981) SC 617]. (",
+      "status": "unavailable",
+      "year": "1982"
+     },
+     {
+      "id": "A4",
+      "citation": "[1981] 2 SCC 654",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Ram Manorath and Ors v. State of U.P.",
+      "said": " Pradesh, [1974] 4 SCC 264). (v) Where the deceased was unconscious and could never make any dying declaration the evidence with regard to it is to be rejected. [See Kaka Singh v. State of M.P., AIR (1982) SC 1021]. (vi) A dying declaration with suffers from infirmity cannot form the basis of conviction. (See Ram Manorath and Ors v. State of U.P., [1981] 2 SCC 654) (vii) Merely because a dying declaration does contain the details as to the occurrence, it is not to be rejected. [See State of Maharashtra v. Krishnamurthi Laxmipati Naidu, AIR (1981) SC 617]. (viii) Equally, merely because it is a brief statement, it is not to be discarded. On the contrary, the shortness of the statement itself guarantees truth",
+      "status": "unavailable",
+      "year": "1981"
+     },
+     {
+      "id": "A5",
+      "citation": "AIR(1992) SC 1817",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [
+       {
+        "confidence": 0.4,
+        "decided": "1993-03-23",
+        "document_id": "sc-fa47e23a048822b7",
+        "matched_text": [
+         "Chhagan Dame vs The State Of Gujarat"
+        ],
+        "title": "Chhagan Dame vs The State Of Gujarat"
+       }
+      ],
+      "name": "Smt. Panjben v. State of Gujarat",
+      "said": "olute rule of law that the dying declaration cannot form the sole basis of conviction unless it is corroborated. The rule requiring corroboration is merely a rule of prudence. This Court has laid down in several judgments the principles governing dying declaration, which could be summed up as under as indicated in Smt. Panjben v. State of Gujarat, AIR(1992) SC 1817: (i) There is neither rule of law nor of prudence that dying declaration cannot be acted upon without corroboration. (See [Munnu Raja & Anr. v. The State of Madhya Pradesh], [1976] 2 SCR 764) (ii) If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration. (See [State of Uttar Pra",
+      "status": "unavailable",
+      "year": "1992"
+     },
+     {
+      "id": "A6",
+      "citation": "[1976] 2 SCR 764",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Munnu Raja & Anr. v. The State of Madhya Pradesh",
+      "said": "aid down in several judgments the principles governing dying declaration, which could be summed up as under as indicated in Smt. Panjben v. State of Gujarat, AIR(1992) SC 1817: (i) There is neither rule of law nor of prudence that dying declaration cannot be acted upon without corroboration. (See [Munnu Raja & Anr. v. The State of Madhya Pradesh], [1976] 2 SCR 764) (ii) If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration. (See [State of Uttar Pradesh v. Ram Sagar Yadav and Ors.], AIR (1985) SC 416 and Ramavati Devi v. State of Bihar, AIR (1983) SC 164) (iii) The Court has to scrutinize the dying declaration carefully and must ensure ",
+      "status": "unavailable",
+      "year": "1976"
+     },
+     {
+      "id": "A7",
+      "citation": "AIR (1985) SC 416",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "State of Uttar Pradesh v. Ram Sagar Yadav and Ors.",
+      "said": "nor of prudence that dying declaration cannot be acted upon without corroboration. (See [Munnu Raja & Anr. v. The State of Madhya Pradesh], [1976] 2 SCR 764) (ii) If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration. (See [State of Uttar Pradesh v. Ram Sagar Yadav and Ors.], AIR (1985) SC 416 and Ramavati Devi v. State of Bihar, AIR (1983) SC 164) (iii) The Court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination. The deceased had an opportunity to observe and identify the assailants and was in a fit state to make the declaration. [See [K. Ramac",
+      "status": "unavailable",
+      "year": "1985"
+     },
+     {
+      "id": "A8",
+      "citation": "AIR (1983) SC 164",
+      "cited_in": "sc-3ba986ebae54f908",
+      "matches": [],
+      "name": "Ramavati Devi v. State of Bihar",
+      "said": "upon without corroboration. (See [Munnu Raja & Anr. v. The State of Madhya Pradesh], [1976] 2 SCR 764) (ii) If the Court is satisfied that the dying declaration is true and voluntary it can base conviction on it, without corroboration. (See [State of Uttar Pradesh v. Ram Sagar Yadav and Ors.], AIR (1985) SC 416 and Ramavati Devi v. State of Bihar, AIR (1983) SC 164) (iii) The Court has to scrutinize the dying declaration carefully and must ensure that the declaration is not the result of tutoring, prompting or imagination. The deceased had an opportunity to observe and identify the assailants and was in a fit state to make the declaration. [See [K. Ramachandra Reddy and Anr. v. The Public Prosecutor], AIR (1",
+      "status": "unavailable",
+      "year": "1983"
+     }
+    ],
+    "challenges": [],
+    "conclusions": [
+     {
+      "id": "K1",
+      "claims": [
+       "C1",
+       "C2"
+      ],
+      "contrary": [
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ],
+      "facts": [],
+      "issue": "I1",
+      "statement": "A criminal conviction can be sustained solely on the basis of a dying declaration if the court is satisfied that it is true and voluntary, though numerous safeguards and contrary considerations apply when infirmities or suspicions are present.",
+      "strength": "arguable",
+      "would_change": "A binding statutory rule or definitive judicial precedent establishing that a dying declaration can never be used alone or that absolute corroboration is always mandatory.",
+      "status": "active"
+     },
+     {
+      "id": "K2",
+      "claims": [
+       "C3"
+      ],
+      "contrary": [],
+      "facts": [],
+      "issue": "I2",
+      "statement": "Inconsistent dying declarations or those suffering from infirmity cannot form the basis of a conviction without corroborative evidence.",
+      "strength": "arguable",
+      "would_change": "Clear judicial rulings on whether minor discrepancies entirely destroy probative value.",
+      "status": "active"
+     },
+     {
+      "id": "K3",
+      "claims": [],
+      "contrary": [],
+      "facts": [
+       "F1",
+       "F2"
+      ],
+      "issue": "I3",
+      "statement": "Aster Components asserts that INR 400,000 remains unpaid out of the total INR 480,000 invoice, but this is unproven.",
+      "strength": "open",
+      "would_change": "Verified financial records and bank statements confirming payment status.",
+      "status": "active"
+     }
+    ],
+    "gaps": [
+     {
+      "id": "G1",
+      "could": "either_way",
+      "issue": "I3",
+      "listed_by": "rule: disputed client fact",
+      "matters": "It would settle: What amount does Aster Components claim remains unpaid under the relevant invoice?",
+      "missing": "Invoice INV-2026-017 and bank statements showing receipt of the INR 80,000 payment.",
+      "tests": [],
+      "status": "open"
+     }
+    ],
+    "stops": [
+     {
+      "id": "T1",
+      "note": "no accepted claim yet for: {\"I2\": [\"for\", \"against\"]}",
+      "reason": "budget_reserve",
+      "rounds": 9,
+      "uncovered": {
+       "I1": [],
+       "I2": [
+        "for",
+        "against"
+       ]
+      },
+      "status": "active"
+     }
+    ]
+   },
+   "failure": null,
+   "violations": [],
+   "answers_from": "live",
+   "infrastructure_affected": [],
+   "written": []
+  }
+ }
+]

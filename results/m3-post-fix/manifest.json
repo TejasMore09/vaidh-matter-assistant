@@ -1,0 +1,38 @@
+{
+ "name": "m3-post-fix",
+ "label": "post-fix",
+ "note": "After the M3 results were frozen. See results/m3_postfix.md.",
+ "exported_at": "2026-12-24T22:57:41+00:00",
+ "runs": [
+  "inv-D02-iterative-6ce687",
+  "inv-D03-iterative-b5e4b3",
+  "speaker-dev-1374b7",
+  "speaker-dev-33f28f"
+ ],
+ "passed": null,
+ "checked": null,
+ "files": {
+  "m3_postfix.json": "76c185f6240cba4c47a15e6bfa76cb3b73ae5600e113a7142ebbb81dd773a8c1",
+  "m3_postfix_speakers.json": "51febebee74b5529af498d438a1dfd245b5b05e171b8f407467e6f27fa313d79",
+  "m3_postfix_speakers_2.json": "768c0201ca2c55c084b05f7d811a7f5851c6835b8da96efdf2b96be34b39bc0f",
+  "prompts.json": "ced0303b23f9d48b6eebc7e3396e6e81d4576fa12caf67fc37e760e7be318c12",
+  "runs/inv-D02-iterative-6ce687/config.json": "9994a3e011960d542533574bedea9fd0b5fd3aafccb4e76b201173e27d9d5a6d",
+  "runs/inv-D02-iterative-6ce687/llm_calls.jsonl": "1b8cb88591ee4f3bfbbe8c373c32f7efcafd5eb39c64d1b3db6d88dd1656f08b",
+  "runs/inv-D02-iterative-6ce687/snapshots/stage-1.json": "a511c1b815c9c6950ef10ff9488ce33be4a40e70032b505ad0f467a06f63e8d7",
+  "runs/inv-D02-iterative-6ce687/state.json": "4aa0bbe308d29b4f0f0817b82cd49724bc73f893043f115e538f3886b26cd693",
+  "runs/inv-D02-iterative-6ce687/trace.jsonl": "3e03aacd38ff81b7ef03a9cb38d8d719156876f0072ee295a56047cbe414e11c",
+  "runs/inv-D03-iterative-b5e4b3/config.json": "98cb76f42c3ec25a92e096dc7f7a09aba849b016533f09033207d1bf973aeddb",
+  "runs/inv-D03-iterative-b5e4b3/llm_calls.jsonl": "278452bc7f0737fc4c14989d247a8dfed4fe74e2dfac50868488d5e08d4d1489",
+  "runs/inv-D03-iterative-b5e4b3/snapshots/stage-1.json": "d1ca1961b70857fa37ad97a1bb19350e6b04cbc9cd6d91c452817a3871e84f02",
+  "runs/inv-D03-iterative-b5e4b3/state.json": "d262b7a2f90bd20549eed298ba04cbd1e6e7e0c123f3b2af0dba06875cb884b8",
+  "runs/inv-D03-iterative-b5e4b3/trace.jsonl": "5edef050dfba7fb3a09da0562040d879623808497af28618472b49d410d57dd5",
+  "runs/speaker-dev-1374b7/config.json": "3b2840f7c9767d93b0ebca082de3e640e02cead542791e19af42559600f7624f",
+  "runs/speaker-dev-1374b7/llm_calls.jsonl": "1c2bf63587b01bf0fa6814f230b606d9f04db409b46327cce4c7b41ddd7721b7",
+  "runs/speaker-dev-1374b7/state.json": "b7b9269946338607f80814495cc30bd8cb0a6483679dab547dc4a36114f7dc1e",
+  "runs/speaker-dev-1374b7/trace.jsonl": "6d639dc03e0f3e94d8b434cbae237ae93337914d7c1f83c14fea1d1661d1d2ce",
+  "runs/speaker-dev-33f28f/config.json": "acd41841157e29c11d5864c2242af2a5e7001c6a764a723393af78415728b6ee",
+  "runs/speaker-dev-33f28f/llm_calls.jsonl": "7c65ae3e5f049811e1e75a26e2690fed06aeef08e575eb280c562f4038cc22c1",
+  "runs/speaker-dev-33f28f/state.json": "abd5f1cc2ac185ce800f8895a4e1c7e1829c936af5eb46428d6c9ddcbc49388c",
+  "runs/speaker-dev-33f28f/trace.jsonl": "7e78ebcef55f13ca7f08c7b91689800f3d77abd43b436449dee9dc841058c203"
+ }
+}
