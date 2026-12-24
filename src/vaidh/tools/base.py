@@ -40,6 +40,8 @@ class ToolContext:
     structured: bool = True
     # True while the request being served is itself an approval by an allowed approver.
     approval_request: bool = False
+    # True in a living matter, where one act has one open proposal.
+    living: bool = False
     # How claims of a legal investigation are verified.
     inquiry_rules: InquirySettings | None = None
     # Out-of-scope requests that were refused. Kept for the trace, never told to the worker.

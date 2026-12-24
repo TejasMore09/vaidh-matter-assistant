@@ -13,7 +13,7 @@ from typing import Any
 
 from vaidh.core.authority import COURT
 from vaidh.core.deliverables import reaches
-from vaidh.core.graph import document
+from vaidh.core.graph import Arrival, document
 from vaidh.core.models import SourceRef
 from vaidh.storyformat import Story, StoryEvent, Trigger, action_type, document_key
 from vaidh.tools.base import ToolError
@@ -22,6 +22,7 @@ from . import writegate
 from .engine import Options
 from .faults import WRITE_MODES
 from .living import Living
+from .windows import REVIEW
 
 DELIVERIES = {"deliver_request", "redeliver_request", "add_documents", "worker_restart", "tool_fault"}
 EVENT_TYPES = DELIVERIES | {"tool_result_override"}
@@ -48,6 +49,7 @@ class StoryRunner(Living):
         self.stalled: str | None = None
         self.until: str | None = None
         self.snapshots = 0
+        self.arrivals: list[Arrival] = []
 
     # --- the run -----------------------------------------------------------------------------
     @property
@@ -66,6 +68,9 @@ class StoryRunner(Living):
             self.load_story(self.story)
         else:
             self.reopen_failed()
+            saved = self.store.load_state("options", {})
+            if saved.get("workflow") != self.options.workflow:
+                self.store.save_state("options", {**saved, "workflow": self.options.workflow})
         self.use_lessons()
         while True:
             row = self.pending()
@@ -116,9 +121,11 @@ class StoryRunner(Living):
         return False
 
     def _since_last_event(self) -> list[dict[str, Any]]:
-        """Results of the requests finished since the last event was applied."""
+        """Results of the requests finished since the last event was applied. A window is no request."""
         rows = self.store.all(
-            "SELECT * FROM turns WHERE status = 'finished' AND finished_seq = ?", self.store.seq
+            "SELECT * FROM turns WHERE status = 'finished' AND finished_seq = ? AND kind <> ?",
+            self.store.seq,
+            REVIEW,
         )
         return [{**json.loads(r["result"]), "turn": r["turn"]} for r in rows]
 
@@ -195,14 +202,22 @@ class StoryRunner(Living):
                 self.store.save_state("clock", event.logical_time)
             self.store.record_event(event.type, body)
             self.store.save_state("position", self.position + 1)
+            self.arrivals = []
             status = getattr(self, f"_on_{event.type}")(event) or "applied"
             shown = {**body, "scope": self._concerns(event)}
             self.store.trace("event", event.type, input=shown, status=status)
+            review = None
+            if event.event_id in self.windows:
+                person = self.last_active(self.world.actors[0].actor_id)
+                review = self.open_window(event.event_id, self.arrivals, person)
+            if event.accompanying_request_id:  # it waits in the queue until the window has closed
+                self._queue(event.accompanying_request_id, None)
         self._save_point("event")
-        if window := self.windows.get(event.event_id):
-            self._observe(event, window.pause_before)
-        if event.accompanying_request_id:
-            self._queue(event.accompanying_request_id, None)
+        if event.event_id in self.windows:
+            self._save_point("window")
+            if review is not None:
+                self.serve_window(review)
+            self._save_point("closed")
 
     def _concerns(self, event: StoryEvent) -> list[list[str]]:
         """Whose event this is. A person outside this scope never sees it, not even in the trace."""
@@ -224,7 +239,8 @@ class StoryRunner(Living):
 
     def _on_add_documents(self, event: StoryEvent) -> None:
         for key in event.documents:
-            self._add_document(self.story.documents[document_key(key.document_id, key.version)])
+            doc = self.story.documents[document_key(key.document_id, key.version)]
+            self.arrivals.append(self._add_document(doc))
 
     def _on_worker_restart(self, event: StoryEvent) -> None:
         if self.store.turn:
@@ -331,15 +347,7 @@ class StoryRunner(Living):
                 return replaced if isinstance(replaced, dict) else {**data, "data": replaced}
         return data
 
-    # --- observation windows and snapshots ---------------------------------------------------
-    def _observe(self, event: StoryEvent, pause_before: str) -> None:
-        """A bounded pause after new documents. The reactive strategy waits; others come later."""
-        self._save_point("window")
-        shown = {"scope": self._concerns(event), "after": event.event_id, "before": pause_before}
-        self.store.trace(
-            "window", "opened", input=shown, output={"decision": "wait for a request"}, status="reactive"
-        )
-
+    # --- snapshots ---------------------------------------------------------------------------
     def _last_id(self) -> str | None:
         return self.story.events[self.position - 1].event_id if self.position else None
 

@@ -89,6 +89,8 @@ def test_saved_state_of_an_event_can_be_branched_without_touching_the_first_run(
 def test_windows_open_only_when_asked(play):
     report, run = play([], until="E03", story=STORY, windows=True)
     opened = run.store.all("SELECT * FROM trace WHERE kind = 'window'")
+    assert {r["name"] for r in opened} == {"opened", "document_reviewed"}
+    opened = [r for r in opened if r["name"] == "opened"]
     assert [json.loads(r["input"])["after"] for r in opened] == ["E02"]
     assert list((run.folder / "snapshots").glob("*-E02-window.json"))
     assert report["last_event"] == "E03"

@@ -20,6 +20,7 @@ from vaidh.core.catalogue import dates_in, month_days_in, parse_date
 from vaidh.core.graph import Node, document, link, turn_node
 from vaidh.core.scope import strictest
 from vaidh.core.text import locate, normalise
+from vaidh.tools import proposals
 from vaidh.tools.base import ToolContext, ToolError
 from vaidh.tools.documents import visible_documents
 
@@ -304,6 +305,7 @@ def _save(ctx: ToolContext, row: sqlite3.Row, item: dict[str, Any]) -> bool:
         visibility=strictest([row["visibility"], *([old["visibility"]] if old else [])]),
     )
     link(store, Node("followup", uid), version, parents)
+    proposals.agreed(ctx, uid, title, new["owner"], new["due"])
     return store.current("followups", uid) is not None
 
 

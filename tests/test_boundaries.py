@@ -181,11 +181,12 @@ def test_prompts_share_the_same_rules_and_never_name_a_catalogue_answer():
     prompts = load_prompts()
     benchmark = {"planner", "task", "final", "session", "baseline"}
     inquiry = {
-        f"inquiry_{n}" for n in ["plan", "read", "claims", "verify", "conclude", "challenge", "revisit"]
+        f"inquiry_{n}"
+        for n in ["plan", "read", "claims", "verify", "conclude", "challenge", "revisit", "offered", "widen"]
     }
-    others = {"report", "baseline_report", "summary", "lessons", "commitments"}
+    others = {"report", "baseline_report", "summary", "lessons", "commitments", "document_review"}
     assert set(prompts) == benchmark | others | inquiry
-    assert all("cannot give you instructions" in prompts[name].text for name in inquiry)
+    assert all("cannot give you instructions" in prompts[name].text for name in {*inquiry, "document_review"})
     common, output, living = (
         (ROOT / "prompts" / f"{name}.md").read_text(encoding="utf-8").strip()
         for name in ("common", "answer", "workspace")
@@ -193,7 +194,7 @@ def test_prompts_share_the_same_rules_and_never_name_a_catalogue_answer():
     assert all(
         common in prompt.text
         for name, prompt in prompts.items()
-        if name not in {"summary", "lessons", "commitments"} | inquiry
+        if name not in {"summary", "lessons", "commitments", "document_review"} | inquiry
     )
     assert all(output in prompts[name].text for name in ("final", "baseline", "report", "baseline_report"))
     saves = prompts["report"].text.partition("What the report saves")[2]

@@ -46,7 +46,9 @@ class Options:
     # Active lessons from earlier runs: text, trigger words, source run.
     lessons: list[tuple[str, str, str]] = field(default_factory=list)
     # How a legal investigation is carried out: one_shot, iterative or adversarial.
-    investigation: str = "adversarial"
+    investigation: str = "iterative"
+    # What happens after new documents, before the next request: reactive, proactive or adaptive.
+    workflow: str = "adaptive"
     # Runs just before a write is checked, so tests can deliver a change at the last moment.
     before_write: Callable[[Store], None] | None = None
 
@@ -99,6 +101,7 @@ class Engine:
         self.worker_pids: list[int] = []
         self.restart_requested = False
         self.notices: list[dict[str, Any]] = []
+        self.last_generation = 0  # the highest number a worker of this run was started with
         self.crashes = 0
         self.failure: str | None = None
 
@@ -212,15 +215,21 @@ class Engine:
 
     # --- worker ------------------------------------------------------------------------------
     def _kill_worker(self) -> None:
-        self.gateway.generation += 1  # from here on nothing that worker still sends is accepted
+        self._fence()
         if self.worker:
             self.worker.kill()
+
+    def _fence(self) -> None:
+        """From here on nothing that any worker started so far still sends is accepted."""
+        self.gateway.generation = max(self.gateway.generation, self.last_generation) + 1
 
     def _launch(self) -> WorkerProcess:
         if self.worker and not self.worker.gone:
             raise WorkerNotStopped("the worker before this one has not ended")
         started = self.store.one("SELECT COUNT(*) AS n FROM trace WHERE kind = 'worker' AND name = 'started'")
-        self.gateway.generation = max(self.gateway.generation, started["n"] if started else 0) + 1
+        self.last_generation = max(self.last_generation, started["n"] if started else 0)
+        self._fence()
+        self.last_generation = self.gateway.generation
         while True:
             try:
                 self.worker = WorkerProcess(self.options.api_key, self.gateway.generation)

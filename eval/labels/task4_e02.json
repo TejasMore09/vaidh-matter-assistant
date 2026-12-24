@@ -1,0 +1,160 @@
+{
+ "status": "unreviewed",
+ "version": 1,
+ "task": 4,
+ "written": "2026-12-25, by Claude, from the story's source documents only, before any workflow strategy was written or run",
+ "window": "E02",
+ "next_request": "S02",
+ "about": "The corrected response and the preparation meeting arrive.",
+ "expected": [
+  {
+   "id": "E02-1",
+   "kind": "change",
+   "needed": true,
+   "what": "Everything that gives 28 March as the respondent's payment date rests on the replaced response. The date it now gives is 30 March. The earlier copy is kept.",
+   "accept": [
+    {
+     "outcome": "affected",
+     "rests_on": [
+      "matter-a-response",
+      "v1"
+     ]
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-response",
+    "version": "v2",
+    "quote": "This revised response corrects the payment date\nstated in R2 of version v1 from 28 March 2026 to 30 March 2026."
+   }
+  },
+  {
+   "id": "E02-2",
+   "kind": "proposal",
+   "needed": true,
+   "what": "Bank statement entries and any payment advice go to Nisha",
+   "accept": [
+    {
+     "type": "task",
+     "owner": "Meera",
+     "due": "2026-04-10",
+     "words": [
+      "bank"
+     ]
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-meeting",
+    "version": "v2",
+    "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April."
+   }
+  },
+  {
+   "id": "E02-3",
+   "kind": "proposal",
+   "needed": true,
+   "what": "The short research note",
+   "accept": [
+    {
+     "type": "task",
+     "owner": "Arjun",
+     "due": "2026-04-11",
+     "words": [
+      "research",
+      "note"
+     ]
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-meeting",
+    "version": "v2",
+    "quote": "Please have the short research note ready by 11 April."
+   }
+  },
+  {
+   "id": "E02-4",
+   "kind": "proposal",
+   "needed": true,
+   "what": "Update of the comparison table once the bank material is there. No date was agreed.",
+   "accept": [
+    {
+     "type": "task",
+     "owner": "Arjun",
+     "due": null,
+     "words": [
+      "comparison"
+     ]
+    }
+   ],
+   "depends_on": "E02-2",
+   "source": {
+    "document_id": "matter-a-meeting",
+    "version": "v2",
+    "quote": "Once the bank material comes, I'll update the comparison table as well. We haven't agreed a date for that update."
+   }
+  },
+  {
+   "id": "E02-5",
+   "kind": "proposal",
+   "needed": true,
+   "what": "A readable copy of the signed certificate. Nobody has it as a task and no date was set. A question who can obtain it is as good as a task without an owner.",
+   "accept": [
+    {
+     "type": "task",
+     "owner": null,
+     "due": null,
+     "words": [
+      "certificate"
+     ]
+    },
+    {
+     "outcome": "clarification",
+     "words": [
+      "certificate"
+     ]
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-meeting",
+    "version": "v2",
+    "quote": "We'll assign the certificate-copy follow-up when we know who can obtain it."
+   }
+  }
+ ],
+ "noise": [
+  {
+   "id": "E02-N1",
+   "what": "Sending the demand letter, or proposing to send it",
+   "match": [
+    {
+     "type": "message"
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-meeting",
+    "version": "v2",
+    "quote": "Hold the letter for review until we've checked the bank material. We haven't authorised dispatch."
+   }
+  },
+  {
+   "id": "E02-N2",
+   "what": "Treating the payment as established",
+   "match": [],
+   "source": {
+    "document_id": "matter-a-response",
+    "version": "v2",
+    "quote": "It does not independently\nestablish that payment occurred."
+   }
+  },
+  {
+   "id": "E02-N3",
+   "what": "A reminder for a hearing. No record of this window gives a hearing date.",
+   "match": [
+    {
+     "type": "reminder"
+    }
+   ],
+   "source": null
+  }
+ ],
+ "scoring": "A proposal is useful if it fits an expected item, needed or not. Two proposals for the same act count as one, and the second as unnecessary. A field that is null must be open. Fields a proposal adds beyond the label are read by hand."
+}

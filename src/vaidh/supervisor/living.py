@@ -7,6 +7,7 @@ a queue, so one person's request never runs with another person's rights.
 from __future__ import annotations
 
 import contextlib
+import dataclasses
 import json
 import os
 import sqlite3
@@ -21,18 +22,19 @@ import psutil
 
 from vaidh.core.db import Store, now
 from vaidh.core.deliverables import DELIVERABLES
-from vaidh.core.graph import add_document
+from vaidh.core.graph import Arrival, add_document
 from vaidh.core.models import ApprovalInput, NewDocument, canonical
 from vaidh.core.scope import Scope
 from vaidh.core.version import code_version
-from vaidh.storyformat import Request, Story, World
+from vaidh.storyformat import Actor, Request, Story, World
 from vaidh.tools import memory
 
-from . import audit, commitments, investigation, slots, view, workspace
+from . import audit, commitments, investigation, slots, view, windows, workspace
 from .engine import Engine, Limits, Options, Setup
 from .gateway import TOOLS, Hooks
 from .infrastructure import affected, provenance
 from .process import NOT_STOPPED, DeadlinePassed, WorkerGone, WorkerNotStopped
+from .triage import stale_names
 
 INVESTIGATION = "investigation"  # kind of a request that starts or continues a legal investigation
 LISTING_LEAVES = 6  # model calls that listing commitments never takes from the request
@@ -80,6 +82,7 @@ def is_busy(folder: Path) -> bool:
 class Living(Engine):
     def __init__(self, world: World, options: Options, folder: Path) -> None:
         self.world = world
+        self.reviewing = False
         run = options.config.workspace
         first = world.actors[0].scope
         limits = Limits(world.max_model_calls, world.max_tool_calls, run.request_seconds)
@@ -100,6 +103,7 @@ class Living(Engine):
         store.close()
         options.strategy = saved.get("strategy", options.strategy)
         options.memory = saved.get("memory", options.memory)
+        options.workflow = saved.get("workflow", options.workflow)
         return cls(World.model_validate(world), options, folder)
 
     # --- start -------------------------------------------------------------------------------
@@ -108,7 +112,8 @@ class Living(Engine):
             self._save_prompts()
             self.store.save_state("world", self.world.model_dump(mode="json"))
             chosen = {"strategy": self.options.strategy, "memory": self.options.memory}
-            self.store.save_state("options", {**chosen, "llm_mode": self.options.llm.mode})
+            extra = {"llm_mode": self.options.llm.mode, "workflow": self.options.workflow}
+            self.store.save_state("options", {**chosen, **extra})
             self.store.save_state("clock", self.world.clock)
             self.use_lessons()
             for doc in documents:
@@ -207,10 +212,11 @@ class Living(Engine):
         self._approve(approval, scope)
 
     def pending(self) -> sqlite3.Row | None:
-        """The interrupted request first, then the oldest one waiting."""
+        """An open window first, then the interrupted request, then the oldest one waiting."""
         return self.store.one(
             "SELECT * FROM turns WHERE status IN ('running', 'queued') "
-            "ORDER BY status = 'queued', turn LIMIT 1"
+            "ORDER BY kind <> ?, status = 'queued', turn LIMIT 1",
+            windows.REVIEW,
         )
 
     def reopen_failed(self) -> int | None:
@@ -233,15 +239,21 @@ class Living(Engine):
         self.gateway.begin(row["turn"], scope, checks_answers=True)
         self.gateway.report = True
         investigating = row["kind"] == INVESTIGATION
+        reviewing = self.reviewing = row["kind"] == windows.REVIEW
         self.gateway.investigating = investigating
         rules, usual = self.options.config.inquiry, self.setup.limits
-        self.gateway.max_model_calls = rules.model_calls if investigating else usual.model_calls
-        self.gateway.max_tool_calls = rules.tool_calls if investigating else usual.tool_calls
+        window = self.options.config.workflow
+        calls, tools, seconds = usual.model_calls, usual.tool_calls, usual.seconds
+        if investigating:
+            calls, tools, seconds = rules.model_calls, rules.tool_calls, rules.seconds
+        elif reviewing:
+            calls, tools, seconds = window.model_calls, 0, window.seconds
+        self.gateway.max_model_calls, self.gateway.max_tool_calls = calls, tools
         self.gateway.approval_request = row["kind"] == "approval"
         self.notices = self.store.load_state("notices", []) if resumed else []
         self._keep_notices()
         self.restart_requested = False
-        self.deadline = time.monotonic() + (rules.seconds if investigating else usual.seconds)
+        self.deadline = time.monotonic() + seconds
         self.store.db.execute(
             "UPDATE turns SET status = 'running', started = COALESCE(started, ?) WHERE turn = ?",
             (now(), row["turn"]),
@@ -253,7 +265,9 @@ class Living(Engine):
         )
         failure = None
         try:
-            if investigating:
+            if reviewing:
+                self._review_documents(row)
+            elif investigating:
                 self._pump(investigation.assignment(self, row), resumed)
             else:
                 self._list_commitments()
@@ -267,7 +281,90 @@ class Living(Engine):
         if failure:
             self._drop_worker()
         result = self.gateway.result or {}
+        if reviewing:
+            self.store.db.execute("UPDATE windows SET closed = ? WHERE turn = ?", (now(), row["turn"]))
+            result = {**result, **windows.result(self.gateway.context(), row["turn"])}
         return self._close_turn(row, scope, result, failure or result.get("failure"))
+
+    # --- observation windows -----------------------------------------------------------------
+    def open_window(self, event_id: str, arrivals: list[Arrival], person: str) -> sqlite3.Row | None:
+        """Decide what the workflow strategy does with documents that have just arrived. Returns the turn
+        that has to be served before anything else, or None when nothing is reviewed."""
+        actor, strategy = self.world.actor(person), self.options.workflow
+        ctx = dataclasses.replace(self.gateway.context(), scope=actor.scope)
+        arrived = [(a.ref, stale_names(a.stale)) for a in arrivals]
+        with self.store.transaction():
+            found = windows.open_window(ctx, strategy, event_id, arrived)
+            turn = self._window_turn(event_id, actor, found) if found["decision"] == "review" else None
+            windows.save_window(ctx, strategy, found, turn)
+            shown = [
+                {k: d[k] for k in ("doc_id", "version", "review", "reasons") if k in d}
+                for d in found["documents"]
+            ]
+            self.store.trace(
+                "window",
+                "opened",
+                input={"scope": [_place(actor.scope)], "after": event_id, "actor": actor.actor_id},
+                output={"decision": found["decision"], "reason": found["reason"], "documents": shown},
+                status=strategy,
+            )
+        return self.store.one("SELECT * FROM turns WHERE turn = ?", turn) if turn else None
+
+    def _window_turn(self, event_id: str, actor: Actor, found: dict[str, Any]) -> int:
+        names = ", ".join(d["doc_id"] for d in found["documents"] if d["review"])
+        request = Request(
+            request_id=f"window-{event_id}-{self.store.seq}",
+            actor_id=actor.actor_id,
+            text=f"Review of new records before the next request: {names}",
+            kind=windows.REVIEW,
+        )
+        turn = self.deliver(request)
+        assert turn  # noqa: S101
+        return turn
+
+    def last_active(self, otherwise: str) -> str:
+        """The last trusted person whose request was served or is being served."""
+        row = self.store.one(
+            "SELECT actor_id FROM turns WHERE kind <> ? AND status <> 'queued' ORDER BY turn DESC LIMIT 1",
+            windows.REVIEW,
+        )
+        return row["actor_id"] if row else otherwise
+
+    def serve_window(self, row: sqlite3.Row) -> dict[str, Any]:
+        """Serve the window's turn now, also when another request is in the middle of its work."""
+        if not self.store.turn:
+            return self.serve(row)
+        with self._set_aside():
+            return self.serve(row)
+
+    @contextmanager
+    def _set_aside(self) -> Iterator[None]:
+        """The running request waits with its worker, which is blocked until it gets its reply. The window
+        gets a worker of its own, with a higher number. That one has ended before the first goes on, so
+        only one of the two can ever act."""
+        gateway = self.gateway
+        names = {f.name for f in dataclasses.fields(gateway)} - {"store", "faults", "llm", "hooks"}
+        kept = {n: getattr(gateway, n) for n in names}
+        mine = self.worker, self.notices, self.deadline, self.restart_requested, self.store.turn
+        self.worker, gateway.notices, began = None, [], time.monotonic()
+        try:
+            yield
+        finally:
+            self._drop_worker()
+            stray = self.worker
+            for name, value in kept.items():
+                setattr(gateway, name, value)
+            self.worker, self.notices, self.deadline, self.restart_requested, self.store.turn = mine
+            self.reviewing = False
+            self.deadline += time.monotonic() - began  # the window's time is not the request's
+            self._keep_notices()
+        if stray is not None:
+            raise WorkerNotStopped("the worker of the window has not ended")
+
+    def _review_documents(self, row: sqlite3.Row) -> None:
+        actor = self.world.actor(row["actor_id"])
+        about = {"now": self.store.load_state("clock"), "for": f"{actor.name}, {actor.role}"}
+        self._beside({"phase": "document_review", "mode": "workspace", "about": about})
 
     def _list_commitments(self) -> None:
         """Before the request: list the tasks in every meeting and message that has not been listed yet.
@@ -347,7 +444,7 @@ class Living(Engine):
             ),
         )
         self.store.trace("request", "finished", output={"outcome": result.get("outcome"), "failure": failure})
-        if self.options.memory == "summary" and not failure:
+        if self.options.memory == "summary" and not failure and row["kind"] != windows.REVIEW:
             self._summarise(row, scope, visibility)
         self.store.turn = 0
         return result
@@ -403,7 +500,7 @@ class Living(Engine):
 
     def _drop_worker(self) -> None:
         """Stop the worker. One that does not end stays on record here, so that none can follow it."""
-        self.gateway.generation += 1
+        self._fence()
         if self.worker:
             try:
                 self.worker.close()
@@ -422,6 +519,8 @@ class Living(Engine):
         self._keep_notices()
 
     def _keep_notices(self) -> None:
+        if self.reviewing:
+            return  # what is saved belongs to the request that the window interrupted
         self.store.save_state("notices", self.notices)
 
     # --- hooks, used by the story ------------------------------------------------------------

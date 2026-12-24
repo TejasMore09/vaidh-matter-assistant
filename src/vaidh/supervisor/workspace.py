@@ -18,7 +18,7 @@ from vaidh.core.graph import Node, current_version, document, link, turn_node
 from vaidh.core.models import canonical, digest
 from vaidh.core.scope import strictest
 from vaidh.core.text import locate, normalise
-from vaidh.tools import memory
+from vaidh.tools import memory, proposals
 from vaidh.tools.actions import pending_proposals, unapplied_approvals
 from vaidh.tools.base import ToolContext, ToolError
 from vaidh.tools.library import LibraryError
@@ -478,6 +478,7 @@ def _save_followup(ctx: ToolContext, item: dict[str, Any], visibility: str) -> d
         visibility=strictest([visibility, *([old["visibility"]] if old else [])]),
     )
     link(store, Node("followup", uid), version, [evidence.node()])
+    proposals.agreed(ctx, uid, title, kept_owner, kept_due)
     return {"id": item_id, "owner": kept_owner, "due": kept_due}
 
 

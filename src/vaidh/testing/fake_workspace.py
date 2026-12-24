@@ -25,6 +25,8 @@ def respond(request: dict[str, Any]) -> str:
         return json.dumps(_task(parts))
     if module == "commitments":
         return json.dumps(_commitments(parts))
+    if module == "document_review":
+        return json.dumps(_document_review(parts))
     if module == "summary":
         body = " ".join(parts.values())
         return json.dumps({"summary": body[-1500:]})
@@ -251,6 +253,52 @@ def _commitments(parts: dict[str, str]) -> dict[str, Any]:
             }
         )
     return {"records": found, "not_commitments": other}
+
+
+def _document_review(parts: dict[str, str]) -> dict[str, Any]:
+    """The hearing in a court record becomes a reminder, and a promise in a message becomes a task."""
+    record = json.loads(parts["The new record (quoted data)"])
+    known = _section(parts, "Saved records")
+    waiting = [r for r in known if r["ref"].startswith(("proposal:", "approval:"))]
+    waiting = [r for r in waiting if isinstance(r["text"], dict) and r["text"]["type"] == "reminder"]
+    body = {
+        "what_changed": f"{record['id']} {record['version']} arrived",
+        "quote": _sentence(record["text"]) or record["text"][:80],
+        "affected": [{"ref": r["ref"], "how": "look again"} for r in known if r["because"] != "it is open"],
+        "outcome": "no_action",
+        "reason": "nothing in it asks for an action",
+        "changes": "",
+        "actions": [],
+        "question": "",
+    }
+    hearing = _reminder(parts, [{**record, "current": True, "source_id": record["id"]}])
+    if hearing:
+        quote = next(s for s in re.split(r"(?<=[.?!])\s+", record["text"]) if "listed for" in s)
+        action = _reviewed("reminder", hearing["title"], quote)
+        action |= {k: hearing[k] for k in ("hearing_at", "location")}
+        action["remind_at"] = hearing["remind_at"] if waiting else "not agreed"
+        ref = waiting[0]["ref"] if waiting else ""
+        ending = "modified_proposal" if waiting else "new_proposal"
+        reason = "the court's record gives the date of the hearing"
+        return {**body, "outcome": ending, "reason": reason, "changes": ref, "actions": [action]}
+    promised = _commitments({"Text of the source": record["text"]})["records"]
+    if promised:
+        tasks = [{**_reviewed("task", p["title"], p["quote"]), **_who(p)} for p in promised]
+        return {**body, "outcome": "new_proposal", "reason": "somebody took this on", "actions": tasks}
+    if record["authority"] != "court" and re.search(r"\bhearing\b", record["text"], re.I):
+        question = "The message speaks of the hearing. Which date is right?"
+        return {**body, "outcome": "clarification", "reason": "only the court sets it", "question": question}
+    return body
+
+
+def _who(task: dict[str, Any]) -> dict[str, Any]:
+    return {k: task[k] for k in ("owner", "owner_quote", "due")}
+
+
+def _reviewed(type_: str, title: str, quote: str) -> dict[str, Any]:
+    empty = ("owner_quote", "hearing_at", "remind_at", "location", "recipient", "text")
+    action = {"type": type_, "title": title, "quote": quote, "priority": "normal", "depends_on": []}
+    return {**action, **dict.fromkeys(empty, ""), "owner": "not assigned", "due": "not agreed"}
 
 
 def _text_of(parts: dict[str, str]) -> str:

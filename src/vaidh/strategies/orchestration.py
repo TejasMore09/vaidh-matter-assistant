@@ -18,6 +18,7 @@ from vaidh.worker.schemas import Arg, CommitmentList, Lessons, PlanTask, Summary
 from vaidh.worker.single_agent import SingleAgent
 
 from .investigation import investigate
+from .workflow import DocumentReviewer
 
 
 class Agent(Protocol):
@@ -112,6 +113,8 @@ def build(name: str, client: Client, llm: LanguageModel, start: dict[str, Any]) 
         return Summariser(client, llm, start)
     if start.get("phase") == "commitments":
         return CommitmentLister(client, llm, start)
+    if start.get("phase") == "document_review":
+        return DocumentReviewer(client, llm, start)
     if start.get("phase") == "lessons":
         return LessonWriter(client, llm, start)
     if start.get("phase") == "investigation":

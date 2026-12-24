@@ -179,6 +179,8 @@ def test_nothing_is_scored_before_the_labels_and_the_scorer_are_committed(tmp_pa
 
 def test_the_labels_wait_for_the_person():
     for file in cases.LABELS.rglob("*.json"):
+        if file.name == "task4_frozen.json":
+            continue  # the hashes of the frozen files, not labels
         assert json.loads(file.read_text("utf-8"))["status"] == "unreviewed"
 
 

@@ -221,3 +221,37 @@ class MemoryNote(BaseModel):
 
 class SessionNotes(BaseModel):
     memories: list[MemoryNote]
+
+
+class ReviewedAction(BaseModel):
+    """An action that a changed document makes necessary. It waits for approval."""
+
+    type: Literal["reminder", "task", "message"]
+    title: str
+    owner: str = Field(description="a person's name, or: not assigned")
+    owner_quote: str = Field(description="exact words that give it to this person; empty when not assigned")
+    due: str = Field(description="task: YYYY-MM-DD, or: not agreed")
+    hearing_at: str = Field(description="reminder: date and time with offset; empty for other types")
+    remind_at: str = Field(description="reminder: date and time with offset, or: not agreed")
+    location: str = Field(description="reminder: the place; empty if none is stated")
+    recipient: str = Field(description="message: the person; empty for other types")
+    text: str = Field(description="message: the text; empty for other types")
+    priority: Literal["high", "normal", "low"]
+    depends_on: list[str] = Field(description="what has to happen first; usually empty")
+    quote: str = Field(description="exact words of the new record on which the action rests")
+
+
+class AffectedRecord(BaseModel):
+    ref: str = Field(description="ref from the list of saved records")
+    how: str
+
+
+class DocumentReview(BaseModel):
+    what_changed: str
+    quote: str = Field(description="exact words of the new record")
+    affected: list[AffectedRecord]
+    outcome: Literal["modified_proposal", "cancelled_proposal", "new_proposal", "clarification", "no_action"]
+    reason: str
+    changes: str = Field(description="ref of the waiting proposal or approval; empty for other outcomes")
+    actions: list[ReviewedAction] = Field(description="only for new_proposal and modified_proposal")
+    question: str = Field(description="only for clarification")

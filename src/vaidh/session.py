@@ -39,7 +39,10 @@ INDEX = RUNS_DIR / "library" / "index-2.sqlite"  # the number changes with the l
 
 
 def build_options(
-    strategy: str = "adaptive", memory: str = "structured", model: str | None = None
+    strategy: str = "adaptive",
+    memory: str = "structured",
+    model: str | None = None,
+    workflow: str = "adaptive",
 ) -> Options:
     """Options for a living run. VAIDH_LLM_MODE chooses live, measure, record, replay or fake."""
     mode = os.environ.get("VAIDH_LLM_MODE", "live")
@@ -59,6 +62,7 @@ def build_options(
         if api_key is None:
             raise SystemExit(f"{KEY_NAME} is not set. Add it to .env, or set VAIDH_LLM_MODE=fake.")
     options = Options(strategy, load_workspace_prompts(), config, llm, api_key, memory=memory, model=model)
+    options.workflow = workflow
     options.lessons = lessons.active()
     if DATA_DIR.exists():
         add_library(options)

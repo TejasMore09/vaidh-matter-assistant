@@ -18,8 +18,8 @@ from typing import Any
 from .models import canonical, digest
 
 TEMPORAL = frozenset({"memory", "artifacts", "items", "claims", "proposals", "followups", "research"})
-SCHEMA_VERSION = 3
-_NEW_COLUMNS = (("followups", "owner_quote"), ("followups", "due_quote"))
+SCHEMA_VERSION = 4
+_NEW_COLUMNS = (("followups", "owner_quote"), ("followups", "due_quote"), ("proposals", "about"))
 GENESIS = "0" * 64
 
 
@@ -53,7 +53,8 @@ class Store:
 
     def _upgrade(self) -> None:
         """Add what newer code needs. Nothing that exists is changed."""
-        self.db.executescript(_script("schema_3.sql"))
+        for name in ("schema_3.sql", "schema_4.sql"):
+            self.db.executescript(_script(name))
         for table, column in _NEW_COLUMNS:
             if column not in {row["name"] for row in self.db.execute(f"PRAGMA table_info({table})")}:
                 self.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT")

@@ -14,6 +14,7 @@ from vaidh.supervisor import writegate
 from vaidh.supervisor.faults import InjectedTimeout
 from vaidh.supervisor.writegate import ApprovedAction, Refused
 
+from . import proposals
 from .base import Args, ToolContext, ToolError, ToolResult, required, split_ids
 from .documents import find_visible
 
@@ -100,8 +101,11 @@ def prepare_action(ctx: ToolContext, args: Args) -> ToolResult:
                 sources = approval.sources
                 break
     ctx.faults.hit("before_proposal_saved")
-    _save_proposal(ctx, action_id, payload, sources)
+    earlier = proposals.cancelled_before(ctx, payload, sources) if ctx.living else None
+    save_proposal(ctx, action_id, payload, sources)
     data = {"action_id": action_id, "status": status, "reason": reason, **payload.model_dump()}
+    if earlier:
+        data["cancelled_before"] = f"{earlier['uid']} asked for the same and was cancelled: tell the person"
     return ToolResult(data, summary=data)
 
 
@@ -136,10 +140,18 @@ def unapplied_approvals(ctx: ToolContext) -> list[ApprovedAction]:
     ]
 
 
-def _save_proposal(ctx: ToolContext, action_id: str, payload: Payload, sources: list[SourceRef]) -> None:
+def save_proposal(
+    ctx: ToolContext,
+    action_id: str,
+    payload: Payload,
+    sources: list[SourceRef],
+    about: dict[str, Any] | None = None,
+) -> list[str]:
+    """Save it once. In a living matter it takes the place of open proposals for the same act, whose IDs
+    are returned."""
     old = ctx.store.current("proposals", action_id)
-    if old and old["payload_hash"] == payload.hash and old["status"] != "stale":
-        return
+    if old and old["payload_hash"] == payload.hash and old["status"] not in {"stale", "cancelled"}:
+        return []
     with ctx.store.transaction():
         version = ctx.store.revise(
             "proposals",
@@ -153,9 +165,13 @@ def _save_proposal(ctx: ToolContext, action_id: str, payload: Payload, sources: 
             visibility=writegate.visibility_of(ctx.store, sources, ctx.scope.work_class),
             turn=ctx.store.turn,
             status="proposed",
+            about=canonical(about) if about else (old["about"] if old else None),
         )
         parents = [(Node("document", s.uid), s.version) for s in sources]
         link(ctx.store, Node("proposal", action_id), version, parents)
+        replaced = proposals.close_twins(ctx, payload, action_id) if ctx.living else []
+        ctx.faults.hit("during_proposal")
+    return replaced
 
 
 def _known_payload(ctx: ToolContext, action_id: str) -> Payload:
@@ -165,7 +181,7 @@ def _known_payload(ctx: ToolContext, action_id: str) -> Payload:
         return Payload(type=row["type"], fields=json.loads(row["fields"]))
     for approval in visible_approvals(ctx):
         if approval.action_id == action_id:
-            _save_proposal(ctx, action_id, approval.payload, approval.sources)
+            save_proposal(ctx, action_id, approval.payload, approval.sources)
             return approval.payload
     if row or writegate.approvals_for(ctx.store, action_id):
         ctx.blocked.append(action_id)

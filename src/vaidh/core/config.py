@@ -104,6 +104,13 @@ class InquirySettings(Strict):
     nli_silence_counts: bool
 
 
+class WorkflowSettings(Strict):
+    """Limits of one observation window, the same for every workflow strategy."""
+
+    model_calls: int = Field(gt=0)
+    seconds: float
+
+
 class Config(Strict):
     roles: dict[str, str]
     limits: dict[str, ModelLimit]
@@ -114,6 +121,7 @@ class Config(Strict):
     search: SearchSettings
     local: LocalModelSettings
     inquiry: InquirySettings
+    workflow: WorkflowSettings
     prices: dict[str, Price] = {}
 
     def model_for(self, role: str, override: str | None = None) -> str:

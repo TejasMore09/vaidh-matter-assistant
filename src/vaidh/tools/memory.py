@@ -177,6 +177,7 @@ def write_memory(ctx: ToolContext, args: Args) -> ToolResult:
             [(Node("document", source["uid"]), int(source["version"]))],
         )
         stale = invalidate(ctx.store, [Node("memory", uid)])
+        ctx.faults.hit("during_memory_write")
     names = [_artifact_name(ctx.store, node.id) for node in stale if node.type == "artifact"]
     return ToolResult(
         {"status": "saved", "key": key, "made_stale": names},

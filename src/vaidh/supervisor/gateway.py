@@ -22,7 +22,7 @@ from vaidh.tools import actions, documents, memory, reviews
 from vaidh.tools.base import ToolContext, ToolError, ToolResult, ToolSpec
 from vaidh.tools.library import Library
 
-from . import answers, commitments, inquiry, investigation, workspace
+from . import answers, commitments, inquiry, investigation, windows, workspace
 from .faults import Faults
 from .quota import DailyLimitReached, Quota
 from .recorder import Recorder
@@ -196,6 +196,7 @@ class Gateway:
             structured=self.structured,
             approval_request=self.approval_request,
             inquiry_rules=self.config.inquiry,
+            living=self.report,
         )
 
     # --- budget ------------------------------------------------------------------------------
@@ -233,6 +234,7 @@ class Gateway:
             "review": self._review,
             "commitments": self._commitments,
             "inquiry": self._inquiry,
+            "document_review": self._document_review,
             "finish": self._finish,
         }
         try:
@@ -336,6 +338,10 @@ class Gateway:
         output = {k: v for k, v in result.items() if k not in {"to_check", "findings"}}
         self.store.trace("inquiry", str(message.get("act")), input=given, output=output)
         return result
+
+    def _document_review(self, message: dict[str, Any]) -> dict[str, Any]:
+        """The next changed document to look at, or the judgment on one."""
+        return windows.receive(self.context(), message)
 
     def _note_reads(self, result: ToolResult, task_id: str | None) -> None:
         """Link what was shown to this request, so that later we know what could have shaped it."""
@@ -499,6 +505,9 @@ class Gateway:
                 (self.store.turn, task_id),
             )
             self.store.trace("task", "started", output=body, task_id=task_id)
+            running = "SELECT COUNT(*) AS n FROM plan_tasks WHERE turn = ? AND status = 'running'"
+            if (row := self.store.one(running, self.store.turn)) and row["n"] > 1:
+                self.faults.hit("parallel_branch")
             return {}
         if kind == "task_finished":
             return self._task_finished(str(task_id), body)

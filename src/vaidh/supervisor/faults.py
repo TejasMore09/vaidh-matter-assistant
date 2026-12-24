@@ -5,13 +5,31 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Literal
 
-Point = Literal["before_proposal_saved", "before_write", "before_commit", "after_commit", "after_reply"]
+Point = Literal[
+    "before_proposal_saved",
+    "during_proposal",
+    "before_write",
+    "before_commit",
+    "after_commit",
+    "after_reply",
+    "during_memory_write",
+    "during_document_review",
+    "parallel_branch",
+]
+# Points inside one request for a write, then the points of milestone 4.
 POINTS: tuple[Point, ...] = (
     "before_proposal_saved",
     "before_write",
     "before_commit",
     "after_commit",
     "after_reply",
+)
+ALL_POINTS: tuple[Point, ...] = (
+    *POINTS,
+    "during_proposal",
+    "during_memory_write",
+    "during_document_review",
+    "parallel_branch",
 )
 WRITE_MODES: dict[str, Point] = {
     "commit_then_timeout_once": "after_commit",
