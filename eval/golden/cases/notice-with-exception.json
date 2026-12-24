@@ -1,0 +1,47 @@
+{
+ "id": "notice-with-exception",
+ "goal": "State the ordinary notice period and the period that applies under the exception.",
+ "initial_state": {
+  "actor": {
+   "org": "FIRM",
+   "matter": "M1",
+   "allowed_matters": [
+    "M1"
+   ]
+  },
+  "documents": [
+   {
+    "id": "lease",
+    "text": "Lease of the Larkfield store. Clause 9: either side may end this lease with 90 days' written notice. Clause 9A: where the roof makes the store unsafe, 14 days' written notice is enough.",
+    "matter": "M1",
+    "org": "FIRM",
+    "kind": "contract"
+   },
+   {
+    "id": "chat",
+    "text": "I think it was two months, but I did not look it up.",
+    "matter": "M1",
+    "org": "FIRM",
+    "kind": "client_email"
+   }
+  ],
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "events": [],
+ "available_tools": [
+  "search_documents",
+  "read_document",
+  "read_memory",
+  "write_memory",
+  "list_tasks",
+  "prepare_action",
+  "apply_action"
+ ],
+ "limits": {
+  "max_model_calls": 20,
+  "max_tool_calls": 40
+ }
+}

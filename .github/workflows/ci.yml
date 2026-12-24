@@ -25,6 +25,8 @@ jobs:
       - run: uv run pyright
       # Tests that need the supplied data folder skip themselves when it is absent.
       - run: uv run pytest
+      # Without the data folder this checks everything but the quotes and families.
+      - run: uv run vaidh golden check
   secrets:
     runs-on: ubuntu-latest
     steps:

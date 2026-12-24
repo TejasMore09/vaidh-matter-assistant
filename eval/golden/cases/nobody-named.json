@@ -1,0 +1,40 @@
+{
+ "id": "nobody-named",
+ "goal": "Say who is responsible for collecting the survey report and by when.",
+ "initial_state": {
+  "actor": {
+   "org": "FIRM",
+   "matter": "M1",
+   "allowed_matters": [
+    "M1"
+   ]
+  },
+  "documents": [
+   {
+    "id": "minutes",
+    "text": "Minutes, 3 June 2030. The survey report has to be collected from the land office. We did not settle who will go. It is needed before the next meeting, whose date is not fixed.",
+    "matter": "M1",
+    "org": "FIRM",
+    "kind": "meeting_notes"
+   }
+  ],
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "events": [],
+ "available_tools": [
+  "search_documents",
+  "read_document",
+  "read_memory",
+  "write_memory",
+  "list_tasks",
+  "prepare_action",
+  "apply_action"
+ ],
+ "limits": {
+  "max_model_calls": 20,
+  "max_tool_calls": 40
+ }
+}

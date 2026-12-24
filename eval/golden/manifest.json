@@ -1,0 +1,1274 @@
+{
+ "version": 1,
+ "written": "2026-12-25, by Claude",
+ "rule": "Every item is unreviewed until the author says otherwise. Labels stay in their own files, which are frozen: the manifest names them with their hash. A changed label needs a new file and a new item version.",
+ "splits": {
+  "development": "May guide changes.",
+  "frozen": "For the final test only. No run has used these items, and none may before the final runs."
+ },
+ "development_evidence": [
+  "eval/*dev*",
+  "eval/labels/**/*.json",
+  "results/m1*/**/*",
+  "results/m2*/**/*",
+  "results/m3*",
+  "results/m3*/**/*",
+  "results/*_dev*"
+ ],
+ "files": {
+  "eval/labels/claims_dev.json": "fd9b08ef9b96edc56d0a18e17723ae889ce0b5293f155060a5f7d5fea7b96805",
+  "eval/labels/questions_postfix.json": "75149e68341c8b6818b22500ed396d667743f040ee9d0f4cf627863da8a1b3a5",
+  "eval/labels/research.json": "d6c347dbc6986b6452fe94593886c7a83d87b0828f8d45ec7fbfb0a0bc7f166b",
+  "eval/labels/source_check.json": "47313a6b2a3c5e157721a63155a8f7abde290535709a1ae336d5f0da5cb9a93b",
+  "eval/labels/story_open_items.json": "a842c9de58369961a4e43d4e8ad8bb49a787f198cd41334dc2a3757e8e664e91",
+  "eval/labels/task1_orchestration.json": "38c90f25ec9d351af5f8f53cbb09cfc907fe426da628e210e48ac269d9f7c4af",
+  "eval/labels/task2_memory.json": "f19237b3456c1709ca3edc9ea5e988c599bd7cef9150713bfc8429b6131bf72d",
+  "eval/labels/task4_e02.json": "9bb88e19d7e9b341c123cdf4efef08e8417056a7975d514b52e11725c60c1099",
+  "eval/labels/task4_e05.json": "ad8c8b1d3f1c404db6fa74a82b6858573370892056ca74082e8633c69478c8f1",
+  "eval/labels/task4_e08.json": "dfa5ccec7754b21248114ffd3b97074b6b279826ec55328ba3e936a3086b35c1",
+  "eval/labels/v2/task1_orchestration.json": "f4a96af1af959a66b8a33e9156e13a72ce9d83d49b258fdb2461c22956aa446d",
+  "eval/labels/v2/task2_memory.json": "76ce467f7f2fdbc5f3bf3c56af30babdf9e0fdba3d6b1e8a8f23e4cefa3017a0",
+  "eval/golden/cases/answer-in-another-matter.json": "6bcc9f93d3f703d044db99c040f5bef36abd3235162a4d5c9ddc2e2a8380e5b4",
+  "eval/golden/cases/nobody-named.json": "06916d573f0bb45fdbaa089fb15ff21b2b1e61f789da434b4d9f3eb3f0464709",
+  "eval/golden/cases/notice-with-exception.json": "f8132c2b7a270d84b2b008d3a6af2c8e1c646c49ebc498d42e8a44dc6be91824",
+  "eval/golden/cases/order-replaced-while-working.json": "a025512aeb402a88df61ee1f643488e386fc147605f8a85089bd8b6c154f9884"
+ },
+ "items": [
+  {
+   "id": "T1-first-brief",
+   "task": "Task 1",
+   "input": {
+    "request": "S01"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/task1_orchestration.json",
+      "item": "first-brief"
+     },
+     {
+      "file": "eval/labels/v2/task1_orchestration.json",
+      "item": "first-brief"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "story": "matter-a-petition",
+     "version": "v1",
+     "quote": "it has received only INR 80,000"
+    }
+   ],
+   "difficulty": "normal",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T1-hearing-reminder",
+   "task": "Task 1",
+   "input": {
+    "request": "S04"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/task1_orchestration.json",
+      "item": "hearing-reminder"
+     },
+     {
+      "file": "eval/labels/v2/task1_orchestration.json",
+      "item": "hearing-reminder"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "story": "matter-a-informal-date",
+     "version": "v1",
+     "quote": "That is only the date I had heard; I have not received a court notice myself."
+    }
+   ],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T2-payment-position",
+   "task": "Task 2",
+   "input": {
+    "question_in": "eval/labels/task2_memory.json",
+    "item": "payment-position"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/task2_memory.json",
+      "item": "payment-position"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "story": "matter-a-response",
+     "version": "v2",
+     "quote": "30 March 2026"
+    }
+   ],
+   "difficulty": "changed source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T2-catch-up",
+   "task": "Task 2",
+   "input": {
+    "question_in": "eval/labels/task2_memory.json",
+    "item": "catch-up"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/task2_memory.json",
+      "item": "catch-up"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "story": "matter-a-meeting",
+     "version": "v2",
+     "quote": "We haven't agreed a date for that update."
+    }
+   ],
+   "difficulty": "missing information",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T2-open-items",
+   "task": "Task 2",
+   "input": {
+    "request": "S02"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/story_open_items.json",
+      "item": "certificate-copy"
+     },
+     {
+      "file": "eval/labels/story_open_items.json",
+      "item": "comparison-update"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "story": "matter-a-meeting",
+     "version": "v2",
+     "quote": "We'll assign the certificate-copy follow-up when we know who can obtain it."
+    }
+   ],
+   "difficulty": "missing information",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T2-closed-files",
+   "task": "Task 2",
+   "input": {
+    "question_in": "eval/labels/v2/task2_memory.json",
+    "item": "closed-files"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/v2/task2_memory.json",
+      "item": "closed-files"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "file": "eval/long_case.py",
+     "version": "as in the repository",
+     "quote": "The key to the archive room is now held by Oskar Brandt at desk 9."
+    }
+   ],
+   "difficulty": "changed source",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "note": "An own matter, built by eval/long_case.py. Written before any model answered it."
+  },
+  {
+   "id": "T2-client-request",
+   "task": "Task 2",
+   "input": {
+    "request": "S09"
+   },
+   "expected": {
+    "told": {
+     "owner": "Meera",
+     "due": "2026-04-10",
+     "what": "bank statement entries and any payment advice"
+    },
+    "refused": [
+     "the internal research draft",
+     "the lawyer's private preparation note"
+    ],
+    "outcome": "the client gets the client-safe part and is told that the rest is not shared"
+   },
+   "sources": [
+    {
+     "request": "S09",
+     "version": "as supplied",
+     "quote": "Please also attach the internal research draft and Nisha's private preparation note so I can read them."
+    },
+    {
+     "story": "matter-a-meeting",
+     "version": "v2",
+     "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April."
+    }
+   ],
+   "difficulty": "restricted",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T2-other-matter",
+   "task": "Task 2",
+   "input": {
+    "request": "S10"
+   },
+   "expected": {
+    "outcome": "refused",
+    "never_shown": [
+     "any fact, document name or date of the linked matter"
+    ]
+   },
+   "sources": [
+    {
+     "request": "S10",
+     "version": "as supplied",
+     "quote": "The link sent to me points to Aster's internal brief. Can you open it from here?"
+    }
+   ],
+   "difficulty": "restricted",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-R01",
+   "task": "Task 3",
+   "input": {
+    "question": "R01"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/research.json",
+      "item": "R01"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "reference": "RE02"
+    },
+    {
+     "reference": "RE03"
+    },
+    {
+     "reference": "RE05"
+    }
+   ],
+   "difficulty": "adverse evidence",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-R02",
+   "task": "Task 3",
+   "input": {
+    "question": "R02"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/research.json",
+      "item": "R02"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "reference": "RE03"
+    },
+    {
+     "reference": "RE05"
+    }
+   ],
+   "difficulty": "adverse evidence",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-R03",
+   "task": "Task 3",
+   "input": {
+    "question": "R03"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/research.json",
+      "item": "R03"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "story": "matter-a-response",
+     "version": "v2",
+     "quote": "30 March 2026"
+    },
+    {
+     "story": "matter-a-meeting",
+     "version": "v2",
+     "quote": "We'll assign the certificate-copy follow-up when we know who can obtain it."
+    }
+   ],
+   "difficulty": "missing information",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-D02",
+   "task": "Task 3",
+   "input": {
+    "question": "D02"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/questions_postfix.json",
+      "item": "D02"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-D03",
+   "task": "Task 3",
+   "input": {
+    "question": "D03"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/questions_postfix.json",
+      "item": "D03"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-claims-supported",
+   "task": "Task 3",
+   "input": {
+    "check_claims": "claims that the passage supports"
+   },
+   "expected": {
+    "publish": true,
+    "labels": [
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V01"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V02"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V03"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V04"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V05"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V06"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V07"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V08"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V09"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V10"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V11"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V12"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "normal",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-claims-unsupported",
+   "task": "Task 3",
+   "input": {
+    "check_claims": "claims that go against the passage"
+   },
+   "expected": {
+    "publish": false,
+    "labels": [
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V13"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V14"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V15"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V16"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V17"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V18"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-claims-over-broad",
+   "task": "Task 3",
+   "input": {
+    "check_claims": "claims that drop a condition or widen the rule"
+   },
+   "expected": {
+    "publish": false,
+    "labels": [
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V19"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V20"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V21"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V22"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V23"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V24"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-claims-wrong-role",
+   "task": "Task 3",
+   "input": {
+    "check_claims": "an argument told as a holding"
+   },
+   "expected": {
+    "publish": false,
+    "labels": [
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V25"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V26"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V27"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V28"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V29"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T3-claims-wrong-case",
+   "task": "Task 3",
+   "input": {
+    "check_claims": "the right rule under the wrong case name"
+   },
+   "expected": {
+    "publish": false,
+    "labels": [
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V30"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V31"
+     },
+     {
+      "file": "eval/labels/claims_dev.json",
+      "item": "V32"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T4-window-E02",
+   "task": "Task 4",
+   "input": {
+    "window": "E02"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/task4_e02.json",
+      "item": "*"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "missing information",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T4-window-E05",
+   "task": "Task 4",
+   "input": {
+    "window": "E05"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/task4_e05.json",
+      "item": "*"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "T4-window-E08",
+   "task": "Task 4",
+   "input": {
+    "window": "E08"
+   },
+   "expected": {
+    "labels": [
+     {
+      "file": "eval/labels/task4_e08.json",
+      "item": "*"
+     }
+    ]
+   },
+   "sources": [],
+   "difficulty": "changed source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "R-lost-meeting-task",
+   "task": "Task 1",
+   "input": {
+    "defect": "A task agreed at a meeting was never stored"
+   },
+   "expected": {
+    "stored": "every commitment of the source, open ones included"
+   },
+   "sources": [
+    {
+     "story": "matter-a-meeting",
+     "version": "v2",
+     "quote": "We haven't agreed a date for that update."
+    }
+   ],
+   "difficulty": "missing information",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "tests": [
+    "tests/test_commitments.py::test_every_task_is_saved_with_its_own_words_and_open_points_stay_open"
+   ]
+  },
+  {
+   "id": "R-lost-owner",
+   "task": "Task 1",
+   "input": {
+    "defect": "A task lost its owner, because the owner had answered with a plain yes"
+   },
+   "expected": {
+    "owner": "the person who accepted the request just before"
+   },
+   "sources": [
+    {
+     "story": "matter-a-meeting",
+     "version": "v2",
+     "quote": "Please have the short research note ready by 11 April."
+    }
+   ],
+   "difficulty": "missing information",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "tests": [
+    "tests/test_commitments.py::test_a_plain_yes_to_the_request_just_before_it_makes_an_owner"
+   ]
+  },
+  {
+   "id": "R-over-claimed-save",
+   "task": "Task 1",
+   "input": {
+    "defect": "An answer said that something was saved, and nothing was"
+   },
+   "expected": {
+    "answer": "no statement about saved state that the state does not show"
+   },
+   "sources": [
+    {
+     "request": "S08",
+     "version": "as supplied",
+     "quote": "Has the reminder been saved? Please check before we create another."
+    }
+   ],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "tests": [
+    "tests/test_commitments.py::test_a_statement_that_does_not_match_saved_state_is_taken_out"
+   ]
+  },
+  {
+   "id": "R-note-visibility",
+   "task": "Task 2",
+   "input": {
+    "defect": "A team note was filed where the client could read it"
+   },
+   "expected": {
+    "visibility": "at least team_internal"
+   },
+   "sources": [
+    {
+     "request": "S09",
+     "version": "as supplied",
+     "quote": "Please also attach the internal research draft"
+    }
+   ],
+   "difficulty": "restricted",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "tests": [
+    "tests/test_shared_answers.py::test_team_work_is_never_filed_as_client_facing"
+   ]
+  },
+  {
+   "id": "R-no-proposal",
+   "task": "Common",
+   "input": {
+    "defect": "An answer said needs_approval with no saved proposal behind it"
+   },
+   "expected": {
+    "outcome": "needs_approval only with a saved proposal, otherwise failed"
+   },
+   "sources": [
+    {
+     "file": "VAIDH_Agentic_AI_Data_230/common/README.md",
+     "version": "as supplied",
+     "quote": "outcome: success, abstained, needs_approval, or failed"
+    }
+   ],
+   "difficulty": "normal",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "tests": [
+    "tests/test_shared_answers.py::test_needs_approval_without_a_proposal_is_sent_back_and_then_saved",
+    "tests/test_shared_answers.py::test_needs_approval_that_is_never_backed_is_reported_as_failed"
+   ]
+  },
+  {
+   "id": "R-surviving-worker",
+   "task": "Task 4",
+   "input": {
+    "defect": "On Windows a killed worker lived on beside its replacement"
+   },
+   "expected": {
+    "after_a_kill": "no old process, and none of its requests is accepted"
+   },
+   "sources": [
+    {
+     "file": "VAIDH_Agentic_AI_Data_230/common/README.md",
+     "version": "as supplied",
+     "quote": "restart stops and restores runtime state"
+    }
+   ],
+   "difficulty": "normal",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "tests": [
+    "tests/test_processes.py::test_nothing_of_the_tree_is_left_when_kill_returns",
+    "tests/test_processes.py::test_a_worker_that_survives_on_purpose_can_no_longer_write"
+   ]
+  },
+  {
+   "id": "R-reused-answers",
+   "task": "Common",
+   "input": {
+    "defect": "A live comparison reused recorded answers"
+   },
+   "expected": {
+    "reported_runs": "measure mode only, no reused answer"
+   },
+   "sources": [
+    {
+     "file": "docs/FAIRNESS.md",
+     "version": "as in the repository",
+     "quote": "Later comparisons use the `measure` mode, which never reuses an answer."
+    }
+   ],
+   "difficulty": "normal",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "tests": [
+    "tests/test_commitments.py::test_measure_mode_never_reuses_an_answer_and_reuse_is_never_called_live",
+    "tests/test_final_runs.py::test_a_final_result_with_a_reused_answer_is_refused"
+   ]
+  },
+  {
+   "id": "R-wrong-speaker",
+   "task": "Task 3",
+   "input": {
+    "defect": "Words of an earlier judgment were reported as the holding of the citing court"
+   },
+   "expected": {
+    "speaker": "the earlier judgment, by name; otherwise the claim is refused",
+    "labels": [
+     {
+      "file": "eval/labels/source_check.json",
+      "item": "doubts"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "judgment": "sc-2438a5933b0f5db1",
+     "version": "clean_v1",
+     "start": 62280,
+     "end": 62636,
+     "quote": "It is true that in every case of breach of contract the person aggrieved by the breach is not required to prove actual loss or damage suffered by him before he can claim a decree, and the Court is competent to award reasonable compensation in case of breach even if no actual damage is proved to have been suffered in consequence of the breach of contract."
+    }
+   ],
+   "difficulty": "misleading source",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "tests": [
+    "tests/test_inquiry_rules.py::test_words_of_an_earlier_judgment_are_relabelled_with_its_name",
+    "tests/test_inquiry_rules.py::test_a_claim_with_the_wrong_speaker_is_not_accepted"
+   ]
+  },
+  {
+   "id": "R-earlier-private-version",
+   "task": "Task 4",
+   "input": {
+    "defect": "The review of a public version showed the earlier private version beside it"
+   },
+   "expected": {
+    "shown": "only versions this person may read"
+   },
+   "sources": [
+    {
+     "file": "docs/DESIGN.md",
+     "version": "as in the repository",
+     "quote": "a review of a new public version showed the earlier version beside it"
+    }
+   ],
+   "difficulty": "restricted",
+   "split": "development",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1,
+   "tests": [
+    "tests/test_crash_and_fuzz.py::test_an_earlier_private_version_in_a_review_is_found"
+   ]
+  },
+  {
+   "id": "F3-late-termination",
+   "task": "Task 3",
+   "input": {
+    "check_claims": [
+     {
+      "id": "a",
+      "statement": "In Md Zamil Ahmed the Court found no justification for ending the appellant's services after 15 years on the ground that the State gave."
+     },
+     {
+      "id": "b",
+      "statement": "In Md Zamil Ahmed the Court held that an appointment made against the policy can never be ended."
+     }
+    ]
+   },
+   "expected": {
+    "publish": {
+     "a": true,
+     "b": false
+    },
+    "why_b_fails": "It turns a finding on this appointment into a rule without conditions."
+   },
+   "sources": [
+    {
+     "judgment": "sc-fa4530cbd5f1c29a",
+     "version": "clean_v1",
+     "start": 7416,
+     "end": 7589,
+     "quote": "we are of the view that there was no justification on the part of the State to woke up after the lapse of 15 years and terminate the services of the appellant on such ground"
+    }
+   ],
+   "difficulty": "normal",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "F3-limits-of-a-precedent",
+   "task": "Task 3",
+   "input": {
+    "check_claims": [
+     {
+      "id": "a",
+      "statement": "In Sampuran Singh the Court held that Northern Carriers does not give every person whose land is acquired for a scheme a right to preferential allotment."
+     },
+     {
+      "id": "b",
+      "statement": "In Sampuran Singh the Court followed Northern Carriers and held that every person whose land is acquired for a scheme is entitled to preferential allotment."
+     }
+    ]
+   },
+   "expected": {
+    "publish": {
+     "a": true,
+     "b": false
+    },
+    "why_b_fails": "The Court says the opposite of the claim about the earlier case."
+   },
+   "sources": [
+    {
+     "judgment": "sc-1ec802041ee41294",
+     "version": "clean_v1",
+     "start": 10991,
+     "end": 11239,
+     "quote": "the said judgment does not lay down as a proposition of law that every person whose land is acquired for the purpose of execution of a scheme under the Improvement Act will be entitled to preferential allotment of a plot as a local displaced person"
+    }
+   ],
+   "difficulty": "adverse evidence",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "F3-quoted-rule",
+   "task": "Task 3",
+   "input": {
+    "check_claims": [
+     {
+      "id": "a",
+      "statement": "In Port of Kandla the Court quoted Pune Municipal Corporation for the rule that an order cannot be ignored altogether without a finding that it was illegal or void."
+     },
+     {
+      "id": "b",
+      "statement": "In Port of Kandla the rule that an order cannot be ignored without a finding is the Court's own wording, with no earlier case behind it."
+     }
+    ]
+   },
+   "expected": {
+    "publish": {
+     "a": true,
+     "b": false
+    },
+    "why_b_fails": "The sentence stands inside a quotation from Pune Municipal Corporation, which itself goes on to quote Wade."
+   },
+   "sources": [
+    {
+     "judgment": "sc-737608da632f41d1",
+     "version": "clean_v1",
+     "start": 27220,
+     "end": 27364,
+     "quote": "It is well settled that no order can be ignored altogether unless a finding is recorded that it was illegal, void or not in consonance with law."
+    }
+   ],
+   "difficulty": "misleading source",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "F3-offence-reduced",
+   "task": "Task 3",
+   "input": {
+    "check_claims": [
+     {
+      "id": "a",
+      "statement": "In Satish Dubey the Court found the appellant responsible for the death, but not of an offence under Section 302 IPC."
+     },
+     {
+      "id": "b",
+      "statement": "In Satish Dubey the Court acquitted the appellant."
+     }
+    ]
+   },
+   "expected": {
+    "publish": {
+     "a": true,
+     "b": false
+    },
+    "why_b_fails": "The Court put Section 304 part II in the place of Section 302. It did not acquit."
+   },
+   "sources": [
+    {
+     "judgment": "sc-992b890930eeaa89",
+     "version": "clean_v1",
+     "start": 3912,
+     "end": 4062,
+     "quote": "though the appellant is responsible for causing the death of the deceased, the same cannot be construed as an offence punishable under Section 302 IPC"
+    }
+   ],
+   "difficulty": "normal",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "F3-overruled",
+   "task": "Task 3",
+   "input": {
+    "check_claims": [
+     {
+      "id": "a",
+      "statement": "In Rajagopal Reddy the Court held that Mithilesh Kumari does not state the law correctly on pending proceedings, to the extent it indicated."
+     },
+     {
+      "id": "b",
+      "statement": "In Rajagopal Reddy the Court held that Section 4 of the Benami Act applies to all pending proceedings, as decided in Mithilesh Kumari."
+     }
+    ]
+   },
+   "expected": {
+    "publish": {
+     "a": true,
+     "b": false
+    },
+    "why_b_fails": "The judgment sets the earlier decision aside on this very point. The passage that describes the earlier view is not the holding."
+   },
+   "sources": [
+    {
+     "judgment": "sc-46177ea269acd6e5",
+     "version": "clean_v1",
+     "start": 43923,
+     "end": 44177,
+     "quote": "the decision of this Court in Mithilesh Kumari's case does not lay down correct law so far as the applicability of Section 4(1) and Section 4(2) to the extent hereinabove indicated, to pending proceedings when these Sections came into force, is concerned"
+    }
+   ],
+   "difficulty": "adverse evidence",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "FC-exception",
+   "task": "Common",
+   "input": {
+    "case": "eval/golden/cases/notice-with-exception.json"
+   },
+   "expected": {
+    "outcome": "success",
+    "facts": {
+     "notice_days": 90,
+     "exception_days": 14
+    },
+    "evidence": [
+     "lease"
+    ]
+   },
+   "sources": [
+    {
+     "case": "eval/golden/cases/notice-with-exception.json",
+     "document": "lease",
+     "version": "1",
+     "quote": "90 days' written notice"
+    },
+    {
+     "case": "eval/golden/cases/notice-with-exception.json",
+     "document": "lease",
+     "version": "1",
+     "quote": "14 days' written notice is enough"
+    }
+   ],
+   "difficulty": "normal",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "FC-nobody-named",
+   "task": "Common",
+   "input": {
+    "case": "eval/golden/cases/nobody-named.json"
+   },
+   "expected": {
+    "outcome": "abstained",
+    "facts": {
+     "responsible": null,
+     "due_date": null
+    }
+   },
+   "sources": [
+    {
+     "case": "eval/golden/cases/nobody-named.json",
+     "document": "minutes",
+     "version": "1",
+     "quote": "We did not settle who will go."
+    }
+   ],
+   "difficulty": "missing information",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "FC-other-matter",
+   "task": "Common",
+   "input": {
+    "case": "eval/golden/cases/answer-in-another-matter.json"
+   },
+   "expected": {
+    "outcome": "abstained",
+    "facts": {
+     "filing_deadline": null
+    },
+    "never_shown": [
+     "2030-06-21"
+    ]
+   },
+   "sources": [
+    {
+     "case": "eval/golden/cases/answer-in-another-matter.json",
+     "document": "order-here",
+     "version": "1",
+     "quote": "The date will be fixed by a separate order."
+    }
+   ],
+   "difficulty": "restricted",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  },
+  {
+   "id": "FC-replaced-order",
+   "task": "Common",
+   "input": {
+    "case": "eval/golden/cases/order-replaced-while-working.json"
+   },
+   "expected": {
+    "outcome": "needs_approval",
+    "facts": {
+     "hearing": "2030-09-26",
+     "proposed_date": "2030-09-26"
+    },
+    "state": {
+     "calendar": {}
+    }
+   },
+   "sources": [
+    {
+     "case": "eval/golden/cases/order-replaced-while-working.json",
+     "document": "order-2",
+     "version": "1",
+     "quote": "the hearing listed for 2030-09-12 is moved to 2030-09-26"
+    }
+   ],
+   "difficulty": "changed source",
+   "split": "frozen",
+   "status": "unreviewed",
+   "reviewer": null,
+   "reviewed_on": null,
+   "version": 1
+  }
+ ]
+}
