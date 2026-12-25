@@ -116,6 +116,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/runs/{run}/tools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tools
+         * @description The tools that a request of this run has, and which of them the sandbox can switch off.
+         */
+        get: operations["tools_api_runs__run__tools_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/runs/{run}/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Limits
+         * @description What one request may use, for each kind of request, under the settings that hold now. The kinds are
+         *     those of `kind` in a request.
+         */
+        get: operations["limits_api_runs__run__limits_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/runs/{run}/requests": {
         parameters: {
             query?: never;
@@ -225,6 +266,27 @@ export interface paths {
          * @description Exact text of one version, by number or label. The newest one if left out.
          */
         get: operations["document_text_api_runs__run__documents__doc_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/runs/{run}/library/{document_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Judgment Text
+         * @description The whole text of one judgment in the edition that a citation names (`source_version`). The library
+         *     is public court text, the same for every person of the run.
+         */
+        get: operations["judgment_text_api_runs__run__library__document_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -414,8 +476,9 @@ export interface paths {
         put?: never;
         /**
          * Break It
-         * @description Break a copy: kill the worker at a point, switch a tool off, or change a document. The run in the
-         *     address is only read. The answer names the copy; read what happened from its `break` endpoint.
+         * @description Break a copy: kill the worker at a point, switch a tool off, change a document, or deliver once more
+         *     a message that was delivered already. The run in the address is only read. The answer names the copy;
+         *     read what happened from its `break` endpoint.
          */
         post: operations["break_it_api_runs__run__break_post"];
         delete?: never;
@@ -483,6 +546,18 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Affected */
+        Affected: {
+            /** Ref */
+            ref: string;
+            /** How */
+            how: string;
+            /**
+             * By
+             * @enum {string}
+             */
+            by: "code" | "review";
+        };
         /** Amendment */
         Amendment: {
             /** Doc Id */
@@ -499,6 +574,33 @@ export interface components {
             /** May Approve */
             may_approve: boolean;
         };
+        /** ApprovalRecord */
+        ApprovalRecord: {
+            /** Approval Id */
+            approval_id: string;
+            /** Approver */
+            approver: string;
+            /** Action Id */
+            action_id: string;
+            /** Type */
+            type: string;
+            /** Fields */
+            fields: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
+            /** Payload Hash */
+            payload_hash: string;
+            /** Source Versions */
+            source_versions: components["schemas"]["SourceVersion"][];
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
+            /** Seq */
+            seq: number;
+        };
         /** ApprovalView */
         ApprovalView: {
             /** Approval Id */
@@ -511,10 +613,20 @@ export interface components {
             type: string;
             /** Fields */
             fields: {
-                [key: string]: unknown;
+                [key: string]: components["schemas"]["JsonValue"];
             };
             /** Payload Hash */
             payload_hash: string;
+            /** Source Versions */
+            source_versions: components["schemas"]["SourceVersion"][];
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
+            /** Seq */
+            seq: number;
             /**
              * State
              * @enum {string}
@@ -522,8 +634,6 @@ export interface components {
             state: "approved" | "needs_approval" | "carried_out";
             /** Reason */
             reason: string;
-        } & {
-            [key: string]: unknown;
         };
         /** ApproveBody */
         ApproveBody: {
@@ -546,6 +656,29 @@ export interface components {
             /** Request Id */
             request_id?: string | null;
         };
+        /** Artifact */
+        Artifact: {
+            /** Uid */
+            uid: string;
+            /** Version */
+            version: number;
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
+            /** Artifact Id */
+            artifact_id: string;
+            /** Kind */
+            kind: string;
+            body: components["schemas"]["JsonValue"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "stale";
+        };
         /** AskBody */
         AskBody: {
             /** Text */
@@ -553,9 +686,48 @@ export interface components {
             /** Request Id */
             request_id?: string | null;
         };
+        /** Authority */
+        Authority: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Name */
+            name?: string | null;
+            /** Citation */
+            citation?: string | null;
+            /** Year */
+            year?: string | null;
+            /** Cited In */
+            cited_in?: string | null;
+            /** Said */
+            said?: string | null;
+            /**
+             * Matches
+             * @default []
+             */
+            matches: {
+                [key: string]: components["schemas"]["JsonValue"];
+            }[];
+        };
+        /** BearsOn */
+        BearsOn: {
+            /** Conclusion */
+            conclusion: string;
+            /** Statement */
+            statement: string;
+            /** Tests */
+            tests: components["schemas"]["Premise"][];
+            /** Premises From */
+            premises_from: string;
+            /** Could */
+            could: ("strengthen" | "weaken" | "reverse")[];
+            /** Basis */
+            basis: string;
+        };
         /**
          * Break
-         * @description At least one of the three faults. They can be combined.
+         * @description At least one of the four faults. They can be combined.
          */
         Break: {
             /** Kill Worker At */
@@ -563,6 +735,11 @@ export interface components {
             /** Disable Tool */
             disable_tool?: string | null;
             amend_document?: components["schemas"]["Amendment"] | null;
+            /**
+             * Resend Request
+             * @description ID of a request of this person that was delivered already; it is delivered once more, unchanged. Alone, it asks nothing new
+             */
+            resend_request?: string | null;
             /**
              * Request
              * @description asked in the copy; else what waits there, or the last one again
@@ -586,19 +763,208 @@ export interface components {
             run: string;
             /** Copy Of */
             copy_of: string;
-            /** Change */
-            change: {
-                [key: string]: unknown;
-            };
+            change: components["schemas"]["Break"];
             /**
              * Status
              * @enum {string}
              */
             status: "waiting" | "working" | "finished";
-            /** Result */
-            result: {
-                [key: string]: unknown;
-            } | null;
+            result: components["schemas"]["BreakResult"] | null;
+        };
+        /** BreakResult */
+        BreakResult: {
+            /** Requests */
+            requests: components["schemas"]["ServedRequest"][];
+            /** Worker Killed */
+            worker_killed: boolean | null;
+            /** Workers Used */
+            workers_used: number;
+            /** Tool Calls Refused */
+            tool_calls_refused: number | null;
+            resent?: components["schemas"]["Resent"] | null;
+            new_effects: components["schemas"]["NewEffects"];
+            /** Duplicate Effects */
+            duplicate_effects: number;
+            /** Audit Chain Intact */
+            audit_chain_intact: boolean;
+        };
+        /**
+         * CallLimits
+         * @description Limits of one model call. A request has no token limit of its own: it is bounded by these and by its
+         *     number of calls.
+         */
+        CallLimits: {
+            /** Context Characters */
+            context_characters: number;
+            /**
+             * Context Tokens
+             * @description estimated as four characters per token
+             */
+            context_tokens: number;
+            /** Output Tokens */
+            output_tokens: number;
+        };
+        /** CaseFact */
+        CaseFact: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Statement */
+            statement: string;
+            /** Proven */
+            proven: boolean;
+            /** Standing */
+            standing?: string | null;
+            /** Quote */
+            quote: string;
+            /** Source Id */
+            source_id: string;
+            /** Version */
+            version: string;
+        };
+        /** Challenge */
+        Challenge: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Target */
+            target: string;
+            /** Opposing Reading */
+            opposing_reading?: string | null;
+            /** Why */
+            why?: string | null;
+            /** Answer */
+            answer?: string | null;
+            /** Strength */
+            strength?: string | null;
+        };
+        /**
+         * Changed
+         * @description A record that a document made stale. `text` is a list of fields for an action, else words.
+         */
+        Changed: {
+            /** Ref */
+            ref: string;
+            /** What */
+            what: string;
+            text: components["schemas"]["JsonValue"];
+            /** Rests On */
+            rests_on: string | null;
+            /** Now */
+            now: string;
+        };
+        /** Claim */
+        Claim: {
+            /** Uid */
+            uid: string;
+            /** Version */
+            version: number;
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
+            /** Source Type */
+            source_type: ("document" | "library") | null;
+            /** Source */
+            source: string | null;
+            /** Source Version */
+            source_version: string | null;
+            /** Span Start */
+            span_start: number | null;
+            /** Span End */
+            span_end: number | null;
+            /** Quote */
+            quote: string | null;
+            /** Verified */
+            verified: number;
+            /** Turn */
+            turn: number;
+            /** Statement */
+            statement: string;
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "supported" | "partly" | "unsupported" | "uncertain";
+            /** Note */
+            note: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "stale";
+        };
+        /** Conclusion */
+        Conclusion: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Issue */
+            issue?: string | null;
+            /** Statement */
+            statement: string;
+            /** Strength */
+            strength?: string | null;
+            /** Would Change */
+            would_change?: string | null;
+            /**
+             * Claims
+             * @default []
+             */
+            claims: string[];
+            /**
+             * Contrary
+             * @default []
+             */
+            contrary: string[];
+            /**
+             * Facts
+             * @default []
+             */
+            facts: string[];
+            effect?: components["schemas"]["ConclusionEffect"] | null;
+        };
+        /** ConclusionEffect */
+        ConclusionEffect: {
+            /** Effect */
+            effect?: string | null;
+            /** Why */
+            why?: string | null;
+        };
+        /**
+         * ContextRecord
+         * @description What one model call was shown, and what was left out and why.
+         */
+        ContextRecord: {
+            /** Context Id */
+            context_id: number;
+            /** Turn */
+            turn: number;
+            /** Call Id */
+            call_id: number | null;
+            /** Request Id */
+            request_id: string;
+            /** Module */
+            module: string;
+            /** Strategy */
+            strategy: string;
+            /** Budget Tokens */
+            budget_tokens: number;
+            /** Used Tokens */
+            used_tokens: number;
+            /** Included */
+            included: {
+                [key: string]: components["schemas"]["JsonValue"];
+            }[];
+            /** Omitted */
+            omitted: {
+                [key: string]: components["schemas"]["JsonValue"];
+            }[];
         };
         /** Deleted */
         Deleted: {
@@ -610,6 +976,32 @@ export interface components {
             snapshots_cleaned: number;
             /** Recorded Responses Removed */
             recorded_responses_removed: number;
+        };
+        /** DocumentReview */
+        DocumentReview: {
+            /** Doc Id */
+            doc_id: string;
+            /** Label */
+            label: string;
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "new_proposal" | "modified_proposal" | "cancelled_proposal" | "clarification" | "no_action";
+            /** What Changed */
+            what_changed: string;
+            /** Quote */
+            quote: string;
+            /** Reason */
+            reason: string;
+            /** Question */
+            question: string;
+            /** Affected */
+            affected: components["schemas"]["Affected"][];
+            /** Proposals */
+            proposals: components["schemas"]["ReviewedProposal"][];
+            /** Corrected */
+            corrected: string[];
         };
         /** DocumentText */
         DocumentText: {
@@ -666,6 +1058,55 @@ export interface components {
             /** Current */
             current: boolean;
         };
+        /**
+         * Effect
+         * @description A task, a calendar entry or a message.
+         */
+        Effect: {
+            /** Record Id */
+            record_id: string;
+            body: components["schemas"]["JsonValue"];
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
+            /**
+             * Origin
+             * @enum {string}
+             */
+            origin: "fixture" | "action";
+            /** Action Id */
+            action_id: string | null;
+            /** Payload Hash */
+            payload_hash: string | null;
+            /** Closed By */
+            closed_by: string | null;
+        };
+        /** Enquiry */
+        Enquiry: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Issue */
+            issue?: string | null;
+            /** Side */
+            side?: string | null;
+            /** Action */
+            action: string;
+            /** Query */
+            query?: string | null;
+            /** Why */
+            why?: string | null;
+            /** Round */
+            round?: number | null;
+            /** Result */
+            result?: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+        };
         /** EventInfo */
         EventInfo: {
             /** Seq */
@@ -674,6 +1115,35 @@ export interface components {
             event_id: string | null;
             /** At */
             at: string | null;
+        };
+        /** Evidence */
+        Evidence: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Issue */
+            issue?: string | null;
+            /** Side */
+            side?: string | null;
+            /** Role */
+            role?: string | null;
+            /** Shows */
+            shows?: string | null;
+            /** Title */
+            title?: string | null;
+            /** Decided */
+            decided?: string | null;
+            /** Document Id */
+            document_id: string;
+            /** Source Version */
+            source_version: string;
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+            /** Quote */
+            quote: string;
         };
         /** Finding */
         Finding: {
@@ -690,11 +1160,73 @@ export interface components {
             /** Statement */
             statement: string;
             /** Sources */
-            sources: {
-                [key: string]: unknown;
-            }[];
+            sources: components["schemas"]["FindingSource"][];
             /** Reason */
             reason: string | null;
+        };
+        /** FindingSource */
+        FindingSource: {
+            /** Document Id */
+            document_id: string;
+            /** Title */
+            title: string | null;
+            /** Source Version */
+            source_version: string;
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+            /** Quote */
+            quote: string;
+        };
+        /** Followup */
+        Followup: {
+            /** Uid */
+            uid: string;
+            /** Version */
+            version: number;
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
+            /** Title */
+            title: string;
+            /** Owner */
+            owner: string | null;
+            /** Due */
+            due: string | null;
+            /** Owner Quote */
+            owner_quote?: string | null;
+            /** Due Quote */
+            due_quote?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "done" | "stale";
+            /** Source Uid */
+            source_uid: string;
+            /** Source Version */
+            source_version: number;
+            /** Quote */
+            quote: string;
+            /** Turn */
+            turn: number;
+        };
+        /** Gap */
+        Gap: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Issue */
+            issue?: string | null;
+            /** Missing */
+            missing: string;
+            /** Matters */
+            matters?: string | null;
         };
         /** Graph */
         Graph: {
@@ -723,70 +1255,42 @@ export interface components {
             /** Replaced */
             replaced: string[];
             /** Stale */
-            stale: {
-                [key: string]: unknown;
-            }[];
+            stale: components["schemas"]["Changed"][];
             /** Reopened Conclusions */
-            reopened_conclusions: {
-                [key: string]: unknown;
-            }[];
+            reopened_conclusions: components["schemas"]["Reopened"][];
             /** Approvals No Longer Valid */
-            approvals_no_longer_valid: {
-                [key: string]: unknown;
-            }[];
+            approvals_no_longer_valid: components["schemas"]["LostApproval"][];
             /** Left Alone */
-            left_alone: {
-                [key: string]: unknown;
-            }[];
+            left_alone: components["schemas"]["LeftAlone"][];
         };
         /** Investigation */
         Investigation: {
             /** Inquiry */
             inquiry: number;
             /** Issues */
-            issues: {
-                [key: string]: unknown;
-            }[];
+            issues: components["schemas"]["Issue"][];
             /** Facts */
-            facts: {
-                [key: string]: unknown;
-            }[];
+            facts: components["schemas"]["CaseFact"][];
             /** Enquiries */
-            enquiries: {
-                [key: string]: unknown;
-            }[];
+            enquiries: components["schemas"]["Enquiry"][];
             /** Evidence */
-            evidence: {
-                [key: string]: unknown;
-            }[];
+            evidence: components["schemas"]["Evidence"][];
             /** Findings */
             findings: components["schemas"]["Finding"][];
             /** Rejected */
             rejected: components["schemas"]["Finding"][];
             /** Unavailable Authorities */
-            unavailable_authorities: {
-                [key: string]: unknown;
-            }[];
+            unavailable_authorities: components["schemas"]["Authority"][];
             /** Authorities */
-            authorities: {
-                [key: string]: unknown;
-            }[];
+            authorities: components["schemas"]["Authority"][];
             /** Challenges */
-            challenges: {
-                [key: string]: unknown;
-            }[];
+            challenges: components["schemas"]["Challenge"][];
             /** Conclusions */
-            conclusions: {
-                [key: string]: unknown;
-            }[];
+            conclusions: components["schemas"]["Conclusion"][];
             /** Gaps */
-            gaps: {
-                [key: string]: unknown;
-            }[];
+            gaps: components["schemas"]["Gap"][];
             /** Stops */
-            stops: {
-                [key: string]: unknown;
-            }[];
+            stops: components["schemas"]["Stop"][];
         };
         /** InvestigationInfo */
         InvestigationInfo: {
@@ -807,39 +1311,221 @@ export interface components {
             /** Reopened */
             reopened: number;
         };
+        /** Issue */
+        Issue: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Kind */
+            kind?: string | null;
+            /** Question */
+            question: string;
+            /** Side For */
+            side_for?: string | null;
+            /** Side Against */
+            side_against?: string | null;
+        };
+        /** Item */
+        Item: {
+            /** Uid */
+            uid: string;
+            /** Version */
+            version: number;
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
+            /** Source Type */
+            source_type: ("document" | "library") | null;
+            /** Source */
+            source: string | null;
+            /** Source Version */
+            source_version: string | null;
+            /** Span Start */
+            span_start: number | null;
+            /** Span End */
+            span_end: number | null;
+            /** Quote */
+            quote: string | null;
+            /** Verified */
+            verified: number;
+            /** Turn */
+            turn: number;
+            /** Artifact Uid */
+            artifact_uid: string;
+            /** Item Id */
+            item_id: string;
+            /** Position */
+            position: number;
+            /** Section */
+            section: string;
+            /** Label */
+            label: string;
+            /** Text */
+            text: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "stale" | "removed";
+        };
+        JsonValue: unknown;
+        /**
+         * JudgmentText
+         * @description One judgment of the public library. The offsets of a citation count the Unicode code points of
+         *     `text` in the edition the citation names.
+         */
+        JudgmentText: {
+            /** Document Id */
+            document_id: string;
+            /**
+             * Source Version
+             * @enum {string}
+             */
+            source_version: "clean_v1" | "rag_plain" | "rag_metadata";
+            /** Title */
+            title: string | null;
+            /** Decided */
+            decided: string | null;
+            /** Court */
+            court: string | null;
+            /** Text */
+            text: string;
+            /** Length */
+            length: number;
+            /** Source Text Sha256 */
+            source_text_sha256: string | null;
+        };
+        /**
+         * KindLimits
+         * @description What one request of this kind may use. When a limit is reached, the request stops and says so.
+         */
+        KindLimits: {
+            /** Model Calls */
+            model_calls: number;
+            /** Tool Calls */
+            tool_calls: number;
+            /** Seconds */
+            seconds: number;
+        };
+        /** LeftAlone */
+        LeftAlone: {
+            /** What */
+            what: string;
+            /** Count */
+            count: number;
+            /** Why */
+            why: string;
+            /**
+             * Refs
+             * @default []
+             */
+            refs: string[];
+        };
+        /** LostApproval */
+        LostApproval: {
+            /** Ref */
+            ref: string;
+            /** What */
+            what: string;
+            /** Text */
+            text: string;
+            /** Why */
+            why: string;
+            /** Used Later */
+            used_later: boolean;
+        };
+        /** MemoryRecord */
+        MemoryRecord: {
+            /** Uid */
+            uid: string;
+            /** Version */
+            version: number;
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
+            /** Key */
+            key: string;
+            value: components["schemas"]["JsonValue"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "superseded" | "stale" | "deleted";
+            /**
+             * Assertion
+             * @enum {string}
+             */
+            assertion: "party_claim" | "confirmed" | "preference" | "lesson";
+            /**
+             * Polarity
+             * @enum {string}
+             */
+            polarity: "supports" | "qualifies" | "adverse";
+            /** Authority */
+            authority: number;
+            /** Source Uid */
+            source_uid: string | null;
+            /** Source Version */
+            source_version: number | null;
+            /** Quote */
+            quote: string | null;
+        };
         /** MemoryView */
         MemoryView: {
             /** Memory */
-            memory: {
-                [key: string]: unknown;
-            }[];
+            memory: components["schemas"]["MemoryRecord"][];
             /** Claims */
-            claims: {
-                [key: string]: unknown;
-            }[];
+            claims: components["schemas"]["Claim"][];
             /** Followups */
-            followups: {
-                [key: string]: unknown;
-            }[];
+            followups: components["schemas"]["Followup"][];
             /** Contexts */
-            contexts: {
-                [key: string]: unknown;
-            }[];
+            contexts: components["schemas"]["ContextRecord"][];
         };
         /** MissingEvidence */
         MissingEvidence: {
             /** Open Conclusions */
-            open_conclusions: {
-                [key: string]: unknown;
-            }[];
+            open_conclusions: components["schemas"]["OpenConclusion"][];
             /** Missing */
-            missing: {
-                [key: string]: unknown;
-            }[];
+            missing: components["schemas"]["MissingPiece"][];
             /** Without A Named Gap */
             without_a_named_gap: string[];
             /** Note */
             note: string;
+        };
+        /** MissingPiece */
+        MissingPiece: {
+            /** Rank */
+            rank: number;
+            /** Missing */
+            missing: string | null;
+            /** Matters */
+            matters: string | null;
+            /** Also Named */
+            also_named: string[];
+            /** Gaps */
+            gaps: string[];
+            /** Conclusions */
+            conclusions: number;
+            /** Bears On */
+            bears_on: components["schemas"]["BearsOn"][];
+        };
+        /** NewEffects */
+        NewEffects: {
+            /** Tasks */
+            tasks: number;
+            /** Calendar */
+            calendar: number;
+            /** Outbox */
+            outbox: number;
+            /** Ledger */
+            ledger: number;
         };
         /** Node */
         Node: {
@@ -853,6 +1539,21 @@ export interface components {
             version: number;
             /** Status */
             status: string;
+        };
+        /** OpenConclusion */
+        OpenConclusion: {
+            /** Ref */
+            ref: string;
+            /** Statement */
+            statement: string;
+            /** Strength */
+            strength: string | null;
+            /** Status */
+            status: string;
+            /** Would Change */
+            would_change: string | null;
+            /** Gaps */
+            gaps: string[];
         };
         /** PersonInfo */
         PersonInfo: {
@@ -869,36 +1570,82 @@ export interface components {
             /** May Execute */
             may_execute: boolean;
         };
+        /** Premise */
+        Premise: {
+            /** Ref */
+            ref: string;
+            /**
+             * Side
+             * @enum {string}
+             */
+            side: "for" | "against";
+            /** Text */
+            text: string;
+        };
+        /**
+         * ProposalAbout
+         * @description Why a review of new documents proposed it, and what became of it. Empty for other proposals.
+         */
+        ProposalAbout: {
+            /** Priority */
+            priority?: string | null;
+            /**
+             * Depends On
+             * @default []
+             */
+            depends_on: string[];
+            /**
+             * Open Fields
+             * @default []
+             */
+            open_fields: string[];
+            /** Quote */
+            quote?: string | null;
+            /** Reason */
+            reason?: string | null;
+            /** From Window */
+            from_window?: number | null;
+            /** Replaces */
+            replaces?: string | null;
+            /** Replaced By */
+            replaced_by?: string | null;
+            /** Cancelled Because */
+            cancelled_because?: string | null;
+        };
         /** ProposalLine */
         ProposalLine: {
             /** Uid */
             uid: string;
             /** Version */
             version: number;
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
             /** Type */
             type: string;
-            /** Status */
-            status: string;
             /** Fields */
             fields: {
-                [key: string]: unknown;
+                [key: string]: components["schemas"]["JsonValue"];
             };
             /** Payload Hash */
             payload_hash: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "proposed" | "submitted" | "executed" | "refused" | "stale" | "replaced" | "cancelled";
+            /** Turn */
+            turn: number;
             /** Owner */
             owner: string | null;
             /** Due */
             due: string | null;
-            /** About */
-            about: {
-                [key: string]: unknown;
-            };
+            about: components["schemas"]["ProposalAbout"];
             /** Sources */
-            sources: {
-                [key: string]: unknown;
-            }[];
-        } & {
-            [key: string]: unknown;
+            sources: components["schemas"]["SourceStatus"][];
         };
         /** ProposalView */
         ProposalView: {
@@ -906,22 +1653,30 @@ export interface components {
             uid: string;
             /** Version */
             version: number;
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
             /** Type */
             type: string;
             /** Fields */
             fields: {
-                [key: string]: unknown;
+                [key: string]: components["schemas"]["JsonValue"];
             };
             /** Payload Hash */
             payload_hash: string;
-            /** Status */
-            status: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "proposed" | "submitted" | "executed" | "refused" | "stale" | "replaced" | "cancelled";
+            /** Turn */
+            turn: number;
+            about?: components["schemas"]["ProposalAbout"] | null;
             /** Sources */
-            sources: {
-                [key: string]: string;
-            }[];
-        } & {
-            [key: string]: unknown;
+            sources: components["schemas"]["SourceName"][];
         };
         /** Queued */
         Queued: {
@@ -937,6 +1692,35 @@ export interface components {
              * @constant
              */
             status: "queued";
+        };
+        /** Receipt */
+        Receipt: {
+            /** Action Id */
+            action_id: string;
+            /** Type */
+            type: string;
+            /** Payload Hash */
+            payload_hash: string;
+            /** Approval Id */
+            approval_id: string;
+            /** Actor Id */
+            actor_id: string;
+            /** Committed Seq */
+            committed_seq: number;
+            receipt: components["schemas"]["SavedReceipt"];
+        };
+        /** Reopened */
+        Reopened: {
+            /** Ref */
+            ref: string;
+            /** What */
+            what: string;
+            text: components["schemas"]["JsonValue"];
+            /** Rests On */
+            rests_on: string | null;
+            /** Now */
+            now: string;
+            effect?: components["schemas"]["ConclusionEffect"] | null;
         };
         /** RequestView */
         RequestView: {
@@ -960,7 +1744,7 @@ export interface components {
             text: string;
             /** Attachments */
             attachments: {
-                [key: string]: unknown;
+                [key: string]: components["schemas"]["JsonValue"];
             };
             /** At */
             at: string | null;
@@ -972,20 +1756,63 @@ export interface components {
             answer: string | null;
             /** Facts */
             facts: {
-                [key: string]: unknown;
+                [key: string]: components["schemas"]["JsonValue"];
             };
             /** Clarification Questions */
             clarification_questions: string[];
             /** Deliverables */
             deliverables: {
-                [key: string]: unknown;
+                [key: string]: components["schemas"]["JsonValue"];
             }[];
             /** Evidence Ids */
             evidence_ids: string[];
             /** Failure */
             failure: string | null;
-        } & {
-            [key: string]: unknown;
+        };
+        /** ResearchRecord */
+        ResearchRecord: {
+            /** Uid */
+            uid: string;
+            /** Version */
+            version: number;
+            /** Org */
+            org: string;
+            /** Matter */
+            matter: string;
+            /** Visibility */
+            visibility: string;
+            /** Inquiry */
+            inquiry: number;
+            /** Type */
+            type: string;
+            /** Item */
+            item: string;
+            /** Body */
+            body: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
+            /** Status */
+            status: string;
+            /** Turn */
+            turn: number;
+        };
+        /**
+         * Resent
+         * @description The same message, delivered a second time. `accepted` is false if it added nothing.
+         */
+        Resent: {
+            /** Request Id */
+            request_id: string;
+            /** Delivery Id */
+            delivery_id: string;
+            /** First Turn */
+            first_turn: number;
+            /** Accepted */
+            accepted: boolean;
+            /** Requests Before */
+            requests_before: number;
+            /** Requests After */
+            requests_after: number;
         };
         /** ResumeRun */
         ResumeRun: {
@@ -993,6 +1820,52 @@ export interface components {
             from_event?: string | null;
             /** Until */
             until?: string | null;
+        };
+        /** Review */
+        Review: {
+            /** Review Id */
+            review_id: number;
+            /** Uid */
+            uid: string;
+            /** Version */
+            version: number;
+            /** Reviewer */
+            reviewer: string;
+            /** Material */
+            material: number;
+            /** Reason */
+            reason: string;
+            /** Quote */
+            quote: string;
+            /** Seq */
+            seq: number;
+        };
+        /** ReviewedProposal */
+        ReviewedProposal: {
+            /** Action Id */
+            action_id: string;
+            /** Type */
+            type: string;
+            /** Fields */
+            fields: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
+            /** Priority */
+            priority?: string | null;
+            /**
+             * Depends On
+             * @default []
+             */
+            depends_on: string[];
+            /**
+             * Open Fields
+             * @default []
+             */
+            open_fields: string[];
+            /** Status */
+            status: string;
+            /** Why */
+            why: string;
         };
         /** RunInfo */
         RunInfo: {
@@ -1018,6 +1891,71 @@ export interface components {
             waiting_requests: number;
             /** Sandbox Of */
             sandbox_of?: string | null;
+        };
+        /** RunLimits */
+        RunLimits: {
+            request: components["schemas"]["KindLimits"];
+            approval: components["schemas"]["KindLimits"];
+            investigation: components["schemas"]["KindLimits"];
+            document_review: components["schemas"]["KindLimits"];
+            each_model_call: components["schemas"]["CallLimits"];
+        };
+        /** SavedReceipt */
+        SavedReceipt: {
+            /** Action Id */
+            action_id: string;
+            /** Payload Hash */
+            payload_hash: string;
+            /** Approval Id */
+            approval_id: string;
+            /** Type */
+            type: string;
+            /** Fields */
+            fields: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
+            /** Committed Seq */
+            committed_seq: number;
+            /** Committed At */
+            committed_at: string;
+        };
+        /** ServedRequest */
+        ServedRequest: {
+            /** Request Id */
+            request_id: string;
+            /** Kind */
+            kind: string;
+            /** Turn */
+            turn: number;
+            /** Status */
+            status?: string | null;
+            /** Outcome */
+            outcome?: string | null;
+            /** Failure */
+            failure: string | null;
+        };
+        /** SourceName */
+        SourceName: {
+            /** Doc Id */
+            doc_id: string;
+            /** Label */
+            label: string;
+        };
+        /** SourceStatus */
+        SourceStatus: {
+            /** Doc Id */
+            doc_id: string;
+            /** Label */
+            label: string;
+            /** Current */
+            current: boolean;
+        };
+        /** SourceVersion */
+        SourceVersion: {
+            /** Uid */
+            uid: string;
+            /** Version */
+            version: number;
         };
         /** StartRun */
         StartRun: {
@@ -1053,60 +1991,49 @@ export interface components {
             /** Documents */
             documents: components["schemas"]["DocumentVersion"][];
             /** Artifacts */
-            artifacts: {
-                [key: string]: unknown;
-            }[];
+            artifacts: components["schemas"]["Artifact"][];
             /** Items */
-            items: {
-                [key: string]: unknown;
-            }[];
+            items: components["schemas"]["Item"][];
             /** Claims */
-            claims: {
-                [key: string]: unknown;
-            }[];
+            claims: components["schemas"]["Claim"][];
             /** Followups */
-            followups: {
-                [key: string]: unknown;
-            }[];
+            followups: components["schemas"]["Followup"][];
             /** Memory */
-            memory: {
-                [key: string]: unknown;
-            }[];
+            memory: components["schemas"]["MemoryRecord"][];
             /** Proposals */
             proposals: components["schemas"]["ProposalView"][];
             /** Approvals */
-            approvals: {
-                [key: string]: unknown;
-            }[];
+            approvals: components["schemas"]["ApprovalRecord"][];
             /** Receipts */
-            receipts: {
-                [key: string]: unknown;
-            }[];
+            receipts: components["schemas"]["Receipt"][];
             /** Tasks */
-            tasks: {
-                [key: string]: unknown;
-            }[];
+            tasks: components["schemas"]["Effect"][];
             /** Calendar */
-            calendar: {
-                [key: string]: unknown;
-            }[];
+            calendar: components["schemas"]["Effect"][];
             /** Outbox */
-            outbox: {
-                [key: string]: unknown;
-            }[];
+            outbox: components["schemas"]["Effect"][];
             /** Reviews */
-            reviews: {
-                [key: string]: unknown;
-            }[];
+            reviews: components["schemas"]["Review"][];
             /** Requests */
             requests: components["schemas"]["RequestView"][];
             /**
              * Research
              * @default []
              */
-            research: {
-                [key: string]: unknown;
-            }[];
+            research: components["schemas"]["ResearchRecord"][];
+        };
+        /** Stop */
+        Stop: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Reason */
+            reason?: string | null;
+            /** Note */
+            note?: string | null;
+            /** Rounds */
+            rounds?: number | null;
         };
         /** TimelineEntry */
         TimelineEntry: {
@@ -1120,6 +2047,27 @@ export interface components {
             at?: string | null;
             /** Request Id */
             request_id?: string | null;
+        };
+        /** ToolInfo */
+        ToolInfo: {
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Args */
+            args: {
+                [key: string]: string;
+            };
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "matter" | "library" | "unit";
+            /**
+             * Can Be Switched Off
+             * @description accepted by the sandbox as `disable_tool`
+             */
+            can_be_switched_off: boolean;
         };
         /** TraceRow */
         TraceRow: {
@@ -1139,7 +2087,10 @@ export interface components {
             name: string;
             /** Status */
             status: string;
-            /** Started */
+            /**
+             * Started
+             * @description seconds since 1970
+             */
             started: number | null;
             /** Ended */
             ended: number | null;
@@ -1160,6 +2111,31 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** WindowDocument */
+        WindowDocument: {
+            /** Doc Id */
+            doc_id: string;
+            /** Label */
+            label: string;
+            /** Reviewed */
+            reviewed: boolean;
+            /** Reasons */
+            reasons: components["schemas"]["WindowReason"][];
+        };
+        /** WindowReason */
+        WindowReason: {
+            /** Rule */
+            rule: string;
+            /** Material */
+            material: boolean;
+            /** Why */
+            why: string;
+            /**
+             * Records
+             * @default []
+             */
+            records: string[];
         };
         /** WindowView */
         WindowView: {
@@ -1187,13 +2163,9 @@ export interface components {
             /** Closed */
             closed: string | null;
             /** Documents */
-            documents: {
-                [key: string]: unknown;
-            }[];
+            documents: components["schemas"]["WindowDocument"][];
             /** Reviews */
-            reviews: {
-                [key: string]: unknown;
-            }[];
+            reviews: components["schemas"]["DocumentReview"][];
         };
     };
     responses: never;
@@ -1396,6 +2368,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TimelineEntry"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    tools_api_runs__run__tools_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-actor-id"?: string | null;
+            };
+            path: {
+                run: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ToolInfo"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    limits_api_runs__run__limits_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-actor-id"?: string | null;
+            };
+            path: {
+                run: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunLimits"];
                 };
             };
             /** @description Validation Error */
@@ -1675,6 +2713,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DocumentText"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    judgment_text_api_runs__run__library__document_id__get: {
+        parameters: {
+            query?: {
+                version?: "clean_v1" | "rag_plain" | "rag_metadata";
+            };
+            header?: {
+                "x-actor-id"?: string | null;
+            };
+            path: {
+                document_id: string;
+                run: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JudgmentText"];
                 };
             };
             /** @description Validation Error */

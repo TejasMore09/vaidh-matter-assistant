@@ -5,13 +5,13 @@ import {
   CircleDot,
   Info,
   Loader2,
-  Unplug,
   XCircle,
   type LucideIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { ApiError } from "@/lib/data/source";
 import { cn } from "@/lib/utils";
+import { BackendDown } from "./backend-down";
 import { Button } from "./ui/button";
 
 export type Tone = "ok" | "warn" | "bad" | "info" | "muted";
@@ -98,21 +98,16 @@ export function Note({ tone, icon, children }: { tone: Tone; icon?: LucideIcon; 
 
 export function Problem({ error, onRetry }: { error: Error; onRetry?: () => void }) {
   const status = error instanceof ApiError ? error.status : null;
+  if (status === 0) return <BackendDown onRetry={onRetry} />;
   const [title, detail] =
     status === 404
       ? ["Not available", "No such record is available to you."]
       : status === 403
         ? ["Not part of this run", "Choose another person or another run."]
-        : status === 0
-          ? ["Disconnected", "The API cannot be reached. Start it, or switch to the recorded run."]
-          : ["Something went wrong", error.message];
+        : ["Something went wrong", error.message];
   return (
     <div role="alert" className="m-4 flex items-start gap-3 border-l-2 border-bad px-3 py-2">
-      {status === 0 ? (
-        <Unplug aria-hidden className="mt-0.5 size-4 text-bad" />
-      ) : (
-        <AlertTriangle aria-hidden className="mt-0.5 size-4 text-bad" />
-      )}
+      <AlertTriangle aria-hidden className="mt-0.5 size-4 text-bad" />
       <div>
         <p className="font-medium">{title}</p>
         <p className="text-muted-foreground">{detail}</p>

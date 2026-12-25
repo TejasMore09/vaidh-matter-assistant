@@ -7,17 +7,18 @@ import { Suspense, useEffect, type ReactNode } from "react";
 import { useApp } from "@/lib/app";
 import { useLoad } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
-import { Empty, Loading, Note, Tag } from "./common";
+import { BackendDown } from "./backend-down";
+import { Empty, Loading, Tag } from "./common";
 import { Button } from "./ui/button";
 
 const SCREENS = [
-  { href: "/", label: "Ask", recording: "story" },
+  { href: "/", label: "Workspace", recording: "story" },
+  { href: "/ask/", label: "Ask", recording: "story" },
   { href: "/run/", label: "Live run", recording: "story" },
   { href: "/approvals/", label: "Approvals", recording: "story" },
   { href: "/break/", label: "Break it", recording: "window" },
   { href: "/investigation/", label: "Investigation", recording: "investigation" },
   { href: "/time/", label: "Time travel", recording: "window" },
-  { href: "/workspace/", label: "Workspace", recording: "story" },
   { href: "/experiments/", label: "Experiments", recording: "story" },
 ] as const;
 
@@ -25,8 +26,10 @@ export function Shell({ children }: { children: ReactNode }) {
   const app = useApp();
   const path = usePathname();
   const { ready, session } = app;
-  // Nothing can be read in live mode until there is a run.
-  const noRun = app.mode === "live" && !app.run && !/^\/(workspace|experiments)/.test(path);
+  // Nothing can be read in live mode without the backend, or before there is a run. Experiments reads files.
+  const needsRun = app.mode === "live" && !path.startsWith("/experiments");
+  const down = needsRun && app.apiError !== null;
+  const noRun = needsRun && !app.run;
   return (
     <div className="flex h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-2">
@@ -35,17 +38,22 @@ export function Shell({ children }: { children: ReactNode }) {
       {ready ? <Header /> : <div className="h-12 border-b bg-surface" />}
       {/* The key drops all screen state when the person, run or mode changes. */}
       <main id="main" key={session} className="min-h-0 flex-1 overflow-hidden">
-        {!ready ? <Loading /> : noRun ? <NoRun /> : <Suspense fallback={<Loading />}>{children}</Suspense>}
+        {!ready ? (
+          <Loading />
+        ) : down ? (
+          <BackendDown onRetry={app.refreshRuns} />
+        ) : noRun ? (
+          <NoRun />
+        ) : (
+          <Suspense fallback={<Loading />}>{children}</Suspense>
+        )}
       </main>
     </div>
   );
 }
 
 function NoRun() {
-  const { apiError, runs } = useApp();
-  if (apiError) {
-    return <Empty title="Disconnected">The API cannot be reached. Start it, or switch to the recorded run.</Empty>;
-  }
+  const { runs } = useApp();
   if (runs === null) return <Loading what="Looking for runs" />;
   return <Empty title="No run yet">Start a run first, or switch to the recorded run.</Empty>;
 }
@@ -93,11 +101,11 @@ function Header() {
         </nav>
         <div className="ml-auto flex items-center gap-3">
           <label className="flex items-center gap-1.5">
-            <span className="text-muted-foreground">Viewing as</span>
+            <span className="whitespace-nowrap text-muted-foreground">Viewing as</span>
             <select
               value={app.actor}
               onChange={(e) => app.setActor(e.target.value)}
-              className="w-[22rem]"
+              className="w-72 2xl:w-[22rem]"
               aria-label="Viewing as"
             >
               {!me && <option value={app.actor}>{app.actor}</option>}
@@ -177,16 +185,6 @@ function Header() {
           </span>
         )}
       </div>
-      {live && app.apiError && (
-        <div className="px-4 pb-2">
-          <Note tone="bad">
-            Disconnected: {app.apiError}{" "}
-            <button type="button" className="underline" onClick={app.refreshRuns}>
-              Try again
-            </button>
-          </Note>
-        </div>
-      )}
     </header>
   );
 }

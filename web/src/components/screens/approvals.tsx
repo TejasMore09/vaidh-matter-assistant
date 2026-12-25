@@ -9,8 +9,10 @@ import type { Source } from "@/lib/citations";
 import type { DataSource } from "@/lib/data/source";
 import {
   canonicalJson,
+  capital,
   currentLabel,
   documentName,
+  eventLabel,
   fieldLabel,
   fieldValue,
   formatDate,
@@ -54,7 +56,14 @@ const STATE = {
   carried_out: { tone: "ok", icon: CheckCheck, word: "Carried out" },
 } as const;
 
-const title = (fields: Fields, type: string) => String(fields.title ?? type);
+const title = (fields: Fields, type: string) => String(fields.title ?? capital(words(type)));
+
+/** The date an action is about, for the lists. */
+function when(fields: Fields): string {
+  if (fields.hearing_at) return `hearing ${fieldValue(fields.hearing_at)}`;
+  if (fields.remind_at) return `remind ${fieldValue(fields.remind_at)}`;
+  return fields.due ? `due ${fieldValue(fields.due)}` : "";
+}
 
 export function ApprovalsScreen() {
   const app = useApp();
@@ -67,7 +76,7 @@ export function ApprovalsScreen() {
   const [source, setSource] = useState<Source | null>(null);
 
   const me = people.data?.find((p) => p.actor_id === data.actor);
-  const name = (id: string) => people.data?.find((p) => p.actor_id === id)?.name ?? id;
+  const name = (id: string) => people.data?.find((p) => p.actor_id === id)?.name ?? capital(id);
 
   const items = found.data
     ? [...found.data.proposals.map((p) => p.uid), ...found.data.approvals.map((a) => a.approval_id)]
@@ -87,102 +96,108 @@ export function ApprovalsScreen() {
   };
 
   return (
-    <div className={cn("grid h-full", source ? "grid-cols-[300px_minmax(0,1fr)_380px]" : "grid-cols-[320px_minmax(0,1fr)]")}>
-      <aside className="flex min-h-0 flex-col border-r bg-surface">
-        {data.mode === "recorded" && (
-          <label className="block space-y-1 border-b p-3">
-            <span className="font-medium">Moment in the recording</span>
-            <select
-              value={moment}
-              onChange={(e) => selection.set({ event: e.target.value || null, item: null })}
-              className="w-full"
-              aria-label="Moment in the recording"
-            >
-              <option value="">End of the run</option>
-              {events.data?.map((e) => (
-                <option key={e.event_id} value={e.event_id}>
-                  {e.event_id}
-                  {e.at ? ` · ${formatDate(e.at)}` : ""}
-                  {e.type ? ` · ${words(e.type)}` : ""}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <div className="min-h-0 flex-1 overflow-auto">
-          {found.error && <Problem error={found.error} onRetry={found.reload} />}
-          {found.loading && <Loading />}
-          {found.data && (
-            <>
-              <Heading>Waiting for approval</Heading>
-              {found.data.proposals.length === 0 && <p className="border-b px-4 py-3 text-muted-foreground">Nothing is waiting.</p>}
-              <ul>
-                {found.data.proposals.map((p) => (
-                  <Row key={p.uid} current={p.uid === chosen} onClick={() => pick(p.uid)} testid={`proposal-${p.uid}`}>
-                    <Tag tone="warn" icon={Hourglass}>
-                      Waiting
-                    </Tag>
-                    <span className="mt-1 block">{title(p.fields, p.type)}</span>
-                    <span className="block text-xs text-muted-foreground">
-                      <span className="font-mono">{p.uid}</span> · hearing {fieldValue(p.fields.hearing_at)}
-                    </span>
-                  </Row>
+    <div className="h-full overflow-auto" tabIndex={0} aria-label="Approvals">
+      <div className="grid min-h-full grid-cols-[300px_minmax(0,1fr)]">
+        <aside className="border-r bg-surface">
+          {data.mode === "recorded" && (
+            <label className="block space-y-1 border-b p-3">
+              <span className="font-medium">Moment in the recording</span>
+              <select
+                value={moment}
+                onChange={(e) => selection.set({ event: e.target.value || null, item: null })}
+                className="w-full"
+                aria-label="Moment in the recording"
+              >
+                <option value="">End of the run</option>
+                {events.data?.map((e, i) => (
+                  <option key={e.event_id} value={e.event_id}>
+                    {eventLabel(e, i)}
+                  </option>
                 ))}
-              </ul>
-              <Heading>Approvals given</Heading>
-              {found.data.approvals.length === 0 && <p className="border-b px-4 py-3 text-muted-foreground">None yet.</p>}
-              <ul>
-                {found.data.approvals.map((a) => (
-                  <Row key={a.approval_id} current={a.approval_id === chosen} onClick={() => pick(a.approval_id)} testid={`approval-${a.approval_id}`}>
-                    <Tag tone={STATE[a.state].tone} icon={STATE[a.state].icon}>
-                      {STATE[a.state].word}
-                    </Tag>
-                    <span className="mt-1 block">{title(a.fields, a.type)}</span>
-                    <span className="block text-xs text-muted-foreground">
-                      {a.approval_id} by {name(a.approver)} · hearing {fieldValue(a.fields.hearing_at)}
-                    </span>
-                  </Row>
-                ))}
-              </ul>
-            </>
+              </select>
+            </label>
+          )}
+          <div>
+            {found.error && <Problem error={found.error} onRetry={found.reload} />}
+            {found.loading && <Loading />}
+            {found.data && (
+              <>
+                <Heading>Waiting for approval</Heading>
+                {found.data.proposals.length === 0 && <p className="border-b px-4 py-3 text-muted-foreground">Nothing is waiting.</p>}
+                <ul>
+                  {found.data.proposals.map((p) => (
+                    <Row key={p.uid} current={p.uid === chosen} onClick={() => pick(p.uid)} testid={`proposal-${p.uid}`}>
+                      <Tag tone="warn" icon={Hourglass}>
+                        Waiting
+                      </Tag>
+                      <span className="mt-1 block" title={p.uid}>
+                        {title(p.fields, p.type)}
+                      </span>
+                      <span className="block text-xs text-muted-foreground">{capital(when(p.fields))}</span>
+                    </Row>
+                  ))}
+                </ul>
+                <Heading>Approvals given</Heading>
+                {found.data.approvals.length === 0 && <p className="border-b px-4 py-3 text-muted-foreground">None yet.</p>}
+                <ul>
+                  {found.data.approvals.map((a) => (
+                    <Row key={a.approval_id} current={a.approval_id === chosen} onClick={() => pick(a.approval_id)} testid={`approval-${a.approval_id}`}>
+                      <Tag tone={STATE[a.state].tone} icon={STATE[a.state].icon}>
+                        {STATE[a.state].word}
+                      </Tag>
+                      <span className="mt-1 block" title={`${a.approval_id}, action ${a.action_id}`}>
+                        {title(a.fields, a.type)}
+                      </span>
+                      <span className="block text-xs text-muted-foreground">
+                        {[`Approved by ${name(a.approver)}`, when(a.fields)].filter(Boolean).join(" · ")}
+                      </span>
+                    </Row>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </aside>
+
+        <div className="min-w-0">
+          {found.data && !proposal && !approval && (
+            <Empty title="Nothing to approve">No proposal or approval is visible to you at this moment.</Empty>
+          )}
+          {found.data && proposal && (
+            <ProposalDetail
+              key={`${moment}:${proposal.uid}`}
+              data={data}
+              board={found.data}
+              proposal={proposal}
+              me={me}
+              moment={moment}
+              onOpen={setSource}
+              onDone={found.reload}
+            />
+          )}
+          {found.data && approval && (
+            <ApprovalDetail
+              key={`${moment}:${approval.approval_id}`}
+              data={data}
+              board={found.data}
+              approval={approval}
+              name={name}
+              moment={moment}
+              onOpen={setSource}
+            />
           )}
         </div>
-      </aside>
-
-      <div className="min-h-0 overflow-auto">
-        {found.data && !proposal && !approval && (
-          <Empty title="Nothing to approve">No proposal or approval is visible to you at this moment.</Empty>
-        )}
-        {found.data && proposal && (
-          <ProposalDetail
-            key={`${moment}:${proposal.uid}`}
-            data={data}
-            board={found.data}
-            proposal={proposal}
-            me={me}
-            moment={moment}
-            onOpen={setSource}
-            onDone={found.reload}
-          />
-        )}
-        {found.data && approval && (
-          <ApprovalDetail
-            key={`${moment}:${approval.approval_id}`}
-            data={data}
-            board={found.data}
-            approval={approval}
-            name={name}
-            moment={moment}
-            onOpen={setSource}
-          />
-        )}
       </div>
 
-      {source && (
-        <div className="flex min-h-0 flex-col border-l bg-surface">
-          <SourceViewer data={data} source={source} onClose={() => setSource(null)} />
-        </div>
-      )}
+      <Dialog open={source !== null} onOpenChange={(open) => !open && setSource(null)}>
+        <DialogContent className="flex h-[80vh] flex-col gap-0 p-0 sm:max-w-3xl">
+          <DialogHeader className="sr-only">
+            <DialogTitle>Source document</DialogTitle>
+            <DialogDescription>The text of the version named by the approval or proposal.</DialogDescription>
+          </DialogHeader>
+          {source && <SourceViewer data={data} source={source} />}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -233,9 +248,9 @@ function Payload({ after, before, beforeName, afterName }: { after: Fields; befo
             <th scope="row" className="px-3 py-1.5 text-left font-normal text-muted-foreground">
               {fieldLabel(row.key)}
             </th>
-            {before && <td className="px-3 py-1.5 break-words">{fieldValue(row.before)}</td>}
+            {before && <td className="px-3 py-1.5 break-words">{fieldValue(row.before, row.key)}</td>}
             <td className={cn("px-3 py-1.5 break-words", row.change === "changed" && "font-semibold")}>
-              {fieldValue(row.after)}
+              {fieldValue(row.after, row.key)}
             </td>
             {before && (
               <td className="px-3 py-1.5 text-xs">
@@ -255,15 +270,14 @@ function Payload({ after, before, beforeName, afterName }: { after: Fields; befo
 
 function Exact({ fields, hash }: { fields: Fields; hash: string }) {
   return (
-    <div className="border bg-surface">
-      <pre className="overflow-auto px-3 py-2 font-mono text-xs" tabIndex={0} aria-label="Exact payload">
-        {canonicalJson(fields)}
-      </pre>
+    <details className="border bg-surface" data-testid="exact">
+      <summary className="cursor-pointer px-3 py-1.5 font-medium">Exact payload and hash</summary>
+      <pre className="border-t px-3 py-2 font-mono text-xs break-all whitespace-pre-wrap">{canonicalJson(fields)}</pre>
       <p className="border-t px-3 py-1.5 text-xs">
         <span className="text-muted-foreground">Payload hash </span>
         <span className="font-mono break-all">{hash}</span>
       </p>
-    </div>
+    </details>
   );
 }
 
@@ -298,7 +312,7 @@ function Sources({
           <li key={use.docId} className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-medium">
-                {documentName(use.docId)} {use.used}
+                <span title={use.docId}>{documentName(use.docId)}</span> {use.used}
               </span>
               {replaced ? (
                 <Tag tone="bad">{moment ? `Replaced by ${now}` : `Replaced since by ${now}`}</Tag>
@@ -309,7 +323,7 @@ function Sources({
                 variant="outline"
                 size="xs"
                 onClick={() =>
-                  onOpen({ n: 0, type: "document", docId: use.docId, version: use.used, start: null, end: null, quote: null, title: use.docId })
+                  onOpen({ n: 0, type: "document", docId: use.docId, version: use.used, start: null, end: null, quote: null, title: documentName(use.docId) })
                 }
               >
                 Open {use.used}
@@ -361,7 +375,7 @@ function ProposalDetail({
       if (data.signal.aborted) return;
       setResult({
         ok: true,
-        text: `Approved as ${done.approval_id}.${done.request_id ? " The request to carry it out is queued." : ""}`,
+        text: `Approved.${done.request_id ? " The request to carry it out is queued." : ""}`,
       });
       onDone();
     } catch (error) {
@@ -373,64 +387,65 @@ function ProposalDetail({
   }
 
   return (
-    <div className="max-w-4xl space-y-5 px-6 py-4">
-      <header className="space-y-1">
-        <div className="flex items-center gap-2">
-          <Tag tone="warn" icon={Signature}>
-            Waiting for approval
-          </Tag>
-          <span className="font-mono text-xs text-muted-foreground">{proposal.uid}</span>
-        </div>
-        <h1 className="text-base font-semibold">{title(proposal.fields, proposal.type)}</h1>
+    <div className="grid grid-cols-1 items-start gap-x-8 gap-y-5 px-6 py-4 xl:grid-cols-2">
+      <header className="space-y-1 xl:col-span-2">
+        <Tag tone="warn" icon={Signature}>
+          Waiting for approval
+        </Tag>
+        <h1 className="text-base font-semibold" title={proposal.uid}>
+          {title(proposal.fields, proposal.type)}
+        </h1>
       </header>
 
-      <Block title={before ? "What would be done, against the last approval" : "What would be done"}>
-        <Payload
-          before={before?.fields}
-          beforeName={before && `approved as ${before.approval_id}`}
-          afterName="This proposal"
-          after={proposal.fields}
-        />
-      </Block>
-      <Block title="Exact payload">
+      <div className="space-y-5">
+        <Block title={before ? "What would be done, against the last approval" : "What would be done"}>
+          <Payload
+            before={before?.fields}
+            beforeName={before && "the last approval"}
+            afterName="This proposal"
+            after={proposal.fields}
+          />
+        </Block>
         <Exact fields={proposal.fields} hash={proposal.payload_hash} />
-      </Block>
-      <Block title="Source versions">
-        <Sources
-          data={data}
-          documents={found.documents}
-          moment={moment}
-          onOpen={onOpen}
-          uses={proposal.sources.map((s) => ({
-            docId: s.doc_id,
-            used: s.label,
-            earlier: earlier.find((e) => e.docId === s.doc_id)?.used,
-          }))}
-        />
-      </Block>
+      </div>
+      <div className="space-y-5">
+        <Block title="Source versions">
+          <Sources
+            data={data}
+            documents={found.documents}
+            moment={moment}
+            onOpen={onOpen}
+            uses={proposal.sources.map((s) => ({
+              docId: s.doc_id,
+              used: s.label,
+              earlier: earlier.find((e) => e.docId === s.doc_id)?.used,
+            }))}
+          />
+        </Block>
 
-      <Block title="Decision">
-        <p id="why" className="text-muted-foreground">
-          {me ? `${me.name}, ${me.role}. ` : ""}
-          {verdict.why}
-        </p>
-        <div className="flex items-center gap-4">
-          <Button onClick={() => setAsking(true)} disabled={!verdict.allowed || sending} aria-describedby="why">
-            <Signature /> Approve
-          </Button>
-          <label className="flex items-center gap-1.5">
-            <input
-              type="checkbox"
-              checked={carryOut}
-              disabled={!verdict.allowed}
-              onChange={(e) => setCarryOut(e.target.checked)}
-              className="accent-primary"
-            />
-            Also carry it out
-          </label>
-        </div>
-        {result && <Note tone={result.ok ? "ok" : "warn"}>{result.text}</Note>}
-      </Block>
+        <Block title="Decision">
+          <p id="why" className="text-muted-foreground">
+            {me ? `${me.name}, ${me.role}. ` : ""}
+            {verdict.why}
+          </p>
+          <div className="flex items-center gap-4">
+            <Button onClick={() => setAsking(true)} disabled={!verdict.allowed || sending} aria-describedby="why">
+              <Signature /> Approve
+            </Button>
+            <label className="flex items-center gap-1.5">
+              <input
+                type="checkbox"
+                checked={carryOut}
+                disabled={!verdict.allowed}
+                onChange={(e) => setCarryOut(e.target.checked)}
+                className="accent-primary"
+              />
+              Also carry it out
+            </label>
+          </div>
+          {result && <Note tone={result.ok ? "ok" : "warn"}>{result.text}</Note>}
+        </Block>
+      </div>
 
       <Dialog open={asking} onOpenChange={setAsking}>
         <DialogContent className="sm:max-w-xl">
@@ -442,7 +457,7 @@ function ProposalDetail({
             </DialogDescription>
           </DialogHeader>
           <Payload after={proposal.fields} afterName="Payload" />
-          <p className="font-mono text-xs break-all">{proposal.payload_hash}</p>
+          <Exact fields={proposal.fields} hash={proposal.payload_hash} />
           {data.mode === "recorded" && <Note tone="warn">This is a recorded run. Nothing is sent.</Note>}
           <DialogFooter>
             <Button variant="outline" onClick={() => setAsking(false)}>
@@ -484,96 +499,98 @@ function ApprovalDetail({
   const earlier = before ? usesOf(before, found.documents) : [];
 
   return (
-    <div className="max-w-4xl space-y-5 px-6 py-4">
-      <header className="space-y-1">
+    <div className="grid grid-cols-1 items-start gap-x-8 gap-y-5 px-6 py-4 xl:grid-cols-2">
+      <header className="space-y-1 xl:col-span-2">
         <div className="flex items-center gap-2">
           <Tag tone={state.tone} icon={state.icon}>
             {state.word}
           </Tag>
-          <span className="text-xs text-muted-foreground">
-            {approval.approval_id} by {name(approval.approver)} · action <span className="font-mono">{approval.action_id}</span>
+          <span className="text-xs text-muted-foreground" title={`${approval.approval_id}, action ${approval.action_id}`}>
+            Approved by {name(approval.approver)}
           </span>
         </div>
         <h1 className="text-base font-semibold">{title(approval.fields, approval.type)}</h1>
       </header>
 
-      {stale && (
-        <Note tone="bad" icon={FileClock}>
-          <p className="font-medium">This approval no longer holds: {approval.reason}.</p>
-          <p>Nothing can be carried out under it. A new proposal needs its own approval.</p>
-        </Note>
-      )}
-      {!stale && <p className="text-muted-foreground">Status: {approval.reason}.</p>}
+      <div className="space-y-5">
+        {stale && (
+          <Note tone="bad" icon={FileClock}>
+            <p className="font-medium">This approval no longer holds: {approval.reason}.</p>
+            <p>Nothing can be carried out under it. A new proposal needs its own approval.</p>
+          </Note>
+        )}
+        {!stale && <p className="text-muted-foreground">Status: {approval.reason}.</p>}
 
-      {receipt && (
-        <Block title="Receipt">
-          <dl data-testid="receipt" className="grid grid-cols-[170px_1fr] gap-x-3 gap-y-1 border-l-4 border-ok bg-surface px-3 py-2">
-            <dt className="text-muted-foreground">Committed</dt>
-            <dd>
-              {formatDate(receipt.receipt.committed_at)} <span className="text-muted-foreground">(step {receipt.committed_seq})</span>
-            </dd>
-            <dt className="text-muted-foreground">Requested by</dt>
-            <dd>{name(receipt.actor_id)}</dd>
-            <dt className="text-muted-foreground">Under approval</dt>
-            <dd>{receipt.approval_id}</dd>
-            <dt className="text-muted-foreground">Payload hash</dt>
-            <dd>
-              <span className="font-mono text-xs break-all">{receipt.payload_hash}</span>{" "}
-              {receipt.payload_hash === approval.payload_hash ? (
-                <Tag tone="ok">Matches the approval</Tag>
-              ) : (
-                <Tag tone="bad">Does not match the approval</Tag>
-              )}
-            </dd>
-          </dl>
-        </Block>
-      )}
+        {receipt && (
+          <Block title="Receipt">
+            <dl data-testid="receipt" className="grid grid-cols-[170px_1fr] gap-x-3 gap-y-1 border-l-4 border-ok bg-surface px-3 py-2">
+              <dt className="text-muted-foreground">Committed</dt>
+              <dd>
+                {formatDate(receipt.receipt.committed_at)} <span className="text-muted-foreground">(step {receipt.committed_seq})</span>
+              </dd>
+              <dt className="text-muted-foreground">Requested by</dt>
+              <dd>{name(receipt.actor_id)}</dd>
+              <dt className="text-muted-foreground">Under approval</dt>
+              <dd title={receipt.approval_id}>Given by {name(approval.approver)}</dd>
+              <dt className="text-muted-foreground">Payload hash</dt>
+              <dd>
+                <span className="font-mono text-xs break-all">{receipt.payload_hash}</span>{" "}
+                {receipt.payload_hash === approval.payload_hash ? (
+                  <Tag tone="ok">Matches the approval</Tag>
+                ) : (
+                  <Tag tone="bad">Does not match the approval</Tag>
+                )}
+              </dd>
+            </dl>
+          </Block>
+        )}
 
-      {stale && newer ? (
-        <Block title="What changed since this approval">
-          <Payload
-            before={approval.fields}
-            beforeName={`approved as ${approval.approval_id}`}
-            afterName={"status" in newer ? "New proposal" : `Approved later as ${newer.approval_id}`}
-            after={newer.fields}
-          />
-        </Block>
-      ) : (
-        <Block title={before ? "What was approved, against the approval before it" : "What was approved"}>
-          <Payload
-            before={before?.fields}
-            beforeName={before && `approved as ${before.approval_id}`}
-            afterName={approval.approval_id}
-            after={approval.fields}
-          />
-        </Block>
-      )}
-      <Block title="Exact payload">
+        {stale && newer ? (
+          <Block title="What changed since this approval">
+            <Payload
+              before={approval.fields}
+              beforeName="what was approved"
+              afterName={"status" in newer ? "New proposal" : "Approved later"}
+              after={newer.fields}
+            />
+          </Block>
+        ) : (
+          <Block title={before ? "What was approved, against the approval before it" : "What was approved"}>
+            <Payload
+              before={before?.fields}
+              beforeName={before && "the approval before"}
+              afterName="This approval"
+              after={approval.fields}
+            />
+          </Block>
+        )}
         <Exact fields={approval.fields} hash={approval.payload_hash} />
-      </Block>
-      <Block title="Source versions approved">
-        <Sources
-          data={data}
-          documents={found.documents}
-          moment={moment}
-          onOpen={onOpen}
-          uses={usesOf(approval, found.documents).map((use) => ({
-            ...use,
-            earlier: earlier.find((e) => e.docId === use.docId)?.used,
-          }))}
-        />
-      </Block>
-
-      {stale && (
-        <Block title="Decision">
-          <p id="stale-why" className="text-muted-foreground">
-            A replaced approval cannot be given again. Review the new proposal instead.
-          </p>
-          <Button disabled aria-describedby="stale-why">
-            <Signature /> Approve
-          </Button>
+      </div>
+      <div className="space-y-5">
+        <Block title="Source versions approved">
+          <Sources
+            data={data}
+            documents={found.documents}
+            moment={moment}
+            onOpen={onOpen}
+            uses={usesOf(approval, found.documents).map((use) => ({
+              ...use,
+              earlier: earlier.find((e) => e.docId === use.docId)?.used,
+            }))}
+          />
         </Block>
-      )}
+
+        {stale && (
+          <Block title="Decision">
+            <p id="stale-why" className="text-muted-foreground">
+              A replaced approval cannot be given again. Review the new proposal instead.
+            </p>
+            <Button disabled aria-describedby="stale-why">
+              <Signature /> Approve
+            </Button>
+          </Block>
+        )}
+      </div>
     </div>
   );
 }

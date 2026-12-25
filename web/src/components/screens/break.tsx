@@ -5,12 +5,13 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { BreakBody, BreakReport, BreakResult, KillPoint, RunInfo, TraceRow } from "@/lib/api/types";
 import { useApp } from "@/lib/app";
-import { KILL_POINTS, reportSteps, storyExamples, TOOLS, type Step } from "@/lib/break";
-import type { DataSource } from "@/lib/data/source";
-import { documentName, formatDate } from "@/lib/format";
+import { KILL_POINTS, reportSteps, storyExamples, type Step } from "@/lib/break";
+import type { BreakRecord, DataSource, RunMark } from "@/lib/data/source";
+import { capital, documentName, eventLabel, words } from "@/lib/format";
 import { useLoad, useSelection } from "@/lib/hooks";
+import { plainText } from "@/lib/titles";
 import { usePlayback } from "@/lib/playback";
-import { describe } from "@/lib/run-graph";
+import { actionNames, describe } from "@/lib/run-graph";
 import { cn } from "@/lib/utils";
 import { Empty, Heading, Loading, Note, Problem, Tag } from "../common";
 import { PlaybackControls } from "../playback-controls";
@@ -64,6 +65,21 @@ const total = (effects: Record<string, number>) =>
 function Effects({ result }: { result: BreakResult }) {
   return (
     <>
+      {(result.worker_killed !== null || result.resent) && (
+        <ul data-testid="fault" className="space-y-1 border-b px-4 py-2">
+          {result.worker_killed === true && (
+            <li>The worker was killed, and {result.workers_used} workers were used to finish.</li>
+          )}
+          {result.worker_killed === false && <li>The worker was not killed: the work never came to that point.</li>}
+          {result.resent && (
+            <li>
+              {result.resent.accepted
+                ? "The second delivery was taken as a new request."
+                : `The second delivery was ignored: ${result.resent.requests_after} requests before and after.`}
+            </li>
+          )}
+        </ul>
+      )}
       <dl data-testid="effects">
         <Count label="Effects committed" value={total(result.new_effects)} />
         <Count label="Ledger entries added" value={result.new_effects.ledger ?? 0} />
@@ -74,7 +90,7 @@ function Effects({ result }: { result: BreakResult }) {
         <p className="text-xs text-muted-foreground">
           {Object.entries(result.new_effects)
             .filter(([name]) => name !== "ledger")
-            .map(([name, n]) => `${name} ${n}`)
+            .map(([name, n]) => `${capital(name)} ${n}`)
             .join(" · ")}
         </p>
         {result.audit_chain_intact ? <Tag tone="ok">Audit chain intact</Tag> : <Tag tone="bad">Audit chain broken</Tag>}
@@ -96,14 +112,16 @@ function RecordedBreak() {
   if (trace.error) return <Problem error={trace.error} onRetry={trace.reload} />;
   if (!trace.data || (report.loading && !report.error)) return <Loading what="Opening the examples" />;
 
+  const kill = report.data?.change.kill_worker_at;
   const examples = [
     ...(report.data
       ? [
           {
             id: "sandbox",
-            name: "Worker killed after the commit",
-            what: "On a copy of the run, the worker was killed between the commit and the reply.",
-            steps: reportSteps(report.data),
+            name: kill ? `Worker killed: ${KILL_POINTS[kill].label.toLowerCase()}` : "A fault applied to a copy",
+            what: "A copy of the run was broken on purpose with a stand-in model. The run itself was only read.",
+            // A recording without the copy's own rows can only tell what its report says.
+            steps: report.data.rows?.length ? toSteps(report.data.rows, new Set()) : reportSteps(report.data),
             from: "sandbox" as const,
             committed: total(report.data.result?.new_effects ?? {}),
           },
@@ -154,7 +172,7 @@ function Example({
   report,
 }: {
   example: { name: string; what: string; steps: Step[]; committed: number; from: "sandbox" | "story" };
-  report?: BreakReport;
+  report?: BreakRecord;
 }) {
   const play = usePlayback(example.steps, 700);
   return (
@@ -166,7 +184,9 @@ function Example({
           <PlaybackControls play={play} />
           {report && (
             <p className="text-xs text-muted-foreground">
-              Steps put together from the report of the recorded example. The recording holds no trace of the copy.
+              {report.rows?.length
+                ? "Steps as the copy itself recorded them."
+                : "Steps put together from the report. This recording holds no trace of the copy."}
               {report.change.model === "stand_in" && " The copy ran with a stand-in model."}
             </p>
           )}
@@ -187,36 +207,85 @@ function Example({
           </dl>
         )}
         <Heading>Original run</Heading>
-        <p className="px-4 py-3 text-muted-foreground">
-          {report
-            ? `The sandbox only reads ${report.copy_of}; the fault is applied to the copy. The recording holds no before-and-after comparison.`
-            : "Not a sandbox example: this is what the story run itself recorded."}
-        </p>
+        {report?.original ? (
+          <Compared {...report.original} run={report.copy_of} />
+        ) : (
+          <p className="px-4 py-3 text-muted-foreground">
+            {report
+              ? `The sandbox only reads ${report.copy_of}; the fault is applied to the copy. This recording holds no before-and-after comparison.`
+              : "Not a sandbox example: this is what the story run itself recorded."}
+          </p>
+        )}
       </aside>
     </>
   );
 }
 
+/** The original run as it was before a copy of it was broken, and after. */
+function Compared({ before, after, run }: { before: RunMark; after: RunMark; run: string }) {
+  const lines = [
+    ["Events applied", before.seq, after.seq],
+    ["Trace rows", before.rows, after.rows],
+    // Enough of the fingerprint to see that the two are the same.
+    ["State file", before.fingerprint.slice(0, 8), after.fingerprint.slice(0, 8)],
+  ] as const;
+  const same = before.seq === after.seq && before.rows === after.rows && before.fingerprint === after.fingerprint;
+  return (
+    <div className="px-4 py-3" data-testid="original">
+      {same ? <Tag tone="ok">Unchanged</Tag> : <Tag tone="bad">Changed</Tag>}
+      <table className="mt-2 w-full text-left tabular-nums">
+        <caption className="sr-only">{run} before and after the copy was broken</caption>
+        <thead className="text-xs text-muted-foreground">
+          <tr>
+            <th className="py-1 font-medium">{run}</th>
+            <th className="py-1 pr-3 font-medium">Before</th>
+            <th className="py-1 font-medium">After</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lines.map(([name, was, is]) => (
+            <tr key={name} className="border-t">
+              <th className="py-1 font-normal">{name}</th>
+              <td className="py-1 pr-3">{was}</td>
+              <td className="py-1">{is}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 // --- live ---------------------------------------------------------------------------------
+
+interface Snapshot {
+  info: RunInfo;
+  last: number;
+  /** The trace rows the original run already had. A copy of an earlier state holds some of them. */
+  rows: Set<string>;
+}
 
 interface Attempt {
   copy: string;
-  before: { info: RunInfo; last: number };
+  before: Snapshot;
   report: BreakReport | null;
   steps: Step[];
-  after: { info: RunInfo; last: number } | null;
+  after: Snapshot | null;
 }
 
-async function snapshot(data: DataSource) {
+const rowKey = (row: TraceRow) => `${row.n}|${row.ts}`;
+
+async function snapshot(data: DataSource): Promise<Snapshot> {
   const [info, trace] = await Promise.all([data.runInfo(), data.trace()]);
-  return { info, last: trace.at(-1)?.n ?? 0 };
+  return { info, last: trace.at(-1)?.n ?? 0, rows: new Set(trace.map(rowKey)) };
 }
 
-const toSteps = (rows: TraceRow[], after: number): Step[] =>
+/** What happened in the copy: the rows the original does not have. */
+const toSteps = (rows: TraceRow[], old: Set<string>): Step[] =>
   rows
-    .filter((r) => r.n > after && r.kind !== "llm")
+    .filter((r) => !old.has(rowKey(r)) && r.kind !== "llm")
     .map((r) => {
-      const entry = describe(r);
+      const entry = describe(r, { actions: actionNames(rows) });
       return { key: String(r.n), title: entry.title, detail: entry.detail, tone: entry.tone };
     });
 
@@ -226,6 +295,8 @@ function LiveBreak() {
   const events = useLoad(data, "events", (s) => s.events());
   const documents = useLoad(data, "documents", (s) => s.documents());
   const requests = useLoad(data, "requests", (s) => s.requests());
+  const tools = useLoad(data, "tools", (s) => s.tools());
+  const [resend, setResend] = useState("");
   const [kill, setKill] = useState<KillPoint | "">("");
   const [tool, setTool] = useState("");
   const [amend, setAmend] = useState("");
@@ -238,7 +309,8 @@ function LiveBreak() {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const fault = kill || tool || amend;
+  const fault = kill || tool || amend || resend;
+  const mine = requests.data?.filter((r) => r.actor_id === data.actor && r.kind === "request") ?? [];
   const busy = starting || (attempt !== null && attempt.after === null);
 
   async function chooseDocument(docId: string) {
@@ -259,7 +331,7 @@ function LiveBreak() {
         const report = await data.breakReport(current.copy);
         const rows = await data.trace(current.copy);
         if (data.signal.aborted) return;
-        const next = { ...current, report, steps: toSteps(rows, current.before.last) };
+        const next = { ...current, report, steps: toSteps(rows, current.before.rows) };
         if (report.status === "finished") next.after = await snapshot(data);
         setAttempt(next);
         if (report.status !== "finished") watch(next);
@@ -282,6 +354,7 @@ function LiveBreak() {
     if (amend) body.amend_document = { doc_id: amend, text: amended };
     if (event) body.from_event = event;
     if (message) body.request = message;
+    if (resend) body.resend_request = resend;
     try {
       const before = await snapshot(data);
       const copy = (await data.breakIt(body)).run;
@@ -311,10 +384,9 @@ function LiveBreak() {
         <Field label="Copy the state">
           <select value={event} onChange={(e) => setEvent(e.target.value)} className="w-full">
             <option value="">As it is now</option>
-            {events.data?.map((e) => (
+            {events.data?.map((e, i) => (
               <option key={e.event_id} value={e.event_id}>
-                After {e.event_id}
-                {e.at ? ` · ${formatDate(e.at)}` : ""}
+                After event {eventLabel(e, i)}
               </option>
             ))}
           </select>
@@ -333,12 +405,19 @@ function LiveBreak() {
         <Field label="Switch off a tool">
           <select value={tool} onChange={(e) => setTool(e.target.value)} className="w-full">
             <option value="">Keep all tools</option>
-            {TOOLS.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
+            {tools.data
+              ?.filter((t) => t.can_be_switched_off)
+              .map((t) => (
+                <option key={t.name} value={t.name}>
+                  {capital(words(t.name))}
+                </option>
+              ))}
           </select>
+          {tool && (
+            <span className="mt-1 block text-xs text-muted-foreground">
+              {tools.data?.find((t) => t.name === tool)?.description}
+            </span>
+          )}
         </Field>
         <Field label="Amend a document">
           <select value={amend} onChange={(e) => void chooseDocument(e.target.value)} className="w-full">
@@ -357,16 +436,29 @@ function LiveBreak() {
             <Textarea value={amended} onChange={(e) => setAmended(e.target.value)} rows={8} className="font-serif" />
           </Field>
         )}
+        <Field label="Deliver a message twice">
+          <select value={resend} onChange={(e) => setResend(e.target.value)} className="w-full">
+            <option value="">Do not</option>
+            {mine.map((r) => (
+              <option key={r.request_id} value={r.request_id}>
+                {plainText(r.text)}
+              </option>
+            ))}
+          </select>
+          {resend && (
+            <span className="mt-1 block text-xs text-muted-foreground">
+              Expected: the second delivery is ignored and the request runs once.
+            </span>
+          )}
+        </Field>
         <Field label="Message to send in the copy">
           <select value={message} onChange={(e) => setMessage(e.target.value)} className="w-full">
             <option value="">What waits there, or your last one again</option>
-            {requests.data
-              ?.filter((r) => r.actor_id === data.actor && r.kind === "request")
-              .map((r) => (
-                <option key={r.request_id} value={r.text}>
-                  Send {r.request_id} again
-                </option>
-              ))}
+            {mine.map((r) => (
+              <option key={r.request_id} value={r.text}>
+                As new: {plainText(r.text)}
+              </option>
+            ))}
           </select>
         </Field>
         <Button type="submit" disabled={!fault || busy || (Boolean(amend) && !amended.trim())}>
@@ -382,7 +474,9 @@ function LiveBreak() {
         ) : (
           <>
             <div role="status" className="flex items-center gap-2 border-b bg-surface px-4 py-2">
-              <span className="font-mono text-xs">{attempt.copy}</span>
+              <span className="font-medium" title={attempt.copy}>
+                Sandbox copy
+              </span>
               <Tag tone={attempt.after ? "ok" : "info"}>
                 {attempt.after ? "Finished" : attempt.report?.status === "working" ? "Working" : "Waiting"}
               </Tag>

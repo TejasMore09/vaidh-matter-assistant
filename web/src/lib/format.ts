@@ -51,9 +51,17 @@ const FIELD_LABELS: Record<string, string> = {
 };
 export const fieldLabel = (key: string) => FIELD_LABELS[key] ?? capital(words(key));
 
-export function fieldValue(value: unknown): string {
+const PEOPLE_FIELDS = new Set(["owner", "approver", "requested_by", "actor_id"]);
+const WORD_FIELDS = new Set(["operation", "type", "priority", "status"]);
+
+/** A field of a payload as a person reads it. The exact payload is shown separately, untouched. */
+export function fieldValue(value: unknown, key = ""): string {
   if (value === null || value === undefined || value === "") return "Not set";
-  if (typeof value === "string") return formatDate(value);
+  if (typeof value === "string") {
+    if (PEOPLE_FIELDS.has(key)) return capital(value);
+    if (WORD_FIELDS.has(key)) return capital(words(value));
+    return formatDate(value);
+  }
   return JSON.stringify(value);
 }
 
@@ -70,4 +78,20 @@ export function canonicalJson(value: unknown): string {
           )
         : part;
   return JSON.stringify(sort(value), null, 2);
+}
+
+const EVENT_TYPES: Record<string, string> = {
+  deliver_request: "Question or instruction",
+  redeliver_request: "Message sent again",
+  add_documents: "Documents arrived",
+};
+
+/** An event as a person reads it: what happened and when. Its ID goes in a tooltip. */
+export function eventLabel(
+  event: { type?: string | null; at?: string | null; event_id?: string },
+  index: number,
+): string {
+  const plain = event.event_id === "start" ? "Start of the run" : "Event";
+  const what = event.type ? (EVENT_TYPES[event.type] ?? capital(words(event.type))) : plain;
+  return [`${index + 1}. ${what}`, event.at && formatDate(event.at)].filter(Boolean).join(" · ");
 }

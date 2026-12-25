@@ -7,8 +7,9 @@ import { cite, type Point, type Standing } from "@/lib/citations";
 import { useApp } from "@/lib/app";
 import type { RequestView } from "@/lib/api/types";
 import type { DataSource } from "@/lib/data/source";
-import { formatDate, words } from "@/lib/format";
+import { capital, formatDate, words } from "@/lib/format";
 import { useLoad, useSelection } from "@/lib/hooks";
+import { plainText, refTitle } from "@/lib/titles";
 import { cn } from "@/lib/utils";
 import { Cite } from "../citation";
 import { Empty, Heading, Loading, Note, Problem, Tag, type Tone } from "../common";
@@ -32,6 +33,12 @@ export function OutcomeTag({ request }: { request: RequestView }) {
   return <Tag tone={tone}>{word}</Tag>;
 }
 
+export function newestQuestion(requests: RequestView[], actor: string): RequestView | undefined {
+  const latest = (some: RequestView[]) => some.toSorted((a, b) => a.turn - b.turn).at(-1);
+  const questions = requests.filter((r) => r.kind === "request");
+  return latest(questions.filter((r) => r.actor_id === actor)) ?? latest(questions) ?? latest(requests);
+}
+
 const same = (a: string, b: string) => a.replace(/\s+/g, " ").trim().toLowerCase() === b.replace(/\s+/g, " ").trim().toLowerCase();
 
 export function AskScreen() {
@@ -43,10 +50,14 @@ export function AskScreen() {
   const [text, setText] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  // The question just sent: the list is read again before it can be shown.
+  const [sent, setSent] = useState<string | null>(null);
 
-  const name = (id: string) => people.data?.find((p) => p.actor_id === id)?.name ?? id;
+  const name = (id: string) => people.data?.find((p) => p.actor_id === id)?.name ?? capital(id);
   const chosen = selection.get("request");
-  const request = requests.data?.find((r) => r.request_id === chosen);
+  // With nothing chosen, the screen opens on the newest question: the reader's own, else the newest they may see.
+  const newest = newestQuestion(requests.data ?? [], data.actor);
+  const request = chosen ? requests.data?.find((r) => r.request_id === chosen) : newest;
 
   // In live mode, a request that is still being worked on is read again until it finishes.
   const working = requests.data?.some((r) => r.status !== "finished") ?? false;
@@ -73,6 +84,7 @@ export function AskScreen() {
       const queued = await data.ask(question);
       if (data.signal.aborted) return;
       setText("");
+      setSent(queued.request_id);
       requests.reload();
       selection.set({ request: queued.request_id, source: null });
     } catch (error) {
@@ -122,10 +134,10 @@ export function AskScreen() {
                     setText(r.text);
                     setMessage(null);
                   }}
-                  aria-current={r.request_id === chosen}
+                  aria-current={r.request_id === request?.request_id}
                   className={cn(
                     "block w-full px-3 py-2 text-left hover:bg-muted",
-                    r.request_id === chosen && "bg-info-soft hover:bg-info-soft",
+                    r.request_id === request?.request_id && "bg-info-soft hover:bg-info-soft",
                   )}
                 >
                   <span className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
@@ -135,7 +147,7 @@ export function AskScreen() {
                     </span>
                     <OutcomeTag request={r} />
                   </span>
-                  <span className="mt-1 line-clamp-2">{r.text}</span>
+                  <span className="mt-1 line-clamp-2">{plainText(r.text)}</span>
                 </button>
               </li>
             ))}
@@ -148,10 +160,14 @@ export function AskScreen() {
       ) : (
         <>
           <div className="overflow-auto">
-            {chosen && requests.data ? (
+            {!requests.data ? (
+              !requests.error && <Loading />
+            ) : chosen && chosen === sent ? (
+              <Loading what="Sending" />
+            ) : chosen ? (
               <Empty title="Not available">No such question is available to you.</Empty>
             ) : (
-              <Empty title="Choose a question">
+              <Empty title="Nothing asked yet">
                 The answer appears here with numbered sources. What you can see depends on who you are viewing as.
               </Empty>
             )}
@@ -186,8 +202,26 @@ function Answer({ data, request, asker }: { data: DataSource; request: RequestVi
     return s.state(event?.event_id);
   });
 
-  const cited = saved.data ? cite(request, saved.data) : null;
-  const open = cited?.sources.find((s) => String(s.n) === selection.get("source"));
+  const found = saved.data ? cite(request, saved.data) : null;
+  // Judgments are named by the library where it can be read, which is in live mode.
+  const judgments = [...new Set(found?.sources.filter((s) => s.type === "library").map((s) => s.docId))].join(" ");
+  const titles = useLoad(data, `titles:${judgments}`, async (s) =>
+    Object.fromEntries(
+      await Promise.all(
+        judgments
+          .split(" ")
+          .filter(Boolean)
+          .map(async (id) => [id, (await s.judgment(id).catch(() => null))?.title ?? null] as const),
+      ),
+    ),
+  );
+  const cited = found && {
+    ...found,
+    sources: found.sources.map((s) => ({ ...s, title: (s.type === "library" && titles.data?.[s.docId]) || s.title })),
+  };
+  // The first source is open unless another was chosen, or the pane was closed.
+  const wanted = selection.get("source");
+  const open = wanted === "none" ? undefined : (cited?.sources.find((s) => String(s.n) === wanted) ?? cited?.sources[0]);
   const show = (n: number) => selection.set({ source: String(n) });
   const marks = (numbers: number[]) =>
     numbers.map((n) => <Cite key={n} source={cited!.sources[n - 1]!} open={open?.n === n} onOpen={show} />);
@@ -210,7 +244,7 @@ function Answer({ data, request, asker }: { data: DataSource; request: RequestVi
                 See how it was worked out
               </Link>
             </div>
-            <h1 className="text-base font-semibold">{request.text}</h1>
+            <h1 className="text-base font-semibold">{plainText(request.text)}</h1>
           </header>
 
           {!done && <Loading what="Working on it" />}
@@ -219,7 +253,7 @@ function Answer({ data, request, asker }: { data: DataSource; request: RequestVi
 
           {request.answer && (
             <p data-testid="answer" className="text-[15px] leading-relaxed">
-              {request.answer} {cited && marks(cited.sources.map((s) => s.n))}
+              {plainText(request.answer)} {cited && marks(cited.sources.map((s) => s.n))}
             </p>
           )}
 
@@ -228,7 +262,7 @@ function Answer({ data, request, asker }: { data: DataSource; request: RequestVi
               <p className="font-medium">Needed before this can be answered</p>
               <ul className="list-disc pl-4">
                 {request.clarification_questions.map((q) => (
-                  <li key={q}>{q}</li>
+                  <li key={q}>{plainText(q)}</li>
                 ))}
               </ul>
             </Note>
@@ -269,9 +303,9 @@ function Answer({ data, request, asker }: { data: DataSource; request: RequestVi
                       {point.word}
                     </Tag>
                     <p className="mt-1">
-                      {point.text} {marks(point.sources)}
+                      {plainText(point.text)} {marks(point.sources)}
                     </p>
-                    {point.detail && <p className="mt-0.5 text-xs text-muted-foreground">{point.detail}</p>}
+                    {point.detail && <p className="mt-0.5 text-xs text-muted-foreground">{plainText(point.detail)}</p>}
                   </li>
                 ))}
               </ul>
@@ -294,7 +328,13 @@ function Answer({ data, request, asker }: { data: DataSource; request: RequestVi
               </ol>
               {cited.others.length > 0 && (
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Also read: <span className="font-mono">{cited.others.join(", ")}</span>
+                  Also read:{" "}
+                  {cited.others.map((id, i) => (
+                    <span key={id} title={id}>
+                      {i > 0 && ", "}
+                      {refTitle(id, saved.data)}
+                    </span>
+                  ))}
                 </p>
               )}
             </section>
@@ -303,7 +343,7 @@ function Answer({ data, request, asker }: { data: DataSource; request: RequestVi
       </article>
       <div className="flex min-h-0 flex-col border-l bg-surface">
         {open ? (
-          <SourceViewer data={data} source={open} onClose={() => selection.set({ source: null })} />
+          <SourceViewer data={data} source={open} onClose={() => selection.set({ source: "none" })} />
         ) : (
           <>
             <Heading>Source</Heading>

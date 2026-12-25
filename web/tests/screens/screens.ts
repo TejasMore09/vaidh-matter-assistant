@@ -3,16 +3,39 @@ import type { Page } from "@playwright/test";
 /** Each finished screen in a state worth looking at, in recorded mode. */
 export const SCREENS: { name: string; open: (page: Page) => Promise<void> }[] = [
   {
+    name: "00-workspace",
+    async open(page) {
+      await page.goto("/");
+      await page.getByRole("region", { name: "Since your last visit" }).waitFor();
+    },
+  },
+  {
+    name: "00b-workspace-source",
+    async open(page) {
+      await page.goto("/");
+      await page.getByRole("region", { name: "The other side's account" }).getByRole("button").first().click();
+      await page.getByTestId("passage").waitFor();
+    },
+  },
+  {
+    name: "00c-workspace-client",
+    async open(page) {
+      await page.goto("/");
+      await page.getByLabel("Viewing as").selectOption("meera");
+      await page.getByRole("region", { name: "The petition" }).waitFor();
+    },
+  },
+  {
     name: "01-ask",
     async open(page) {
-      await page.goto("/?request=S01&source=1");
+      await page.goto("/ask/?request=S01&source=1");
       await page.getByTestId("passage").waitFor();
     },
   },
   {
     name: "01b-ask-refusal",
     async open(page) {
-      await page.goto("/");
+      await page.goto("/ask/");
       await page.getByLabel("Viewing as").selectOption("meera");
       await page.getByRole("button", { name: /What bank material/ }).click();
       await page.getByRole("heading", { name: "Sources" }).waitFor();
@@ -108,6 +131,27 @@ export const SCREENS: { name: string; open: (page: Page) => Promise<void> }[] = 
     async open(page) {
       await page.goto("/time/?at=E02&as=nisha");
       await page.getByTestId("impact-matter-a-response").getByText("Left alone").waitFor();
+    },
+  },
+  {
+    name: "07-experiments",
+    async open(page) {
+      await page.goto("/experiments/");
+      await page.getByRole("img", { name: /against estimated cost/ }).first().waitFor();
+    },
+  },
+  {
+    name: "07b-experiments-compared",
+    async open(page) {
+      await page.goto("/experiments/");
+      await page.getByRole("img", { name: /^Recall against/ }).first().scrollIntoViewIfNeeded();
+    },
+  },
+  {
+    name: "07c-experiments-memory",
+    async open(page) {
+      await page.goto("/experiments/");
+      await page.getByRole("region", { name: "Task 2: memory" }).getByRole("img").first().scrollIntoViewIfNeeded();
     },
   },
 ];

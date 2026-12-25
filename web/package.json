@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "fixtures": "node scripts/copy-fixtures.mjs",
+    "fixtures": "node scripts/copy-fixtures.mjs && node scripts/experiments.mjs",
     "types": "openapi-typescript ../docs/openapi.json -o src/lib/api/schema.d.ts",
     "predev": "npm run fixtures && npm run types",
     "dev": "node scripts/next.mjs dev --port 3000",
@@ -18,6 +18,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:smoke": "playwright test --config=playwright.smoke.config.ts",
+    "rerecord": "node scripts/rerecord.mjs",
     "screenshots": "playwright test --config=playwright.screenshots.config.ts",
     "serve": "node scripts/serve-out.mjs"
   },

@@ -4,3 +4,6 @@ next-env.d.ts
 *.tsbuildinfo
 test-results/
 playwright-report/
+# Made again before every build (npm run fixtures). The built copies are in out/.
+public/fixtures/
+public/results/

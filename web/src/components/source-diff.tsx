@@ -20,7 +20,7 @@ export function SourceDiff({ data, docId, from, to }: { data: DataSource; docId:
       <figcaption className="border-b bg-muted px-3 py-1 text-xs font-medium">
         {documentName(docId)}: {from} to {to}. Removed lines are marked −, added lines +.
       </figcaption>
-      <div className="max-h-72 overflow-auto font-serif text-[13px]" tabIndex={0} aria-label={`Changes from ${from} to ${to}`}>
+      <div className="font-serif text-[13px]" aria-label={`Changes from ${from} to ${to}`} role="group">
         {diffLines(before.text, after.text).map((line, index) => (
           <div
             key={index}

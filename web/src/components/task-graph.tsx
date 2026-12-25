@@ -14,8 +14,9 @@ import {
 } from "@xyflow/react";
 import { Ban, CheckCircle2, CircleDashed, Loader2, RotateCcw, XCircle, type LucideIcon } from "lucide-react";
 import { useState } from "react";
-import { levels, type Task, type TaskStatus } from "@/lib/run-graph";
-import { words } from "@/lib/format";
+import { levels, taskName, type Task, type TaskStatus } from "@/lib/run-graph";
+import { capital, words } from "@/lib/format";
+import { plainText } from "@/lib/titles";
 import { cn } from "@/lib/utils";
 
 export const TASK_STATUS: Record<TaskStatus, { word: string; icon: LucideIcon; text: string; border: string }> = {
@@ -58,12 +59,13 @@ function TaskBox({ data }: NodeProps<TaskNode>) {
             <RotateCcw aria-hidden className="size-3" /> Replanned
           </span>
         )}
-        <span className="ml-auto font-mono font-normal text-muted-foreground">{task.id}</span>
+        <span className="ml-auto font-normal text-muted-foreground">{taskName(task.id)}</span>
       </span>
-      <span className="mt-1 line-clamp-2 text-[13px] leading-snug">{task.title}</span>
+      <span className="mt-1 line-clamp-2 text-[13px] leading-snug">{plainText(task.title)}</span>
       <span className="mt-1 block text-xs text-muted-foreground">
-        {words(task.deliverable)} · {task.calls.length} tool {task.calls.length === 1 ? "call" : "calls"}
-        {task.seconds != null && ` · ${task.seconds.toFixed(1)} s`}
+        {capital(words(task.deliverable))} · {task.calls.length} tool {task.calls.length === 1 ? "call" : "calls"}
+        {task.reused === 0 && task.seconds != null && ` · ${task.seconds.toFixed(1)} s`}
+        {task.reused > 0 && <span className="block text-warn">reused answer</span>}
       </span>
       <Handle type="source" position={Position.Right} isConnectable={false} />
     </button>

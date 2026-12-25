@@ -1,7 +1,7 @@
 // What breaking a copy of a run should do, and the recorded examples of it.
 import type { BreakReport, KillPoint, TraceRow } from "./api/types";
-import { capital, words } from "./format";
-import { describe, type Entry } from "./run-graph";
+import { capital, documentName, words } from "./format";
+import { actionNames, describe, reusedCalls, type Entry } from "./run-graph";
 
 /** Expected state and recovery for each point, from the design (docs/DESIGN.md, section 8). */
 export const KILL_POINTS: Record<KillPoint, { label: string; expected: string }> = {
@@ -25,20 +25,6 @@ export const KILL_POINTS: Record<KillPoint, { label: string; expected: string }>
   },
 };
 
-/** The tools of the run's gateway. The API does not list them (see web/API_REQUESTS.md). */
-export const TOOLS = [
-  "apply_action",
-  "check_action",
-  "list_documents",
-  "list_tasks",
-  "prepare_action",
-  "read_document",
-  "read_memory",
-  "search_documents",
-  "search_library",
-  "write_memory",
-];
-
 export interface Step {
   key: string;
   title: string;
@@ -47,13 +33,15 @@ export interface Step {
   ts?: string;
 }
 
-const stepsFrom = (rows: TraceRow[]): Step[] =>
-  rows
+const stepsFrom = (rows: TraceRow[], all: TraceRow[] = rows): Step[] => {
+  const told = { reused: reusedCalls(all), actions: actionNames(all) };
+  return rows
     .filter((row) => row.kind !== "llm")
     .map((row) => {
-      const entry = describe(row);
+      const entry = describe(row, told);
       return { key: String(row.n), title: entry.title, detail: entry.detail, tone: entry.tone, ts: row.ts };
     });
+};
 
 export interface Example {
   id: string;
@@ -70,7 +58,7 @@ const committed = (rows: TraceRow[]) => rows.filter((r) => r.kind === "action" &
 export function storyExamples(trace: TraceRow[]): Example[] {
   const examples: Example[] = [];
   const add = (id: string, name: string, what: string, rows: TraceRow[]) =>
-    examples.push({ id, name, what, steps: stepsFrom(rows), committed: committed(rows) });
+    examples.push({ id, name, what, steps: stepsFrom(rows, trace), committed: committed(rows) });
 
   const lost = trace.find((r) => r.kind === "tool" && r.status === "timeout");
   if (lost) {
@@ -91,7 +79,6 @@ export function storyExamples(trace: TraceRow[]): Example[] {
     );
   }
   const repeat = trace.find((r) => r.kind === "event" && r.status === "duplicate_delivery_ignored");
-  const delivery = (repeat?.input as { delivery_id?: string } | null)?.delivery_id;
   const request = (repeat?.input as { request_id?: string } | null)?.request_id;
   if (repeat && request) {
     const started = trace.find(
@@ -103,7 +90,7 @@ export function storyExamples(trace: TraceRow[]): Example[] {
     add(
       "resent",
       "The same message delivered twice",
-      `Delivery ${delivery} arrived again. It was ignored, so the request ran once.`,
+      "The same delivery arrived again. It was ignored, so the request ran once.",
       [...(first ? [first] : []), repeat, ...trace.filter((r) => started && r.turn === started.turn)],
     );
   }
@@ -116,10 +103,10 @@ export function reportSteps(report: BreakReport): Step[] {
   const steps: Step[] = [];
   const add = (title: string, detail: string, tone: Step["tone"] = "plain") =>
     steps.push({ key: String(steps.length), title, detail, tone });
-  add("Copy made", `${report.run}, from ${change.from_event ? `the state saved at ${change.from_event}` : "the run as it is"}`);
+  add("Copy made", `Of ${report.copy_of}, ${change.from_event ? "from a state saved earlier" : "as it is now"}`);
   if (change.kill_worker_at) add("Fault armed", `Kill the worker: ${KILL_POINTS[change.kill_worker_at].label.toLowerCase()}`, "warn");
-  if (change.disable_tool) add("Fault armed", `Switch off ${change.disable_tool}`, "warn");
-  if (change.amend_document) add("Document amended", change.amend_document.doc_id, "warn");
+  if (change.disable_tool) add("Fault armed", `Switch off the tool “${words(change.disable_tool)}”`, "warn");
+  if (change.amend_document) add("Document amended", documentName(change.amend_document.doc_id), "warn");
   if (!result) return steps;
   if (change.kill_worker_at) {
     add(
@@ -128,10 +115,19 @@ export function reportSteps(report: BreakReport): Step[] {
       result.worker_killed ? "bad" : "plain",
     );
   }
+  if (result.resent) {
+    add(
+      "The same message delivered again",
+      result.resent.accepted
+        ? "It was taken as a new request."
+        : `It was ignored: ${result.resent.requests_after} requests before and after.`,
+      result.resent.accepted ? "bad" : "ok",
+    );
+  }
   if (result.workers_used > 1) add("A new worker took over", `${result.workers_used} workers were used`, "ok");
   for (const request of result.requests) {
     add(
-      `Request ${request.request_id} ${request.status ?? "ended"}`,
+      `${capital(words(request.kind))} ${request.status ?? "ended"}`,
       request.failure ?? capital(words(request.outcome ?? "")),
       request.failure ? "bad" : "ok",
     );

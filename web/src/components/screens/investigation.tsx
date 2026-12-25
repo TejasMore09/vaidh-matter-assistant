@@ -6,8 +6,9 @@ import type { Conclusion, Evidence, Finding, FindingSource, Investigation, Issue
 import { useApp } from "@/lib/app";
 import type { Source } from "@/lib/citations";
 import { ApiError, type DataSource } from "@/lib/data/source";
-import { capital, formatDate, words } from "@/lib/format";
+import { capital, documentName, formatDate, words } from "@/lib/format";
 import { useLoad, useSelection } from "@/lib/hooks";
+import { plainText, recordName } from "@/lib/titles";
 import { cn } from "@/lib/utils";
 import { Empty, Heading, Loading, Problem, Tag } from "../common";
 import { SourceViewer } from "../source-viewer";
@@ -39,7 +40,9 @@ function NoneForYou() {
 type List = Awaited<ReturnType<DataSource["investigations"]>>;
 
 /** The recorded passage a quote comes from. Client records carry a short version, judgments their id. */
-function toSource(s: { document_id: string; title: string; source_version: string; start: number; end: number; quote: string }): Source {
+type Passage = Pick<FindingSource, "document_id" | "source_version" | "start" | "end" | "quote"> & { title?: string | null };
+
+function toSource(s: Passage): Source {
   const matter = s.document_id.startsWith("matter-");
   return {
     n: 0,
@@ -49,7 +52,7 @@ function toSource(s: { document_id: string; title: string; source_version: strin
     start: s.start,
     end: s.end,
     quote: s.quote,
-    title: s.title,
+    title: s.title ?? documentName(s.document_id),
   };
 }
 
@@ -93,7 +96,7 @@ function Opened({ data, inquiry, list }: { data: DataSource; inquiry: number | s
             >
               {list.map((i) => (
                 <option key={String(i.inquiry)} value={String(i.inquiry)}>
-                  {i.request_id}
+                  {i.question ?? `Investigation ${i.inquiry}`}
                 </option>
               ))}
             </select>
@@ -107,10 +110,10 @@ function Opened({ data, inquiry, list }: { data: DataSource; inquiry: number | s
             return (
               <li key={i.id} className="border-b">
                 <NavButton current={view === i.id} onClick={() => show(i.id)}>
-                  <span className="text-xs text-muted-foreground">
-                    {i.id} · {capital(i.kind)} issue · {i.status}
+                  <span className="text-xs text-muted-foreground" title={i.id}>
+                    {recordName(i.id)} · {capital(i.kind ?? "")} · {i.status}
                   </span>
-                  <span className="block">{i.question}</span>
+                  <span className="block">{plainText(i.question)}</span>
                   {reopened && (
                     <Tag tone="warn" icon={RotateCcw} className="mt-1">
                       Conclusion reconsidered
@@ -198,15 +201,15 @@ function IssueView({ record, issue, onOpen }: { record: Investigation; issue: Is
   return (
     <>
       <div className="border-b bg-surface px-4 py-3">
-        <h1 className="text-base font-semibold">{issue.question}</h1>
+        <h1 className="text-base font-semibold">{plainText(issue.question)}</h1>
         <dl className="mt-2 grid grid-cols-2 divide-x border-t">
           <div className="py-2 pr-4">
             <dt className="text-xs font-semibold text-muted-foreground uppercase">Position for</dt>
-            <dd>{issue.side_for}</dd>
+            <dd>{plainText(issue.side_for)}</dd>
           </div>
           <div className="py-2 pl-4">
             <dt className="text-xs font-semibold text-muted-foreground uppercase">Position against</dt>
-            <dd>{issue.side_against}</dd>
+            <dd>{plainText(issue.side_against)}</dd>
           </div>
         </dl>
       </div>
@@ -251,15 +254,15 @@ function IssueView({ record, issue, onOpen }: { record: Investigation; issue: Is
             {challenges.map((c) => (
               <li key={c.id} className="space-y-1 border-b px-4 py-3">
                 <p className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs text-muted-foreground">
-                    {c.id} against {c.target} · {c.strength} reading
+                  <span className="text-xs text-muted-foreground" title={`${c.id} against ${c.target}`}>
+                    {recordName(c.id)} against {recordName(c.target).toLowerCase()} · {c.strength} reading
                   </span>
                   <Tag tone={c.status === "upheld" ? "ok" : "warn"}>Conclusion {c.status}</Tag>
                 </p>
-                <p>{c.opposing_reading}</p>
-                <p className="text-muted-foreground">Why: {c.why}</p>
+                <p>{plainText(c.opposing_reading)}</p>
+                <p className="text-muted-foreground">Why: {plainText(c.why)}</p>
                 <p>
-                  <span className="font-medium">Answer:</span> {c.answer}
+                  <span className="font-medium">Answer:</span> {plainText(c.answer)}
                 </p>
               </li>
             ))}
@@ -271,12 +274,14 @@ function IssueView({ record, issue, onOpen }: { record: Investigation; issue: Is
 }
 
 function ConclusionView({ conclusion: c, record }: { conclusion: Conclusion; record: Investigation }) {
-  const facts = record.facts.filter((f) => c.facts.includes(f.id));
+  const facts = record.facts.filter((f) => (c.facts ?? []).includes(f.id));
   return (
     <article data-testid={`conclusion-${c.id}`} className="space-y-2 border-b bg-surface px-4 py-3">
       <p className="flex flex-wrap items-center gap-2">
-        <span className="text-xs text-muted-foreground">{c.id}</span>
-        <Tag tone="info">{capital(c.strength)}</Tag>
+        <span className="text-xs text-muted-foreground" title={c.id}>
+          {recordName(c.id)}
+        </span>
+        <Tag tone="info">{capital(c.strength ?? "")}</Tag>
         {c.status === "stale" && (
           <Tag tone="warn" icon={RotateCcw}>
             Reopened, not yet settled
@@ -284,18 +289,18 @@ function ConclusionView({ conclusion: c, record }: { conclusion: Conclusion; rec
         )}
         {c.effect && (
           <Tag tone="warn" icon={RotateCcw}>
-            Reconsidered at turn {c.effect.turn}: {c.effect.effect} changed
+            Reconsidered: {c.effect.effect} changed
           </Tag>
         )}
       </p>
-      <p className="text-[15px] font-medium">{c.statement}</p>
-      {c.effect && <p className="text-muted-foreground">{c.effect.why}</p>}
+      <p className="text-[15px] font-medium">{plainText(c.statement)}</p>
+      {c.effect && <p className="text-muted-foreground">{plainText(c.effect.why)}</p>}
       <p>
-        <span className="font-medium">What would change it:</span> {c.would_change}
+        <span className="font-medium">What would change it:</span> {plainText(c.would_change)}
       </p>
-      <p className="text-xs text-muted-foreground">
-        Rests on claims {c.claims.join(", ") || "none"}
-        {c.contrary.length > 0 && ` · contrary claims ${c.contrary.join(", ")}`}
+      <p className="text-xs text-muted-foreground" title={[...(c.claims ?? []), ...(c.contrary ?? [])].join(", ")}>
+        Rests on {c.claims?.map((id) => recordName(id).toLowerCase()).join(", ") || "no claim"}
+        {!!c.contrary?.length && ` · against it: ${c.contrary.map((id) => recordName(id).toLowerCase()).join(", ")}`}
       </p>
       {facts.length > 0 && (
         <ul aria-label="Client facts it rests on" className="space-y-1">
@@ -303,8 +308,8 @@ function ConclusionView({ conclusion: c, record }: { conclusion: Conclusion; rec
             <li key={f.id} className="flex items-start gap-2">
               <Tag tone={f.proven ? "ok" : "warn"}>{f.proven ? "Confirmed fact" : "Not proven"}</Tag>
               <span>
-                {f.statement}
-                <span className="block text-xs text-muted-foreground">{capital(f.standing)}</span>
+                {plainText(f.statement)}
+                <span className="block text-xs text-muted-foreground">{capital(f.standing ?? "")}</span>
               </span>
             </li>
           ))}
@@ -314,7 +319,7 @@ function ConclusionView({ conclusion: c, record }: { conclusion: Conclusion; rec
   );
 }
 
-function Quote({ source, onOpen }: { source: FindingSource; onOpen: Open }) {
+function Quote({ source, onOpen }: { source: Passage; onOpen: Open }) {
   return (
     <button
       type="button"
@@ -330,11 +335,11 @@ function Quote({ source, onOpen }: { source: FindingSource; onOpen: Open }) {
 function EvidenceItem({ item: e, onOpen }: { item: Evidence; onOpen: Open }) {
   return (
     <li className="space-y-1.5 border-b px-4 py-3">
-      <p className="text-xs text-muted-foreground">
-        {e.id} · {ROLE[e.role] ?? capital(words(e.role))}
+      <p className="text-xs text-muted-foreground" title={e.id}>
+        {recordName(e.id)} · {ROLE[e.role ?? ""] ?? capital(words(e.role ?? ""))}
         {e.decided && ` · decided ${formatDate(e.decided)}`}
       </p>
-      <p>{e.shows}</p>
+      <p>{plainText(e.shows)}</p>
       <Quote source={e} onOpen={onOpen} />
     </li>
   );
@@ -344,17 +349,17 @@ function FindingItem({ finding: f, onOpen }: { finding: Finding; onOpen: Open })
   return (
     <li data-testid={`claim-${f.claim}`} className="space-y-1.5 border-b px-4 py-3">
       <p className="flex flex-wrap items-center gap-2">
-        <span className="text-xs text-muted-foreground">
-          {f.claim}
+        <span className="text-xs text-muted-foreground" title={f.claim}>
+          {recordName(f.claim)}
           {f.side && ` · ${f.side}`}
           {f.role && ` · ${ROLE[f.role] ?? words(f.role)}`}
         </span>
         <Tag tone={f.status === "supported" ? "ok" : f.status === "rejected" ? "bad" : "warn"}>{capital(f.status)}</Tag>
       </p>
-      <p className={cn(f.status === "rejected" && "text-muted-foreground")}>{f.statement}</p>
+      <p className={cn(f.status === "rejected" && "text-muted-foreground")}>{plainText(f.statement)}</p>
       {f.reason && (
         <p>
-          <span className="font-medium">{f.status === "rejected" ? "Rejected because:" : "Verdict:"}</span> {f.reason}
+          <span className="font-medium">{f.status === "rejected" ? "Rejected because:" : "Verdict:"}</span> {plainText(f.reason)}
         </p>
       )}
       {f.sources.map((s) => (
@@ -371,30 +376,33 @@ function Missing({ missing }: { missing: MissingEvidence }) {
     <>
       <div className="border-b bg-surface px-4 py-3">
         <h1 className="text-base font-semibold">What would change the conclusions</h1>
-        <p className="text-muted-foreground">{missing.note}</p>
+        <p className="text-muted-foreground">{plainText(missing.note)}</p>
       </div>
       <ol>
         {missing.missing.map((m) => (
           <li key={m.rank} className="grid grid-cols-[2.5rem_1fr] gap-2 border-b px-4 py-3">
             <span className="text-lg font-semibold text-muted-foreground tabular-nums">{m.rank}</span>
             <div className="space-y-1.5">
-              <p className="font-medium">{m.missing}</p>
-              <p className="text-muted-foreground">{m.matters}</p>
+              <p className="font-medium">{plainText(m.missing)}</p>
+              <p className="text-muted-foreground">{plainText(m.matters)}</p>
               {m.also_named.length > 0 && (
                 <p className="text-xs text-muted-foreground">Also named as: {m.also_named.join("; ")}</p>
               )}
               {m.bears_on.map((b) => (
                 <div key={b.conclusion} className="border-l-2 pl-3">
                   <p>
-                    <span className="text-xs text-muted-foreground">{b.conclusion.replace(/^\d+-/, "")}</span> {b.statement}
+                    <span className="text-xs text-muted-foreground" title={b.conclusion}>
+                      {recordName(b.conclusion)}
+                    </span>{" "}
+                    {plainText(b.statement)}
                   </p>
                   <p className="text-xs">
                     Could {b.could.map((c) => COULD[c] ?? c).join(" or ")} it{" "}
                     <span className="text-muted-foreground">({b.basis})</span>
                   </p>
                   {b.tests.map((t) => (
-                    <p key={t.ref} className="text-xs text-muted-foreground">
-                      Would test {t.ref}: {t.text}
+                    <p key={t.ref} className="text-xs text-muted-foreground" title={t.ref}>
+                      Would test {recordName(t.ref).toLowerCase()}: {plainText(t.text)}
                     </p>
                   ))}
                 </div>
@@ -405,7 +413,7 @@ function Missing({ missing }: { missing: MissingEvidence }) {
       </ol>
       {missing.without_a_named_gap.length > 0 && (
         <p className="px-4 py-3 text-muted-foreground">
-          No gap was named for: {missing.without_a_named_gap.join(", ")}.
+          No gap was named for: {missing.without_a_named_gap.map(recordName).join(", ")}.
         </p>
       )}
     </>
@@ -432,9 +440,12 @@ function Authorities({ record }: { record: Investigation }) {
                 Not available
               </Tag>
             </p>
-            <p className="text-xs text-muted-foreground">Cited in {a.cited_in}. The citing judgment says:</p>
+            <p className="text-xs text-muted-foreground" title={a.cited_in ?? undefined}>
+              Cited in {record.evidence.find((e) => e.document_id === a.cited_in)?.title ?? "a judgment in the library"}. The
+              citing judgment says:
+            </p>
             <blockquote className="line-clamp-4 border-l-2 border-input pl-3 font-serif text-[15px]">
-              {a.said.trim()}
+              {a.said?.trim()}
             </blockquote>
           </li>
         ))}

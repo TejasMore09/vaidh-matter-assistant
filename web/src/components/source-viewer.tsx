@@ -4,7 +4,7 @@ import { Gavel, MessageSquareQuote, Scale, ScrollText, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { Source } from "@/lib/citations";
 import type { DataSource } from "@/lib/data/source";
-import { documentName, VISIBILITY, words } from "@/lib/format";
+import { documentName, formatDate, VISIBILITY, words } from "@/lib/format";
 import { useLoad } from "@/lib/hooks";
 import { splitPassage } from "@/lib/offsets";
 import { Heading, Loading, Note, Problem, Tag } from "./common";
@@ -58,7 +58,7 @@ export function SourceViewer({
         Source {source.n > 0 ? `[${source.n}]` : ""}
       </Heading>
       {source.type === "library" ? (
-        <Judgment source={source} />
+        <Judgment key={`${source.docId}|${source.version}|${source.start}`} data={data} source={source} />
       ) : (
         <Document key={`${source.docId}@${source.version}`} data={data} source={source} />
       )}
@@ -66,33 +66,72 @@ export function SourceViewer({
   );
 }
 
-function Judgment({ source }: { source: Source }) {
+function Judgment({ data, source }: { data: DataSource; source: Source }) {
+  const found = useLoad(data, `judgment:${source.docId}|${source.version}`, (s) =>
+    s.judgment(source.docId, source.version || undefined),
+  );
+  const marked = useRef<HTMLElement>(null);
+  const judgment = found.data;
+  const split = judgment ? splitPassage(judgment.text, source.start, source.end, source.quote) : null;
+
+  useEffect(() => {
+    marked.current?.scrollIntoView({ block: "center" });
+  }, [judgment, source.start, source.end, source.quote]);
+
+  if (found.loading) return <Loading what="Opening the judgment" />;
+  const title = judgment?.title ?? source.title;
+  const about = [judgment?.court, judgment?.decided && formatDate(judgment.decided)].filter(Boolean).join(" · ");
+
   return (
-    <div className="min-h-0 flex-1 overflow-auto">
-      <div className="space-y-2 border-b px-4 py-3">
-        <h3 className="font-semibold">{source.title}</h3>
-        <Tag tone="info" icon={Scale}>
-          Court judgment
-        </Tag>
-        <p className="font-mono text-xs text-muted-foreground">
-          {source.docId}
-          {source.version && ` · ${source.version}`}
-          {source.start != null && ` · characters ${source.start} to ${source.end}`}
-        </p>
+    <>
+      <div className="space-y-1.5 border-b px-4 py-3">
+        <h3 className="font-semibold">{title}</h3>
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          title={`${source.docId}${source.start != null ? `, characters ${source.start} to ${source.end}` : ""}`}
+        >
+          <Tag tone="info" icon={Scale}>
+            Court judgment
+          </Tag>
+          {about && <span className="text-muted-foreground">{about}</span>}
+        </div>
       </div>
-      <div className="space-y-3 px-4 py-3">
-        {source.quote ? (
-          <blockquote className="font-serif text-[15px] leading-relaxed">
-            <mark>{source.quote}</mark>
-          </blockquote>
-        ) : (
-          <p className="text-muted-foreground">No passage was recorded for this citation.</p>
-        )}
-        <Note tone="muted">
-          The API does not serve the text of judgments yet, so only the recorded passage is shown.
-        </Note>
-      </div>
-    </div>
+      {split?.by === "none" && source.quote && (
+        <div className="border-b px-4 py-2">
+          <Note tone="warn">The quoted words could not be located in this judgment: “{source.quote}”</Note>
+        </div>
+      )}
+      {judgment && split ? (
+        <div
+          className="min-h-0 flex-1 overflow-auto px-4 py-3 font-serif text-[15px] leading-relaxed whitespace-pre-wrap"
+          tabIndex={0}
+          aria-label={`Text of ${title}`}
+        >
+          {split.before}
+          {split.passage && (
+            <mark ref={marked} data-testid="passage">
+              {split.passage}
+            </mark>
+          )}
+          {split.after}
+        </div>
+      ) : (
+        <div className="min-h-0 flex-1 space-y-3 overflow-auto px-4 py-3">
+          {source.quote ? (
+            <blockquote className="font-serif text-[15px] leading-relaxed">
+              <mark>{source.quote}</mark>
+            </blockquote>
+          ) : (
+            <p className="text-muted-foreground">No passage was recorded for this citation.</p>
+          )}
+          <Note tone="muted">
+            {found.error
+              ? `The judgment could not be opened: ${found.error.message}`
+              : "A recorded run keeps only the cited passage. Live mode shows the whole judgment."}
+          </Note>
+        </div>
+      )}
+    </>
   );
 }
 

@@ -14,18 +14,29 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { RequestView, TraceRow } from "@/lib/api/types";
 import { useApp } from "@/lib/app";
 import type { DataSource } from "@/lib/data/source";
-import { words } from "@/lib/format";
+import { capital, documentName, words } from "@/lib/format";
 import { useLoad, useSelection } from "@/lib/hooks";
+import { plainText } from "@/lib/titles";
 import { useLiveTrace } from "@/lib/live-trace";
 import { usePlayback } from "@/lib/playback";
-import { buildTasks, callLimits, counters, describe, rowsOfTurn, type Category, type Task } from "@/lib/run-graph";
+import {
+  actionNames,
+  buildTasks,
+  callLimits,
+  counters,
+  describe,
+  reusedCalls,
+  rowsOfTurn,
+  taskName,
+  type Category,
+  type Task,
+} from "@/lib/run-graph";
+import { summarizeCalls, type Line } from "@/lib/task-summary";
 import { cn } from "@/lib/utils";
 import { Empty, Heading, Loading, Note, Problem, Tag } from "../common";
 import { PlaybackControls } from "../playback-controls";
+import { Button } from "../ui/button";
 import { TASK_STATUS, TaskGraph } from "../task-graph";
-
-/** Seconds allowed for one request in a living matter (config/default.toml; the API does not send it). */
-const SECONDS_LIMIT = 900;
 
 export function RunScreen() {
   const app = useApp();
@@ -66,7 +77,7 @@ export function RunScreen() {
       >
         {requests.data.map((r) => (
           <option key={r.request_id} value={r.request_id}>
-            {r.request_id} · {r.text}
+            {plainText(r.text)}
           </option>
         ))}
       </select>
@@ -126,7 +137,10 @@ function RunView({ data, request, rows, all, picker, controls, following }: RunP
   const [picked, setPicked] = useState<string | null>(null);
   const { tasks, stopCondition, finished } = buildTasks(rows);
   const count = counters(rows, request.turn);
-  const limits = callLimits(all);
+  // What the run says it allows; a recording made before the API said so falls back to its own start row.
+  const allowed = useLoad(data, "limits", (s) => s.limits()).data?.request;
+  const stated = callLimits(all);
+  const limits = allowed ? [allowed.model_calls, allowed.tool_calls] : stated;
   const selected =
     tasks.find((t) => t.id === picked) ?? tasks.find((t) => t.status === "running") ?? tasks.at(0) ?? null;
 
@@ -135,10 +149,16 @@ function RunView({ data, request, rows, all, picker, controls, following }: RunP
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b bg-surface px-4 py-2">
         {picker}
         {controls}
-        <Link className="text-primary underline" href={`/?request=${request.request_id}&as=${data.actor}`}>
+        <Link className="text-primary underline" href={`/ask/?request=${request.request_id}&as=${data.actor}`}>
           Read the answer
         </Link>
       </div>
+      {count.reused > 0 && (
+        <p data-testid="reused" className="border-b bg-warn-soft px-4 py-1 text-xs text-warn">
+          {count.reused} of {count.modelCalls} model calls gave a reused answer, saved from an earlier run. The times here are
+          not a measure of speed.
+        </p>
+      )}
       <dl className="grid grid-cols-4 divide-x border-b bg-surface" aria-label="Use against the budget">
         <Meter label="Model calls" value={count.modelCalls} limit={limits?.[0]} />
         <Meter label="Tool calls" value={count.toolCalls} limit={limits?.[1]} />
@@ -147,7 +167,12 @@ function RunView({ data, request, rows, all, picker, controls, following }: RunP
           value={count.inputTokens + count.outputTokens}
           note={`${count.inputTokens.toLocaleString("en-IN")} in, ${count.outputTokens.toLocaleString("en-IN")} out · no token limit`}
         />
-        <Meter label="Time, seconds" value={Math.round(count.seconds)} limit={SECONDS_LIMIT} />
+        <Meter
+          label="Time, seconds"
+          value={Math.round(count.seconds)}
+          limit={allowed?.seconds}
+          note={count.reused > 0 ? "includes reused answers" : undefined}
+        />
       </dl>
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_480px]">
         <div className="flex min-h-0 flex-col">
@@ -164,8 +189,8 @@ function RunView({ data, request, rows, all, picker, controls, following }: RunP
               Plan
             </Heading>
             {stopCondition && (
-              <p className="truncate border-b px-4 py-1 text-xs text-muted-foreground" title={stopCondition}>
-                Stops when: {stopCondition}
+              <p className="truncate border-b px-4 py-1 text-xs text-muted-foreground" title={plainText(stopCondition)}>
+                Stops when: {plainText(stopCondition)}
               </p>
             )}
             <div className="min-h-0 flex-1">
@@ -207,6 +232,7 @@ function Meter({ label, value, limit, note }: { label: string; value: number; li
 }
 
 function TaskDetail({ task, tasks }: { task: Task | null; tasks: Task[] }) {
+  const [raw, setRaw] = useState(false);
   if (!task) {
     return (
       <section aria-label="Selected task" className="min-h-0 flex-1">
@@ -214,33 +240,62 @@ function TaskDetail({ task, tasks }: { task: Task | null; tasks: Task[] }) {
       </section>
     );
   }
-  const usedBy = tasks.filter((t) => t.dependsOn.includes(task.id)).map((t) => t.id);
+  const usedBy = tasks.filter((t) => t.dependsOn.includes(task.id));
   const status = TASK_STATUS[task.status];
+  const { read, found } = summarizeCalls(task.calls);
+  const named = (ids: string[]) =>
+    ids.map((id, i) => (
+      <span key={id} title={tasks.find((t) => t.id === id)?.title}>
+        {i > 0 && ", "}
+        {taskName(id)}
+      </span>
+    ));
   return (
     <section aria-label="Selected task" className="flex min-h-0 flex-1 flex-col bg-surface">
       <Heading aside={<span className={cn("text-xs font-semibold", status.text)}>{status.word}</span>}>
-        Task {task.id}
+        {taskName(task.id)}
       </Heading>
-      <div className="min-h-0 flex-1 space-y-3 overflow-auto px-4 py-3" tabIndex={0} aria-label={`Details of task ${task.id}`}>
-        <p className="font-medium">{task.title}</p>
-        {task.replanned && <Note tone="warn">Planned again because of {task.replanned}.</Note>}
-        <dl className="grid grid-cols-[120px_1fr] gap-x-3 gap-y-1">
-          <dt className="text-muted-foreground">Depends on</dt>
-          <dd>{task.dependsOn.join(", ") || "Nothing: it can start at once"}</dd>
-          <dt className="text-muted-foreground">Needed by</dt>
-          <dd>{usedBy.join(", ") || "No other task"}</dd>
-          <dt className="text-muted-foreground">Planned tools</dt>
-          <dd className="font-mono text-xs">{task.planned.join(", ") || "none"}</dd>
-          <dt className="text-muted-foreground">Delivers</dt>
-          <dd>{words(task.deliverable)}</dd>
-          <dt className="text-muted-foreground">Sources read</dt>
-          <dd>{task.sources.join(", ") || "None recorded yet"}</dd>
+      <div
+        className="min-h-0 flex-1 space-y-3 overflow-auto px-4 py-3"
+        tabIndex={0}
+        aria-label={`Details of ${taskName(task.id)}`}
+      >
+        <p className="font-medium">{plainText(task.title)}</p>
+        {task.replanned && <Note tone="warn">Planned again because of {documentName(task.replanned)}.</Note>}
+        <dl className="grid grid-cols-[110px_1fr] gap-x-3 gap-y-1">
+          <dt className="text-muted-foreground">Read</dt>
+          <dd data-testid="task-read">
+            <Lines lines={read} none="Nothing recorded yet" />
+          </dd>
+          <dt className="text-muted-foreground">Found and done</dt>
+          <dd data-testid="task-found">
+            <Lines lines={found} none={task.result ? "No search or action: the task worked from what it read" : "Nothing yet"} />
+          </dd>
           <dt className="text-muted-foreground">Result</dt>
-          <dd>{task.result ? words(task.result) : "Not finished"}</dd>
+          <dd>
+            {task.result ? capital(words(task.result)) : "Not finished"} · delivers {words(task.deliverable)}
+          </dd>
+          <dt className="text-muted-foreground">Time</dt>
+          <dd>
+            {task.reused > 0
+              ? `Not measured: ${task.reused} of ${task.modelCalls} model calls gave a reused answer`
+              : task.seconds != null
+                ? `${task.seconds.toFixed(1)} s`
+                : "Not finished"}
+          </dd>
+          <dt className="text-muted-foreground">Depends on</dt>
+          <dd>{task.dependsOn.length ? named(task.dependsOn) : "Nothing: it can start at once"}</dd>
+          <dt className="text-muted-foreground">Needed by</dt>
+          <dd>{usedBy.length ? named(usedBy.map((t) => t.id)) : "No other task"}</dd>
         </dl>
         {task.calls.length > 0 && (
+          <Button variant="outline" size="sm" onClick={() => setRaw(!raw)} aria-expanded={raw}>
+            {raw ? "Hide raw" : "Show raw"}
+          </Button>
+        )}
+        {raw && task.calls.length > 0 && (
           <table className="w-full table-fixed border-t text-xs">
-            <caption className="sr-only">Tool calls of task {task.id}</caption>
+            <caption className="sr-only">Tool calls of {taskName(task.id)}</caption>
             <thead>
               <tr className="text-left text-muted-foreground">
                 <th className="w-32 py-1 font-medium">Tool</th>
@@ -251,7 +306,7 @@ function TaskDetail({ task, tasks }: { task: Task | null; tasks: Task[] }) {
             <tbody className="font-mono">
               {task.calls.map((call) => (
                 <tr key={call.n} className="border-t align-top">
-                  <td className="py-1 pr-2">
+                  <td className="py-1 pr-2 break-words">
                     {call.name}
                     {call.status !== "ok" && <span className="block text-warn">{words(call.status)}</span>}
                   </td>
@@ -271,16 +326,23 @@ function TaskDetail({ task, tasks }: { task: Task | null; tasks: Task[] }) {
   );
 }
 
+function Lines({ lines, none }: { lines: Line[]; none: string }) {
+  if (!lines.length) return <span className="text-muted-foreground">{none}</span>;
+  return (
+    <ul>
+      {lines.map((line, i) => (
+        <li key={i} title={line.tip || undefined} className={cn(line.warn && "text-warn")}>
+          {line.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Value({ value }: { value: unknown }) {
   const text = JSON.stringify(value) ?? "";
   if (text === "{}" || text === "null") return <span className="text-muted-foreground">none</span>;
-  if (text.length <= 120) return <>{text}</>;
-  return (
-    <details>
-      <summary className="cursor-pointer">{text.slice(0, 90)}…</summary>
-      <pre className="mt-1 whitespace-pre-wrap">{JSON.stringify(value, null, 1)}</pre>
-    </details>
-  );
+  return <>{text}</>;
 }
 
 const FILTERS: { id: Category; label: string; icon: LucideIcon }[] = [
@@ -297,8 +359,9 @@ function Timeline({ rows, following, onTask }: { rows: TraceRow[]; following: bo
   // Times count from the start of the request; what happened before it is marked so.
   const began = rows.find((r) => r.kind === "request" && r.name === "started") ?? rows[0];
   const start = began ? Date.parse(began.ts) : 0;
+  const told = { reused: reusedCalls(rows), actions: actionNames(rows) };
   const entries = rows.map((row) => ({
-    ...describe(row),
+    ...describe(row, told),
     at: began && row.n < began.n ? null : (Date.parse(row.ts) - start) / 1000,
   }));
   const visible = entries.filter((e) => shown.includes(e.category));
@@ -332,6 +395,7 @@ function Timeline({ rows, following, onTask }: { rows: TraceRow[]; following: bo
               <li key={entry.n} className="changed border-b">
                 <button
                   type="button"
+                  title={entry.tip || undefined}
                   disabled={!entry.taskId}
                   onClick={() => entry.taskId && onTask(entry.taskId)}
                   className="flex w-full items-start gap-2 px-3 py-1.5 text-left enabled:hover:bg-muted"
@@ -348,9 +412,9 @@ function Timeline({ rows, following, onTask }: { rows: TraceRow[]; following: bo
                   />
                   <span className="min-w-0 flex-1">
                     <span className="font-medium">{entry.title}</span>
-                    {entry.taskId && <span className="ml-1.5 font-mono text-xs text-muted-foreground">{entry.taskId}</span>}
+                    {entry.taskId && <span className="ml-1.5 text-xs text-muted-foreground">{taskName(entry.taskId)}</span>}
                     {entry.detail && (
-                      <span className="block text-xs break-words text-muted-foreground">{entry.detail}</span>
+                      <span className="block text-xs break-words text-muted-foreground">{plainText(entry.detail)}</span>
                     )}
                   </span>
                   <span className="shrink-0 text-xs text-muted-foreground tabular-nums">

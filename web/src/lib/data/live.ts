@@ -78,6 +78,10 @@ export function createLiveSource(actor: string, run: string): DataSource {
         if (page.length < 2000) return rows;
       }
     },
+    judgment: (documentId, version) =>
+      keep(runPath(run, `/library/${q(documentId)}${version ? `?version=${q(version)}` : ""}`)),
+    tools: () => keep(runPath(run, "/tools")),
+    limits: () => keep(runPath(run, "/limits")),
     windows: () => read(runPath(run, "/windows")),
     impact: (docId, version) => read(runPath(run, `/documents/${q(docId)}/impact?version=${q(version)}`)),
     investigations: () => read(runPath(run, "/investigations")),

@@ -64,9 +64,13 @@ export function cite(request: RequestView, state: MatterState): Cited {
     const found = keys.get(key);
     if (found) return found;
     const n = sources.length + 1;
+    // Judgments have no names in the run's records, so they are numbered until the library gives one.
+    const judgments = [...new Set(sources.filter((s) => s.type === "library").map((s) => s.docId))];
+    const at = judgments.indexOf(source.docId);
+    const judgment = `Judgment ${at >= 0 ? at + 1 : judgments.length + 1}`;
     const title =
       source.title ??
-      (source.type === "library" ? `Judgment ${source.docId.slice(0, 11)}` : `${documentName(source.docId)} ${source.version}`);
+      (source.type === "library" ? judgment : `${documentName(source.docId)} ${source.version}`);
     sources.push({ ...source, n, title });
     keys.set(key, n);
     return n;

@@ -4,12 +4,19 @@ import type { TraceRow } from "@/lib/api/types";
 import { approvability, approvalsAt } from "@/lib/approvals";
 import { cite } from "@/lib/citations";
 import { carryForward, createRecordedSource, type FixtureLoader } from "@/lib/data/recorded";
+import { split } from "../../scripts/split.mjs";
 import { diffLines } from "@/lib/diff";
 import { formatDate } from "@/lib/format";
 import { buildTasks, levels } from "@/lib/run-graph";
 
-const load = (async (name: string) =>
-  JSON.parse(readFileSync(new URL(`../../../docs/fixtures/${name}_run.json`, import.meta.url), "utf-8"))) as FixtureLoader;
+const read = (name: string) =>
+  JSON.parse(readFileSync(new URL(`../fixtures/${name}_run.json`, import.meta.url), "utf-8")) as unknown;
+const files = split(read("story"), read("window"), read("investigation"));
+const asked: string[] = [];
+const load: FixtureLoader = async (name) => {
+  asked.push(name);
+  return structuredClone(files[name]);
+};
 
 const row = (n: number, part: Partial<TraceRow>): TraceRow => ({
   n,
@@ -98,7 +105,7 @@ describe("recorded runs", () => {
   it("shows the earlier approval as stale and refuses it", async () => {
     const source = createRecordedSource("nisha", "story", load);
     const person = await source.approvals();
-    const states = (await load("story", new AbortController().signal)).people.nisha!.states;
+    const { states } = files["story.nisha"] as { states: Parameters<typeof carryForward>[0] };
     for (const moment of ["E07", "E08", "E09", "E16"]) {
       const derived = approvalsAt(carryForward(states, moment));
       expect(derived[0]!.state).toBe(moment === "E07" ? "approved" : "needs_approval");

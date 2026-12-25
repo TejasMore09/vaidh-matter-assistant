@@ -2,39 +2,35 @@
 
 Nothing here blocks a screen: each has a workaround, noted with it.
 
+## Access
+
+1. **Review records are scoped by the document only.** `GET /api/runs/{run}/state` returns every row of
+   `reviews` for a document the person can read (`src/vaidh/supervisor/view.py`, the `"reviews"` list).
+   So the client (Meera) receives the reviewer's `reason`, which in the recorded story says the change
+   affects "the scheduled hearing reminder", a team record she cannot read. The reviews inside
+   `/windows` are already filtered by their own visibility. *Now:* Workspace does not show review
+   reasons, but the text still reaches the browser.
+
 ## Data the screens cannot get
 
-1. **Text of library judgments.** `GET /api/runs/{run}/library/{document_id}?version=` returning the
-   text, so a judgment citation can open with the passage highlighted like a matter document.
-   *Now:* only the recorded passage is shown.
-2. **The tools of a run.** A list for "Switch off a tool". *Now:* the names are written into
-   `src/lib/break.ts`.
-3. **Budget limits.** Model calls, tool calls, seconds and tokens per request, for each kind of request.
-   *Now:* calls come from the trace, 900 seconds is copied from `config/default.toml`, tokens show no limit.
-4. **Answer-to-source mapping.** Each sentence or point of an answer with the sources it rests on.
+2. **Answer-to-source mapping.** Each sentence or point of an answer with the sources it rests on.
    *Now:* `src/lib/citations.ts` works it out from the request's state.
-5. **Approval state at a past event.** `state?event=` returns approvals without `state` and `reason`.
+3. **Approval state at a past event.** `state?event=` returns approvals without `state` and `reason`.
    *Now:* `approvalsAt` in `src/lib/approvals.ts` derives them from receipts and source versions. The
    server's own answer should replace this.
+4. **The hearing as a record.** The confirmed hearing date and place are not stored as data. *Now:*
+   Workspace takes them from the reminder proposal that cites the current court notice, else from what
+   the latest request after the notice recorded, else it quotes the notice.
+5. **What changed since a visit.** *Now:* the browser remembers the last step seen.
 
 ## Sandbox ("Break it")
 
-6. **Send a message again as a fault of its own**, so duplicate delivery can be shown. Today one of
-   `kill_worker_at`, `disable_tool` or `amend_document` is required.
-7. **Proof that the original is unchanged** in the report (for example the original's state hash
+6. **Proof that the original is unchanged** in the report (for example the original's state hash
    before and after). *Now:* live mode compares the step number and trace length itself.
 
 ## Types
 
-8. **Typed response schemas** for the open objects in `docs/openapi.json` (proposals, approvals,
-   state, impact, windows, investigations, sandbox report). *Now:* written by hand in
-   `src/lib/api/types.ts`, so a change in the API is not caught by the type check.
-
-## Recorded fixtures
-
-9. A run with **parallel tasks and a replan**. The story run has neither, so the graph's parallel and
-   replanned states are covered by unit tests only.
-10. A **trace of a sandbox copy**, and a before/after record of the original.
-11. A recorded **switched-off tool**.
-12. In `investigation_run.json`, `run` is a plain string; elsewhere it is a run object.
-    *Now:* the recorded mode accepts both.
+7. `ConclusionEffect` has no `turn`, though the saved effect holds one.
+8. Text written by the model can hold internal names (`matter-a-court-notice`, `sc-…`,
+   `court_reasoning`). *Now:* `plainText` in `src/lib/titles.ts` puts them into words. Quotes are never
+   changed.

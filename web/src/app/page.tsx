@@ -1,5 +1,5 @@
-import { AskScreen } from "@/components/screens/ask";
+import { WorkspaceScreen } from "@/components/screens/workspace";
 
 export default function Page() {
-  return <AskScreen />;
+  return <WorkspaceScreen />;
 }

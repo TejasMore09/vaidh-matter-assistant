@@ -1,9 +1,11 @@
 // Live mode against a stand-in for the API, answering from the recorded run.
-import { expect, test, type Page, type Route } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import type { Page, Route } from "@playwright/test";
+import { expect, read, test } from "./pinned";
 
-const story = JSON.parse(readFileSync(new URL("../../../docs/fixtures/story_run.json", import.meta.url), "utf-8"));
+const story = read("story_run");
 const nisha = story.people.nisha;
+const inv = read("investigation_run");
+const windowRun = read("window_run");
 
 interface Seen {
   path: string;
@@ -11,6 +13,17 @@ interface Seen {
   actor: string | undefined;
   body: unknown;
 }
+
+/** Every quoted passage in the recorded investigation. */
+const quotes: string[] = [];
+(function walk(value: unknown) {
+  if (Array.isArray(value)) value.forEach(walk);
+  else if (value && typeof value === "object") {
+    const quote = (value as { quote?: unknown }).quote;
+    if (typeof quote === "string") quotes.push(quote);
+    Object.values(value).forEach(walk);
+  }
+})(inv);
 
 async function fakeApi(page: Page, streams: string[]) {
   const seen: Seen[] = [];
@@ -56,7 +69,22 @@ async function fakeApi(page: Page, streams: string[]) {
     if (path === "/requests") return json(nisha.requests);
     if (path === "/events") return json(nisha.events);
     if (path === "/documents") return json(nisha.documents);
-    if (path === "/state") return json(state);
+    // The story recording keeps only what changed at each event; the window recording holds whole states.
+    if (path === "/state") return json(windowRun.state[url.searchParams.get("event") ?? ""] ?? state);
+    if (path === "/tools") return json([{ name: "search_library", description: "Search judgments", can_be_switched_off: true }]);
+    if (path === "/windows") return json(windowRun.windows);
+    const impact = path.match(/^\/documents\/([^/]+)\/impact$/);
+    if (impact) {
+      const found = windowRun.impact[`${impact[1]}@${url.searchParams.get("version")}`];
+      return found ? json(found) : json({ detail: "no such version" }, 404);
+    }
+    if (path === "/investigations") return json(inv.investigations);
+    if (path.startsWith("/investigations/")) return json(inv.investigation[path.split("/")[2]!]);
+    if (path === "/missing-evidence") return json(inv.missing_evidence);
+    if (path.startsWith("/library/")) {
+      // A judgment made of the recorded quotes, so that a quote can be found in it.
+      return json({ document_id: path.split("/")[2], version: "1", title: "A recorded judgment", court: "Supreme Court of India", decided: "2008-09-18", text: quotes.join("\n\n") });
+    }
     if (path === "/stream") {
       // Each reply ends, which the app treats as a dropped connection.
       return route.fulfill({ contentType: "text/event-stream", body: streams.shift() ?? "" });
@@ -88,7 +116,7 @@ test("follows the stream with the person's header, resumes and drops repeats", a
   expect(streams.slice(0, 2).map((s) => s.path)).toEqual(["/stream?after=0", `/stream?after=${rows[14].n}`]);
   expect(streams[0]!.actor).toBe("nisha");
   const reads = rows.filter((r: { kind: string; name: string }) => r.kind === "tool" && r.name === "read_document");
-  await expect(page.getByRole("region", { name: "Timeline" }).getByText("read_document", { exact: true })).toHaveCount(
+  await expect(page.getByRole("region", { name: "Timeline" }).getByText("Read document", { exact: true })).toHaveCount(
     reads.length,
   );
 });
@@ -111,8 +139,11 @@ test("sends the exact hash when approving and shows the server's refusal", async
 
 test("says when the API cannot be reached", async ({ page }) => {
   await page.route("**/api/**", (route) => route.abort());
-  await page.goto("/?mode=live");
-  await expect(page.getByText("Disconnected: The API cannot be reached.")).toBeVisible();
+  await page.goto("/ask/?mode=live");
+  const notice = page.getByTestId("backend-down");
+  await expect(notice.getByRole("heading", { name: "The backend is not running" })).toBeVisible();
+  await expect(notice).toContainText("uv run vaidh api --port 8765");
+  await expect(notice.getByRole("button", { name: "Copy" })).toBeVisible();
 });
 
 test("breaks a copy and checks the original is unchanged", async ({ page }) => {
@@ -138,9 +169,52 @@ test("says there is no run yet, on every screen", async ({ page }) => {
     asked.push(path);
     await route.fulfill({ json: path === "/api/runs" ? [] : { status: "ok" } });
   });
-  for (const path of ["/", "/run/", "/approvals/", "/break/", "/investigation/", "/time/"]) {
+  for (const path of ["/", "/ask/", "/run/", "/approvals/", "/break/", "/investigation/", "/time/"]) {
     await page.goto(`${path}?mode=live`);
     await expect(page.getByText("No run yet")).toBeVisible();
   }
   expect(asked.filter((p) => p !== "/api/runs" && p !== "/api/health")).toEqual([]);
+});
+
+test("shows an investigation from the API and opens a quoted judgment", async ({ page }) => {
+  const seen = await fakeApi(page, []);
+  await page.goto("/investigation/?mode=live");
+  const first = inv.investigation[String(inv.investigations[0].inquiry)];
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(first.issues[0].question);
+  const issues = page.getByRole("navigation", { name: "Investigation" }).getByRole("button", { name: /^Issue/ });
+  await expect(issues).toHaveCount(first.issues.length);
+  const quote = page.getByRole("region", { name: "Findings" }).locator("button.font-serif").first();
+  const wanted = (await quote.locator("span").first().innerText()).replace(/^“|”$/g, "");
+  await quote.click();
+  await expect(page.getByTestId("passage")).toHaveText(wanted);
+  await page.getByRole("button", { name: /What would change the conclusions/ }).click();
+  await expect(page.getByRole("region", { name: "Findings" }).locator("li").first()).toBeVisible();
+  expect(seen.filter((s) => s.path.startsWith("/investigations")).every((s) => s.actor === "nisha")).toBe(true);
+});
+
+test("steps through the events from the API, reading the state saved at each", async ({ page }) => {
+  const seen = await fakeApi(page, []);
+  const broken: string[] = [];
+  page.on("pageerror", (error) => broken.push(error.message));
+  await page.goto("/time/?mode=live");
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toContainText("The matter after event");
+  const number = Number((await heading.innerText()).match(/after event (\d+)\./)![1]);
+  await page.getByRole("button", { name: "Previous event" }).click();
+  await expect(heading).toContainText(`after event ${number - 1}.`);
+  await expect(page.getByLabel("The matter at this event")).toContainText("Documents");
+  const asked = seen.filter((s) => s.path.startsWith("/state?event="));
+  expect(asked.length).toBeGreaterThan(0);
+  expect(asked.every((s) => s.actor === "nisha")).toBe(true);
+  expect(seen.some((s) => s.method === "POST")).toBe(false);
+  expect(broken).toEqual([]);
+});
+
+test("fills the workspace from the API as the person chosen", async ({ page }) => {
+  const seen = await fakeApi(page, []);
+  await page.goto("/?mode=live");
+  await expect(page.getByRole("region", { name: "Tasks" })).toContainText("No owner named");
+  await expect(page.getByRole("region", { name: "Waiting for approval" })).toBeVisible();
+  expect(seen.filter((s) => s.path === "/state").every((s) => s.actor === "nisha")).toBe(true);
+  expect(seen.some((s) => s.method === "POST")).toBe(false);
 });

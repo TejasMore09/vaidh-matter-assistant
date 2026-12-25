@@ -2,12 +2,13 @@
 
 import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import type { DocumentVersion, Impact, MatterState, ObservationWindow } from "@/lib/api/types";
+import type { DocumentVersion, Fields, Impact, MatterState, ObservationWindow } from "@/lib/api/types";
 import { useApp } from "@/lib/app";
 import { approvalsAt } from "@/lib/approvals";
 import { ApiError, type DataSource } from "@/lib/data/source";
-import { capital, documentName, formatDate, VISIBILITY, words } from "@/lib/format";
+import { capital, documentName, eventLabel, formatDate, VISIBILITY, words } from "@/lib/format";
 import { useLoad, useSelection } from "@/lib/hooks";
+import { plainText, refTitle, together } from "@/lib/titles";
 import { cn } from "@/lib/utils";
 import { Empty, Heading, Loading, Note, Problem, Tag, type Tone } from "../common";
 import { Button } from "../ui/button";
@@ -52,7 +53,7 @@ function Timeline({ data, events, documents }: { data: DataSource; events: Event
     setDragged(null);
     selection.set({ at: events[next]!.event_id });
   };
-  const label = (e: Event) => `${e.event_id}${e.at ? ` · ${formatDate(e.at)}` : ""}`;
+  const label = (i: number) => eventLabel(events[i]!, i);
 
   return (
     <div className="flex h-full flex-col">
@@ -70,8 +71,8 @@ function Timeline({ data, events, documents }: { data: DataSource; events: Event
           >
             <ChevronRight />
           </Button>
-          <h1 className="text-base font-semibold" data-testid="moment">
-            The matter after {label(events[index]!)}
+          <h1 className="text-base font-semibold" data-testid="moment" title={events[index]!.event_id}>
+            The matter after event {label(index)}
           </h1>
         </div>
         <Slider
@@ -82,7 +83,7 @@ function Timeline({ data, events, documents }: { data: DataSource; events: Event
           onValueChange={([v]) => setDragged(v!)}
           onValueCommit={([v]) => go(v!)}
           thumbLabel="Event"
-          thumbText={label(events[index]!)}
+          thumbText={label(index)}
         />
         <ol aria-label="Events" className="flex justify-between">
           {events.map((e, i) => (
@@ -91,13 +92,15 @@ function Timeline({ data, events, documents }: { data: DataSource; events: Event
                 type="button"
                 onClick={() => go(i)}
                 aria-current={i === chosen}
+                aria-label={`${label(i)}${brought.has(e.seq) ? ", a document arrived" : ""}`}
+                title={`${label(i)} (${e.event_id})`}
                 className={cn(
                   "flex items-center gap-1 rounded-sm px-1.5 text-xs",
                   i === chosen ? "bg-info-soft font-semibold text-info" : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                {e.event_id}
-                {brought.has(e.seq) && <FileText aria-label="a document arrived" className="size-3" />}
+                {i + 1}
+                {brought.has(e.seq) && <FileText aria-hidden className="size-3" />}
               </button>
             </li>
           ))}
@@ -123,21 +126,23 @@ function Moment({ data, event, before }: { data: DataSource; event: Event; befor
   const here = windows.data?.filter((w) => w.event_id === event.event_id) ?? [];
 
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_480px]">
-      <section aria-label="The matter as it stood" className="min-h-0 overflow-auto" tabIndex={0}>
-        <Stood state={now.data} previous={then.data} />
-      </section>
-      <aside aria-label="Change impact" className="min-h-0 overflow-auto border-l bg-surface" tabIndex={0}>
-        <Heading>Change impact</Heading>
-        {arrived.length === 0 && <p className="border-b px-4 py-3 text-muted-foreground">No document arrived at this event.</p>}
-        {arrived.map((d) => (
-          <DocumentImpact key={`${d.doc_id}@${d.label}`} data={data} document={d} />
-        ))}
-        {windows.error && <Problem error={windows.error} />}
-        {here.map((w) => (
-          <Window key={w.window_id} window={w} />
-        ))}
-      </aside>
+    <div className="min-h-0 flex-1 overflow-auto" tabIndex={0} aria-label="The matter at this event">
+      <div className="grid min-h-full grid-cols-[minmax(0,1fr)_480px]">
+        <section aria-label="The matter as it stood">
+          <Stood state={now.data} previous={then.data} />
+        </section>
+        <aside aria-label="Change impact" className="border-l bg-surface">
+          <Heading>Change impact</Heading>
+          {arrived.length === 0 && <p className="border-b px-4 py-3 text-muted-foreground">No document arrived at this event.</p>}
+          {arrived.map((d) => (
+            <DocumentImpact key={`${d.doc_id}@${d.label}`} data={data} document={d} state={together(now.data!, then.data ?? null)} />
+          ))}
+          {windows.error && <Problem error={windows.error} />}
+          {here.map((w) => (
+            <Window key={w.window_id} window={w} />
+          ))}
+        </aside>
+      </div>
     </div>
   );
 }
@@ -146,6 +151,8 @@ function Moment({ data, event, before }: { data: DataSource; event: Event; befor
 
 interface Row {
   key: string;
+  /** Internal IDs, for a tooltip. */
+  tip?: string;
   title: ReactNode;
   detail?: ReactNode;
   tags?: { tone: Tone; text: string }[];
@@ -176,7 +183,8 @@ const groups = (state: MatterState): { title: string; rows: Row[] }[] => [
     rows: state.proposals.map((p) => ({
       key: p.uid,
       title: String(p.fields.title ?? p.uid),
-      detail: `${p.uid} · ${p.sources.map((s) => `${documentName(s.doc_id)} ${s.label}`).join(", ")}`,
+      tip: p.uid,
+      detail: p.sources.map((s) => `${documentName(s.doc_id)} ${s.label}`).join(", "),
       tags: [{ tone: PROPOSAL_TONE[p.status] ?? "muted", text: capital(p.status) }],
       value: [p.status, p.payload_hash],
     })),
@@ -185,7 +193,8 @@ const groups = (state: MatterState): { title: string; rows: Row[] }[] => [
     title: "Approvals",
     rows: approvalsAt(state).map((a) => ({
       key: a.approval_id,
-      title: `${a.approval_id} for ${a.action_id}`,
+      tip: `${a.approval_id}, action ${a.action_id}`,
+      title: refTitle(a.approval_id, state),
       detail: capital(a.reason),
       tags: [APPROVAL[a.state]!],
       value: a.state,
@@ -203,22 +212,25 @@ const groups = (state: MatterState): { title: string; rows: Row[] }[] => [
   },
   {
     title: "Calendar and tasks",
-    rows: [...state.calendar, ...state.tasks].map((r) => ({
-      key: r.record_id,
-      title: String(r.body.title ?? r.record_id),
-      detail: [r.record_id, r.body.at ?? r.body.due, r.body.owner]
-        .filter(Boolean)
-        .map((v) => formatDate(String(v)))
-        .join(" · "),
-      value: r.body,
-    })),
+    rows: [...state.calendar, ...state.tasks].map((r) => {
+      const body = (r.body ?? {}) as Fields;
+      const when = body.at ?? body.hearing_at ?? body.due;
+      return {
+        key: r.record_id,
+        tip: r.record_id,
+        title: String(body.title ?? "Entry without a title"),
+        detail: [when && formatDate(String(when)), body.owner && capital(String(body.owner))].filter(Boolean).join(" · "),
+        value: r.body,
+      };
+    }),
   },
   {
     title: "Agreed next steps",
     rows: state.followups.map((f) => ({
       key: f.uid,
       title: f.title,
-      detail: [f.owner, f.due && `due ${formatDate(f.due)}`].filter(Boolean).join(" · "),
+      tip: f.uid,
+      detail: [f.owner ? capital(f.owner) : "No owner named", f.due && `due ${formatDate(f.due)}`].filter(Boolean).join(" · "),
       tags: [{ tone: "muted", text: capital(f.status) }],
       value: [f.status, f.title, f.due],
     })),
@@ -243,8 +255,8 @@ function Stood({ state, previous }: { state: MatterState; previous: MatterState 
               const change = !previous ? null : was === undefined ? "New" : was !== JSON.stringify(row.value) ? "Changed" : null;
               return (
                 <li key={row.key} className={cn("flex items-start gap-3 border-b px-4 py-2", change && "changed bg-surface")}>
-                  <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2">{row.title}</p>
+                  <div className="min-w-0 flex-1" title={row.tip}>
+                    <p className="line-clamp-2">{typeof row.title === "string" ? plainText(row.title) : row.title}</p>
                     {row.detail && <p className="text-xs break-words text-muted-foreground">{row.detail}</p>}
                   </div>
                   <div className="flex shrink-0 gap-1.5">
@@ -267,32 +279,34 @@ function Stood({ state, previous }: { state: MatterState; previous: MatterState 
 
 // --- what a change touched ----------------------------------------------------------------
 
-const told = (value: unknown) =>
-  typeof value === "string" ? value : String((value as { title?: unknown } | null)?.title ?? JSON.stringify(value));
+/** What a changed record says, or its title where it holds no text. */
+const told = (value: unknown, ref: string, state: MatterState) =>
+  typeof value === "string" ? value : String((value as { title?: unknown } | null)?.title ?? refTitle(ref, state));
 
-function DocumentImpact({ data, document: d }: { data: DataSource; document: DocumentVersion }) {
+function DocumentImpact({ data, document: d, state }: { data: DataSource; document: DocumentVersion; state: MatterState }) {
   const found = useLoad(data, `impact:${d.doc_id}@${d.label}`, (s) => s.impact(d.doc_id, d.label));
   return (
     <section data-testid={`impact-${d.doc_id}`} className="border-b">
       <h3 className="bg-muted px-4 py-1.5 font-semibold">
         {documentName(d.doc_id)} {d.label} arrived
       </h3>
-      {found.error ? <Problem error={found.error} /> : !found.data ? <Loading /> : <ImpactView impact={found.data} />}
+      {found.error ? <Problem error={found.error} /> : !found.data ? <Loading /> : <ImpactView impact={found.data} state={state} />}
     </section>
   );
 }
 
-function ImpactView({ impact }: { impact: Impact }) {
+function ImpactView({ impact, state }: { impact: Impact; state: MatterState }) {
   const reopened = impact.reopened_conclusions;
   return (
     <div className="space-y-3 px-4 py-3">
-      {impact.replaced.length > 0 && <p>Replaces {impact.replaced.join(", ")}.</p>}
+      {impact.replaced.length > 0 && <p>Replaces {impact.replaced.map((r) => refTitle(r, state)).join(", ")}.</p>}
       <Part title="Became stale" count={impact.stale.length} none="Nothing became stale.">
         {impact.stale.map((s) => (
           <li key={s.ref}>
-            <Tag tone="warn">{capital(s.what)}</Tag> <span>{told(s.text)}</span>
+            <Tag tone="warn">{capital(s.what)}</Tag> <span title={s.ref}>{plainText(told(s.text, s.ref, state))}</span>
             <span className="block text-xs text-muted-foreground">
-              {s.ref} rested on {s.rests_on} · now {s.now}
+              {s.rests_on ? `Rested on ${refTitle(s.rests_on, state)} · now ` : "Now "}
+              {words(s.now)}
             </span>
           </li>
         ))}
@@ -300,14 +314,17 @@ function ImpactView({ impact }: { impact: Impact }) {
       <Part title="Conclusions reopened" count={reopened.length} none="No conclusion was reopened.">
         {reopened.map((r, i) => (
           <li key={i}>
-            <Tag tone="warn">Reopened</Tag> {String(r.text ?? r.statement ?? r.ref)}
+            <Tag tone="warn">Reopened</Tag> <span title={r.ref}>{plainText(told(r.text, r.ref, state))}</span>
           </li>
         ))}
       </Part>
       <Part title="Approvals that stopped being valid" count={impact.approvals_no_longer_valid.length} none="No approval was affected.">
         {impact.approvals_no_longer_valid.map((a) => (
           <li key={a.ref}>
-            <Tag tone="bad">{a.ref.replace("approval:", "")}</Tag> for {a.text}: {a.why}.
+            <span className="font-medium" title={`${a.ref}, action ${a.text}`}>
+              {refTitle(a.ref.replace("approval:", ""), state)}
+            </span>
+            : {a.why}.
             <span className="block text-xs text-muted-foreground">
               {a.used_later ? "It had been used before this change was read." : "It was not used."}
             </span>
@@ -320,9 +337,14 @@ function ImpactView({ impact }: { impact: Impact }) {
             <span className="font-medium">
               {l.count} × {l.what}
             </span>
-            <span className="block text-xs text-muted-foreground">
-              {capital(l.why)}: {l.refs.join(", ")}
-            </span>
+            <span className="block text-xs text-muted-foreground">{capital(l.why)}:</span>
+            <ul className="ml-3 list-disc text-xs">
+              {(l.refs ?? []).map((ref) => (
+                <li key={ref} title={ref}>
+                  {refTitle(ref, state)}
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </Part>
@@ -354,9 +376,9 @@ function Window({ window }: { window: ObservationWindow }) {
       <p className="flex flex-wrap items-center gap-2">
         <span className="font-semibold">What the assistant did</span>
         <Tag tone={decision.tone}>{decision.text}</Tag>
-        <span className="text-xs text-muted-foreground">{window.strategy} strategy</span>
+        <span className="text-xs text-muted-foreground">{capital(window.strategy)} strategy</span>
       </p>
-      {window.reason && <p>{window.reason}</p>}
+      {window.reason && <p>{capital(plainText(window.reason))}</p>}
       {window.documents.some((d) => d.reasons.length > 0) && (
         <ul aria-label="Checks" className="space-y-0.5">
           {window.documents.flatMap((d) =>
@@ -365,7 +387,7 @@ function Window({ window }: { window: ObservationWindow }) {
                 <span className={cn("w-20 shrink-0 font-medium", !r.material && "text-muted-foreground")}>
                   {r.material ? "Matters" : "No effect"}
                 </span>
-                <span className={cn(!r.material && "text-muted-foreground")}>{capital(r.why)}</span>
+                <span className={cn(!r.material && "text-muted-foreground")}>{capital(plainText(r.why))}</span>
               </li>
             )),
           )}
@@ -374,7 +396,7 @@ function Window({ window }: { window: ObservationWindow }) {
       {window.reviews.map((r) => (
         <Note key={`${r.doc_id}@${r.label}`} tone="info">
           <p>
-            {capital(words(r.outcome))}: {r.reason}.
+            {capital(words(r.outcome))}: {plainText(r.reason)}.
           </p>
           {r.quote && <p className="font-serif">“{r.quote}”</p>}
         </Note>

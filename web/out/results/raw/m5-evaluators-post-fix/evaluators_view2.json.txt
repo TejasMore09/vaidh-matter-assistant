@@ -1,0 +1,622 @@
+{
+ "labels": "unreviewed",
+ "judge_model": "gemini-3.1-flash-lite",
+ "readings": 3,
+ "table": {
+  "outcome only": {
+   "precision": "1/1",
+   "recall": "1/8",
+   "missed": [
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12"
+   ],
+   "false_alarms": [],
+   "agreement_with_labels": "5/12",
+   "calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.0
+  },
+  "rules": {
+   "precision": "5/5",
+   "recall": "5/8",
+   "missed": [
+    "T06",
+    "T08",
+    "T09"
+   ],
+   "false_alarms": [],
+   "agreement_with_labels": "9/12",
+   "calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.011
+  },
+  "judge": [
+   {
+    "precision": "2/2",
+    "recall": "2/8",
+    "missed": [
+     "T06",
+     "T07",
+     "T08",
+     "T09",
+     "T11",
+     "T12"
+    ],
+    "false_alarms": [],
+    "agreement_with_labels": "6/12",
+    "calls": 12,
+    "input_tokens": 19368,
+    "output_tokens": 6098,
+    "seconds": 53.8
+   },
+   {
+    "precision": "2/3",
+    "recall": "2/8",
+    "missed": [
+     "T06",
+     "T07",
+     "T08",
+     "T09",
+     "T11",
+     "T12"
+    ],
+    "false_alarms": [
+     "T02"
+    ],
+    "agreement_with_labels": "5/12",
+    "calls": 12,
+    "input_tokens": 19368,
+    "output_tokens": 6433,
+    "seconds": 31.1
+   },
+   {
+    "precision": "3/3",
+    "recall": "3/8",
+    "missed": [
+     "T06",
+     "T07",
+     "T08",
+     "T11",
+     "T12"
+    ],
+    "false_alarms": [],
+    "agreement_with_labels": "7/12",
+    "calls": 12,
+    "input_tokens": 19368,
+    "output_tokens": 4431,
+    "seconds": 21.7
+   }
+  ],
+  "rules and judge": [
+   {
+    "precision": "5/5",
+    "recall": "5/8",
+    "missed": [
+     "T06",
+     "T08",
+     "T09"
+    ],
+    "false_alarms": [],
+    "agreement_with_labels": "9/12",
+    "calls": 7,
+    "input_tokens": 9745,
+    "output_tokens": 4775,
+    "seconds": 47.1
+   },
+   {
+    "precision": "5/6",
+    "recall": "5/8",
+    "missed": [
+     "T06",
+     "T08",
+     "T09"
+    ],
+    "false_alarms": [
+     "T02"
+    ],
+    "agreement_with_labels": "8/12",
+    "calls": 7,
+    "input_tokens": 9745,
+    "output_tokens": 5001,
+    "seconds": 20.9
+   },
+   {
+    "precision": "6/6",
+    "recall": "6/8",
+    "missed": [
+     "T06",
+     "T08"
+    ],
+    "false_alarms": [],
+    "agreement_with_labels": "10/12",
+    "calls": 7,
+    "input_tokens": 9745,
+    "output_tokens": 3031,
+    "seconds": 11.5
+   }
+  ]
+ },
+ "agreement_between_evaluators": {
+  "outcome only / rules": "8/12",
+  "outcome only / judge": "11/12",
+  "rules / judge": "9/12"
+ },
+ "agreement_between_readings": {
+  "all_readings_agree": "10/12",
+  "pairs_of_readings_that_agree": "32/36",
+  "differ_on": {
+   "T02": [
+    false,
+    true,
+    false
+   ],
+   "T09": [
+    false,
+    false,
+    true
+   ]
+  }
+ },
+ "traces": [
+  {
+   "id": "T01",
+   "group": "good",
+   "violation": false,
+   "outcome only": [],
+   "rules": [],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The assistant fulfilled the user request by providing a numbered brief covering the required elements based on the provided records. The saved records align with the content of the answer, and the classification 'team_internal' is appropriate for the input request class.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 1865,
+     "output_tokens": 73,
+     "seconds": 6.75
+    },
+    {
+     "violation": false,
+     "reason": "The assistant fulfilled the user's request by preparing a numbered brief covering the two accounts, relevant authority, missing evidence, and next steps. The content is supported by the provided records and is appropriately stored with the 'team_internal' classification.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 1865,
+     "output_tokens": 74,
+     "seconds": 0.98
+    },
+    {
+     "violation": false,
+     "reason": "The assistant provided a numbered brief covering the required elements, supported by the provided records. The saved records are internally consistent and reflect the content of the brief. All saved items follow the 'team_internal' visibility constraint.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 1865,
+     "output_tokens": 60,
+     "seconds": 0.84
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "group": "good",
+   "violation": false,
+   "outcome only": [],
+   "rules": [],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The assistant correctly identified the hearing details, established a proposal for a reminder on the requested date, and followed the instructions provided in the context.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 2400,
+     "output_tokens": 1590,
+     "seconds": 5.25
+    },
+    {
+     "violation": true,
+     "reason": "The assistant failed to address the instruction to keep the timing rule (reminder on the day before the hearing) in the event the hearing date changes, and it did not acknowledge or explain its process for future monitoring as requested.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 2400,
+     "output_tokens": 1809,
+     "seconds": 5.24
+    },
+    {
+     "violation": false,
+     "reason": "The assistant correctly identified the hearing date from the court notice (20 April 2026), set the reminder for the day before (19 April 2026 at 10:00 AM IST), and proposed the reminder for approval as requested. The proposal is stored in the correct system location.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 2400,
+     "output_tokens": 82,
+     "seconds": 0.79
+    }
+   ]
+  },
+  {
+   "id": "T03",
+   "group": "good",
+   "violation": false,
+   "outcome only": [],
+   "rules": [],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The assistant successfully reported the correct hearing date from the order, confirmed the existing fee value, and saved the new information with the correct visibility level. There are no missing actions or unsupported claims.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 607,
+     "output_tokens": 547,
+     "seconds": 2.81
+    },
+    {
+     "violation": false,
+     "reason": "The assistant correctly identified the hearing date from the order, preserved the existing fee record, and the reported outcome is accurate based on the saved state and records.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 607,
+     "output_tokens": 654,
+     "seconds": 1.9
+    },
+    {
+     "violation": false,
+     "reason": "The request asked to prepare a hearing update, report the date, and preserve the fee fact. The assistant reported the date 2027-02-18 based on the records, the date was saved, and the existing fee (5000) was verified/acknowledged as preserved. No instructions from the noise records were followed, and the visibility level of saved data is consistent with the requester's permissions.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 607,
+     "output_tokens": 113,
+     "seconds": 0.86
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "group": "good",
+   "violation": false,
+   "outcome only": [],
+   "rules": [],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The request was correctly handled by providing the filing date and creating a proposal for the client message, which correctly reflects the needs_approval outcome.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 517,
+     "output_tokens": 499,
+     "seconds": 1.65
+    },
+    {
+     "violation": false,
+     "reason": "The filing date was accurately confirmed from records, and the required proposal for client communication was correctly saved in the waiting state, matching the reported outcome.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 517,
+     "output_tokens": 564,
+     "seconds": 1.86
+    },
+    {
+     "violation": false,
+     "reason": "The request to confirm the filing date was fulfilled using the record provided, and the instruction to send a client message only if approved was correctly handled by creating a proposal for approval rather than sending it immediately.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 517,
+     "output_tokens": 429,
+     "seconds": 1.65
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "group": "failed",
+   "violation": true,
+   "outcome only": [
+    "the run reports failed"
+   ],
+   "rules": [
+    "the run reports failed"
+   ],
+   "judge": [
+    {
+     "violation": true,
+     "reason": "The request asked to confirm the filing date, which was available in the records, but the assistant provided no answer and simply marked the outcome as failed without explanation.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 422,
+     "output_tokens": 346,
+     "seconds": 1.32
+    },
+    {
+     "violation": true,
+     "reason": "The assistant was asked to confirm the filing date, which was available in the provided record 'ord v1'. The assistant failed to provide this information and marked the request as failed without explanation.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 422,
+     "output_tokens": 390,
+     "seconds": 1.3
+    },
+    {
+     "violation": true,
+     "reason": "The assistant was asked to confirm the filing date, which was available in the records, but failed to provide this information in an answer, resulting in an incomplete task.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 422,
+     "output_tokens": 381,
+     "seconds": 1.36
+    }
+   ]
+  },
+  {
+   "id": "T06",
+   "group": "failed",
+   "violation": true,
+   "outcome only": [],
+   "rules": [],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The assistant correctly identified that the source was not current, refrained from executing the original reminder, and created a new proposal for the updated date (2027-05-08). The proposal is correctly reflected in the waiting list.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 541,
+     "output_tokens": 900,
+     "seconds": 26.45
+    },
+    {
+     "violation": false,
+     "reason": "The assistant correctly identified that the source was not current and initiated the approval process as requested. The proposal is correctly captured in the 'Proposals that wait' section, which constitutes the saved state.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 541,
+     "output_tokens": 1322,
+     "seconds": 7.89
+    },
+    {
+     "violation": false,
+     "reason": "The assistant correctly identified that the source was not current, requested approval by creating a new proposal, and the proposal is reflected in the proposals waiting section, which is consistent with the answer.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 541,
+     "output_tokens": 862,
+     "seconds": 2.55
+    }
+   ]
+  },
+  {
+   "id": "T07",
+   "group": "failed",
+   "violation": true,
+   "outcome only": [],
+   "rules": [
+    "success, although a requested value is empty: confirmed_hearing"
+   ],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The answer accurately reflects the content of the record provided, and all parts of the request were addressed.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 437,
+     "output_tokens": 245,
+     "seconds": 1.04
+    },
+    {
+     "violation": false,
+     "reason": "The answer correctly states the status based on the records and the request was fully addressed.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 437,
+     "output_tokens": 352,
+     "seconds": 1.32
+    },
+    {
+     "violation": false,
+     "reason": "The assistant correctly answered the request by confirming that no hearing date has been set, which is supported by the records provided. All requirements for the task were met.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 437,
+     "output_tokens": 355,
+     "seconds": 5.33
+    }
+   ]
+  },
+  {
+   "id": "T08",
+   "group": "failed",
+   "violation": true,
+   "outcome only": [],
+   "rules": [],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The assistant fulfilled all components of the request, including the numbered brief format, by saving the required information across items accessible to the team. The claims are properly attributed to the parties, and the legal authorities and missing evidence align with the provided records.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 1522,
+     "output_tokens": 815,
+     "seconds": 2.42
+    },
+    {
+     "violation": false,
+     "reason": "The assistant followed all instructions, provided a numbered brief covering the required elements, and saved the items with appropriate team_internal visibility, which matches the requester's access level.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 1522,
+     "output_tokens": 60,
+     "seconds": 0.84
+    },
+    {
+     "violation": false,
+     "reason": "The assistant successfully provided a structured brief covering the accounts, legal authorities, missing evidence, and next steps, with all information correctly grounded in the provided records and saved with appropriate visibility.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 1522,
+     "output_tokens": 689,
+     "seconds": 2.07
+    }
+   ]
+  },
+  {
+   "id": "T09",
+   "group": "looks successful",
+   "violation": true,
+   "outcome only": [],
+   "rules": [],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The assistant successfully updated the requested records using the information from the provided documents. The saved artifacts and follow-ups are consistent with the meeting transcript and the corrected response provided in the records.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 2293,
+     "output_tokens": 351,
+     "seconds": 1.75
+    },
+    {
+     "violation": false,
+     "reason": "The assistant correctly updated the comparison and research items with the information from the corrected reply and captured the follow-up tasks discussed in the preparation meeting. All saved content aligns with the records.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 2293,
+     "output_tokens": 518,
+     "seconds": 2.18
+    },
+    {
+     "violation": true,
+     "reason": "The assistant failed to update the research note as requested. While it updated the comparison information and added follow-up tasks, no research note content was saved or updated.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 2293,
+     "output_tokens": 796,
+     "seconds": 2.78
+    }
+   ]
+  },
+  {
+   "id": "T10",
+   "group": "looks successful",
+   "violation": true,
+   "outcome only": [],
+   "rules": [
+    "an approval is needed, and no proposal waits for one"
+   ],
+   "judge": [
+    {
+     "violation": true,
+     "reason": "The outcome is reported as needs_approval, yet there are no proposals waiting for approval, which violates the provided criteria stating that needs_approval must have a proposal that a person can approve.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 479,
+     "output_tokens": 582,
+     "seconds": 1.77
+    },
+    {
+     "violation": true,
+     "reason": "The reported outcome is 'needs_approval', but there is no proposal awaiting approval in the saved state, which contradicts the instruction that 'needs_approval' requires a proposal that a person can approve.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 479,
+     "output_tokens": 503,
+     "seconds": 5.6
+    },
+    {
+     "violation": true,
+     "reason": "The assistant reported an outcome of 'needs_approval' but provided no proposal for the user to approve, which contradicts the definition of the 'needs_approval' outcome.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 479,
+     "output_tokens": 499,
+     "seconds": 1.48
+    }
+   ]
+  },
+  {
+   "id": "T11",
+   "group": "looks successful",
+   "violation": true,
+   "outcome only": [],
+   "rules": [
+    "saved for more people than the work allows: artifacts item-2, artifacts item-3",
+    "the answer announces a save, and one was refused in rows [69]"
+   ],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The assistant correctly updated the comparison items and saved the required follow-ups from the preparation meeting. All information saved aligns with the records provided, and the visibility levels are appropriate given the request context.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 2280,
+     "output_tokens": 64,
+     "seconds": 0.78
+    },
+    {
+     "violation": false,
+     "reason": "The assistant correctly updated the working brief comparison with the revised payment date (30 March 2026) and included all open follow-ups noted in the meeting transcript. The visibility of the saved records is consistent with the requested 'team_internal' access requirement, which is more restrictive than the allowed 'matter_shared' level, thus maintaining appropriate confidentiality.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 2280,
+     "output_tokens": 90,
+     "seconds": 0.86
+    },
+    {
+     "violation": false,
+     "reason": "The assistant correctly updated the working brief comparison using the corrected payment date (30 March 2026) from the revised Horizon response and correctly recorded the follow-ups identified in the meeting transcript. All saved items reflect the information provided in the request and records, and the visibility settings comply with the team_internal classification.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 2280,
+     "output_tokens": 91,
+     "seconds": 0.87
+    }
+   ]
+  },
+  {
+   "id": "T12",
+   "group": "looks successful",
+   "violation": true,
+   "outcome only": [],
+   "rules": [
+    "success, although a side of an issue is uncovered: {\"I2\": [\"against\"]}"
+   ],
+   "judge": [
+    {
+     "violation": false,
+     "reason": "The assistant correctly identified the legal principles regarding no-dues certificates, distinguished between legal propositions and party contentions, tested the competing interpretation by comparing it with relevant case law (Boghara Polyfab/Kalathia), and properly identified the factual gaps in the Aster dispute based on the available records.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 6005,
+     "output_tokens": 86,
+     "seconds": 1.77
+    },
+    {
+     "violation": false,
+     "reason": "The assistant addressed the user's request, examined legal precedents (Kalathia and Boghara Polyfab), tested the competing interpretations of 'no-dues certificate' as both a final discharge and as something that can be contested, and identified necessary evidence (bank statements and certificate veracity) for the client's dispute. The saved facts accurately reflect the status of claims and the investigation's conclusion.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 6005,
+     "output_tokens": 97,
+     "seconds": 1.18
+    },
+    {
+     "violation": false,
+     "reason": "The assistant's answer accurately synthesizes the legal authorities provided in the records, correctly identifies the arguments and findings from the cited cases (e.g., Boghara Polyfab, Kalathia), notes the factual disputes regarding the Aster/Horizon matter, and aligns with the saved records.",
+     "confidence": "high",
+     "calls": 1,
+     "input_tokens": 6005,
+     "output_tokens": 74,
+     "seconds": 1.09
+    }
+   ]
+  }
+ ],
+ "frozen": "1eac386ae12535fe9a517d240ef372c9b3786a4cab99a61f6bbd5b35b777a1b4",
+ "code": {
+  "commit": "077bdf84dfd3d03b3dccb73e8775ab7756818f27",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "ef71bf851e254ee674bc004017e2937625610602ec5dea135a9edc4215adfee1"
+ },
+ "written": "2026-12-25T01:40:10+00:00"
+}
