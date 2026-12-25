@@ -8,7 +8,7 @@ from datetime import datetime
 from typing import Any, cast
 
 from vaidh.core.catalogue import dates_in, parse_date
-from vaidh.core.graph import Node, document, link
+from vaidh.core.graph import Node, document, link, turn_visibility
 from vaidh.core.models import ActionType, Payload, SourceRef, canonical, digest
 from vaidh.supervisor import writegate
 from vaidh.supervisor.faults import InjectedTimeout
@@ -162,7 +162,9 @@ def save_proposal(
             source_versions=canonical([s.model_dump() for s in sources]),
             org=ctx.scope.org,
             matter=ctx.scope.matter,
-            visibility=writegate.visibility_of(ctx.store, sources, ctx.scope.work_class),
+            visibility=writegate.visibility_of(
+                ctx.store, sources, turn_visibility(ctx.store, ctx.scope.work_class)
+            ),
             turn=ctx.store.turn,
             status="proposed",
             about=canonical(about) if about else (old["about"] if old else None),

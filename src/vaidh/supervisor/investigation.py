@@ -256,7 +256,12 @@ def listing(ctx: ToolContext) -> list[dict[str, Any]]:
         mine = inquiry.current(ctx, row["inquiry"])
         if not mine:
             continue
-        asked = ctx.store.one("SELECT request_id, text FROM turns WHERE turn = ?", row["inquiry"])
+        clause, params = ctx.scope.where()
+        asked = ctx.store.one(
+            f"SELECT request_id, text FROM turns WHERE turn = ? AND {clause}",  # noqa: S608
+            row["inquiry"],
+            *params,
+        )
         kinds = [(r["type"], r["status"]) for r in mine]
         found.append(
             {

@@ -14,7 +14,7 @@ from typing import Any
 
 from vaidh.core.db import Store
 from vaidh.core.deliverables import DELIVERABLES
-from vaidh.core.graph import Node, current_version, document, link, turn_node
+from vaidh.core.graph import Node, current_version, document, link, turn_node, turn_visibility
 from vaidh.core.models import canonical, digest
 from vaidh.core.scope import strictest
 from vaidh.core.text import locate, normalise
@@ -122,35 +122,6 @@ def _seen_before(ctx: ToolContext, source_id: str, quote: str) -> Evidence | Non
 
 
 # --- visibility --------------------------------------------------------------------------------
-def turn_visibility(store: Store, floor: str, turn: int | None = None) -> str:
-    """The strictest class among everything this request read, and never looser than `floor`."""
-    seen, reader = [floor], str(turn or store.turn)
-    for edge in store.all("SELECT * FROM edges WHERE child_type = 'turn' AND child_id = ?", reader):
-        if edge["parent_type"] == "document":
-            row = document(store, edge["parent_id"], edge["parent_version"])
-        elif edge["parent_type"] in _TABLES:
-            row = store.one(
-                f"SELECT visibility FROM {_TABLES[edge['parent_type']]} WHERE uid = ? AND version = ?",  # noqa: S608
-                edge["parent_id"],
-                edge["parent_version"],
-            )
-        else:
-            row = None
-        if row:
-            seen.append(row["visibility"])
-    return strictest(seen)
-
-
-_TABLES = {
-    "memory": "memory",
-    "artifact": "artifacts",
-    "item": "items",
-    "claim": "claims",
-    "followup": "followups",
-    "proposal": "proposals",
-}
-
-
 # --- checks before anything is saved -----------------------------------------------------------
 def problems(ctx: ToolContext, raw: dict[str, Any]) -> list[str]:
     """What the worker should correct. It is asked once."""

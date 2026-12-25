@@ -11,12 +11,12 @@ from typing import Any
 
 from vaidh.core.config import Config
 from vaidh.core.db import Store
-from vaidh.core.graph import document, is_current
+from vaidh.core.graph import RECORDS, document, is_current, turn_visibility
 from vaidh.core.models import SourceRef
-from vaidh.core.scope import Scope
+from vaidh.core.scope import Scope, strictest
 from vaidh.storyformat import World
 
-from .workspace import source_name, turn_visibility
+from .workspace import source_name
 
 _JSON = {"about", "body", "fields", "source_versions", "value", "receipt"}
 _HIDDEN = {"valid_from_seq", "valid_to_seq", "row_id"}
@@ -39,6 +39,73 @@ def _table(store: Store, name: str) -> bool:
     return store.one("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", name) is not None
 
 
+# --- words of the team beside a record that others may see ----------------------------------------------
+# A document, or an action that a client asked for, can be open to the client while what somebody wrote
+# about it is not. Such words have the class of the request that wrote them. If that request is not found,
+# they are shown to nobody but the reviewer of the run.
+def _review_permitted(store: Store, scope: Scope | None, review: sqlite3.Row) -> bool:
+    if scope is None:
+        return True
+    turns = store.all(
+        "SELECT DISTINCT t.* FROM turns t JOIN edges e ON e.child_type = 'turn' "
+        "AND e.child_id = CAST(t.turn AS TEXT) AND e.parent_type = 'document' AND e.parent_id = ? "
+        "AND e.parent_version = ? WHERE t.actor_id = ? AND t.delivered_seq <= ? "
+        "AND (t.finished_seq IS NULL OR t.finished_seq >= ?)",
+        review["uid"],
+        review["version"],
+        review["reviewer"],
+        review["seq"],
+        review["seq"],
+    )
+    return bool(turns) and all(_turn_permitted(store, scope, t) for t in turns)
+
+
+def _turn_permitted(store: Store, scope: Scope, turn: sqlite3.Row) -> bool:
+    seen = strictest([turn["visibility"], turn_visibility(store, turn["visibility"], turn["turn"])])
+    return scope.permits(turn["org"], turn["matter"], seen)
+
+
+_BY_ITS_REVIEW = ("priority", "depends_on", "open_fields", "quote", "reason", "from_window")
+
+
+def _about(store: Store, scope: Scope | None, row: sqlite3.Row) -> dict[str, Any] | None:
+    """Why a proposal was made and what became of it, as far as this person may read it."""
+    about = json.loads(row["about"]) if "about" in row.keys() and row["about"] else None  # noqa: SIM118
+    if about is None or scope is None:
+        return about
+    turn = store.one("SELECT * FROM turns WHERE turn = ?", about.get("from_window"))
+    if turn is None or not _turn_permitted(store, scope, turn):
+        about = {k: v for k, v in about.items() if k not in _BY_ITS_REVIEW}
+    ended = store.all(
+        "SELECT * FROM document_reviews WHERE outcome = 'cancelled_proposal' AND reason = ?",
+        str(about.get("cancelled_because"))[:800],
+    )
+    if not ended or not all(_permits(scope, r) for r in ended):
+        about = {k: v for k, v in about.items() if k not in {"cancelled_because", "cancelled_on"}}
+    for name in ("replaces", "replaced_by"):
+        if name in about and not _named(store, scope, f"proposal:{about[name]}"):
+            del about[name]
+    return about
+
+
+def _named(store: Store, scope: Scope, ref: str) -> bool:
+    """Whether this person may read the record behind `type:uid`. The ID alone can hold its title."""
+    type_, _, uid = ref.partition(":")
+    if type_ == "plan_task":  # its ID starts with the number of the request
+        turn = store.one("SELECT * FROM turns WHERE turn = ?", uid.partition(":")[0])
+        return turn is not None and _turn_permitted(store, scope, turn)
+    if type_ == "document":
+        row = document(store, uid)
+    elif type_ in RECORDS and _table(store, RECORDS[type_]):
+        row = store.one(
+            f"SELECT * FROM {RECORDS[type_]} WHERE uid = ? ORDER BY version DESC LIMIT 1",  # noqa: S608
+            uid,
+        )
+    else:
+        return False
+    return row is not None and _permits(scope, row)
+
+
 def proposals(store: Store, scope: Scope | None) -> list[dict[str, Any]]:
     """Every proposal, whatever became of it, with the exact sources that it rests on."""
     found = []
@@ -56,7 +123,7 @@ def proposals(store: Store, scope: Scope | None) -> list[dict[str, Any]]:
             if r and _permits(scope, r)
         ]
         line = _plain(row, "source_versions", "about")
-        about = json.loads(row["about"]) if "about" in row.keys() and row["about"] else {}  # noqa: SIM118
+        about = _about(store, scope, row) or {}
         fields = line["fields"]
         due = fields.get("due") or fields.get("due_date") or fields.get("hearing_at")
         found.append(
@@ -223,8 +290,11 @@ def state(store: Store, scope: Scope | None = None, seq: int | None = None) -> d
     proposals = []
     for row in _temporal(store, scope, "proposals", seq):
         refs = [document(store, s["uid"], s["version"]) for s in json.loads(row["source_versions"])]
-        names = [{"doc_id": r["doc_id"], "label": r["label"]} for r in refs if r]
-        proposals.append({**_plain(row, "source_versions"), "sources": names})
+        names = [{"doc_id": r["doc_id"], "label": r["label"]} for r in refs if r and _permits(scope, r)]
+        line = _plain(row, "source_versions")
+        if "about" in line:
+            line["about"] = _about(store, scope, row)
+        proposals.append({**line, "sources": names})
     approvals = [
         r for r in store.all("SELECT * FROM approvals WHERE seq <= ? ORDER BY seq", seq) if _permits(scope, r)
     ]
@@ -251,7 +321,9 @@ def state(store: Store, scope: Scope | None = None, seq: int | None = None) -> d
         "receipts": receipts,
         **{t: [_plain(r) for r in _temporal(store, scope, t, seq)] for t in ("tasks", "calendar", "outbox")},
         "reviews": [
-            _plain(r) for r in store.all("SELECT * FROM reviews WHERE seq <= ?", seq) if r["uid"] in visible
+            _plain(r)
+            for r in store.all("SELECT * FROM reviews WHERE seq <= ?", seq)
+            if r["uid"] in visible and _review_permitted(store, scope, r)
         ],
         "requests": turns(store, scope, seq),
     }
@@ -342,10 +414,21 @@ def trace(store: Store, scope: Scope, after: int = 0, limit: int = 500) -> list[
                 row["u_org"], row["u_matter"], running.get(row["turn"]) or row["u_visibility"]
             )
         if allowed:
+            if tagged is not None and isinstance(item["output"], dict):
+                item["output"] = _own_names(store, scope, item["output"])
             found.append(item)
         if len(found) == limit:
             break
     return found
+
+
+def _own_names(store: Store, scope: Scope, output: dict[str, Any]) -> dict[str, Any]:
+    """An arrival and an approval name every record they touched. Those of others are left out."""
+    kinds = {"superseded": "document:", "answers_proposals": "proposal:", "stale": ""}
+    return {
+        k: [x for x in v if _named(store, scope, kinds[k] + x)] if k in kinds and isinstance(v, list) else v
+        for k, v in output.items()
+    }
 
 
 def contexts(store: Store, scope: Scope) -> list[dict[str, Any]]:

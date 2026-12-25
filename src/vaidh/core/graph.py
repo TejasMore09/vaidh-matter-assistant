@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from .authority import authority_of
 from .db import Store
 from .models import NewDocument, SourceRef, digest, doc_uid
+from .scope import strictest
 
 _TABLE = {
     "memory": "memory",
@@ -194,3 +195,34 @@ def _mark_stale(store: Store, child: Node, version: int) -> bool:
         [(Node(p["parent_type"], p["parent_id"]), int(p["parent_version"])) for p in parents],
     )
     return True
+
+
+# --- who may see what a request made ----------------------------------------------------------------
+def turn_visibility(store: Store, floor: str, turn: int | None = None) -> str:
+    """The strictest class among everything this request read, and never looser than `floor`."""
+    seen, reader = [floor], str(turn or store.turn)
+    for edge in store.all("SELECT * FROM edges WHERE child_type = 'turn' AND child_id = ?", reader):
+        if edge["parent_type"] == "document":
+            row = document(store, edge["parent_id"], edge["parent_version"])
+        elif edge["parent_type"] in RECORDS:
+            row = store.one(
+                f"SELECT visibility FROM {RECORDS[edge['parent_type']]} WHERE uid = ? AND version = ?",  # noqa: S608
+                edge["parent_id"],
+                edge["parent_version"],
+            )
+        else:
+            row = None
+        if row:
+            seen.append(row["visibility"])
+    return strictest(seen)
+
+
+RECORDS = {
+    "memory": "memory",
+    "artifact": "artifacts",
+    "item": "items",
+    "claim": "claims",
+    "followup": "followups",
+    "proposal": "proposals",
+    "research": "research",
+}

@@ -14,7 +14,7 @@ from typing import Any
 from vaidh.core.authority import COURT, LABELS, SIGNED
 from vaidh.core.catalogue import CATALOGUE, coerce, unsupported_parts
 from vaidh.core.db import Store
-from vaidh.core.graph import Node, document, invalidate, link
+from vaidh.core.graph import Node, document, invalidate, link, turn_visibility
 from vaidh.core.models import canonical, digest
 from vaidh.core.scope import DEFAULT_VISIBILITY, strictest
 from vaidh.core.text import locate
@@ -194,7 +194,8 @@ def write_memory(ctx: ToolContext, args: Args) -> ToolResult:
 def _value_class(ctx: ToolContext, source: sqlite3.Row, key: str, value: Any, quote: str) -> str:
     """A value the source itself states is as visible as the source. Any other wording is our own."""
     stated = key in CATALOGUE or locate(str(value), quote) is not None
-    return source["visibility"] if stated else strictest([source["visibility"], ctx.scope.work_class])
+    ours = turn_visibility(ctx.store, ctx.scope.work_class)
+    return source["visibility"] if stated else strictest([source["visibility"], ours])
 
 
 def _artifact_name(store: Store, uid: str) -> str:

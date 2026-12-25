@@ -19,7 +19,7 @@ from typing import Any
 from vaidh.core.authority import COURT, LABELS
 from vaidh.core.catalogue import dates_in
 from vaidh.core.db import now
-from vaidh.core.graph import Node, document, link, turn_node
+from vaidh.core.graph import Node, document, link, turn_node, turn_visibility
 from vaidh.core.models import Payload, SourceRef, canonical, digest
 from vaidh.core.scope import strictest
 from vaidh.core.text import locate, normalise
@@ -401,7 +401,7 @@ class Judgment:
                 seq=ctx.store.seq,
                 org=ctx.scope.org,
                 matter=ctx.scope.matter,
-                visibility=strictest([ctx.scope.work_class, row["visibility"]]),
+                visibility=strictest([turn_visibility(ctx.store, ctx.scope.work_class), row["visibility"]]),
             )
             parents = [(Node("document", row["uid"]), int(row["version"]))]
             link(ctx.store, Node("document_review", str(number)), 1, parents)

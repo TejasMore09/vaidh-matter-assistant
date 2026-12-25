@@ -454,7 +454,10 @@ def break_report(me: As, folder: Folder) -> BreakReport:
     about = sandbox.is_copy(me.store)
     if about is None or about["by"] != me.actor.actor_id:
         raise HTTPException(404, "this run is not a sandbox copy of yours")
-    result = me.store.load_state("sandbox_result")
+    result: Any = me.store.load_state("sandbox_result")
+    if result:  # requests of other people may have waited in the copy too
+        mine = {t["turn"] for t in view.turns(me.store, me.scope)}
+        result = {**result, "requests": [r for r in result["requests"] if r["turn"] in mine]}
     status = "finished" if result else "working" if is_busy(folder) else "waiting"
     return BreakReport(
         run=folder.name, copy_of=about["copy_of"], change=about["change"], status=status, result=result

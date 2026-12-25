@@ -256,6 +256,17 @@ Not guaranteed:
 
 Found by the random histories in M4: a review of a new public version showed the earlier version beside it, also when that one was private to a lawyer. The earlier version is now shown only to people who may read it.
 
+Found while the web app was built: a client who could read a document also received the reviewer's reason, which named a record of the team. The document's own class had been used for words that somebody wrote about it. Such words now have the class of the request that wrote them, and that class counts every record the request had opened. The same mistake was then looked for in every field of the API and of the agent's context, and found in the reason of a cancelled or repeated proposal, the question of an investigation, research and proposals made after a private record was opened, the list of saved work that an arriving document makes stale, and the requests listed in a sandbox report. `tests/test_privacy.py` has one test for each. Where the request behind such words is not known, nobody but the reviewer of the run sees them.
+
+### Live runs on a poor connection
+`python -m eval.blocks go` starts or resumes the planned order. Its state is in `runs/blocks/progress.json`.
+- **A finished run is skipped, an interrupted one is kept.** It starts again from the same saved state under a new name. Which one counts is decided by whether it ended with a report, never by its strategy or its answer.
+- **No connection, no attempt.** A TLS handshake with the provider's host tells whether it can be reached, without a model call. It is made before each run and before each model call. Waiting takes no slot of the quota, no call of the request's budget, and none of its time.
+- **A call that was under way** when the connection broke did go out, so it counts, and the infrastructure rule decides whether the run is repeated.
+- **`check.py` has a fixed limit of 180 seconds**, which waiting cannot extend. A run that it ended during an outage is kept beside the result and made again.
+- **If the computer slept for more than a minute**, the run is ended and starts again, because its clocks are wrong.
+- **Calls of interrupted runs count** against the limits of 120 and 100. If the rest no longer fits, the block stops and says so.
+
 ### Workflow strategies
 | Strategy | On a document change |
 |---|---|

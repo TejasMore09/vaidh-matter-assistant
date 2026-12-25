@@ -14,8 +14,9 @@ import sqlite3
 from typing import Any
 
 from vaidh.core.authority import COURT, SIGNED, TRANSCRIPT
-from vaidh.core.graph import Node, link
+from vaidh.core.graph import Node, link, turn_visibility
 from vaidh.core.models import canonical
+from vaidh.core.scope import strictest
 from vaidh.core.text import locate, search_form
 from vaidh.research import verify
 from vaidh.research.quotation import CASE, quotation, reported
@@ -80,6 +81,8 @@ def save(
     parents: list[tuple[Node, int]] | None = None,
 ) -> int:
     uid = _uid(ctx, inquiry, item)
+    old = ctx.store.current("research", uid)
+    seen = turn_visibility(ctx.store, ctx.scope.work_class)
     version = ctx.store.revise(
         "research",
         uid,
@@ -91,7 +94,7 @@ def save(
         turn=ctx.store.turn,
         org=ctx.scope.org,
         matter=ctx.scope.matter,
-        visibility=ctx.scope.work_class,
+        visibility=strictest([seen, *([old["visibility"]] if old else [])]),
     )
     link(ctx.store, Node("research", uid), version, parents or [])
     return version
