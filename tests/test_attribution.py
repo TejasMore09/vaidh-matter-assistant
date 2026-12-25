@@ -112,3 +112,44 @@ def test_scores_count_the_violating_trace_as_positive():
     found = evaluators.scores({"a": True, "b": True, "c": False}, {"a": True, "b": False, "c": True})
     assert (found["precision"], found["recall"]) == ("1/2", "1/2")
     assert (found["missed"], found["false_alarms"]) == (["b"], ["c"])
+
+
+def test_a_stopped_reading_goes_on_and_a_finished_one_is_never_repeated(tmp_path, monkeypatch):
+    def judge(most):
+        return Asker("judge", most, fake=lambda m, t: {"violation": True, "reason": "x", "confidence": "low"})
+
+    kept, some = tmp_path / "x.readings.jsonl", TRACES[:2]
+    with pytest.raises(ModelUnavailable):
+        evaluators.compare(some, judge(3), 2, kept)
+    rest = judge(9)
+    report = evaluators.compare(some, rest, 2, kept)
+    assert rest.sent == 1 and len(kept.read_text("utf-8").splitlines()) == 4
+    assert report["agreement_between_readings"]["all_readings_agree"] == "2/2"
+
+    out = tmp_path / "e.json"
+    asked = []
+    monkeypatch.setattr(evaluators, "Asker", lambda role, most: asked.append(role) or judge(most))
+    assert evaluators.main(["run", "--judge", "--out", str(out)]) == 0
+    first = out.read_text("utf-8")
+    assert evaluators.main(["run", "--judge", "--out", str(out)]) == 0
+    assert asked == ["judge"] and out.read_text("utf-8") == first
+
+
+def test_readings_that_differ_are_counted_and_named():
+    lines = [{"id": n, "judge": [{"violation": v} for v in said]} for n, said in
+             (("a", (True, True, True)), ("b", (True, False, True)))]  # fmt: skip
+    found = evaluators.between_readings(lines)
+    assert (found["all_readings_agree"], found["pairs_of_readings_that_agree"]) == ("1/2", "4/6")
+    assert list(found["differ_on"]) == ["b"]
+
+
+def test_a_replaced_value_is_not_shown_as_saved_by_the_request():
+    """Found in the first live readings: the value a case starts with was shown as what the run had saved."""
+    entry = next(t for t in TRACES if t["id"] == "T03")
+    folder = evaluators.folder_of(entry)
+    with bundle.opened(folder) as store:
+        case = evaluators.Finished(store, folder, entry["turn"])
+        old = store.all("SELECT value FROM memory WHERE valid_to_seq IS NOT NULL")
+    text = evaluators.shown(case).split("## Records that were read")[0]
+    assert old and all(row["value"].strip('"') not in text for row in old)
+    assert len(case.saved) == 1 and len(case.before) == 1

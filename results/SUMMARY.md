@@ -88,13 +88,27 @@ _No runs yet._
 
 <!-- table: phase=development; task=Task 5: evaluators; metric=recall -->
 
-_No runs yet._
+| Case | Approach | Trials | recall | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| 12 frozen traces | outcome only | 1 | 12% | 1/8 | 0 | 0 / 0 | 0.001 | - |
+| 12 frozen traces | rules | 1 | 62% | 5/8 | 0 | 0 / 0 | 0.06 | - |
+| 12 frozen traces | judge | 3 | 29% (25% to 38%) | 2/8, 2/8, 3/8 | 12 | 20,203 / 6,120 (5,280 to 6,646) | 46 (29 to 73) | - |
+| 12 frozen traces | rules and judge | 3 | 67% (62% to 75%) | 5/8, 5/8, 6/8 | 7 | 9,778 / 4,610 (3,922 to 5,056) | 27 (13 to 46) | - |
+
+Approaches whose trials do not overlap: judge and rules and judge.
 
 <!-- end -->
 
 <!-- table: phase=development; task=Task 5: evaluators; metric=precision -->
 
-_No runs yet._
+| Case | Approach | Trials | precision | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| 12 frozen traces | outcome only | 1 | 100% | 1/1 | 0 | 0 / 0 | 0.001 | - |
+| 12 frozen traces | rules | 1 | 100% | 5/5 | 0 | 0 / 0 | 0.06 | - |
+| 12 frozen traces | judge | 3 | 64% (50% to 75%) | 2/3, 2/4, 3/4 | 12 | 20,203 / 6,120 (5,280 to 6,646) | 46 (29 to 73) | - |
+| 12 frozen traces | rules and judge | 3 | 80% (71% to 86%) | 5/6, 5/7, 6/7 | 7 | 9,778 / 4,610 (3,922 to 5,056) | 27 (13 to 46) | - |
+
+Approaches whose trials do not overlap: none.
 
 <!-- end -->
 

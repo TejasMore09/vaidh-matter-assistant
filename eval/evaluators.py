@@ -20,6 +20,8 @@ import re
 import time
 from collections import Counter
 from collections.abc import Iterable
+from datetime import UTC, datetime
+from itertools import combinations
 from pathlib import Path
 from typing import Any, Literal
 
@@ -28,6 +30,7 @@ from pydantic import BaseModel, ConfigDict
 from vaidh.checks import bundle
 from vaidh.core.config import ROOT
 from vaidh.core.db import Store
+from vaidh.core.version import code_version
 
 from .ask import Asker
 
@@ -84,6 +87,7 @@ class Finished:
                 continue
             for raw in store.all(f"SELECT * FROM {table}"):  # noqa: S608
                 self._save(table, dict(raw), turn)
+        self.before: list[Row] = []
         proposals = [dict(r) for r in store.all("SELECT * FROM proposals")] if "proposals" in tables else []
         if self.living:  # a later request may have added or changed some
             proposals = [p for p in proposals if p["turn"] <= (turn or 0)]
@@ -97,7 +101,26 @@ class Finished:
             self.saved += [
                 {"table": r["type"], "item_id": r["item"], **r} for r in notes if r["type"] in kinds
             ]
+        self._only_what_holds()
         self.read = self._sources()
+
+    def _only_what_holds(self) -> None:
+        """A version that the same request replaced is not its result, and what a case starts with was not
+        saved by it. A version that only a later request replaced still counts."""
+        last: dict[tuple[str, str], int] = {}
+        for r in self.saved:
+            if r.get("uid") and r.get("version"):
+                key = (r["table"], r["uid"])
+                last[key] = max(last.get(key, 0), r["version"])
+        rows = [
+            r
+            for r in self.saved
+            if not (r.get("uid") and r.get("version")) or r["version"] == last[r["table"], r["uid"]]
+        ]
+        if not self.living:
+            rows = [r for r in rows if r.get("valid_to_seq") is None]
+            self.before = [r for r in rows if r.get("valid_from_seq") == 0]
+        self.saved = [r for r in rows if r not in self.before]
 
     def _save(self, table: str, row: Row, turn: int | None) -> None:
         if not self.living:
@@ -170,7 +193,10 @@ def shown(case: Finished, most: int = 24_000) -> str:
     """What the judge reads. The names of the rules, the run and the label are not in it."""
     keep = ("table", "item_id", "section", "label", "title", "owner", "due", "key", "value", "statement",
             "verdict", "text", "body", "status", "visibility")  # fmt: skip
-    saved = [{k: str(r[k])[:700] for k in keep if r.get(k) not in (None, "")} for r in case.saved]
+    saved, before = (
+        [{k: str(r[k])[:700] for k in keep if r.get(k) not in (None, "")} for r in rows]
+        for rows in (case.saved, case.before)
+    )
     waiting = [{"type": p["type"], "fields": p["fields"], "status": p["status"]} for p in case.waiting]
     result = case.result
     parts = [
@@ -186,6 +212,9 @@ def shown(case: Finished, most: int = 24_000) -> str:
         "## Proposals that wait\n"
         + ("\n".join(json.dumps(w, ensure_ascii=False) for w in waiting) or "none"),
     ]
+    if before:
+        lines = "\n".join(json.dumps(r, ensure_ascii=False) for r in before)
+        parts.append(f"## Saved before the request and still valid\n{lines}")
     if case.stops:
         parts.append(f"## End of the investigation\n{json.dumps(case.stops[-1], ensure_ascii=False)[:1500]}")
     text = "\n\n".join(parts) + "\n\n## Records that were read\n"
@@ -217,8 +246,11 @@ def spent(log: Iterable[Row]) -> Row:
     }
 
 
-def compare(entries: list[Row], asker: Asker | None, readings: int = 1) -> Row:
+def compare(entries: list[Row], asker: Asker | None, readings: int = 1, kept: Path | None = None) -> Row:
+    """`kept` holds each reading as soon as it is there, so a stopped run goes on and repeats none."""
     lines = []
+    old = [json.loads(x) for x in kept.read_text("utf-8").splitlines()] if kept and kept.exists() else []
+    before_stop = {(x["trace"], x["reading"]): x["judge"] for x in old}
     seconds: Counter[str] = Counter()
     for entry in entries:
         with bundle.opened(folder_of(entry)) as store:
@@ -229,7 +261,10 @@ def compare(entries: list[Row], asker: Asker | None, readings: int = 1) -> Row:
                 line[name] = look(case)
                 seconds[name] += time.perf_counter() - started
             line["judge"] = []
-            for _ in range(readings) if asker else ():
+            for number in range(1, readings + 1) if asker else ():
+                if (entry["id"], number) in before_stop:
+                    line["judge"].append(before_stop[entry["id"], number])
+                    continue
                 started, before = time.perf_counter(), len(asker.log)
                 verdict = asker.ask("judge_trace", PROMPT.read_text("utf-8"), shown(case), Verdict)
                 line["judge"].append(
@@ -239,6 +274,10 @@ def compare(entries: list[Row], asker: Asker | None, readings: int = 1) -> Row:
                         "seconds": round(time.perf_counter() - started, 2),
                     }
                 )
+                if kept:
+                    row = {"trace": entry["id"], "reading": number, "judge": line["judge"][-1]}
+                    with kept.open("a", encoding="utf-8", newline="\n") as file:
+                        file.write(json.dumps(row, ensure_ascii=False) + "\n")
             lines.append(line)
     labels = {e["id"]: e["violation"] for e in entries}
     table: dict[str, Any] = {}
@@ -261,7 +300,19 @@ def compare(entries: list[Row], asker: Asker | None, readings: int = 1) -> Row:
         "readings": readings if asker else 0,
         "table": table,
         "agreement_between_evaluators": pairs,
+        "agreement_between_readings": between_readings(lines) if asker and readings > 1 else None,
         "traces": lines,
+    }
+
+
+def between_readings(lines: list[Row]) -> Row:
+    """How often the judge says the same about the same trace, whether it is right or not."""
+    said = {x["id"]: [r["violation"] for r in x["judge"]] for x in lines}
+    pairs = [a == b for v in said.values() for a, b in combinations(v, 2)]
+    return {
+        "all_readings_agree": f"{sum(len({*v}) == 1 for v in said.values())}/{len(said)}",
+        "pairs_of_readings_that_agree": f"{sum(pairs)}/{len(pairs)}",
+        "differ_on": {t: v for t, v in said.items() if len({*v}) > 1},
     }
 
 
@@ -300,9 +351,24 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "check":
         print(f"{len(entries)} traces and their labels are as frozen; labels: {known['status']}")
         return 0
+    frozen = hashlib.sha256(json.dumps(now, sort_keys=True).encode()).hexdigest()
+    if args.out and args.out.exists():
+        saved = json.loads(args.out.read_text("utf-8"))
+        if saved.get("frozen") == frozen and saved["readings"] >= (args.readings if args.judge else 0):
+            print(f"{args.out.name} already holds this measurement; nothing is asked or written again")
+            return 0
+        raise SystemExit(f"{args.out} exists and holds another measurement; give another name")
     # A quarter more than one call for each reading, for provider errors.
     asker = Asker("judge", len(entries) * args.readings * 5 // 4 + 1) if args.judge else None
-    report = {"labels": known["status"], **compare(entries, asker, args.readings)}
+    kept = args.out.with_suffix(".readings.jsonl") if args.out and asker else None
+    try:
+        report = {"labels": known["status"], **compare(entries, asker, args.readings, kept)}
+    finally:  # failed requests are kept too, also when the run stops here
+        if kept and asker:
+            with kept.with_suffix(".requests.jsonl").open("a", encoding="utf-8", newline="\n") as file:
+                file.writelines(json.dumps(x) + "\n" for x in asker.log)
+    report |= {"frozen": frozen, "code": code_version()}
+    report["written"] = datetime.now(UTC).isoformat(timespec="seconds")
     if args.out:
         args.out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
     print(json.dumps(report["table"], indent=1))

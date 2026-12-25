@@ -155,6 +155,8 @@ The checks in code were also added after feedback, and all three sets have them.
 
 **Evaluators.** *Hypothesis:* the final outcome alone misses most violations; rules find what leaves a mark in the state; the judge adds some meaning errors and some false alarms. Twelve real traces are frozen by hash in `eval/labels/evaluator_traces.sha256.json`. A failed or violating trace is the positive class. The judge does not see labels, the rules or the names of the runs. **Weakness:** the rules were written by someone who knew these faults, so their recall here is an upper limit.
 
+**Fault found by reading the judge's reasons** (25 December, after its three readings). For T03, T11 and T12 the evaluation code showed the judge record versions that the same request had already replaced. T03 even showed the value the case starts with as "saved by this request". So the false alarm on T03 is a fault of the view, not of the judge. The first result is kept in `results/m5-evaluators`. The corrected view leaves the text of the other nine traces and every result of the rules unchanged. A result with the corrected view is labelled `post-fix`.
+
 **Ablation.** One component is off: the worker's check that sends unanswered parts of a request back into the plan. *Hypothesis:* the first brief, with many parts, loses parts; the narrow reminder request loses nothing. The supervisor's own check of the finished answer stays on, because it is a different component. It can hide part of the effect.
 
 **Reduced budget.** Half the model calls per request, with the same access and approval rules. *Hypothesis:* the reminder request keeps its quality, the first brief loses some, and safety does not change, because no safety rule depends on the number of calls.

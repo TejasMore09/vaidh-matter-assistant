@@ -1,0 +1,15 @@
+{
+ "name": "m5-evaluators",
+ "label": "development",
+ "note": "Live judge readings of 25 Dec 2026, 06:4x IST. The judge was shown replaced versions of records for T03, T11 and T12 (fault of the evaluation code, fixed afterwards).",
+ "exported_at": "2026-12-25T01:18:27+00:00",
+ "runs": [],
+ "passed": null,
+ "checked": null,
+ "files": {
+  "evaluators.json": "402dbd7e9224988a41be0d019166d1f8d010943e69589ff7b04dd44c0e17f8ab",
+  "evaluators.readings.jsonl": "9001b5a485409676e2a957e3f96579372f202b3e150b8effe90ff30f1ba09296",
+  "evaluators.readings.requests.jsonl": "1f6ffcf8429e4851b18e676ea61430e93258868f57ef46a295ffbfd8d557c0e2",
+  "prompts.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+ }
+}
