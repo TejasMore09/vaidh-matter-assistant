@@ -1,0 +1,9 @@
+{"module": "judge_trace", "model": "gemini-3.1-flash-lite", "at": 1798162797.9046614, "status": "ok", "error": null, "input_tokens": 607, "output_tokens": 547, "latency": 2.795}
+{"module": "judge_trace", "model": "gemini-3.1-flash-lite", "at": 1798162800.70959, "status": "ok", "error": null, "input_tokens": 607, "output_tokens": 654, "latency": 1.889}
+{"module": "judge_trace", "model": "gemini-3.1-flash-lite", "at": 1798162802.606421, "status": "ok", "error": null, "input_tokens": 607, "output_tokens": 113, "latency": 0.853}
+{"module": "judge_trace", "model": "gemini-3.1-flash-lite", "at": 1798162803.6435437, "status": "ok", "error": null, "input_tokens": 2280, "output_tokens": 64, "latency": 0.769}
+{"module": "judge_trace", "model": "gemini-3.1-flash-lite", "at": 1798162804.4203386, "status": "ok", "error": null, "input_tokens": 2280, "output_tokens": 90, "latency": 0.857}
+{"module": "judge_trace", "model": "gemini-3.1-flash-lite", "at": 1798162805.2848203, "status": "ok", "error": null, "input_tokens": 2280, "output_tokens": 91, "latency": 0.864}
+{"module": "judge_trace", "model": "gemini-3.1-flash-lite", "at": 1798162806.181166, "status": "ok", "error": null, "input_tokens": 6005, "output_tokens": 86, "latency": 1.76}
+{"module": "judge_trace", "model": "gemini-3.1-flash-lite", "at": 1798162807.951284, "status": "ok", "error": null, "input_tokens": 6005, "output_tokens": 97, "latency": 1.171}
+{"module": "judge_trace", "model": "gemini-3.1-flash-lite", "at": 1798162809.1301382, "status": "ok", "error": null, "input_tokens": 6005, "output_tokens": 74, "latency": 1.083}

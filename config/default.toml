@@ -60,6 +60,19 @@ output = 2.50
 source = "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
 date = "2026-12-24"
 
+[prices."gemini-3.1-flash-lite"]
+input = 0.25
+output = 1.50
+source = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-25"
+
+# The price until 31 December 2026. From 1 January 2027 it is 1.50 and 7.50.
+[prices."gemini-3.8-flash"]
+input = 0.75
+output = 3.75
+source = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-25"
+
 # Search in the court library. Leave a stage out of the list to switch it off. The defaults come from
 # results/search_dev.md.
 [search]

@@ -227,7 +227,7 @@ def workflow(bundle: Bundle, trials: list[Row]) -> Iterator[Row]:
             input_tokens=whole["input_tokens"],
             output_tokens=whole["output_tokens"],
             elapsed_seconds=whole["seconds"],
-            labels="unreviewed",
+            labels=t["labels"],
         )
 
         def share(name: str, text: str | None, base: Row = base) -> Iterator[Row]:
@@ -270,7 +270,7 @@ def judges(bundle: Bundle, report: Row) -> Iterator[Row]:
                 elapsed_seconds=reading["seconds"],
                 labels=report["labels"],
             )
-            base["trace_path"] = f"results/{bundle.name}/evaluators.json"
+            base["trace_path"] = f"results/{bundle.name}/{report['file']}"
             for metric in ("precision", "recall", "agreement_with_labels"):
                 if "/" in reading[metric]:
                     yield _metric(base, metric, *map(int, reading[metric].split("/")))
@@ -328,7 +328,7 @@ def rows() -> list[Row]:
             elif isinstance(body, dict) and "judge_calls" in body and "runs" in body:
                 found += research(bundle, body)
             elif isinstance(body, dict) and "judge_model" in body:
-                found += judges(bundle, body)
+                found += judges(bundle, body | {"file": path.name})
             elif isinstance(body, list) and body and "workflow" in body[0] and "window" in body[0]:
                 found += workflow(bundle, body)
         if not bundle.name.startswith("m3-part-a"):  # that story stops after its fourth event

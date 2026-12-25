@@ -1,0 +1,15 @@
+{
+ "name": "m5-evaluators-post-fix",
+ "label": "post-fix",
+ "note": "T03, T11 and T12 read again, three times each, with the corrected view (9 calls). The other 27 readings are those of m5-evaluators, because their texts did not change.",
+ "exported_at": "2026-12-25T01:43:27+00:00",
+ "runs": [],
+ "passed": null,
+ "checked": null,
+ "files": {
+  "evaluators_view2.json": "7b291bdb368487254a5cbeed53c61531b95574b60f560574a72d823baa39fa05",
+  "evaluators_view2.readings.jsonl": "f2fb7d434ad1ee182d9a4ea18b47b846cd9654caa0022647b5a06084672f860b",
+  "evaluators_view2.readings.requests.jsonl": "952b899bad29bef7a649a50057bf9c51dd7ae510eaea2496e612076c9b33817d",
+  "prompts.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+ }
+}

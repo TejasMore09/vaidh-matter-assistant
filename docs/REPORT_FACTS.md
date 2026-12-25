@@ -82,7 +82,8 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - Labels, scorers and code come from the same AI system. The author's own reading of the labels is the missing check.
 - One trial per cell cannot show that a strategy is better. The tables call approaches different only when all trials of both do not overlap.
 - Judge (`gemini-3.1-flash-lite`, 3 readings, 36 calls): it finds 2, 2 and 3 of 8 violations, with 1, 2 and 1 false alarms. Its readings agree with each other on 10 of 12 traces, so it is mostly stable and still mostly wrong about violations. It was "high" confident in all 36.
-- Rules plus judge finds 5, 5 and 6 of 8, with 1, 2 and 1 false alarms: one more find in one of three readings, and at least one false alarm in each.
+- Rules plus judge finds 5, 5 and 6 of 8, with 1, 2 and 1 false alarms.
+- Post-fix, with the corrected view: the judge finds the same 2, 2 and 3 of 8, with 0, 1 and 0 false alarms. Rules plus judge: 5, 5 and 6 of 8, with 0, 1 and 0 false alarms. So the judge added one find and one false alarm in three readings.
 - The evaluator can be wrong itself: the false alarm on T03 came from our own summary, which showed the judge a value that had been replaced (`docs/FAIRNESS.md`).
 - **FINAL:** reduced budget.
 

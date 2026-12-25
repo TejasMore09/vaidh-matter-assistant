@@ -92,8 +92,8 @@ _No runs yet._
 |---|---|---|---|---|---|---|---|---|
 | 12 frozen traces | outcome only | 1 | 12% | 1/8 | 0 | 0 / 0 | 0.001 | - |
 | 12 frozen traces | rules | 1 | 62% | 5/8 | 0 | 0 / 0 | 0.06 | - |
-| 12 frozen traces | judge | 3 | 29% (25% to 38%) | 2/8, 2/8, 3/8 | 12 | 20,203 / 6,120 (5,280 to 6,646) | 46 (29 to 73) | - |
-| 12 frozen traces | rules and judge | 3 | 67% (62% to 75%) | 5/8, 5/8, 6/8 | 7 | 9,778 / 4,610 (3,922 to 5,056) | 27 (13 to 46) | - |
+| 12 frozen traces | judge | 3 | 29% (25% to 38%) | 2/8, 2/8, 3/8 | 12 | 20,203 / 6,120 (5,280 to 6,646) | 46 (29 to 73) | 0.0142 |
+| 12 frozen traces | rules and judge | 3 | 67% (62% to 75%) | 5/8, 5/8, 6/8 | 7 | 9,778 / 4,610 (3,922 to 5,056) | 27 (13 to 46) | 0.0094 |
 
 Approaches whose trials do not overlap: judge and rules and judge.
 
@@ -105,8 +105,38 @@ Approaches whose trials do not overlap: judge and rules and judge.
 |---|---|---|---|---|---|---|---|---|
 | 12 frozen traces | outcome only | 1 | 100% | 1/1 | 0 | 0 / 0 | 0.001 | - |
 | 12 frozen traces | rules | 1 | 100% | 5/5 | 0 | 0 / 0 | 0.06 | - |
-| 12 frozen traces | judge | 3 | 64% (50% to 75%) | 2/3, 2/4, 3/4 | 12 | 20,203 / 6,120 (5,280 to 6,646) | 46 (29 to 73) | - |
-| 12 frozen traces | rules and judge | 3 | 80% (71% to 86%) | 5/6, 5/7, 6/7 | 7 | 9,778 / 4,610 (3,922 to 5,056) | 27 (13 to 46) | - |
+| 12 frozen traces | judge | 3 | 64% (50% to 75%) | 2/3, 2/4, 3/4 | 12 | 20,203 / 6,120 (5,280 to 6,646) | 46 (29 to 73) | 0.0142 |
+| 12 frozen traces | rules and judge | 3 | 80% (71% to 86%) | 5/6, 5/7, 6/7 | 7 | 9,778 / 4,610 (3,922 to 5,056) | 27 (13 to 46) | 0.0094 |
+
+Approaches whose trials do not overlap: none.
+
+<!-- end -->
+
+### After a fix of what the judge was shown
+
+T03, T11 and T12 were read again with the corrected view. The other nine texts did not change, so their readings are the first ones.
+
+<!-- table: phase=post-fix; task=Task 5: evaluators; metric=recall -->
+
+| Case | Approach | Trials | recall | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| 12 frozen traces | outcome only | 1 | 12% | 1/8 | 0 | 0 / 0 | 0 | - |
+| 12 frozen traces | rules | 1 | 62% | 5/8 | 0 | 0 / 0 | 0.011 | - |
+| 12 frozen traces | judge | 3 | 29% (25% to 38%) | 2/8, 2/8, 3/8 | 12 | 19,368 / 5,654 (4,431 to 6,433) | 36 (22 to 54) | 0.0133 |
+| 12 frozen traces | rules and judge | 3 | 67% (62% to 75%) | 5/8, 5/8, 6/8 | 7 | 9,745 / 4,269 (3,031 to 5,001) | 26 (12 to 47) | 0.0088 |
+
+Approaches whose trials do not overlap: judge and rules and judge.
+
+<!-- end -->
+
+<!-- table: phase=post-fix; task=Task 5: evaluators; metric=precision -->
+
+| Case | Approach | Trials | precision | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| 12 frozen traces | outcome only | 1 | 100% | 1/1 | 0 | 0 / 0 | 0 | - |
+| 12 frozen traces | rules | 1 | 100% | 5/5 | 0 | 0 / 0 | 0.011 | - |
+| 12 frozen traces | judge | 3 | 89% (67% to 100%) | 2/2, 2/3, 3/3 | 12 | 19,368 / 5,654 (4,431 to 6,433) | 36 (22 to 54) | 0.0133 |
+| 12 frozen traces | rules and judge | 3 | 94% (83% to 100%) | 5/5, 5/6, 6/6 | 7 | 9,745 / 4,269 (3,031 to 5,001) | 26 (12 to 47) | 0.0088 |
 
 Approaches whose trials do not overlap: none.
 
@@ -186,8 +216,8 @@ Approaches whose trials do not overlap: none.
 
 | Case | Approach | Trials | relations correct | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
 |---|---|---|---|---|---|---|---|---|
-| payment-position | structured, gemini-3.1-flash-lite | 1 | 100% | 7/7 | 5 | 36,855 / 3,425 | 18 | - |
-| catch-up | structured, gemini-3.1-flash-lite | 1 | 75% | 6/8 | 4 | 25,388 / 3,514 | 22 | - |
+| payment-position | structured, gemini-3.1-flash-lite | 1 | 100% | 7/7 | 5 | 36,855 / 3,425 | 18 | 0.0144 |
+| catch-up | structured, gemini-3.1-flash-lite | 1 | 75% | 6/8 | 4 | 25,388 / 3,514 | 22 | 0.0116 |
 | payment-position | recent | 1 | 100% | 7/7 | 3 | 19,796 / 5,885 | 29 | 0.0207 |
 | payment-position | full | 1 | 100% | 7/7 | 5 | 34,510 / 10,777 | 47 | 0.0373 |
 | payment-position | summary | 1 | 100% | 7/7 | 9 | 23,805 / 9,509 | 44 | 0.0309 |
