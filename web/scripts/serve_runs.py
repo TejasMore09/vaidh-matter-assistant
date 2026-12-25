@@ -57,7 +57,8 @@ def main() -> None:
                 subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
 
         app = create_app(runs=folder, web=ROOT / "web" / "out", launch=launch)
-        print(f"Copies of {', '.join(args.runs)} at http://127.0.0.1:{args.port} (stand-in model)", flush=True)
+        address = f"http://127.0.0.1:{args.port}"
+        print(f"Copies of {', '.join(args.runs)} at {address} (stand-in model)", flush=True)
         uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
 
 

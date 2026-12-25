@@ -70,7 +70,8 @@ def record_break(client: Any, folder: Path, actor: str, state: dict[str, Any]) -
         reply.raise_for_status()
         return reply.json()
 
-    approvals = {r["request_id"] for r in get("requests") if r["kind"] == "approval" and r["actor_id"] == actor}
+    mine = [r for r in get("requests") if r["actor_id"] == actor]
+    approvals = {r["request_id"] for r in mine if r["kind"] == "approval"}
     events = [e["event_id"] for e in get("events") if e["request_id"] in approvals and e["event_id"] in state]
 
     def mark() -> dict[str, Any]:
@@ -118,7 +119,8 @@ def main() -> int:
         folder = Path(temporary)
         problems: list[str] = []
         copies: dict[str, Path] = {}
-        named = {"story": args.story, "investigation": args.investigation, "window": args.window or args.story}
+        named = {"story": args.story, "investigation": args.investigation}
+        named["window"] = args.window or args.story
         for part, run in named.items():
             try:
                 copies[part] = copy_run(run, folder)
@@ -143,10 +145,12 @@ def main() -> int:
             lead = next((a["actor_id"] for a in story["actors"] if a["may_approve"]), None)
             mine = story["people"].get(lead)
             if not mine or not mine["requests"] or not mine["documents"]:
-                problems.append(f"story: {args.story} has no requests or no documents for a lawyer who approves")
+                lacks = "has no requests or no documents for a lawyer who approves"
+                problems.append(f"story: {args.story} {lacks}")
             else:
+                base = f"/api/runs/{copies['story'].name}"
                 for name in ("tools", "limits"):
-                    reply = client.get(f"/api/runs/{copies['story'].name}/{name}", headers={"X-Actor-Id": lead})
+                    reply = client.get(f"{base}/{name}", headers={"X-Actor-Id": lead})
                     reply.raise_for_status()
                     story[name] = reply.json()
         if problems:
