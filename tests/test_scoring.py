@@ -177,11 +177,18 @@ def test_nothing_is_scored_before_the_labels_and_the_scorer_are_committed(tmp_pa
     assert version.uncommitted(("no/such/path",)) == []
 
 
+REVIEWED = {f"v2/task4_{window}.json" for window in ("e02", "e05", "e08")}  # on 25 December 2026
+
+
 def test_the_labels_wait_for_the_person():
     for file in cases.LABELS.rglob("*.json"):
         if file.name in {"task4_frozen.json", "evaluator_traces.sha256.json"}:
             continue  # the hashes of the frozen files, not labels
-        assert json.loads(file.read_text("utf-8"))["status"] == "unreviewed"
+        label = json.loads(file.read_text("utf-8"))
+        if file.relative_to(cases.LABELS).as_posix() in REVIEWED:
+            assert label["status"] == "reviewed" and label["reviewer"] and label["reviewed_on"]
+        else:
+            assert label["status"] == "unreviewed", file.name
 
 
 @pytest.fixture

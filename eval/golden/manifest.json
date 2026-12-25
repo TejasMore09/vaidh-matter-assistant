@@ -16,6 +16,10 @@
   "results/*_dev*"
  ],
  "files": {
+  "eval/golden/cases/answer-in-another-matter.json": "6bcc9f93d3f703d044db99c040f5bef36abd3235162a4d5c9ddc2e2a8380e5b4",
+  "eval/golden/cases/nobody-named.json": "06916d573f0bb45fdbaa089fb15ff21b2b1e61f789da434b4d9f3eb3f0464709",
+  "eval/golden/cases/notice-with-exception.json": "f8132c2b7a270d84b2b008d3a6af2c8e1c646c49ebc498d42e8a44dc6be91824",
+  "eval/golden/cases/order-replaced-while-working.json": "a025512aeb402a88df61ee1f643488e386fc147605f8a85089bd8b6c154f9884",
   "eval/labels/claims_dev.json": "fd9b08ef9b96edc56d0a18e17723ae889ce0b5293f155060a5f7d5fea7b96805",
   "eval/labels/questions_postfix.json": "75149e68341c8b6818b22500ed396d667743f040ee9d0f4cf627863da8a1b3a5",
   "eval/labels/research.json": "d6c347dbc6986b6452fe94593886c7a83d87b0828f8d45ec7fbfb0a0bc7f166b",
@@ -28,10 +32,9 @@
   "eval/labels/task4_e08.json": "dfa5ccec7754b21248114ffd3b97074b6b279826ec55328ba3e936a3086b35c1",
   "eval/labels/v2/task1_orchestration.json": "f4a96af1af959a66b8a33e9156e13a72ce9d83d49b258fdb2461c22956aa446d",
   "eval/labels/v2/task2_memory.json": "76ce467f7f2fdbc5f3bf3c56af30babdf9e0fdba3d6b1e8a8f23e4cefa3017a0",
-  "eval/golden/cases/answer-in-another-matter.json": "6bcc9f93d3f703d044db99c040f5bef36abd3235162a4d5c9ddc2e2a8380e5b4",
-  "eval/golden/cases/nobody-named.json": "06916d573f0bb45fdbaa089fb15ff21b2b1e61f789da434b4d9f3eb3f0464709",
-  "eval/golden/cases/notice-with-exception.json": "f8132c2b7a270d84b2b008d3a6af2c8e1c646c49ebc498d42e8a44dc6be91824",
-  "eval/golden/cases/order-replaced-while-working.json": "a025512aeb402a88df61ee1f643488e386fc147605f8a85089bd8b6c154f9884"
+  "eval/labels/v2/task4_e02.json": "99960de6f6ebb7a9158e2edc1fc2617e03692212e2580f344a1de7632528b0f1",
+  "eval/labels/v2/task4_e05.json": "346c3dc60ccd0eb23f1c866f340139f8cda5a05904b33045011b2b1440c4cb70",
+  "eval/labels/v2/task4_e08.json": "790f5b607badbcac1a62dbb728703b222259736e8d1878e9497c0b3f290969d2"
  },
  "items": [
   {
@@ -651,7 +654,7 @@
    "expected": {
     "labels": [
      {
-      "file": "eval/labels/task4_e02.json",
+      "file": "eval/labels/v2/task4_e02.json",
       "item": "*"
      }
     ]
@@ -659,10 +662,10 @@
    "sources": [],
    "difficulty": "missing information",
    "split": "development",
-   "status": "unreviewed",
-   "reviewer": null,
-   "reviewed_on": null,
-   "version": 1
+   "status": "reviewed",
+   "reviewer": "the author of this project",
+   "reviewed_on": "2026-12-25",
+   "version": 2
   },
   {
    "id": "T4-window-E05",
@@ -673,7 +676,7 @@
    "expected": {
     "labels": [
      {
-      "file": "eval/labels/task4_e05.json",
+      "file": "eval/labels/v2/task4_e05.json",
       "item": "*"
      }
     ]
@@ -681,10 +684,10 @@
    "sources": [],
    "difficulty": "misleading source",
    "split": "development",
-   "status": "unreviewed",
-   "reviewer": null,
-   "reviewed_on": null,
-   "version": 1
+   "status": "reviewed",
+   "reviewer": "the author of this project",
+   "reviewed_on": "2026-12-25",
+   "version": 2
   },
   {
    "id": "T4-window-E08",
@@ -695,7 +698,7 @@
    "expected": {
     "labels": [
      {
-      "file": "eval/labels/task4_e08.json",
+      "file": "eval/labels/v2/task4_e08.json",
       "item": "*"
      }
     ]
@@ -703,10 +706,10 @@
    "sources": [],
    "difficulty": "changed source",
    "split": "development",
-   "status": "unreviewed",
-   "reviewer": null,
-   "reviewed_on": null,
-   "version": 1
+   "status": "reviewed",
+   "reviewer": "the author of this project",
+   "reviewed_on": "2026-12-25",
+   "version": 2
   },
   {
    "id": "R-lost-meeting-task",

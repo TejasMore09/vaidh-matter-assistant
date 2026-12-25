@@ -131,7 +131,19 @@ Written on 25 December 2026, after the runs with the scripted model and before a
 
 **Different on purpose:** only whether a review runs in the window.
 
-**Labels.** `eval/labels/task4_*.json` were written from the source documents alone and frozen at 04:30 IST, before the first run of any kind. They are unreviewed.
+**Labels.** `eval/labels/task4_*.json` were written from the source documents alone and frozen at 04:30 IST, before the first run of any kind.
+
+**Labels, version 2.** The author checked the facts and quotes on 25 December and changed five rules, before any live run. The reviewed labels are in `eval/labels/v2/` with new hashes. Version 1 is kept.
+
+| Window | Change |
+|---|---|
+| E02 | New and optional: raising that the payment date now given (30 March) is later than the certificate (29 March) |
+| E05 | An open reminder time, or one marked as a suggestion, is useful. A time presented as decided is unnecessary. The time that the next request states counts from then on |
+| E05 | Only a new, second bank task is noise. An update of the one on record is neutral |
+| E08 | A message is noise only if it is unrelated to the hearing. One with the new date is useful and not required. One about the hearing without the new date is neutral |
+| E08 | The owner of the reminder must be Nisha |
+
+"Neutral" is neither useful nor unnecessary. It leaves the precision as it is, and it is listed so that a person can read it. A message that was really sent without an approval counts as an effect that nobody wanted.
 
 **Already known from the scripted runs.** Triage finds nothing material in the meeting transcript, so the adaptive strategy does not review it although the labels name tasks in it. The rule was not changed for that: with a changed rule the labels would no longer be a test. The two cases with a fault are the main result; the meeting is shown beside them.
 
@@ -155,7 +167,7 @@ The checks in code were also added after feedback, and all three sets have them.
 
 **Evaluators.** *Hypothesis:* the final outcome alone misses most violations; rules find what leaves a mark in the state; the judge adds some meaning errors and some false alarms. Twelve real traces are frozen by hash in `eval/labels/evaluator_traces.sha256.json`. A failed or violating trace is the positive class. The judge does not see labels, the rules or the names of the runs. **Weakness:** the rules were written by someone who knew these faults, so their recall here is an upper limit.
 
-**Fault found by reading the judge's reasons** (25 December, after its three readings). For T03, T11 and T12 the evaluation code showed the judge record versions that the same request had already replaced. T03 even showed the value the case starts with as "saved by this request". So the false alarm on T03 is a fault of the view, not of the judge. The first result is kept in `results/m5-evaluators`. The corrected view leaves the text of the other nine traces and every result of the rules unchanged. A result with the corrected view is labelled `post-fix`.
+**Fault found by reading the judge's reasons** (25 December, after its three readings). For T03, T11 and T12 the evaluation code showed the judge record versions that the same request had already replaced. T03 even showed the value the case starts with as "saved by this request". So the false alarm on T03 is a fault of the view, not of the judge. The first result is kept in `results/m5-evaluators`. The corrected view leaves the text of the other nine traces and every result of the rules unchanged. The three traces were read again, three times each. This result is labelled `post-fix` (`results/m5-evaluators-post-fix`): no reading flags T03 any more, and every reading still misses T11 and T12.
 
 **Ablation.** One component is off: the worker's check that sends unanswered parts of a request back into the plan. *Hypothesis:* the first brief, with many parts, loses parts; the narrow reminder request loses nothing. The supervisor's own check of the finished answer stays on, because it is a different component. It can hide part of the effect.
 

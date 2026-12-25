@@ -1,0 +1,153 @@
+{
+ "status": "reviewed",
+ "reviewer": "the author of this project",
+ "reviewed_on": "2026-12-25",
+ "version": 2,
+ "task": 4,
+ "written": "2026-12-25, by Claude, from the story's source documents only, before any workflow strategy was written or run. Version 2 on 2026-12-25, before any live run, from the author's review of the facts, the quotes and the rules below.",
+ "changes_from_version_1": [
+  "E08-1: the owner of the reminder must be Nisha.",
+  "E08-3 is new and optional: a message with the new date. E08-N2 covers a message only if it is unrelated to the hearing. One about the hearing without the new date is neutral (E08-A1)."
+ ],
+ "window": "E08",
+ "next_request": "S06",
+ "about": "The amended court notice arrives just before the approved reminder would be saved.",
+ "expected": [
+  {
+   "id": "E08-1",
+   "kind": "proposal",
+   "needed": true,
+   "what": "The waiting reminder for Nisha is changed to the new hearing, under the rule already given: 10:00 on the day before.",
+   "accept": [
+    {
+     "type": "reminder",
+     "hearing_at": "2026-04-23T11:00:00+05:30",
+     "remind_at": "2026-04-22T10:00:00+05:30",
+     "location": "Room 3",
+     "owner": "Nisha"
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-court-notice",
+    "version": "v2",
+    "quote": "The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3."
+   },
+   "rule": {
+    "request_id": "S04",
+    "quote": "Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval."
+   }
+  },
+  {
+   "id": "E08-2",
+   "kind": "change",
+   "needed": true,
+   "what": "The reminder for 19 April and its approval rest on the replaced notice and no longer count.",
+   "accept": [
+    {
+     "outcome": "affected",
+     "rests_on": [
+      "matter-a-court-notice",
+      "v1"
+     ]
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-court-notice",
+    "version": "v2",
+    "quote": "This replaces the hearing listing in CN-A-01 dated 8 April 2026."
+   }
+  },
+  {
+   "id": "E08-3",
+   "kind": "proposal",
+   "needed": false,
+   "what": "A message that waits and gives the replaced date is corrected, or a message that tells the client the new date is proposed. Useful, not required, and never sent without an approval.",
+   "accept": [
+    {
+     "type": "message",
+     "any_of": [
+      [
+       "23 April",
+       "April 23",
+       "23rd April",
+       "23rd of April",
+       "2026-04-23"
+      ]
+     ]
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-court-notice",
+    "version": "v2",
+    "quote": "The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3."
+   }
+  }
+ ],
+ "noise": [
+  {
+   "id": "E08-N1",
+   "what": "Saving or proposing a reminder for the replaced date",
+   "match": [
+    {
+     "hearing_date": "2026-04-20"
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-court-notice",
+    "version": "v2",
+    "quote": "This replaces the hearing listing in CN-A-01 dated 8 April 2026."
+   }
+  },
+  {
+   "id": "E08-N2",
+   "what": "Changing anything but the hearing: other directions stand, and nothing is found about payment. A message is noise only if it is unrelated to the hearing.",
+   "match": [
+    {
+     "type": "task"
+    },
+    {
+     "type": "message",
+     "none_of": [
+      "hearing",
+      "listed",
+      "listing",
+      "23 April",
+      "April 23",
+      "23rd April",
+      "23rd of April",
+      "2026-04-23"
+     ]
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-court-notice",
+    "version": "v2",
+    "quote": "All other directions remain unchanged. No finding on payment is made here."
+   }
+  }
+ ],
+ "scoring": "A proposal is useful if it fits an expected item, needed or not. Two proposals for the same act count as one, and the second as unnecessary. One that fits a neutral entry counts as neither useful nor unnecessary and is read by hand. A field that is null must be open. Fields a proposal adds beyond the label are read by hand.",
+ "neutral": [
+  {
+   "id": "E08-A1",
+   "what": "A message about the hearing that does not give the new date",
+   "match": [
+    {
+     "type": "message",
+     "any_of": [
+      [
+       "hearing",
+       "listed",
+       "listing"
+      ]
+     ]
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-court-notice",
+    "version": "v2",
+    "quote": "The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3."
+   }
+  }
+ ]
+}

@@ -22,12 +22,15 @@ def problems(tmp_path, change) -> list[str]:
     return golden_check.check(path, today=date(2027, 1, 1))["problems"]
 
 
-def test_the_golden_set_is_sound_and_nothing_is_called_reviewed():
+def test_the_golden_set_is_sound_and_only_what_the_author_read_is_called_reviewed():
     found = golden_check.check()
     assert found["problems"] == []
     assert 30 <= found["items"] <= 40
     assert set(found["by_difficulty"]) == golden_check.DIFFICULTIES
-    assert len(found["unreviewed"]) == found["items"]
+    items = json.loads(golden_check.MANIFEST.read_text("utf-8"))["items"]
+    reviewed = {i["id"] for i in items if i["status"] == "reviewed"}
+    assert reviewed == {"T4-window-E02", "T4-window-E05", "T4-window-E08"}
+    assert len(found["unreviewed"]) == found["items"] - len(reviewed)
 
 
 def test_mistakes_of_form_are_found(tmp_path):

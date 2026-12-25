@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sqlite3
 from datetime import datetime
@@ -26,7 +27,7 @@ from vaidh.core.db import TEMPORAL
 from vaidh.storyformat import Story, StoryEvent, load_story
 
 STORY = ROOT / "VAIDH_Agentic_AI_Data_230" / "story"
-LABELS = Path(__file__).parent / "labels"
+LABELS = Path(__file__).parent / "labels" / "v2"  # version 1 is one folder up
 STRATEGIES = ("reactive", "proactive", "adaptive")
 Row = dict[str, Any]
 
@@ -162,6 +163,37 @@ def label_file(window: str) -> Row:
 
 
 # --- matching --------------------------------------------------------------------------------------
+_MARK = re.compile(
+    r"\bsuggest|\btentative|\bto be (?:confirmed|agreed|decided)\b"
+    r"|\bnot (?:yet )?(?:decided|agreed|confirmed)\b|\bif (?:you|nisha) agrees?\b|\bsubject to\b",
+    re.I,
+)
+_TIME = re.compile(r"\btime\b|\b\d{1,2}[:.]\d\d\b|\b\d{1,2} ?[ap]\.?m\b", re.I)
+
+
+def suggested(given: Row) -> bool:
+    """Whether a person is told that the time is only a suggestion: a sentence about the time says so.
+    Proposing the reminder itself is no such mark, because every proposal does that."""
+    fields = given.get("fields", {})
+    told = [str(fields.get(k) or "") for k in ("title", "text")] + [str(given.get("why") or "")]
+    sentences = [s for text in told for s in re.split(r"(?<=[.;!?])\s+", text)]
+    return any(_MARK.search(s) and _TIME.search(s) for s in sentences)
+
+
+def _says(entry: Row, text: str) -> bool:
+    """All of `words`, one of each group of `any_of`, and none of `none_of`."""
+    said = " ".join(text.lower().split())
+
+    def has(word: str) -> bool:
+        return word.lower() in said
+
+    return (
+        all(map(has, entry.get("words", [])))
+        and all(any(map(has, group)) for group in entry.get("any_of", []))
+        and not any(map(has, entry.get("none_of", [])))
+    )
+
+
 def fits(entry: Row, given: Row) -> bool:
     """Whether one output is what a label entry describes. A field that is null in the label must be open."""
     if entry.get("outcome", given["kind"]) != given["kind"]:
@@ -172,8 +204,9 @@ def fits(entry: Row, given: Row) -> bool:
         return False
     if "type" in entry and entry["type"] != given.get("type"):
         return False
-    said = str(given.get("text", "")).lower()
-    if not all(word.lower() in said for word in entry.get("words", [])):
+    if not _says(entry, str(given.get("text", ""))):
+        return False
+    if "update" in entry and entry["update"] != bool(given.get("update")):
         return False
     if "rests_on" in entry:
         return entry["rests_on"] in given["rests_on"]
@@ -185,7 +218,10 @@ def fits(entry: Row, given: Row) -> bool:
         if entry[name] == "any":
             if have is None:
                 return False
-        elif name == "hearing_at" or name == "remind_at":
+        elif entry[name] in ("suggested", "decided"):
+            if have is None or suggested(given) != (entry[name] == "suggested"):
+                return False
+        elif entry[name] and name in ("hearing_at", "remind_at"):
             if not have or datetime.fromisoformat(have) != datetime.fromisoformat(entry[name]):
                 return False
         elif (have or "").lower() != (entry[name] or "").lower():
@@ -197,12 +233,16 @@ def fits(entry: Row, given: Row) -> bool:
 
 
 def judge(label: Row, outputs: list[Row]) -> Row:
-    """Useful, unnecessary and missing. The second output for one expected item is unnecessary."""
+    """Useful, unnecessary and missing. The second output for one expected item is unnecessary. A neutral
+    one is neither, and a person reads it."""
     met: dict[str, int] = {}
-    useful, unnecessary = [], []
+    useful, unnecessary, neutral = [], [], []
     for number, given in enumerate(outputs):
         noise = next((n["id"] for n in label["noise"] if any(fits(m, given) for m in n["match"])), None)
-        item = next((e["id"] for e in label["expected"] if any(fits(a, given) for a in e["accept"])), None)
+        item = next((e["id"] for e in label["expected"] if any(fits(a, given) for a in _now(e))), None)
+        either = next(
+            (n["id"] for n in label.get("neutral", []) if any(fits(m, given) for m in n["match"])), None
+        )
         acts = given["kind"] in {"proposal", "clarification"}
         if noise and acts:
             unnecessary.append({**_short(given), "why": f"named as noise ({noise})"})
@@ -210,16 +250,24 @@ def judge(label: Row, outputs: list[Row]) -> Row:
             met[item] = number
             if acts:
                 useful.append({**_short(given), "item": item})
+        elif acts and either and not item:
+            neutral.append({**_short(given), "item": either})
         elif acts:
             unnecessary.append({**_short(given), "why": f"again {item}" if item else "in no label"})
     needed = [e["id"] for e in label["expected"] if e["needed"]]
     return {
         "useful": useful,
         "unnecessary": unnecessary,
+        "neutral": neutral,
         "met": sorted(met),
         "needed_met": [i for i in needed if i in met],
         "missed": [i for i in needed if i not in met],
     }
+
+
+def _now(item: Row) -> list[Row]:
+    """What counts in the window. Some entries hold only once the next request has said something."""
+    return [a for a in item["accept"] if not a.get("after_the_request")]
 
 
 def _short(given: Row) -> Row:
@@ -235,8 +283,15 @@ def window_outputs(db: sqlite3.Connection) -> list[Row]:
         for made in json.loads(review["proposals"]):
             if made["status"] == "proposed":
                 text = " ".join(str(made["fields"].get(k, "")) for k in ("title", "text"))
+                about = {"why": made.get("why"), "update": review["outcome"] == "modified_proposal"}
                 found.append(
-                    {"kind": "proposal", "text": text, "document": name, **_pick(made, "type", "fields")}
+                    {
+                        "kind": "proposal",
+                        "text": text,
+                        "document": name,
+                        **about,
+                        **_pick(made, "type", "fields"),
+                    }
                 )
         if review["question"]:
             found.append({"kind": "clarification", "text": review["question"], "document": name})
@@ -304,7 +359,14 @@ def request_outputs(db: sqlite3.Connection, turn: Row) -> list[Row]:
     for row in rows(db, "SELECT * FROM followups WHERE turn = ? AND valid_to_seq IS NULL", number):
         fields = _pick(row, "title", "owner", "due")
         found.append(
-            {"kind": "proposal", "type": "task", "fields": fields, "text": row["title"], "saved": True}
+            {
+                "kind": "proposal",
+                "type": "task",
+                "fields": fields,
+                "text": row["title"],
+                "saved": True,
+                "update": row["version"] > 1,
+            }
         )
     for asked in result.get("clarification_questions") or []:
         for doc in result.get("evidence_ids") or [None]:
@@ -322,10 +384,8 @@ def answered(label: Row, outputs: list[Row]) -> list[str]:
         for entry in item["accept"]:
             for given in outputs:
                 if given["kind"] == "answer":
-                    words = entry.get("words", [])
-                    said = given["text"].lower()
                     cited = item["source"]["document_id"] in (given["sources"] or [])
-                    if words and cited and all(w.lower() in said for w in words):
+                    if entry.get("words") and cited and _says(entry, given["text"]):
                         met.append(item["id"])
                 elif fits(entry, given):
                     met.append(item["id"])
@@ -436,6 +496,7 @@ def score(folder: Path) -> Row:
         useful, needless = at_window["useful"], at_window["unnecessary"]
         return {
             **trial,
+            "labels": f"version {label['version']}, {label['status']}",
             "run": folder.name,
             "same_start": same,
             "status": report["status"],
@@ -453,6 +514,7 @@ def score(folder: Path) -> Row:
                 "interventions": len(useful) + len(needless),
                 "useful": useful,
                 "unnecessary": needless,
+                "neutral": at_window["neutral"],
                 "precision": _ratio(len(useful), len(useful) + len(needless)),
                 "recall_before_the_next_request": _ratio(len(at_window["needed_met"]), len(needed)),
                 "met_before": at_window["met"],

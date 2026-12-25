@@ -1,0 +1,10 @@
+{
+ "frozen": "2026-12-25T07:15:41+05:30",
+ "version": 2,
+ "why": "reviewed by the author, before any live run of a workflow strategy; version 1 stays in eval/labels",
+ "files": {
+  "task4_e02.json": "99960de6f6ebb7a9158e2edc1fc2617e03692212e2580f344a1de7632528b0f1",
+  "task4_e05.json": "346c3dc60ccd0eb23f1c866f340139f8cda5a05904b33045011b2b1440c4cb70",
+  "task4_e08.json": "790f5b607badbcac1a62dbb728703b222259736e8d1878e9497c0b3f290969d2"
+ }
+}
