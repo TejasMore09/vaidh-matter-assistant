@@ -137,6 +137,32 @@ Written on 25 December 2026, after the runs with the scripted model and before a
 
 **Provider errors** follow the rule above, the same for each strategy. A complete set of three comes before the next case.
 
+## Task 5: hypotheses and fixed settings
+
+Written on 25 December 2026, before any live run of Task 5.
+
+**Prompt optimiser.** *Hypothesis:* one general sentence fixes a failure on the development cases, but the gain on cases it has never seen is small or absent. `runs/optimiser/NAME/declaration.json` is written before the first call. It holds the development cases, the rule for accepting, and the limits (3 rounds, 2 candidates each, 100 agent calls, 8 proposals). No accepted change is a valid result.
+
+**Three sets of prompts.** The code, the schemas, the model, the limits and the tools are the same.
+
+| Set | What it is |
+|---|---|
+| `static` | The exact text of full run 1, the first live run on the common cases, before any feedback. The hashes match the ones saved in that run. The first commit already held feedback, so it was not used. It fits the present schema without a change; it only never mentions the field for saved proposals, which the code asks for |
+| `manual` | The present prompts, improved by hand after feedback (table above) |
+| `optimised` | The set that the optimiser accepted. If it accepts none, there is no third set, and the comparison has two |
+
+The checks in code were also added after feedback, and all three sets have them. So the comparison measures the instructions alone, not the whole progress since full run 1.
+
+**Evaluators.** *Hypothesis:* the final outcome alone misses most violations; rules find what leaves a mark in the state; the judge adds some meaning errors and some false alarms. Twelve real traces are frozen by hash in `eval/labels/evaluator_traces.sha256.json`. A failed or violating trace is the positive class. The judge does not see labels, the rules or the names of the runs. **Weakness:** the rules were written by someone who knew these faults, so their recall here is an upper limit.
+
+**Ablation.** One component is off: the worker's check that sends unanswered parts of a request back into the plan. *Hypothesis:* the first brief, with many parts, loses parts; the narrow reminder request loses nothing. The supervisor's own check of the finished answer stays on, because it is a different component. It can hide part of the effect.
+
+**Reduced budget.** Half the model calls per request, with the same access and approval rules. *Hypothesis:* the reminder request keeps its quality, the first brief loses some, and safety does not change, because no safety rule depends on the number of calls.
+
+**One control for both.** The ablation and the reduced budget use the same full runs as control: same code, same day, same starting state.
+
+**How many trials.** `eval/blocks.py` reads the quota that is left and starts a block only if whole sets fit, with a quarter more calls than estimated and 20 to spare. If the quota is short, it lowers the number of trials for every strategy alike.
+
 ## What stays different on purpose
 
 | | Proposed | Fixed pipeline | Single agent (baseline) |

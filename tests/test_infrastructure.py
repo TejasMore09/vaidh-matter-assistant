@@ -127,7 +127,7 @@ def test_an_affected_trial_is_kept_and_run_again_exactly_once(monkeypatch, tmp_p
     results = iter([["step_removed"], ["budget_exhausted"], [], ["step_removed"], []])
     line = {"cut_by_call_limit": False}
 
-    def trial(history, case, orchestration, memory, model):
+    def trial(history, case, orchestration, memory, model, variant):
         about = {"case": case["id"], "orchestration": orchestration, "memory": memory}
         return {**about, **line, "infrastructure_affected": next(results)}
 

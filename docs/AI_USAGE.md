@@ -169,3 +169,14 @@ The author wrote the milestone and was away while it was built. Claude (through 
 - **Random histories found a real leak**, described in `docs/DESIGN.md` section 8. They also raised one false alarm: a rule of the test itself joined equal proposals of two matters. The rule was corrected, not the system.
 - **Reused work.** No new package was added. The crash matrix, the random histories and the tools use the existing gateway, write gate and stand-in model.
 - **Limits.** The stand-in model follows rules, so the crash matrix and the random histories say nothing about the quality of answers.
+
+## M5: evaluation, self-improvement, freeze and final runs (25 to 27 Dec 2026)
+
+The author wrote the milestone and was away while it was built. Claude (through Claude Code) designed and wrote the attribution rules, the optimiser, the evaluators, the block runner, the tables and the notes for the report. The report itself is the author's own work, written by hand.
+
+- **Labels.** Seven failures with their causes, six development cases and twelve labelled traces were written by Claude. The author has not reviewed them.
+- **Sealed cases.** Somebody else wrote two cases. Claude did not open, list or search their folder before the freeze.
+- **Found while building.** The first version of the smaller budget did nothing: each request set its limit back to the full number. A test written before the live run showed it. No measured run was affected.
+- **Found while building.** The prompts of the first commit already held feedback, so they were not the first prompts. The text of full run 1 was recovered from its saved record, and its hashes match.
+- **A model proposes, code decides.** `gemini-3.8-flash` writes candidate instructions. Code runs the cases, applies the declared rule, and moves the pointer or puts it back.
+- **Reused work.** No new package was added.

@@ -16,7 +16,7 @@ from typing import Any, get_args
 from vaidh.core.config import RUNS_DIR, SENDS, LlmMode, load_config
 from vaidh.core.guard import block_scoring_files
 from vaidh.core.models import ApprovalInput, Event, NewDocument, RunResult, Scenario
-from vaidh.core.prompts import load_prompts
+from vaidh.core.prompts import benchmark_set, load_prompts
 from vaidh.core.scope import DEFAULT_VISIBILITY, Scope
 from vaidh.supervisor.gateway import Llm
 from vaidh.supervisor.process import KEY_NAME, load_api_key
@@ -143,6 +143,7 @@ def prepare(case: dict[str, Any], strategy: str, mode: LlmMode) -> tuple[Scenari
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
     folder = RUNS_DIR / f"{stamp}-{strategy}-{scenario.scenario_id}-{uuid.uuid4().hex[:6]}"
     options = Options(strategy=strategy, prompts=load_prompts(), config=config, llm=llm, api_key=api_key)
+    options.prompt_set = benchmark_set()
     return scenario, options, folder
 
 

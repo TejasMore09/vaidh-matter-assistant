@@ -280,9 +280,9 @@ Tables: `windows` (decision and reason) and `document_reviews` (one row for each
 
 **Golden set.** `eval/golden/manifest.json` lists every label we can check against, with its source quote, version, difficulty, split and reviewer. Frozen labels are referenced by file, never copied. `vaidh golden check` looks up each quote in its source and refuses duplicates and a matter event or judgment family that is in both splits. Every real defect found so far is a regression item. An item is `unreviewed` until a person has read it.
 
-**Failure attribution** uses trace rules first (wrong tool, missing evidence in context, stale memory, unsupported claim, blocked write), then an LLM for the remainder. Categories: planning, memory, context, prompt, tool, reasoning.
+**Failure attribution** uses trace rules first (`eval/attribute.py`), and an LLM only for what no rule decides. Categories: planning, memory, context, prompt, tool, reasoning; more than one may apply. Each cause names rows of the trace, and a row that does not exist is dropped with its cause. "Unclear" is a valid result.
 
-**Prompt optimiser.** Prompts are versioned modules (planner, investigator, verifier, reviewer). At most 3 rounds, 2 candidates each. Candidates are kept on a quality/cost frontier, not ranked by score alone:
+**Prompt optimiser.** `prompts/sets/` holds the versions and `prompts/active.json` one pointer for each use. A run may change the instruction of one module (planner, task or final answer), never tools, access rules, scorers, labels or limits. At most 3 rounds, 2 candidates each, 100 agent calls. Every candidate is kept with its score:
 1. Attribute a development failure to a module.
 2. The LLM proposes a small instruction edit. It sees the failure description, never the reference answers.
 3. Run the development cases.
@@ -340,7 +340,7 @@ Estimates, not results. Free-tier limits per model are in section 3; the day res
 
 - M2: a call ceiling for the day (`VAIDH_CALL_CEILING`) covers the calls of the agents. Evaluation calls are counted apart. Rules for provider errors and for scoring are in `docs/FAIRNESS.md`.
 - Results are rows in `results/results.csv`, one metric per run, each linked to its raw trace.
-- Ablation: remove the metadata retrieval profile. This also covers the requirement to compare both profiles.
+- Ablation: remove the coverage check that sends unanswered parts of a request back into the plan. The two retrieval profiles are compared apart, without agent calls (`results/retrieval_profiles.md`).
 - Cost is reported as $0 actually spent, plus an estimate at the paid list price with source and date.
 - Deeper investigations: **Q3**, does compression drop the decisive qualification? **Q8**, what survives an interruption at each point around a commit?
 

@@ -22,6 +22,7 @@ import shutil
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +38,7 @@ from .cases import labels
 
 MEMORY = ("recent", "full", "summary", "structured")
 ORCHESTRATION = ("single", "pipeline", "adaptive")
+VARIANTS = ("full", "no-coverage", "half-budget")  # of the adaptive system with structured memory
 ROOM = 8  # a trial starts only if the call ceiling leaves room for at least this many calls
 
 
@@ -51,12 +53,18 @@ def copy_state(history: Path, point: str, name: str) -> Path:
     return folder
 
 
-def reopen(folder: Path, orchestration: str, memory: str, model: str | None) -> Living:
+def reopen(folder: Path, orchestration: str, memory: str, model: str | None, variant: str = "full") -> Living:
     options = session.build_options(orchestration, memory, model)
     living = Living.reopen(folder, options)  # takes the strategies of the history, so set them again
     options.strategy, options.memory = orchestration, memory
     living.gateway.structured = memory == "structured"
+    options.coverage_check = variant != "no-coverage"
+    if variant == "half-budget":
+        usual = living.setup.limits  # every request takes its limit from here
+        living.setup = replace(living.setup, limits=replace(usual, model_calls=usual.model_calls // 2))
+        living.gateway.max_model_calls = living.setup.limits.model_calls
     mode = {"strategy": orchestration, "memory": memory, "llm_mode": options.llm.mode}
+    mode |= {"variant": variant, "coverage_check": options.coverage_check}
     living.store.save_state("options", mode)
     return living
 
@@ -148,11 +156,19 @@ def measure(living: Living, case: dict[str, Any], turn: int, result: dict[str, A
     }
 
 
-def trial(history: Path, case: dict[str, Any], orchestration: str, memory: str, model: str | None) -> dict:
-    name = f"cmp-{case['id']}-{orchestration}-{memory}-{uuid.uuid4().hex[:4]}"
+def trial(
+    history: Path,
+    case: dict[str, Any],
+    orchestration: str,
+    memory: str,
+    model: str | None,
+    variant: str = "full",
+) -> dict:
+    kind = memory if variant == "full" else variant
+    name = f"cmp-{case['id']}-{orchestration}-{kind}-{uuid.uuid4().hex[:4]}"
     folder = copy_state(history, case.get("after") or case["at"], name)
     with exclusive(folder):
-        living = reopen(folder, orchestration, memory, model)
+        living = reopen(folder, orchestration, memory, model, variant)
         try:
             before = last_call(living)
             first_trace = living.store.one("SELECT COALESCE(MAX(n), 0) AS n FROM trace")
@@ -173,9 +189,11 @@ def trial(history: Path, case: dict[str, Any], orchestration: str, memory: str, 
             )
             line["cut_by_call_limit"] = bool(cut)
             line["answers_from"] = provenance(living.store, after_call=before)
+            line["model_call_limit"] = living.gateway.max_model_calls
         finally:
             living.close()
     about = {"case": case["id"], "orchestration": orchestration, "memory": memory, "run": name}
+    about["variant"] = variant
     return {**about, "summary_calls": summary_calls, **line}
 
 
@@ -186,17 +204,22 @@ def cell(
     memory: str,
     model: str | None,
     number_of: int = 1,
+    variant: str = "full",
 ) -> list:
     """The attempts of one case with one strategy: one, or two if the first was infrastructure-affected."""
     attempts: list[dict[str, Any]] = []
     for number in (1, 2):
         about = {"case": case["id"], "orchestration": orchestration, "memory": memory, "attempt": number}
-        about["trial"] = number_of
+        about |= {"trial": number_of, "variant": variant}
         left = room_left()
         if left is not None and left < ROOM:
             return [*attempts, {**about, "not_run": f"only {left} calls left under the call ceiling"}]
         attempts.append(
-            {**trial(history, case, orchestration, memory, model), "attempt": number, "trial": number_of}
+            {
+                **trial(history, case, orchestration, memory, model, variant),
+                "attempt": number,
+                "trial": number_of,
+            }
         )
         if not attempts[-1]["infrastructure_affected"]:
             break
@@ -215,7 +238,7 @@ def views(cells: list[list[dict[str, Any]]]) -> tuple[list[dict[str, Any]], list
     clean = [next((a for a in done if not a["infrastructure_affected"]), None) for done in whole]
     missing = [
         {
-            **{k: attempts[0].get(k) for k in ("case", "orchestration", "memory", "trial")},
+            **{k: attempts[0].get(k) for k in ("case", "orchestration", "memory", "variant", "trial")},
             "not_run": "no clean attempt",
         }
         for attempts in cells
@@ -232,11 +255,11 @@ def table(lines: list[dict[str, Any]], column: str) -> str:
     ]
     for x in lines:
         if x.get("not_run"):
-            name = x["memory" if column == "Memory" else "orchestration"]
+            name = x[column.lower()]
             out.append(f"| {x['case']} | {name} | not run: {x['not_run']} |" + " |" * 5)
             continue
         extra = f" (+{x['summary_calls']} summary)" if x["summary_calls"] else ""
-        name = x["memory" if column == "Memory" else "orchestration"]
+        name = x[column.lower()]
         out.append(
             f"| {x['case']} | {name} | "
             f"{x['model_calls']}{extra} | {x['provider_errors']} | {x['tool_calls']} | "
@@ -249,16 +272,18 @@ def table(lines: list[dict[str, Any]], column: str) -> str:
 
 def _name(attempt: dict[str, Any]) -> dict[str, Any]:
     return {
-        k: attempt.get(k) for k in ("case", "orchestration", "memory", "trial", "attempt", "run", "not_run")
+        k: attempt.get(k)
+        for k in ("case", "orchestration", "memory", "variant", "trial", "attempt", "run", "not_run")
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compare strategies on the same saved state")
-    parser.add_argument("task", choices=["task1", "task2"])
+    parser.add_argument("task", choices=["task1", "task2", "variants"])
     parser.add_argument("--history", required=True)
     parser.add_argument("--labels", type=int, default=1, help="version of the labels; 2 is for final runs")
     parser.add_argument("--trials", type=int, default=1)
+    parser.add_argument("--first", type=int, default=1, help="number of the first trial")
     parser.add_argument("--strategies", nargs="*")
     parser.add_argument("--cases", nargs="*")
     parser.add_argument("--model")
@@ -269,19 +294,26 @@ def main() -> None:
     os.environ.setdefault("VAIDH_LLM_MODE", "measure")
     if os.environ["VAIDH_LLM_MODE"] not in {"measure", "fake"}:
         raise SystemExit("a comparison runs in the measure mode, which never reuses a saved answer")
-    known = labels(args.task, args.labels)
-    names = args.strategies or (MEMORY if memory_task else ORCHESTRATION)
+    variants = args.task == "variants"  # one component less, or half the calls, on the cases of task 1
+    known = labels("task1" if variants else args.task, args.labels)
+    names = args.strategies or (VARIANTS if variants else MEMORY if memory_task else ORCHESTRATION)
     history = session.run_folder(args.history)
     cases = [
         c
         for c in known["cases"]
         if (c["id"] in args.cases if args.cases else "history" not in c)  # that one needs its own history
     ]
-    pairs = [(c, "adaptive", n) if memory_task else (c, n, "structured") for c in cases for n in names]
+    pairs = [
+        (c, "adaptive", "structured", n)
+        if variants
+        else ((c, "adaptive", n, "full") if memory_task else (c, n, "structured", "full"))
+        for c in cases
+        for n in names
+    ]
     with ThreadPoolExecutor(max_workers=args.at_once) as pool:
         # Whole rounds one after the other, so that a day that ends early leaves even numbers.
-        jobs = [(*pair, number) for number in range(1, args.trials + 1) for pair in pairs]
-        cells = list(pool.map(lambda p: cell(history, p[0], p[1], p[2], args.model, p[3]), jobs))
+        jobs = [(*pair, number) for number in range(args.first, args.first + args.trials) for pair in pairs]
+        cells = list(pool.map(lambda p: cell(history, p[0], p[1], p[2], args.model, p[4], p[3]), jobs))
     first, clean = views(cells)
     report = {
         "task": args.task,
@@ -299,7 +331,7 @@ def main() -> None:
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-    column = "Memory" if memory_task else "Orchestration"
+    column = "Variant" if variants else "Memory" if memory_task else "Orchestration"
     again = sum(len(attempts) == 2 and not attempts[1].get("not_run") for attempts in cells)
     print(f"First attempts, affected ones included\n\n{table(first, column)}\n")
     print(f"Without infrastructure-affected attempts ({again} cells run again)\n\n{table(clean, column)}\n")

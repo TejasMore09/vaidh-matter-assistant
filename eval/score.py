@@ -361,7 +361,7 @@ def score_file(path: Path, out: Path) -> dict[str, Any]:
 
 
 def table(report: dict[str, Any], view: str) -> str:
-    column = "memory" if report["task"] == "task2" else "orchestration"
+    column = {"task2": "memory", "variants": "variant"}.get(report["task"], "orchestration")
     lines = [
         f"| Case | {column.capitalize()} | Correct | Wrong | Missing | Checks broken | Agent calls "
         "| Provider errors | Tokens in/out | Affected by infrastructure |",
@@ -388,7 +388,7 @@ def table(report: dict[str, Any], view: str) -> str:
 
 def trials_table(report: dict[str, Any]) -> str:
     """One line for each cell with every trial, so that the spread can be seen."""
-    column = "memory" if report["task"] == "task2" else "orchestration"
+    column = {"task2": "memory", "variants": "variant"}.get(report["task"], "orchestration")
     lines = [f"| Case | {column.capitalize()} | Correct by trial | Wrong by trial | Unaffected trials |"]
     lines.append("|---|---|---|---|---|")
     cells: dict[tuple[str, str], list[dict[str, Any]]] = {}

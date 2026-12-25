@@ -259,6 +259,7 @@ class Supervisor(Engine):
                 "strategy": self.options.strategy,
                 "llm_mode": self.options.llm.mode,
                 "thinking_level": self.options.config.llm.thinking_level,
+                "prompt_set": self.options.prompt_set,
                 "prompts": {name: prompt.version for name, prompt in self.options.prompts.items()},
                 "failure": failure,
                 "violations": found,

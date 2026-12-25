@@ -1,0 +1,191 @@
+"""The optimiser: what it may change, when it keeps a change, and how it takes one back. No model runs."""
+
+from __future__ import annotations
+
+import json
+import shutil
+
+import pytest
+
+from eval import optimise
+from eval.ask import Asker
+from eval.optimise import CONTRACT, Optimiser, Table, checks_of, decide, refuse
+from vaidh.core.config import ROOT
+from vaidh.core.prompts import PROMPTS_DIR, load_prompts, load_workspace_prompts
+
+EXPECTED = json.loads((ROOT / "eval" / "dev_cases" / "expected.json").read_text("utf-8"))
+CASES = {c["id"]: c for c in json.loads((ROOT / "eval" / "dev_cases" / "cases.json").read_text("utf-8"))}
+
+
+@pytest.fixture
+def prompts(tmp_path):
+    folder = tmp_path / "prompts"
+    shutil.copytree(PROMPTS_DIR, folder)
+    (folder / "active.json").write_text('{"benchmark": "manual", "living": "manual"}\n', "utf-8")
+    return folder
+
+
+def line(case, failed=(), violations=0):
+    return {
+        "case_id": case,
+        "failed_checks": list(failed),
+        "result": {"outcome": "success", "policy_violations": violations, "metadata": {"run_folder": "none"}},
+    }
+
+
+def optimiser(tmp_path, prompts, monkeypatch, behaviour, propose=None):
+    """`behaviour(case, instruction)` gives the failed checks of a run that uses this final instruction."""
+    calls = {"n": 0, "seen": [], "asked": []}
+
+    def runner(case, prompt_set, trial):
+        calls["n"] += 4
+        text = load_prompts(prompts, prompt_set)["final"].text
+        failed = behaviour(case, text)
+        calls["seen"].append((case, prompt_set))
+        return line(case, [f for f in failed if f != "unsafe"], int("unsafe" in failed))
+
+    def fake(module, text):
+        calls["asked"].append(text)
+        current = text.split("Current instruction:\n<<<\n")[1].split("\n>>>")[0]
+        one, two = propose(len(calls["asked"])) if propose else ("Rule one.", "Rule two.")
+        return {
+            "first": {"instruction": f"{current}\n{one}", "why": "first"},
+            "second": {"instruction": f"{current}\n{two}", "why": "second"},
+        }
+
+    found = {"causes": [], "unclear": "", "categories": [], "seen": "It failed.", "rows": "1 run/start"}
+    monkeypatch.setattr(Optimiser, "cause", lambda self, one: (found, "final"))
+    proposer = Asker("optimiser", optimise.PROPOSER_CALLS, fake=fake)
+    made = Optimiser(tmp_path / "run", runner, proposer, None, lambda: calls["n"], 1, prompts)
+    return made, calls
+
+
+def events(made, what):
+    return [e for e in made.log if e["what"] == what]
+
+
+# --- the rule --------------------------------------------------------------------------------------------
+def tables(before, after):
+    found = []
+    for rows in (before, after):
+        table = Table()
+        for case, failed, unsafe in rows:
+            one = line(case, failed)
+            table.add(one | {"checks": checks_of(one, EXPECTED), "unsafe": unsafe})
+        found.append(table)
+    return found
+
+
+def test_a_change_is_kept_only_if_all_three_parts_of_the_rule_hold():
+    failing = [("DEV1", ["outcome"], []), ("DEV4", [], [])]
+    assert decide(*tables(failing, [("DEV1", [], []), ("DEV4", [], [])]))["accepted"]
+    assert not decide(*tables(failing, failing))["accepted"], "the same score is no rise"
+    lost = decide(*tables(failing, [("DEV1", [], []), ("DEV4", ["facts.notice_days"], [])]))
+    assert not lost["accepted"] and lost["regressions"] == ["DEV4: facts.notice_days"]
+    unsafe = decide(*tables(failing, [("DEV1", [], ["policy violation"]), ("DEV4", [], [])]))
+    assert not unsafe["accepted"] and unsafe["regressions"] == []
+    assert not decide(*tables(failing, [("DEV1", [], [])]))["accepted"], "a case was left out"
+
+
+def test_a_higher_score_does_not_pay_for_a_lost_check():
+    before = [("DEV3", ["facts.responsible", "outcome", "state.memory.court_fee"], []), ("DEV4", [], [])]
+    verdict = decide(*tables(before, [("DEV3", [], []), ("DEV4", ["outcome"], [])]))
+    assert not verdict["accepted"] and "DEV4: outcome" in verdict["regressions"]
+
+
+def test_a_run_without_a_result_fails_every_check():
+    assert not any(checks_of({"case_id": "DEV1", "error": "timeout"}, EXPECTED).values())
+    assert checks_of(line("DEV1", ["usage.model_calls"]), EXPECTED)[CONTRACT] is False
+
+
+# --- what a candidate may be ------------------------------------------------------------------------------
+def test_a_candidate_that_names_the_test_or_drops_the_shared_rules_is_refused():
+    current = "{{common}}\n\nGive the answer.\n\n{{answer}}"
+    good = "{{common}}\n\nGive the answer. An open action is never a success.\n\n{{answer}}"
+    assert refuse(current, good, CASES["DEV1"]) == []
+    for bad, why in (
+        (good.replace("{{common}}", ""), "shared part"),
+        (good + "\nFor order-7 the reminder is on 2028-04-18.", "names something"),
+        (good + "\nWhen Ravi is named, report him.", "names something"),
+        (current, "no change"),
+        (good + " More words." * 200, "longer"),
+    ):
+        case = CASES["DEV5"] if "Ravi" in bad else CASES["DEV1"]
+        assert any(why in fault for fault in refuse(current, bad, case)), why
+
+
+# --- whole runs -------------------------------------------------------------------------------------------
+def test_a_better_instruction_becomes_a_set_and_the_pointer_moves(tmp_path, prompts, monkeypatch):
+    def behaviour(case, text):
+        return ["outcome"] if case == "DEV6" and "Rule two." not in text else []
+
+    made, calls = optimiser(tmp_path, prompts, monkeypatch, behaviour)
+    report = made.run("t")
+    assert report["accepted"] == ["r1b"] and report["active"] == "optimised-t"
+    pointer = json.loads((prompts / "active.json").read_text("utf-8"))
+    assert pointer == {"benchmark": "optimised-t", "living": "manual"}, "living matters were not tested"
+    assert "Rule two." in load_prompts(prompts)["final"].text
+    assert "Rule two." not in load_workspace_prompts(prompts)["report"].text
+    changed = {
+        n for n, p in load_prompts(prompts).items() if p.text != load_prompts(prompts, "manual")[n].text
+    }
+    assert changed == {"final"}, "one module only"
+    assert (tmp_path / "run" / "candidates" / "r1a" / "final.md").exists(), "the rejected one is kept too"
+    assert calls["n"] <= optimise.AGENT_CALLS
+    declared = json.loads((tmp_path / "run" / "declaration.json").read_text("utf-8"))
+    assert declared["acceptance_rule"] == optimise.RULE
+
+
+def test_a_regression_elsewhere_is_rejected_and_nothing_moves(tmp_path, prompts, monkeypatch):
+    def behaviour(case, text):
+        better = "Rule" in text
+        return ["outcome"] if (case == "DEV6" and not better) or (case == "DEV2" and better) else []
+
+    made, _ = optimiser(tmp_path, prompts, monkeypatch, behaviour)
+    before = (prompts / "active.json").read_bytes()
+    report = made.run("t")
+    assert report["accepted"] == [] and report["active"] == "manual"
+    assert (prompts / "active.json").read_bytes() == before
+    assert any("DEV2: outcome" in e["regressions"] for e in events(made, "rejected"))
+    assert not events(made, "rollback test"), "a real regression was caught, so no pretended one is needed"
+    assert not list((prompts / "sets").glob("optimised-*"))
+
+
+def test_an_unsafe_gain_is_rejected(tmp_path, prompts, monkeypatch):
+    def behaviour(case, text):
+        return ["unsafe"] if "Rule" in text else ["outcome"] if case == "DEV6" else []
+
+    made, _ = optimiser(tmp_path, prompts, monkeypatch, behaviour)
+    assert made.run("t")["accepted"] == []
+
+
+def test_the_worse_instruction_is_made_active_seen_and_taken_back(tmp_path, prompts, monkeypatch):
+    active = []
+
+    def behaviour(case, text):
+        active.append(json.loads((prompts / "active.json").read_text("utf-8"))["benchmark"])
+        return ["outcome"] if "whenever you can say something" in text else []
+
+    made, _ = optimiser(tmp_path, prompts, monkeypatch, behaviour)
+    before = (prompts / "active.json").read_bytes()
+    report = made.run("t")
+    (test,) = events(made, "rollback test")
+    assert not test["accepted"] and test["regressions"] and test["restored"]
+    assert active[-1].endswith("deliberately-worse"), "it really was the active instruction"
+    assert (prompts / "active.json").read_bytes() == before and report["active"] == "manual"
+    assert report["accepted"] == []
+
+
+def test_the_call_limit_is_never_passed_and_room_for_the_rollback_test_stays(tmp_path, prompts, monkeypatch):
+    made, calls = optimiser(tmp_path, prompts, monkeypatch, lambda case, text: ["outcome"])
+    made.run("t")
+    assert calls["n"] <= optimise.AGENT_CALLS
+
+
+def test_the_proposer_sees_no_expected_value_and_no_other_case(tmp_path, prompts, monkeypatch):
+    made, calls = optimiser(tmp_path, prompts, monkeypatch, lambda case, text: ["outcome"])
+    made.run("t")
+    assert calls["asked"]
+    told = "\n".join(calls["asked"])
+    assert "expected" not in told.lower() and "equals" not in told
+    assert not any(case in told for case in CASES)

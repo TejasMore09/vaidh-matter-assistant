@@ -8,6 +8,7 @@ from functools import lru_cache
 from typing import Any
 
 from .config import ROOT
+from .guard import SCORING_FILES
 
 # What can change a result. Notes, results and the web client cannot.
 CODE = ("src", "prompts", "config", "eval", "agent.py", "baseline.py", "pyproject.toml", "uv.lock")
@@ -36,7 +37,10 @@ def source_hash(paths: tuple[str, ...]) -> str:
     total = hashlib.sha256()
     for name in sorted(set(listed)):
         path = ROOT / name
-        if path.is_file():
+        if path.name.lower() in SCORING_FILES and path.is_file():
+            # This process may not open it, so git reads it. Only the hash comes back.
+            total.update(f"{name}\0{_git('hash-object', '--', name).strip()}\n".encode())
+        elif path.is_file():
             body = path.read_bytes().replace(b"\r\n", b"\n")
             total.update(f"{name}\0{hashlib.sha256(body).hexdigest()}\n".encode())
     return total.hexdigest()

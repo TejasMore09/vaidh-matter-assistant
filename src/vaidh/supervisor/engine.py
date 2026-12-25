@@ -49,6 +49,10 @@ class Options:
     investigation: str = "iterative"
     # What happens after new documents, before the next request: reactive, proactive or adaptive.
     workflow: str = "adaptive"
+    # Name of the prompt set, for the record of the run.
+    prompt_set: str = "manual"
+    # Off only in the ablation: parts of a request that nothing covers are no longer sent back.
+    coverage_check: bool = True
     # Runs just before a write is checked, so tests can deliver a change at the last moment.
     before_write: Callable[[Store], None] | None = None
 
@@ -311,6 +315,7 @@ class Engine:
             "budget": self.gateway.budget(),
             "settings": {
                 "max_parallel_tasks": run.max_parallel_tasks,
+                "coverage_check": self.options.coverage_check,
                 "context_chars": living.context_chars if in_matter else run.context_chars,
                 "max_retries": living.max_retries if in_matter else self.options.config.llm.max_retries,
                 "retry_wait": living.retry_wait if in_matter else 2.0,

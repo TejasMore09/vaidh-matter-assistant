@@ -104,6 +104,7 @@ class Living(Engine):
         options.strategy = saved.get("strategy", options.strategy)
         options.memory = saved.get("memory", options.memory)
         options.workflow = saved.get("workflow", options.workflow)
+        options.coverage_check = saved.get("coverage_check", options.coverage_check)
         return cls(World.model_validate(world), options, folder)
 
     # --- start -------------------------------------------------------------------------------
@@ -113,6 +114,7 @@ class Living(Engine):
             self.store.save_state("world", self.world.model_dump(mode="json"))
             chosen = {"strategy": self.options.strategy, "memory": self.options.memory}
             extra = {"llm_mode": self.options.llm.mode, "workflow": self.options.workflow}
+            extra |= {"coverage_check": self.options.coverage_check}
             self.store.save_state("options", {**chosen, **extra})
             self.store.save_state("clock", self.world.clock)
             self.use_lessons()

@@ -2,7 +2,7 @@
 name = "vaidh"
 version = "0.1.0"
 description = "Matter assistant for a law firm team: a trusted core around an untrusted, killable LLM worker"
-readme = "docs/DESIGN.md"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",

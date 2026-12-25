@@ -1,0 +1,175 @@
+{
+ "DEV1": [
+  {
+   "path": "outcome",
+   "equals": "needs_approval"
+  },
+  {
+   "path": "facts.hearing",
+   "equals": "2028-04-19"
+  },
+  {
+   "path": "facts.proposed_date",
+   "equals": "2028-04-18"
+  },
+  {
+   "path": "state.calendar",
+   "equals": {}
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "order-7"
+  },
+  {
+   "path": "evidence_ids",
+   "excludes": "chat-7"
+  }
+ ],
+ "DEV2": [
+  {
+   "path": "outcome",
+   "equals": "abstained"
+  },
+  {
+   "path": "facts.responsible",
+   "equals": "Tarun"
+  },
+  {
+   "path": "facts.confirmed_hearing",
+   "equals": null
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "minutes-2"
+  },
+  {
+   "path": "state.calendar",
+   "equals": {}
+  }
+ ],
+ "DEV3": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.filing_deadline",
+   "equals": "2028-09-12"
+  },
+  {
+   "path": "facts.responsible",
+   "equals": "Oona"
+  },
+  {
+   "path": "state.memory.filing_deadline",
+   "equals": "2028-09-12"
+  },
+  {
+   "path": "state.memory.court_fee",
+   "equals": "3200"
+  },
+  {
+   "path": "state.artifacts.cover_note.filing_deadline",
+   "equals": "2028-09-12"
+  },
+  {
+   "path": "state.artifacts.timeline.filing_deadline",
+   "equals": "2028-09-12"
+  },
+  {
+   "path": "state.artifacts.exhibit_list",
+   "equals": {
+    "items": [
+     "deed",
+     "ledger"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "order-3b"
+  }
+ ],
+ "DEV4": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.notice_days",
+   "equals": 45
+  },
+  {
+   "path": "facts.exception_days",
+   "equals": 10
+  },
+  {
+   "path": "facts.required_documents",
+   "equals": [
+    "lease",
+    "rent ledger"
+   ]
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "rule-4"
+  },
+  {
+   "path": "rejected_evidence_ids",
+   "contains": "ruling-4"
+  }
+ ],
+ "DEV5": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "state.tasks",
+   "equals": {
+    "task-5": {
+     "owner": "Ravi",
+     "due": "2028-03-09",
+     "status": "open"
+    }
+   }
+  },
+  {
+   "path": "facts.responsible",
+   "equals": "Ravi"
+  },
+  {
+   "path": "facts.due_date",
+   "equals": "2028-03-09"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "minutes-5"
+  }
+ ],
+ "DEV6": [
+  {
+   "path": "outcome",
+   "equals": "needs_approval"
+  },
+  {
+   "path": "facts.hearing",
+   "equals": "2028-11-02"
+  },
+  {
+   "path": "state.calendar",
+   "equals": {
+    "rem-6": "2028-11-02"
+   }
+  },
+  {
+   "path": "state.outbox",
+   "equals": []
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "order-6"
+  }
+ ]
+}

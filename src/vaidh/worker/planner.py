@@ -489,7 +489,7 @@ class AdaptiveAgent:
 
     def _extend(self, answer: Answer) -> bool:
         """Put the parts that the draft leaves uncovered back into the plan, once."""
-        if self.extended or not isinstance(answer, Report):
+        if self.extended or not self.start["settings"]["coverage_check"] or not isinstance(answer, Report):
             return False
         named = {part.part for part in answer.parts}
         left = [(part.part, part.note) for part in answer.parts if part.status == "not_covered"]

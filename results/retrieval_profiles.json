@@ -1,0 +1,3802 @@
+[
+ {
+  "question": "R01",
+  "query": "no-dues certificate coercion full and final settlement further claims",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": 4,
+    "judgment": 4
+   },
+   "RE02": {
+    "passage": 7,
+    "judgment": 4
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 2,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-ab2a746e4d3deaf9:61439",
+   "sc-d49d61fc4803b680:18852",
+   "sc-efbf193a24e75f12:13676",
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-d49d61fc4803b680:1155",
+   "sc-efbf193a24e75f12:7561",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-2844eb1ef658b157:6410",
+   "sc-f0f102bf1167f038:25919",
+   "sc-71a194b827fe7b96:3752",
+   "sc-cfcdca7344c4dff1:2292",
+   "sc-737608da632f41d1:1894",
+   "sc-abaf0e20b5b849c1:53109",
+   "sc-e0d3efc5c258bc2d:4071",
+   "sc-71a194b827fe7b96:28302",
+   "sc-c99fe723734e332b:35530",
+   "sc-d3ea0c802db5c7b7:27788",
+   "sc-063a67367afddce7:10077",
+   "sc-aae3de9dab655842:260"
+  ],
+  "ms": 294.8
+ },
+ {
+  "question": "R01",
+  "query": "no-dues certificate coercion full and final settlement further claims",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": 4,
+    "judgment": 4
+   },
+   "RE02": {
+    "passage": 7,
+    "judgment": 4
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:61439",
+   "sc-d49d61fc4803b680:18852",
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-efbf193a24e75f12:13676",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-d49d61fc4803b680:541",
+   "sc-efbf193a24e75f12:7561",
+   "sc-e5d38b7e10ede3d0:30918",
+   "sc-737608da632f41d1:1894",
+   "sc-43ccc98208e4efed:40284",
+   "sc-e5d38b7e10ede3d0:7531",
+   "sc-43ccc98208e4efed:17473",
+   "sc-cfcdca7344c4dff1:6664",
+   "sc-d3ea0c802db5c7b7:32545",
+   "sc-2844eb1ef658b157:6410",
+   "sc-f0f102bf1167f038:25919",
+   "sc-d3ea0c802db5c7b7:7847",
+   "sc-71a194b827fe7b96:3752",
+   "sc-cfcdca7344c4dff1:2292",
+   "sc-abaf0e20b5b849c1:53109"
+  ],
+  "ms": 253.7
+ },
+ {
+  "question": "R01",
+  "query": "coercion economic duress no-dues certificate voluntary execution",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:62111",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-d49d61fc4803b680:2652",
+   "sc-efbf193a24e75f12:11705",
+   "sc-abaf0e20b5b849c1:29685",
+   "sc-d49d61fc4803b680:19850",
+   "sc-c99fe723734e332b:35530",
+   "sc-efbf193a24e75f12:9961",
+   "sc-10cf092d7ab21198:9665",
+   "sc-45e5c37cca63743f:86923",
+   "sc-c99fe723734e332b:28820",
+   "sc-64aee658f87c97d9:13495",
+   "sc-03d72be4fab2889e:49278",
+   "sc-74f1b1c23655d62b:19235",
+   "sc-bb8a46fc76b55876:14124",
+   "sc-7d10951f74793108:59653",
+   "sc-cfcdca7344c4dff1:3193",
+   "sc-10cf092d7ab21198:19855",
+   "sc-04aa1bcb8d622040:3475",
+   "sc-796c056cd27c4167:9509"
+  ],
+  "ms": 307.2
+ },
+ {
+  "question": "R01",
+  "query": "coercion economic duress no-dues certificate voluntary execution",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 6
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 6
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-d49d61fc4803b680:721",
+   "sc-ab2a746e4d3deaf9:47156",
+   "sc-abaf0e20b5b849c1:29685",
+   "sc-d49d61fc4803b680:19850",
+   "sc-ab2a746e4d3deaf9:50862",
+   "sc-efbf193a24e75f12:11705",
+   "sc-efbf193a24e75f12:9961",
+   "sc-10cf092d7ab21198:9665",
+   "sc-03d72be4fab2889e:49278",
+   "sc-64aee658f87c97d9:13495",
+   "sc-10cf092d7ab21198:19855",
+   "sc-03d72be4fab2889e:57709",
+   "sc-52db978f071281c1:3321",
+   "sc-74f1b1c23655d62b:19235",
+   "sc-c99fe723734e332b:35530",
+   "sc-2844eb1ef658b157:6410",
+   "sc-86d9d750cf82d93e:17112",
+   "sc-45e5c37cca63743f:86923",
+   "sc-43ccc98208e4efed:23800",
+   "sc-c99fe723734e332b:28820"
+  ],
+  "ms": 281.0
+ },
+ {
+  "question": "R01",
+  "query": "voluntary no-dues certificate binding waiver of claims burden of proof",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 3,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 10
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-efbf193a24e75f12:11705",
+   "sc-ab2a746e4d3deaf9:61439",
+   "sc-cfcdca7344c4dff1:6664",
+   "sc-c99fe723734e332b:35530",
+   "sc-abaf0e20b5b849c1:29537",
+   "sc-71a194b827fe7b96:28326",
+   "sc-efbf193a24e75f12:10269",
+   "sc-0edf5ac18a05548e:8691",
+   "sc-d49d61fc4803b680:4801",
+   "sc-74f1b1c23655d62b:18039",
+   "sc-71a194b827fe7b96:43122",
+   "sc-f0f102bf1167f038:20764",
+   "sc-6e67584e2c0476ab:16492",
+   "sc-cfcdca7344c4dff1:2532",
+   "sc-2844eb1ef658b157:6410",
+   "sc-8e7a4911b7f0afcb:8201",
+   "sc-d49d61fc4803b680:28930",
+   "sc-737608da632f41d1:26381",
+   "sc-64aee658f87c97d9:7214"
+  ],
+  "ms": 243.7
+ },
+ {
+  "question": "R01",
+  "query": "voluntary no-dues certificate binding waiver of claims burden of proof",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 7
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-efbf193a24e75f12:11705",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-cfcdca7344c4dff1:6664",
+   "sc-ab2a746e4d3deaf9:59316",
+   "sc-abaf0e20b5b849c1:29537",
+   "sc-efbf193a24e75f12:10269",
+   "sc-d49d61fc4803b680:28330",
+   "sc-cfcdca7344c4dff1:2532",
+   "sc-64aee658f87c97d9:7214",
+   "sc-bb8a46fc76b55876:19145",
+   "sc-43ccc98208e4efed:5994",
+   "sc-c99fe723734e332b:35530",
+   "sc-64aee658f87c97d9:15075",
+   "sc-d49d61fc4803b680:721",
+   "sc-71a194b827fe7b96:28326",
+   "sc-0edf5ac18a05548e:8691",
+   "sc-74f1b1c23655d62b:18039",
+   "sc-71a194b827fe7b96:43122",
+   "sc-3ba986ebae54f908:19730",
+   "sc-f0f102bf1167f038:20764"
+  ],
+  "ms": 236.3
+ },
+ {
+  "question": "R01",
+  "query": "Horizon Assemblies INR 480,000 payment transaction no-dues certificate",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 9
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-efbf193a24e75f12:4859",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-ab2a746e4d3deaf9:46516",
+   "sc-71a194b827fe7b96:5952",
+   "sc-e821279055922c34:3332",
+   "sc-e0d3efc5c258bc2d:1567",
+   "sc-3b7650ffed923dad:13704",
+   "sc-efbf193a24e75f12:11705",
+   "sc-d49d61fc4803b680:6941",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-4c4284c9c3e39208:6686",
+   "sc-4ac8e2ee879b7a76:4623",
+   "sc-d49d61fc4803b680:721",
+   "sc-74f1b1c23655d62b:51179",
+   "sc-e0d3efc5c258bc2d:5267",
+   "sc-649bcb272dd36a69:15492",
+   "sc-71a194b827fe7b96:46323",
+   "sc-053834f2b5372087:23471",
+   "sc-7d10951f74793108:68958",
+   "sc-8e7a4911b7f0afcb:8201"
+  ],
+  "ms": 259.0
+ },
+ {
+  "question": "R01",
+  "query": "Horizon Assemblies INR 480,000 payment transaction no-dues certificate",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 7
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-ab2a746e4d3deaf9:46516",
+   "sc-e821279055922c34:5018",
+   "sc-efbf193a24e75f12:4859",
+   "sc-3b7650ffed923dad:13704",
+   "sc-efbf193a24e75f12:11705",
+   "sc-d49d61fc4803b680:6941",
+   "sc-4c4284c9c3e39208:6686",
+   "sc-d49d61fc4803b680:721",
+   "sc-cfcdca7344c4dff1:2292",
+   "sc-d3ea0c802db5c7b7:7847",
+   "sc-71a194b827fe7b96:5952",
+   "sc-3b7650ffed923dad:2793",
+   "sc-e0d3efc5c258bc2d:1567",
+   "sc-9675015a9a3e2793:2322",
+   "sc-d3ea0c802db5c7b7:8762",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-4ac8e2ee879b7a76:4623",
+   "sc-74f1b1c23655d62b:51179",
+   "sc-e0d3efc5c258bc2d:5267"
+  ],
+  "ms": 235.3
+ },
+ {
+  "question": "R01",
+  "query": "A no-dues certificate operates as a full and final discharge of all financial obligations between the contracting parties, barring any further claims.",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": 2,
+    "judgment": 2
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:30549",
+   "sc-efbf193a24e75f12:13676",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-efbf193a24e75f12:9590",
+   "sc-d49d61fc4803b680:19639",
+   "sc-d49d61fc4803b680:1922",
+   "sc-71a194b827fe7b96:28302",
+   "sc-2844eb1ef658b157:18302",
+   "sc-8e7a4911b7f0afcb:8201",
+   "sc-cfcdca7344c4dff1:10015",
+   "sc-abaf0e20b5b849c1:29077",
+   "sc-649bcb272dd36a69:3146",
+   "sc-71a194b827fe7b96:18245",
+   "sc-b9f78b3e9a415367:2998",
+   "sc-04aa1bcb8d622040:21832",
+   "sc-0ec834ea4103d039:2913",
+   "sc-4c4284c9c3e39208:6705",
+   "sc-c3a5bc2ef42ce65e:42506",
+   "sc-aae3de9dab655842:10315",
+   "sc-c99fe723734e332b:35530"
+  ],
+  "ms": 180.3
+ },
+ {
+  "question": "R01",
+  "query": "A no-dues certificate operates as a full and final discharge of all financial obligations between the contracting parties, barring any further claims.",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": 2,
+    "judgment": 2
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:30549",
+   "sc-efbf193a24e75f12:13676",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-efbf193a24e75f12:9590",
+   "sc-d49d61fc4803b680:406",
+   "sc-d49d61fc4803b680:9702",
+   "sc-abaf0e20b5b849c1:29077",
+   "sc-0ec834ea4103d039:2913",
+   "sc-c3a5bc2ef42ce65e:42506",
+   "sc-4c4284c9c3e39208:6705",
+   "sc-f779aac6b4d00d4a:35087",
+   "sc-71a194b827fe7b96:28302",
+   "sc-71a194b827fe7b96:42204",
+   "sc-f779aac6b4d00d4a:43380",
+   "sc-6e67584e2c0476ab:17062",
+   "sc-2844eb1ef658b157:18302",
+   "sc-8e7a4911b7f0afcb:8201",
+   "sc-cfcdca7344c4dff1:10015",
+   "sc-45e5c37cca63743f:51000",
+   "sc-45e5c37cca63743f:106421"
+  ],
+  "ms": 266.1
+ },
+ {
+  "question": "R01",
+  "query": "A no-dues certificate obtained under economic duress or coercion is voidable and cannot preclude a party from pursuing legitimate payment claims.",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE03": {
+    "passage": 2,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:60001",
+   "sc-ab2a746e4d3deaf9:63177",
+   "sc-efbf193a24e75f12:11705",
+   "sc-d49d61fc4803b680:20428",
+   "sc-abaf0e20b5b849c1:29200",
+   "sc-c99fe723734e332b:35530",
+   "sc-4c4284c9c3e39208:6686",
+   "sc-d49d61fc4803b680:2652",
+   "sc-7d10951f74793108:61375",
+   "sc-f779aac6b4d00d4a:11477",
+   "sc-efbf193a24e75f12:15333",
+   "sc-2844eb1ef658b157:7701",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-da665960dda3434a:30813",
+   "sc-7d10951f74793108:31742",
+   "sc-c99fe723734e332b:32062",
+   "sc-71a194b827fe7b96:18038",
+   "sc-f0f102bf1167f038:13949",
+   "sc-eca0bff456758075:73712",
+   "sc-71a194b827fe7b96:42151"
+  ],
+  "ms": 289.5
+ },
+ {
+  "question": "R01",
+  "query": "A no-dues certificate obtained under economic duress or coercion is voidable and cannot preclude a party from pursuing legitimate payment claims.",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-efbf193a24e75f12:11705",
+   "sc-abaf0e20b5b849c1:29200",
+   "sc-ab2a746e4d3deaf9:47134",
+   "sc-ab2a746e4d3deaf9:60001",
+   "sc-d49d61fc4803b680:20428",
+   "sc-4c4284c9c3e39208:6686",
+   "sc-c99fe723734e332b:35530",
+   "sc-d49d61fc4803b680:2652",
+   "sc-7d10951f74793108:61375",
+   "sc-cfcdca7344c4dff1:6664",
+   "sc-2844eb1ef658b157:7701",
+   "sc-efbf193a24e75f12:15333",
+   "sc-52db978f071281c1:8029",
+   "sc-c99fe723734e332b:31549",
+   "sc-f779aac6b4d00d4a:11477",
+   "sc-1092492e858b2ace:9476",
+   "sc-737608da632f41d1:27215",
+   "sc-737608da632f41d1:31307",
+   "sc-cfcdca7344c4dff1:2292",
+   "sc-abaf0e20b5b849c1:47856"
+  ],
+  "ms": 220.9
+ },
+ {
+  "question": "R01",
+  "query": "full and final settlement unconditional discharge conclusive proof accord satisfaction",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": 5,
+    "judgment": 5
+   },
+   "RE02": {
+    "passage": 6,
+    "judgment": 5
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:43265",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-d49d61fc4803b680:19400",
+   "sc-d49d61fc4803b680:15607",
+   "sc-efbf193a24e75f12:13676",
+   "sc-efbf193a24e75f12:8343",
+   "sc-abaf0e20b5b849c1:29141",
+   "sc-d6fd1552c4194125:30629",
+   "sc-8fcec41b4f558d04:29861",
+   "sc-8fcec41b4f558d04:19173",
+   "sc-f0f102bf1167f038:25919",
+   "sc-1b274f17b9d58518:11871",
+   "sc-178004e364ede1c0:2268",
+   "sc-f0f102bf1167f038:13157",
+   "sc-446023d711218a86:19520",
+   "sc-cfcdca7344c4dff1:3193",
+   "sc-4b46818ade686364:10726",
+   "sc-c3a5bc2ef42ce65e:42506",
+   "sc-178004e364ede1c0:8589",
+   "sc-20b8205f2493d30c:31897"
+  ],
+  "ms": 273.5
+ },
+ {
+  "question": "R01",
+  "query": "full and final settlement unconditional discharge conclusive proof accord satisfaction",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": 3,
+    "judgment": 3
+   },
+   "RE02": {
+    "passage": 5,
+    "judgment": 3
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 7
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:43265",
+   "sc-ab2a746e4d3deaf9:30860",
+   "sc-efbf193a24e75f12:13676",
+   "sc-abaf0e20b5b849c1:29141",
+   "sc-efbf193a24e75f12:8343",
+   "sc-8fcec41b4f558d04:16801",
+   "sc-d49d61fc4803b680:19400",
+   "sc-8fcec41b4f558d04:21090",
+   "sc-d49d61fc4803b680:15607",
+   "sc-c3a5bc2ef42ce65e:40806",
+   "sc-4b46818ade686364:10096",
+   "sc-4b46818ade686364:5343",
+   "sc-2438a5933b0f5db1:56792",
+   "sc-d6fd1552c4194125:30629",
+   "sc-f0f102bf1167f038:25509",
+   "sc-2438a5933b0f5db1:86087",
+   "sc-cfcdca7344c4dff1:6605",
+   "sc-1b274f17b9d58518:11871",
+   "sc-178004e364ede1c0:2268",
+   "sc-f0f102bf1167f038:13157"
+  ],
+  "ms": 316.8
+ },
+ {
+  "question": "R01",
+  "query": "economic duress financial stringency unequal bargaining power coercion standard",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 15
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 15
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": 4,
+    "judgment": 4
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:56422",
+   "sc-abaf0e20b5b849c1:29725",
+   "sc-ab2a746e4d3deaf9:47774",
+   "sc-d49d61fc4803b680:21334",
+   "sc-d49d61fc4803b680:2914",
+   "sc-649bcb272dd36a69:21800",
+   "sc-eca0bff456758075:74285",
+   "sc-7999f6858ead3c76:21924",
+   "sc-c10748af633937a3:2614",
+   "sc-02cb57b113ddae02:15324",
+   "sc-10cf092d7ab21198:11366",
+   "sc-122e8bffe47141a6:45290",
+   "sc-7999f6858ead3c76:15617",
+   "sc-dafc4b9835ab75c3:21313",
+   "sc-efbf193a24e75f12:11658",
+   "sc-649bcb272dd36a69:5177",
+   "sc-2b81e6d39b3451b3:42901",
+   "sc-45e5c37cca63743f:32321",
+   "sc-9675015a9a3e2793:11247",
+   "sc-45e5c37cca63743f:118287"
+  ],
+  "ms": 339.3
+ },
+ {
+  "question": "R01",
+  "query": "economic duress financial stringency unequal bargaining power coercion standard",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": 4,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-abaf0e20b5b849c1:29725",
+   "sc-ab2a746e4d3deaf9:56422",
+   "sc-d49d61fc4803b680:2914",
+   "sc-d49d61fc4803b680:21334",
+   "sc-7999f6858ead3c76:21924",
+   "sc-c10748af633937a3:2614",
+   "sc-10cf092d7ab21198:11366",
+   "sc-02cb57b113ddae02:15324",
+   "sc-ab2a746e4d3deaf9:47774",
+   "sc-45e5c37cca63743f:32321",
+   "sc-45e5c37cca63743f:852",
+   "sc-7999f6858ead3c76:15617",
+   "sc-03d72be4fab2889e:50734",
+   "sc-abaf0e20b5b849c1:34375",
+   "sc-649bcb272dd36a69:21800",
+   "sc-c99fe723734e332b:32089",
+   "sc-eca0bff456758075:74285",
+   "sc-10cf092d7ab21198:24210",
+   "sc-da665960dda3434a:20417",
+   "sc-122e8bffe47141a6:45290"
+  ],
+  "ms": 279.7
+ },
+ {
+  "question": "R01",
+  "query": "no-dues certificate coercion full and final settlement unfulfilled payment",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-d49d61fc4803b680:18795",
+   "sc-efbf193a24e75f12:11705",
+   "sc-d49d61fc4803b680:541",
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-efbf193a24e75f12:4755",
+   "sc-4c4284c9c3e39208:6686",
+   "sc-f0f102bf1167f038:25919",
+   "sc-f0f102bf1167f038:20024",
+   "sc-cfcdca7344c4dff1:2292",
+   "sc-e0d3efc5c258bc2d:5033",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-2844eb1ef658b157:8293",
+   "sc-d3ea0c802db5c7b7:5944",
+   "sc-7d10951f74793108:61375",
+   "sc-e5d38b7e10ede3d0:31136",
+   "sc-d3ea0c802db5c7b7:27788",
+   "sc-4b46818ade686364:9028",
+   "sc-2844eb1ef658b157:15549"
+  ],
+  "ms": 234.5
+ },
+ {
+  "question": "R01",
+  "query": "no-dues certificate coercion full and final settlement unfulfilled payment",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-ab2a746e4d3deaf9:45255",
+   "sc-d49d61fc4803b680:18795",
+   "sc-d49d61fc4803b680:541",
+   "sc-efbf193a24e75f12:11705",
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-4c4284c9c3e39208:6686",
+   "sc-efbf193a24e75f12:4755",
+   "sc-e5d38b7e10ede3d0:28900",
+   "sc-cfcdca7344c4dff1:2292",
+   "sc-d3ea0c802db5c7b7:5944",
+   "sc-2844eb1ef658b157:8293",
+   "sc-737608da632f41d1:1782",
+   "sc-43ccc98208e4efed:40284",
+   "sc-f0f102bf1167f038:25919",
+   "sc-f0f102bf1167f038:20024",
+   "sc-9675015a9a3e2793:2751",
+   "sc-e0d3efc5c258bc2d:5033",
+   "sc-9675015a9a3e2793:7790",
+   "sc-cfcdca7344c4dff1:8304"
+  ],
+  "ms": 226.3
+ },
+ {
+  "question": "R01",
+  "query": "coercion undue influence economic duress discharge certificate voluntary",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 3,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": 8,
+    "judgment": 5
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50630",
+   "sc-abaf0e20b5b849c1:29656",
+   "sc-ab2a746e4d3deaf9:61670",
+   "sc-efbf193a24e75f12:11970",
+   "sc-d49d61fc4803b680:2914",
+   "sc-f0f102bf1167f038:11457",
+   "sc-f0f102bf1167f038:8533",
+   "sc-d49d61fc4803b680:20820",
+   "sc-efbf193a24e75f12:10039",
+   "sc-34cf2d9d6f1b0f8b:1332",
+   "sc-7d10951f74793108:28573",
+   "sc-cfcdca7344c4dff1:6893",
+   "sc-7d10951f74793108:61375",
+   "sc-cfcdca7344c4dff1:3193",
+   "sc-45e5c37cca63743f:86923",
+   "sc-2844eb1ef658b157:6410",
+   "sc-45e5c37cca63743f:117531",
+   "sc-f779aac6b4d00d4a:16456",
+   "sc-74f1b1c23655d62b:19235",
+   "sc-10cf092d7ab21198:13066"
+  ],
+  "ms": 266.5
+ },
+ {
+  "question": "R01",
+  "query": "coercion undue influence economic duress discharge certificate voluntary",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 6
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 6
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": 8,
+    "judgment": 5
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50630",
+   "sc-abaf0e20b5b849c1:29656",
+   "sc-ab2a746e4d3deaf9:58549",
+   "sc-f0f102bf1167f038:9559",
+   "sc-d49d61fc4803b680:2914",
+   "sc-efbf193a24e75f12:11970",
+   "sc-f0f102bf1167f038:13191",
+   "sc-d49d61fc4803b680:20820",
+   "sc-cfcdca7344c4dff1:6893",
+   "sc-7999f6858ead3c76:21924",
+   "sc-10cf092d7ab21198:19855",
+   "sc-2844eb1ef658b157:6410",
+   "sc-45e5c37cca63743f:117531",
+   "sc-34cf2d9d6f1b0f8b:1332",
+   "sc-10cf092d7ab21198:9665",
+   "sc-74f1b1c23655d62b:19235",
+   "sc-c885dee5abc11b4e:1308",
+   "sc-43ccc98208e4efed:10890",
+   "sc-efbf193a24e75f12:15333",
+   "sc-7d10951f74793108:28573"
+  ],
+  "ms": 253.3
+ },
+ {
+  "question": "R01",
+  "query": "Coercion invalidating a release must amount to economic duress that effectively deprived the party of free consent at the time of execution.",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": 9,
+    "judgment": 9
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 9
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": 12,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:62021",
+   "sc-ab2a746e4d3deaf9:47664",
+   "sc-d49d61fc4803b680:2651",
+   "sc-10cf092d7ab21198:8784",
+   "sc-10cf092d7ab21198:20652",
+   "sc-abaf0e20b5b849c1:29200",
+   "sc-03d72be4fab2889e:50734",
+   "sc-dcdde7cdaf854a66:3421",
+   "sc-efbf193a24e75f12:13676",
+   "sc-c99fe723734e332b:30363",
+   "sc-45e5c37cca63743f:118260",
+   "sc-d49d61fc4803b680:21334",
+   "sc-45e5c37cca63743f:106418",
+   "sc-7999f6858ead3c76:15617",
+   "sc-8fcec41b4f558d04:15992",
+   "sc-a2ed0c333c005b26:9768",
+   "sc-03d72be4fab2889e:22084",
+   "sc-4c8cace8cb9f9370:3618",
+   "sc-7999f6858ead3c76:12335",
+   "sc-64aee658f87c97d9:6498"
+  ],
+  "ms": 311.7
+ },
+ {
+  "question": "R01",
+  "query": "Coercion invalidating a release must amount to economic duress that effectively deprived the party of free consent at the time of execution.",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": 19,
+    "judgment": 19
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 19
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE04": {
+    "passage": 5,
+    "judgment": 5
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 8
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-10cf092d7ab21198:8784",
+   "sc-10cf092d7ab21198:21868",
+   "sc-dcdde7cdaf854a66:3421",
+   "sc-abaf0e20b5b849c1:29200",
+   "sc-ab2a746e4d3deaf9:62021",
+   "sc-ab2a746e4d3deaf9:47664",
+   "sc-03d72be4fab2889e:50734",
+   "sc-d49d61fc4803b680:2651",
+   "sc-7999f6858ead3c76:21924",
+   "sc-7999f6858ead3c76:15617",
+   "sc-03d72be4fab2889e:29441",
+   "sc-fbe5315b0e321695:56464",
+   "sc-e33527bc07342672:17426",
+   "sc-fbe5315b0e321695:13619",
+   "sc-b0097b6454de8926:8287",
+   "sc-b054af6aaabcea54:22218",
+   "sc-9675015a9a3e2793:11247",
+   "sc-a8815849f4219ae0:6555",
+   "sc-efbf193a24e75f12:13676",
+   "sc-737608da632f41d1:27407"
+  ],
+  "ms": 310.1
+ },
+ {
+  "question": "R01",
+  "query": "Commercial pressure or bargaining disparity alone does not vitiate a signed discharge certificate without proof of unlawful threats or actionable duress.",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": 5,
+    "judgment": 2
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": 4,
+    "judgment": 4
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-efbf193a24e75f12:11705",
+   "sc-ab2a746e4d3deaf9:53448",
+   "sc-d49d61fc4803b680:20820",
+   "sc-efbf193a24e75f12:13676",
+   "sc-abaf0e20b5b849c1:29230",
+   "sc-02cb57b113ddae02:26791",
+   "sc-8fcec41b4f558d04:39784",
+   "sc-d49d61fc4803b680:6945",
+   "sc-f0f102bf1167f038:13157",
+   "sc-fb51913248bb8089:6892",
+   "sc-7d10951f74793108:61375",
+   "sc-bc89bd32cd29067b:18144",
+   "sc-a6aa042ca337af37:10339",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-8fcec41b4f558d04:16724",
+   "sc-abaf0e20b5b849c1:7611",
+   "sc-12cb93e0f0bcbd28:7000",
+   "sc-eca0bff456758075:70863",
+   "sc-1834b6bd92570f3f:11623"
+  ],
+  "ms": 281.5
+ },
+ {
+  "question": "R01",
+  "query": "Commercial pressure or bargaining disparity alone does not vitiate a signed discharge certificate without proof of unlawful threats or actionable duress.",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": 5,
+    "judgment": 2
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": 6,
+    "judgment": 6
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-efbf193a24e75f12:11705",
+   "sc-ab2a746e4d3deaf9:53448",
+   "sc-abaf0e20b5b849c1:29230",
+   "sc-efbf193a24e75f12:13676",
+   "sc-d49d61fc4803b680:20820",
+   "sc-f0f102bf1167f038:12754",
+   "sc-8fcec41b4f558d04:39784",
+   "sc-1efc9b85b708eafe:52725",
+   "sc-1efc9b85b708eafe:24959",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-02cb57b113ddae02:26791",
+   "sc-45e5c37cca63743f:83939",
+   "sc-737608da632f41d1:29117",
+   "sc-abaf0e20b5b849c1:49130",
+   "sc-d49d61fc4803b680:6945",
+   "sc-fb51913248bb8089:6892",
+   "sc-7d10951f74793108:61375",
+   "sc-bc89bd32cd29067b:18144",
+   "sc-f0f102bf1167f038:8533"
+  ],
+  "ms": 325.8
+ },
+ {
+  "question": "R01",
+  "query": "Aster Horizon payment receipt 480000 80000 coersion",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-2b81e6d39b3451b3:60162",
+   "sc-ab2a746e4d3deaf9:4268",
+   "sc-d49d61fc4803b680:18795",
+   "sc-ab2a746e4d3deaf9:57064",
+   "sc-e821279055922c34:11524",
+   "sc-1834b6bd92570f3f:25771",
+   "sc-71a194b827fe7b96:3752",
+   "sc-2438a5933b0f5db1:51197",
+   "sc-3b7650ffed923dad:10606",
+   "sc-ead4f86284c3d632:4993",
+   "sc-053834f2b5372087:22517",
+   "sc-b054af6aaabcea54:20977",
+   "sc-2844eb1ef658b157:8293",
+   "sc-e821279055922c34:3022",
+   "sc-4baca4dc8846854a:6068",
+   "sc-7d10951f74793108:69234",
+   "sc-d7db8b9f7bc8cbb2:13981",
+   "sc-3b7650ffed923dad:4632",
+   "sc-74f1b1c23655d62b:2546",
+   "sc-f779aac6b4d00d4a:21904"
+  ],
+  "ms": 281.9
+ },
+ {
+  "question": "R01",
+  "query": "Aster Horizon payment receipt 480000 80000 coersion",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-d49d61fc4803b680:18795",
+   "sc-2b81e6d39b3451b3:60162",
+   "sc-ab2a746e4d3deaf9:4268",
+   "sc-e821279055922c34:11524",
+   "sc-e821279055922c34:3022",
+   "sc-ab2a746e4d3deaf9:57064",
+   "sc-71a194b827fe7b96:3154",
+   "sc-b054af6aaabcea54:20977",
+   "sc-6c774abd9f389916:265",
+   "sc-b054af6aaabcea54:25770",
+   "sc-d3ea0c802db5c7b7:27788",
+   "sc-3d1c9536d8a3cea7:3429",
+   "sc-796c056cd27c4167:20309",
+   "sc-d3ea0c802db5c7b7:5944",
+   "sc-d49d61fc4803b680:1142",
+   "sc-9675015a9a3e2793:2322",
+   "sc-841115f3402044c3:365",
+   "sc-1834b6bd92570f3f:25771",
+   "sc-2438a5933b0f5db1:51197",
+   "sc-3b7650ffed923dad:10606"
+  ],
+  "ms": 334.0
+ },
+ {
+  "question": "R01",
+  "query": "Aster Horizon payment receipt 480000 80000",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 20
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-2b81e6d39b3451b3:60162",
+   "sc-053834f2b5372087:22517",
+   "sc-ab2a746e4d3deaf9:4268",
+   "sc-ab2a746e4d3deaf9:10624",
+   "sc-e821279055922c34:11524",
+   "sc-1834b6bd92570f3f:25771",
+   "sc-71a194b827fe7b96:3752",
+   "sc-2438a5933b0f5db1:51197",
+   "sc-ead4f86284c3d632:4993",
+   "sc-3b7650ffed923dad:10606",
+   "sc-b054af6aaabcea54:20977",
+   "sc-3b7650ffed923dad:4632",
+   "sc-4baca4dc8846854a:6068",
+   "sc-2844eb1ef658b157:8293",
+   "sc-7d10951f74793108:69234",
+   "sc-d7db8b9f7bc8cbb2:13981",
+   "sc-e821279055922c34:3022",
+   "sc-b054af6aaabcea54:25770",
+   "sc-f779aac6b4d00d4a:21904",
+   "sc-d49d61fc4803b680:1751"
+  ],
+  "ms": 319.4
+ },
+ {
+  "question": "R01",
+  "query": "Aster Horizon payment receipt 480000 80000",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE03": {
+    "passage": 9,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 11
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:4268",
+   "sc-2b81e6d39b3451b3:60162",
+   "sc-053834f2b5372087:22517",
+   "sc-e821279055922c34:9826",
+   "sc-e821279055922c34:3022",
+   "sc-b054af6aaabcea54:20977",
+   "sc-d3ea0c802db5c7b7:7847",
+   "sc-b054af6aaabcea54:25770",
+   "sc-ab2a746e4d3deaf9:63862",
+   "sc-d3ea0c802db5c7b7:3773",
+   "sc-d49d61fc4803b680:1142",
+   "sc-71a194b827fe7b96:3154",
+   "sc-796c056cd27c4167:20309",
+   "sc-2b3e2b5c6ec9be76:7305",
+   "sc-1834b6bd92570f3f:25771",
+   "sc-2438a5933b0f5db1:51197",
+   "sc-ead4f86284c3d632:4993",
+   "sc-3b7650ffed923dad:10606",
+   "sc-3b7650ffed923dad:4632",
+   "sc-4baca4dc8846854a:6068"
+  ],
+  "ms": 304.6
+ },
+ {
+  "question": "R01",
+  "query": "Aster Horizon 480000 80000 no-dues pressure",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 13
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 13
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50576",
+   "sc-ab2a746e4d3deaf9:4268",
+   "sc-1834b6bd92570f3f:25771",
+   "sc-b9f78b3e9a415367:2998",
+   "sc-71a194b827fe7b96:43122",
+   "sc-74f1b1c23655d62b:51179",
+   "sc-8b9e5a05744ade23:20612",
+   "sc-ead4f86284c3d632:4993",
+   "sc-4c8cace8cb9f9370:30914",
+   "sc-cfcdca7344c4dff1:10015",
+   "sc-f9bbfd4e011b6326:19142",
+   "sc-649bcb272dd36a69:15503",
+   "sc-efbf193a24e75f12:18272",
+   "sc-d7db8b9f7bc8cbb2:13981",
+   "sc-ee8007ded5bad133:1763",
+   "sc-2844eb1ef658b157:17057",
+   "sc-8e7a4911b7f0afcb:8201",
+   "sc-71a194b827fe7b96:7245",
+   "sc-f381cb8bcde0bd6c:4866",
+   "sc-74f1b1c23655d62b:1747"
+  ],
+  "ms": 236.6
+ },
+ {
+  "question": "R01",
+  "query": "Aster Horizon 480000 80000 no-dues pressure",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": 3,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-ab2a746e4d3deaf9:4268",
+   "sc-d49d61fc4803b680:21528",
+   "sc-2844eb1ef658b157:17057",
+   "sc-d49d61fc4803b680:5414",
+   "sc-3d1c9536d8a3cea7:3429",
+   "sc-ee8007ded5bad133:1763",
+   "sc-3d1c9536d8a3cea7:611",
+   "sc-2438a5933b0f5db1:45297",
+   "sc-55e8b8c461ddc63e:22121",
+   "sc-1834b6bd92570f3f:25771",
+   "sc-b9f78b3e9a415367:2998",
+   "sc-71a194b827fe7b96:43122",
+   "sc-74f1b1c23655d62b:51179",
+   "sc-8b9e5a05744ade23:20612",
+   "sc-ead4f86284c3d632:4993",
+   "sc-4c8cace8cb9f9370:30914",
+   "sc-cfcdca7344c4dff1:10015",
+   "sc-f9bbfd4e011b6326:19142",
+   "sc-649bcb272dd36a69:15503"
+  ],
+  "ms": 193.9
+ },
+ {
+  "question": "R01",
+  "query": "Aster Horizon payment receipt 480000 80000 coercion",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 9
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 9
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:59649",
+   "sc-d49d61fc4803b680:18795",
+   "sc-ab2a746e4d3deaf9:3814",
+   "sc-d49d61fc4803b680:2502",
+   "sc-3b7650ffed923dad:9099",
+   "sc-2b81e6d39b3451b3:60162",
+   "sc-b054af6aaabcea54:20977",
+   "sc-4baca4dc8846854a:6068",
+   "sc-efbf193a24e75f12:12156",
+   "sc-e821279055922c34:11524",
+   "sc-71a194b827fe7b96:3752",
+   "sc-3b7650ffed923dad:4632",
+   "sc-d3ea0c802db5c7b7:27788",
+   "sc-b054af6aaabcea54:25770",
+   "sc-1834b6bd92570f3f:25771",
+   "sc-2438a5933b0f5db1:51197",
+   "sc-2b3e2b5c6ec9be76:7305",
+   "sc-abaf0e20b5b849c1:29227",
+   "sc-e821279055922c34:3022",
+   "sc-ead4f86284c3d632:4993"
+  ],
+  "ms": 302.4
+ },
+ {
+  "question": "R01",
+  "query": "Aster Horizon payment receipt 480000 80000 coercion",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 19
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 19
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": 2,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-d49d61fc4803b680:18795",
+   "sc-ab2a746e4d3deaf9:61439",
+   "sc-ab2a746e4d3deaf9:7876",
+   "sc-d49d61fc4803b680:1142",
+   "sc-b054af6aaabcea54:20977",
+   "sc-b054af6aaabcea54:25770",
+   "sc-2b81e6d39b3451b3:60162",
+   "sc-d3ea0c802db5c7b7:27788",
+   "sc-e821279055922c34:11524",
+   "sc-d3ea0c802db5c7b7:7847",
+   "sc-e821279055922c34:3022",
+   "sc-3b7650ffed923dad:4632",
+   "sc-796c056cd27c4167:20309",
+   "sc-3b7650ffed923dad:9099",
+   "sc-2b81e6d39b3451b3:32225",
+   "sc-9675015a9a3e2793:2322",
+   "sc-6c774abd9f389916:265",
+   "sc-4baca4dc8846854a:6068",
+   "sc-efbf193a24e75f12:12156",
+   "sc-71a194b827fe7b96:3154"
+  ],
+  "ms": 325.8
+ },
+ {
+  "question": "R01",
+  "query": "no-dues certificate not a bar to claim balance payment",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-71a194b827fe7b96:29858",
+   "sc-efbf193a24e75f12:11705",
+   "sc-4c4284c9c3e39208:6546",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-ab2a746e4d3deaf9:46124",
+   "sc-c99fe723734e332b:35530",
+   "sc-71a194b827fe7b96:42363",
+   "sc-efbf193a24e75f12:15333",
+   "sc-20b8205f2493d30c:23806",
+   "sc-a2ed0c333c005b26:17359",
+   "sc-1b274f17b9d58518:15550",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-8b9e5a05744ade23:20612",
+   "sc-649bcb272dd36a69:15492",
+   "sc-7d10951f74793108:39234",
+   "sc-1b274f17b9d58518:18909",
+   "sc-a2ed0c333c005b26:4355",
+   "sc-1efc9b85b708eafe:51927",
+   "sc-122e8bffe47141a6:27515",
+   "sc-7d10951f74793108:44357"
+  ],
+  "ms": 277.2
+ },
+ {
+  "question": "R01",
+  "query": "no-dues certificate not a bar to claim balance payment",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 15
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-4c4284c9c3e39208:6546",
+   "sc-efbf193a24e75f12:11705",
+   "sc-71a194b827fe7b96:29858",
+   "sc-efbf193a24e75f12:9961",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-c99fe723734e332b:35530",
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-71a194b827fe7b96:42363",
+   "sc-122e8bffe47141a6:40937",
+   "sc-354d1a8b8e2589ce:9626",
+   "sc-abaf0e20b5b849c1:29008",
+   "sc-20b8205f2493d30c:23806",
+   "sc-2844eb1ef658b157:8293",
+   "sc-122e8bffe47141a6:26124",
+   "sc-d49d61fc4803b680:721",
+   "sc-20b8205f2493d30c:81494",
+   "sc-a2ed0c333c005b26:17359",
+   "sc-52db978f071281c1:8007",
+   "sc-1b274f17b9d58518:15550",
+   "sc-cfcdca7344c4dff1:7788"
+  ],
+  "ms": 274.7
+ },
+ {
+  "question": "R01",
+  "query": "coercion economic duress discharge document voidable",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 16
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:61670",
+   "sc-ab2a746e4d3deaf9:49127",
+   "sc-abaf0e20b5b849c1:29656",
+   "sc-efbf193a24e75f12:12341",
+   "sc-f0f102bf1167f038:22818",
+   "sc-8fcec41b4f558d04:16724",
+   "sc-8e7a4911b7f0afcb:8201",
+   "sc-34cf2d9d6f1b0f8b:1861",
+   "sc-1da184e935e6e527:8145",
+   "sc-2844eb1ef658b157:6599",
+   "sc-6e67584e2c0476ab:17062",
+   "sc-f779aac6b4d00d4a:12896",
+   "sc-7d10951f74793108:21190",
+   "sc-f0f102bf1167f038:13949",
+   "sc-7d10951f74793108:58855",
+   "sc-d49d61fc4803b680:2914",
+   "sc-d6fd1552c4194125:4799",
+   "sc-6d3bed30d71b7af9:79929",
+   "sc-7999f6858ead3c76:14976",
+   "sc-74f1b1c23655d62b:10289"
+  ],
+  "ms": 299.5
+ },
+ {
+  "question": "R01",
+  "query": "coercion economic duress discharge document voidable",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 6
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 6
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-abaf0e20b5b849c1:29656",
+   "sc-ab2a746e4d3deaf9:49127",
+   "sc-ab2a746e4d3deaf9:30421",
+   "sc-03d72be4fab2889e:57709",
+   "sc-f0f102bf1167f038:22818",
+   "sc-efbf193a24e75f12:12341",
+   "sc-7d10951f74793108:58855",
+   "sc-178004e364ede1c0:7234",
+   "sc-45e5c37cca63743f:93724",
+   "sc-10cf092d7ab21198:9665",
+   "sc-45e5c37cca63743f:112433",
+   "sc-03d72be4fab2889e:48311",
+   "sc-8fcec41b4f558d04:16724",
+   "sc-8e7a4911b7f0afcb:8201",
+   "sc-34cf2d9d6f1b0f8b:1861",
+   "sc-1da184e935e6e527:8145",
+   "sc-10cf092d7ab21198:19855",
+   "sc-2844eb1ef658b157:6599",
+   "sc-6e67584e2c0476ab:17062",
+   "sc-f779aac6b4d00d4a:12896"
+  ],
+  "ms": 360.1
+ },
+ {
+  "question": "R01",
+  "query": "voluntary no-dues certificate binding heavy burden of proof",
+  "setup": "default",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 9
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 9
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": 4,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-0edf5ac18a05548e:8691",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-d49d61fc4803b680:9702",
+   "sc-ab2a746e4d3deaf9:61439",
+   "sc-6e67584e2c0476ab:16492",
+   "sc-f0f102bf1167f038:16800",
+   "sc-64aee658f87c97d9:7214",
+   "sc-74f1b1c23655d62b:18039",
+   "sc-efbf193a24e75f12:15333",
+   "sc-efbf193a24e75f12:11705",
+   "sc-cfcdca7344c4dff1:2532",
+   "sc-f0f102bf1167f038:21196",
+   "sc-71a194b827fe7b96:27854",
+   "sc-64aee658f87c97d9:15075",
+   "sc-2844eb1ef658b157:6410",
+   "sc-43ccc98208e4efed:6958",
+   "sc-c99fe723734e332b:35530",
+   "sc-1efc9b85b708eafe:31638",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-5b4ae2bc6f0275a1:5341"
+  ],
+  "ms": 304.6
+ },
+ {
+  "question": "R01",
+  "query": "voluntary no-dues certificate binding heavy burden of proof",
+  "setup": "with metadata",
+  "places": {
+   "RE01": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE02": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE03": {
+    "passage": null,
+    "judgment": 10
+   },
+   "RE04": {
+    "passage": 12,
+    "judgment": 10
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 11
+   },
+   "RE09": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-f0f102bf1167f038:16800",
+   "sc-64aee658f87c97d9:6655",
+   "sc-43ccc98208e4efed:5994",
+   "sc-cfcdca7344c4dff1:2532",
+   "sc-efbf193a24e75f12:11705",
+   "sc-efbf193a24e75f12:15333",
+   "sc-0edf5ac18a05548e:8691",
+   "sc-64aee658f87c97d9:15075",
+   "sc-cfcdca7344c4dff1:6893",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-d49d61fc4803b680:9702",
+   "sc-ab2a746e4d3deaf9:61439",
+   "sc-6e67584e2c0476ab:16492",
+   "sc-446023d711218a86:20017",
+   "sc-86d9d750cf82d93e:17310",
+   "sc-80c1d776f0a6abcd:6803",
+   "sc-74f1b1c23655d62b:18039",
+   "sc-f0f102bf1167f038:21196",
+   "sc-43ccc98208e4efed:16018",
+   "sc-71a194b827fe7b96:27854"
+  ],
+  "ms": 298.7
+ },
+ {
+  "question": "R02",
+  "query": "economic duress financial difficulty invalidation full and final settlement",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 5
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:61751",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-9675015a9a3e2793:10659",
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-d49d61fc4803b680:1155",
+   "sc-d49d61fc4803b680:19400",
+   "sc-649bcb272dd36a69:21800",
+   "sc-7999f6858ead3c76:25237",
+   "sc-efbf193a24e75f12:12172",
+   "sc-c99fe723734e332b:32089",
+   "sc-f779aac6b4d00d4a:9400",
+   "sc-efbf193a24e75f12:8343",
+   "sc-9d4b1622c4a5b360:6828",
+   "sc-cfa7f5bb44d427fb:12803",
+   "sc-dbf4fc5fb3102d53:57862",
+   "sc-e0d3efc5c258bc2d:4071",
+   "sc-2844eb1ef658b157:8106",
+   "sc-2844eb1ef658b157:17057",
+   "sc-649bcb272dd36a69:5700",
+   "sc-9675015a9a3e2793:7790"
+  ],
+  "ms": 246.5
+ },
+ {
+  "question": "R02",
+  "query": "economic duress financial difficulty invalidation full and final settlement",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": 3,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE06": {
+    "passage": 7,
+    "judgment": 4
+   }
+  },
+  "shown": [
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-ab2a746e4d3deaf9:43265",
+   "sc-ab2a746e4d3deaf9:61751",
+   "sc-d49d61fc4803b680:1155",
+   "sc-7999f6858ead3c76:25237",
+   "sc-649bcb272dd36a69:21800",
+   "sc-d49d61fc4803b680:31609",
+   "sc-c99fe723734e332b:32089",
+   "sc-9675015a9a3e2793:10659",
+   "sc-f779aac6b4d00d4a:9400",
+   "sc-03d72be4fab2889e:30350",
+   "sc-e821279055922c34:9826",
+   "sc-c99fe723734e332b:20201",
+   "sc-52db978f071281c1:4616",
+   "sc-efbf193a24e75f12:12172",
+   "sc-03d72be4fab2889e:50854",
+   "sc-7d10951f74793108:77506",
+   "sc-4c4284c9c3e39208:7292",
+   "sc-8fcec41b4f558d04:17689",
+   "sc-8b297da4fe15b962:10287"
+  ],
+  "ms": 274.1
+ },
+ {
+  "question": "R02",
+  "query": "commercial pressure financial stringency binding full and final settlement",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE06": {
+    "passage": 4,
+    "judgment": 3
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-ab2a746e4d3deaf9:43265",
+   "sc-d49d61fc4803b680:18852",
+   "sc-d49d61fc4803b680:31609",
+   "sc-8fcec41b4f558d04:22792",
+   "sc-649bcb272dd36a69:21800",
+   "sc-8fcec41b4f558d04:29587",
+   "sc-9675015a9a3e2793:7790",
+   "sc-45e5c37cca63743f:6826",
+   "sc-20b8205f2493d30c:74602",
+   "sc-efbf193a24e75f12:4755",
+   "sc-cfa7f5bb44d427fb:13812",
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-1b274f17b9d58518:3882",
+   "sc-e0d3efc5c258bc2d:4071",
+   "sc-f779aac6b4d00d4a:26650",
+   "sc-3d1c9536d8a3cea7:1726",
+   "sc-649bcb272dd36a69:5700",
+   "sc-20b8205f2493d30c:51202",
+   "sc-abaf0e20b5b849c1:34375"
+  ],
+  "ms": 378.7
+ },
+ {
+  "question": "R02",
+  "query": "commercial pressure financial stringency binding full and final settlement",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 3
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:43265",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-d49d61fc4803b680:1155",
+   "sc-8fcec41b4f558d04:22792",
+   "sc-8fcec41b4f558d04:16724",
+   "sc-d49d61fc4803b680:18852",
+   "sc-f779aac6b4d00d4a:22992",
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-f779aac6b4d00d4a:38281",
+   "sc-45e5c37cca63743f:1730",
+   "sc-2438a5933b0f5db1:52128",
+   "sc-2438a5933b0f5db1:56617",
+   "sc-649bcb272dd36a69:21800",
+   "sc-9675015a9a3e2793:7790",
+   "sc-45e5c37cca63743f:6826",
+   "sc-20b8205f2493d30c:74602",
+   "sc-efbf193a24e75f12:6079",
+   "sc-cfa7f5bb44d427fb:13812",
+   "sc-03d72be4fab2889e:50854",
+   "sc-1b274f17b9d58518:3882"
+  ],
+  "ms": 650.7
+ },
+ {
+  "question": "R02",
+  "query": "coercion undue influence economic duress legal test settlement",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 6
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 6
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50891",
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-ab2a746e4d3deaf9:58646",
+   "sc-f0f102bf1167f038:9559",
+   "sc-f0f102bf1167f038:13191",
+   "sc-d49d61fc4803b680:2914",
+   "sc-d49d61fc4803b680:19799",
+   "sc-9675015a9a3e2793:10789",
+   "sc-dbf4fc5fb3102d53:57862",
+   "sc-7999f6858ead3c76:15617",
+   "sc-7999f6858ead3c76:21924",
+   "sc-74f1b1c23655d62b:19235",
+   "sc-03d72be4fab2889e:49382",
+   "sc-f779aac6b4d00d4a:16383",
+   "sc-c73270211798ec6e:15031",
+   "sc-dafc4b9835ab75c3:21313",
+   "sc-10cf092d7ab21198:13172",
+   "sc-efbf193a24e75f12:12341",
+   "sc-45e5c37cca63743f:117531",
+   "sc-74f1b1c23655d62b:44364"
+  ],
+  "ms": 254.5
+ },
+ {
+  "question": "R02",
+  "query": "coercion undue influence economic duress legal test settlement",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 5
+   }
+  },
+  "shown": [
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-ab2a746e4d3deaf9:50891",
+   "sc-f0f102bf1167f038:9559",
+   "sc-ab2a746e4d3deaf9:58646",
+   "sc-d49d61fc4803b680:2914",
+   "sc-d49d61fc4803b680:19799",
+   "sc-7999f6858ead3c76:21924",
+   "sc-03d72be4fab2889e:49003",
+   "sc-f0f102bf1167f038:13191",
+   "sc-10cf092d7ab21198:16462",
+   "sc-9675015a9a3e2793:10789",
+   "sc-74f1b1c23655d62b:19235",
+   "sc-45e5c37cca63743f:119429",
+   "sc-dbf4fc5fb3102d53:57862",
+   "sc-7999f6858ead3c76:15617",
+   "sc-74f1b1c23655d62b:38825",
+   "sc-03d72be4fab2889e:59603",
+   "sc-45e5c37cca63743f:93724",
+   "sc-10cf092d7ab21198:13172",
+   "sc-f779aac6b4d00d4a:16383"
+  ],
+  "ms": 320.2
+ },
+ {
+  "question": "R02",
+  "query": "unverified bank entries execution no-dues certificate financial difficulty",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 8
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 8
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 2
+   }
+  },
+  "shown": [
+   "sc-c99fe723734e332b:28820",
+   "sc-d49d61fc4803b680:2104",
+   "sc-efbf193a24e75f12:13676",
+   "sc-d49d61fc4803b680:8497",
+   "sc-efbf193a24e75f12:10087",
+   "sc-d7db8b9f7bc8cbb2:253",
+   "sc-c99fe723734e332b:20201",
+   "sc-ab2a746e4d3deaf9:58102",
+   "sc-71a194b827fe7b96:47434",
+   "sc-d7db8b9f7bc8cbb2:9466",
+   "sc-cfcdca7344c4dff1:8304",
+   "sc-e0d3efc5c258bc2d:4071",
+   "sc-2844eb1ef658b157:5353",
+   "sc-cfcdca7344c4dff1:2292",
+   "sc-47ef6a394bc14324:4740",
+   "sc-73f8e5040cbd8f39:1125",
+   "sc-649bcb272dd36a69:21827",
+   "sc-dafc4b9835ab75c3:18272",
+   "sc-1b274f17b9d58518:14242",
+   "sc-4baca4dc8846854a:2384"
+  ],
+  "ms": 273.4
+ },
+ {
+  "question": "R02",
+  "query": "unverified bank entries execution no-dues certificate financial difficulty",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 8
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 8
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 9
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 9
+   }
+  },
+  "shown": [
+   "sc-d7db8b9f7bc8cbb2:253",
+   "sc-71a194b827fe7b96:47602",
+   "sc-cfcdca7344c4dff1:2292",
+   "sc-c99fe723734e332b:28820",
+   "sc-cfcdca7344c4dff1:6893",
+   "sc-d7db8b9f7bc8cbb2:9466",
+   "sc-2844eb1ef658b157:5353",
+   "sc-ab2a746e4d3deaf9:58102",
+   "sc-d49d61fc4803b680:2104",
+   "sc-71a194b827fe7b96:10351",
+   "sc-e33527bc07342672:2278",
+   "sc-12cb93e0f0bcbd28:8549",
+   "sc-efbf193a24e75f12:13676",
+   "sc-e33527bc07342672:11531",
+   "sc-d49d61fc4803b680:8497",
+   "sc-efbf193a24e75f12:10087",
+   "sc-c99fe723734e332b:35530",
+   "sc-9675015a9a3e2793:7164",
+   "sc-12cb93e0f0bcbd28:2153",
+   "sc-04aa1bcb8d622040:3475"
+  ],
+  "ms": 253.9
+ },
+ {
+  "question": "R02",
+  "query": "financial distress alone economic duress pressure legitimate business compulsion",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": 5,
+    "judgment": 5
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 5
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:62111",
+   "sc-9675015a9a3e2793:11247",
+   "sc-7999f6858ead3c76:25237",
+   "sc-ab2a746e4d3deaf9:47774",
+   "sc-d49d61fc4803b680:21528",
+   "sc-6d3bed30d71b7af9:90545",
+   "sc-efbf193a24e75f12:10087",
+   "sc-7999f6858ead3c76:21924",
+   "sc-d49d61fc4803b680:3444",
+   "sc-03d72be4fab2889e:50854",
+   "sc-10cf092d7ab21198:7965",
+   "sc-10cf092d7ab21198:13300",
+   "sc-649bcb272dd36a69:5700",
+   "sc-cfa7f5bb44d427fb:12803",
+   "sc-20b8205f2493d30c:69184",
+   "sc-e091b892fd595c25:6974",
+   "sc-cfa7f5bb44d427fb:29540",
+   "sc-02cb57b113ddae02:15468",
+   "sc-649bcb272dd36a69:9942",
+   "sc-c99fe723734e332b:32089"
+  ],
+  "ms": 400.1
+ },
+ {
+  "question": "R02",
+  "query": "financial distress alone economic duress pressure legitimate business compulsion",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 6
+   },
+   "RE04": {
+    "passage": 6,
+    "judgment": 6
+   },
+   "RE05": {
+    "passage": 10,
+    "judgment": 10
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 10
+   }
+  },
+  "shown": [
+   "sc-7999f6858ead3c76:25237",
+   "sc-9675015a9a3e2793:11247",
+   "sc-7999f6858ead3c76:21924",
+   "sc-03d72be4fab2889e:50854",
+   "sc-10cf092d7ab21198:16462",
+   "sc-ab2a746e4d3deaf9:62111",
+   "sc-10cf092d7ab21198:12656",
+   "sc-ab2a746e4d3deaf9:47774",
+   "sc-03d72be4fab2889e:31025",
+   "sc-d49d61fc4803b680:21528",
+   "sc-e091b892fd595c25:6974",
+   "sc-6d3bed30d71b7af9:90545",
+   "sc-efbf193a24e75f12:10087",
+   "sc-8fcec41b4f558d04:25145",
+   "sc-8fcec41b4f558d04:17689",
+   "sc-d49d61fc4803b680:3444",
+   "sc-45e5c37cca63743f:93724",
+   "sc-45e5c37cca63743f:852",
+   "sc-649bcb272dd36a69:5700",
+   "sc-cfa7f5bb44d427fb:12803"
+  ],
+  "ms": 493.8
+ },
+ {
+  "question": "R02",
+  "query": "contemporaneous protest economic duress waiver unilateral assertion",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 2
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:62111",
+   "sc-d49d61fc4803b680:3444",
+   "sc-a2ed0c333c005b26:19451",
+   "sc-ab2a746e4d3deaf9:18916",
+   "sc-02cb57b113ddae02:14912",
+   "sc-169e9596b5d8ba4a:66425",
+   "sc-10cf092d7ab21198:9665",
+   "sc-169e9596b5d8ba4a:62629",
+   "sc-7d10951f74793108:55456",
+   "sc-992b890930eeaa89:4942",
+   "sc-02cb57b113ddae02:24190",
+   "sc-1b274f17b9d58518:3882",
+   "sc-4c4284c9c3e39208:6557",
+   "sc-abaf0e20b5b849c1:29725",
+   "sc-efbf193a24e75f12:11658",
+   "sc-2844eb1ef658b157:17057",
+   "sc-7999f6858ead3c76:21924",
+   "sc-dafc4b9835ab75c3:21313",
+   "sc-d49d61fc4803b680:20433",
+   "sc-eca0bff456758075:68368"
+  ],
+  "ms": 366.4
+ },
+ {
+  "question": "R02",
+  "query": "contemporaneous protest economic duress waiver unilateral assertion",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": 3,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 1
+   }
+  },
+  "shown": [
+   "sc-d49d61fc4803b680:3444",
+   "sc-10cf092d7ab21198:9665",
+   "sc-ab2a746e4d3deaf9:62111",
+   "sc-02cb57b113ddae02:14912",
+   "sc-10cf092d7ab21198:6266",
+   "sc-737608da632f41d1:29117",
+   "sc-2b81e6d39b3451b3:44125",
+   "sc-a6aa042ca337af37:11239",
+   "sc-a2ed0c333c005b26:19451",
+   "sc-1b274f17b9d58518:8469",
+   "sc-45e5c37cca63743f:112433",
+   "sc-1b274f17b9d58518:3882",
+   "sc-2b81e6d39b3451b3:37320",
+   "sc-da665960dda3434a:20417",
+   "sc-ab2a746e4d3deaf9:18916",
+   "sc-45e5c37cca63743f:80124",
+   "sc-abaf0e20b5b849c1:44341",
+   "sc-8fcec41b4f558d04:17689",
+   "sc-169e9596b5d8ba4a:66425",
+   "sc-169e9596b5d8ba4a:62629"
+  ],
+  "ms": 366.7
+ },
+ {
+  "question": "R02",
+  "query": "commercial pressure financial stringency does not invalidate settlement",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE06": {
+    "passage": 15,
+    "judgment": 3
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:62060",
+   "sc-9675015a9a3e2793:10659",
+   "sc-d49d61fc4803b680:19799",
+   "sc-ab2a746e4d3deaf9:47423",
+   "sc-efbf193a24e75f12:10087",
+   "sc-03d72be4fab2889e:51777",
+   "sc-649bcb272dd36a69:25164",
+   "sc-649bcb272dd36a69:5700",
+   "sc-9675015a9a3e2793:7790",
+   "sc-8fcec41b4f558d04:41483",
+   "sc-c99fe723734e332b:27234",
+   "sc-a2ed0c333c005b26:19970",
+   "sc-e0d3efc5c258bc2d:4071",
+   "sc-8fcec41b4f558d04:31669",
+   "sc-d49d61fc4803b680:31895",
+   "sc-f0f102bf1167f038:13157",
+   "sc-c99fe723734e332b:23729",
+   "sc-41661940a7a83d7e:16221",
+   "sc-41661940a7a83d7e:10594",
+   "sc-6bad088d09bc41c0:29570"
+  ],
+  "ms": 220.7
+ },
+ {
+  "question": "R02",
+  "query": "commercial pressure financial stringency does not invalidate settlement",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": 4,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 1
+   }
+  },
+  "shown": [
+   "sc-d49d61fc4803b680:19799",
+   "sc-ab2a746e4d3deaf9:50891",
+   "sc-649bcb272dd36a69:25164",
+   "sc-ab2a746e4d3deaf9:62060",
+   "sc-8fcec41b4f558d04:31669",
+   "sc-9675015a9a3e2793:10659",
+   "sc-8fcec41b4f558d04:41483",
+   "sc-abaf0e20b5b849c1:49378",
+   "sc-abaf0e20b5b849c1:53583",
+   "sc-efbf193a24e75f12:10087",
+   "sc-03d72be4fab2889e:51777",
+   "sc-2438a5933b0f5db1:45497",
+   "sc-d49d61fc4803b680:2651",
+   "sc-649bcb272dd36a69:5700",
+   "sc-9675015a9a3e2793:7790",
+   "sc-2438a5933b0f5db1:91896",
+   "sc-c99fe723734e332b:27234",
+   "sc-a2ed0c333c005b26:19970",
+   "sc-e0d3efc5c258bc2d:4071",
+   "sc-737608da632f41d1:29117"
+  ],
+  "ms": 415.3
+ },
+ {
+  "question": "R02",
+  "query": "coercion unconscionable bargain economic pressure counterparty conduct settlement",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE06": {
+    "passage": 9,
+    "judgment": 2
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-d49d61fc4803b680:19799",
+   "sc-f0f102bf1167f038:13627",
+   "sc-ab2a746e4d3deaf9:50891",
+   "sc-9675015a9a3e2793:10789",
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-f0f102bf1167f038:8533",
+   "sc-7999f6858ead3c76:21924",
+   "sc-d49d61fc4803b680:30386",
+   "sc-02cb57b113ddae02:14912",
+   "sc-8fcec41b4f558d04:17689",
+   "sc-efbf193a24e75f12:11705",
+   "sc-03d72be4fab2889e:48311",
+   "sc-abaf0e20b5b849c1:34375",
+   "sc-e81b93f8b137786f:3066",
+   "sc-1cb9c27fb7eb900f:18496",
+   "sc-b054af6aaabcea54:6867",
+   "sc-2438a5933b0f5db1:23220",
+   "sc-169e9596b5d8ba4a:2415",
+   "sc-10cf092d7ab21198:13066"
+  ],
+  "ms": 456.7
+ },
+ {
+  "question": "R02",
+  "query": "coercion unconscionable bargain economic pressure counterparty conduct settlement",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 6
+   },
+   "RE06": {
+    "passage": 14,
+    "judgment": 6
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-7999f6858ead3c76:21924",
+   "sc-f0f102bf1167f038:8533",
+   "sc-d49d61fc4803b680:19799",
+   "sc-f0f102bf1167f038:13627",
+   "sc-abaf0e20b5b849c1:34375",
+   "sc-03d72be4fab2889e:48311",
+   "sc-02cb57b113ddae02:14912",
+   "sc-9675015a9a3e2793:10789",
+   "sc-10cf092d7ab21198:33446",
+   "sc-b054af6aaabcea54:6867",
+   "sc-d49d61fc4803b680:30386",
+   "sc-45e5c37cca63743f:852",
+   "sc-10cf092d7ab21198:11366",
+   "sc-2438a5933b0f5db1:30014",
+   "sc-f779aac6b4d00d4a:11102",
+   "sc-03d72be4fab2889e:57709",
+   "sc-2438a5933b0f5db1:52091"
+  ],
+  "ms": 526.9
+ },
+ {
+  "question": "R02",
+  "query": "burden of proof voluntariness no-dues certificate economic compulsion",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": 9,
+    "judgment": 9
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 9
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:63177",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-0edf5ac18a05548e:8691",
+   "sc-6e67584e2c0476ab:16492",
+   "sc-74f1b1c23655d62b:18039",
+   "sc-f0f102bf1167f038:17356",
+   "sc-efbf193a24e75f12:11705",
+   "sc-cfcdca7344c4dff1:6893",
+   "sc-d49d61fc4803b680:20820",
+   "sc-2844eb1ef658b157:6410",
+   "sc-efbf193a24e75f12:15333",
+   "sc-c99fe723734e332b:35530",
+   "sc-64aee658f87c97d9:7214",
+   "sc-cfcdca7344c4dff1:2532",
+   "sc-cb3188b9b1d47cf4:84214",
+   "sc-04aa1bcb8d622040:3475",
+   "sc-d49d61fc4803b680:6941",
+   "sc-0e96f9608e11acb1:45277",
+   "sc-0edf5ac18a05548e:5785",
+   "sc-7d10951f74793108:20937"
+  ],
+  "ms": 509.8
+ },
+ {
+  "question": "R02",
+  "query": "burden of proof voluntariness no-dues certificate economic compulsion",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": 2,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": 14,
+    "judgment": 11
+   },
+   "RE06": {
+    "passage": 11,
+    "judgment": 11
+   }
+  },
+  "shown": [
+   "sc-efbf193a24e75f12:11705",
+   "sc-ab2a746e4d3deaf9:63177",
+   "sc-efbf193a24e75f12:15333",
+   "sc-cfcdca7344c4dff1:6893",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-cb3188b9b1d47cf4:83232",
+   "sc-0edf5ac18a05548e:8691",
+   "sc-cfcdca7344c4dff1:2532",
+   "sc-2844eb1ef658b157:6410",
+   "sc-86d9d750cf82d93e:17310",
+   "sc-d49d61fc4803b680:29426",
+   "sc-6e67584e2c0476ab:16492",
+   "sc-64aee658f87c97d9:7214",
+   "sc-d49d61fc4803b680:20820",
+   "sc-10cf092d7ab21198:14761",
+   "sc-74f1b1c23655d62b:18039",
+   "sc-446023d711218a86:20017",
+   "sc-f0f102bf1167f038:17356",
+   "sc-10cf092d7ab21198:20652",
+   "sc-7999f6858ead3c76:21924"
+  ],
+  "ms": 435.0
+ },
+ {
+  "question": "R02",
+  "query": "Unconscionable exploitation of an opposing party's severe financial weakness is sufficient to invalidate a discharge of claims.",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-efbf193a24e75f12:13676",
+   "sc-ab2a746e4d3deaf9:11732",
+   "sc-ab2a746e4d3deaf9:30421",
+   "sc-178004e364ede1c0:7811",
+   "sc-efbf193a24e75f12:10039",
+   "sc-f0f102bf1167f038:12056",
+   "sc-9db6504df9ff1220:2210",
+   "sc-8e7a4911b7f0afcb:7388",
+   "sc-abaf0e20b5b849c1:28929",
+   "sc-b054af6aaabcea54:28982",
+   "sc-12c2883efa0b77c4:2382",
+   "sc-1efc9b85b708eafe:12074",
+   "sc-da665960dda3434a:29341",
+   "sc-e821279055922c34:1740",
+   "sc-a0a27618ff179612:11631",
+   "sc-d6fd1552c4194125:7790",
+   "sc-4c4284c9c3e39208:8257",
+   "sc-7999f6858ead3c76:25737",
+   "sc-9675015a9a3e2793:10655",
+   "sc-3654c4d3fa93d4e0:17406"
+  ],
+  "ms": 399.4
+ },
+ {
+  "question": "R02",
+  "query": "Unconscionable exploitation of an opposing party's severe financial weakness is sufficient to invalidate a discharge of claims.",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-efbf193a24e75f12:13676",
+   "sc-178004e364ede1c0:7811",
+   "sc-ab2a746e4d3deaf9:58864",
+   "sc-ab2a746e4d3deaf9:30421",
+   "sc-8e7a4911b7f0afcb:7388",
+   "sc-9db6504df9ff1220:2210",
+   "sc-12c2883efa0b77c4:2382",
+   "sc-abaf0e20b5b849c1:28929",
+   "sc-a0a27618ff179612:10287",
+   "sc-1efc9b85b708eafe:12074",
+   "sc-da665960dda3434a:29341",
+   "sc-9d4b1622c4a5b360:9031",
+   "sc-8b9e5a05744ade23:12072",
+   "sc-8b9e5a05744ade23:8721",
+   "sc-d66523f43dc503da:16575",
+   "sc-4c4284c9c3e39208:7415",
+   "sc-3654c4d3fa93d4e0:15709",
+   "sc-c99fe723734e332b:32089",
+   "sc-efbf193a24e75f12:10039",
+   "sc-f0f102bf1167f038:12056"
+  ],
+  "ms": 358.5
+ },
+ {
+  "question": "R02",
+  "query": "A settlement is robust against challenge unless unlawful pressure or coercion is directly attributable to the beneficiary of the release.",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 3
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:61637",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-d49d61fc4803b680:19799",
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-efbf193a24e75f12:11705",
+   "sc-f0f102bf1167f038:13157",
+   "sc-796c056cd27c4167:29380",
+   "sc-2844eb1ef658b157:11200",
+   "sc-992b890930eeaa89:4942",
+   "sc-8fcec41b4f558d04:29587",
+   "sc-fb51913248bb8089:31157",
+   "sc-b054af6aaabcea54:22261",
+   "sc-fb51913248bb8089:48167",
+   "sc-2a0201a6338e4e2f:20586",
+   "sc-f779aac6b4d00d4a:19590",
+   "sc-86d9d750cf82d93e:23911",
+   "sc-f381cb8bcde0bd6c:622",
+   "sc-d49d61fc4803b680:1168",
+   "sc-446023d711218a86:22243",
+   "sc-1efc9b85b708eafe:33829"
+  ],
+  "ms": 362.4
+ },
+ {
+  "question": "R02",
+  "query": "A settlement is robust against challenge unless unlawful pressure or coercion is directly attributable to the beneficiary of the release.",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": 3,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE06": {
+    "passage": 8,
+    "judgment": 2
+   }
+  },
+  "shown": [
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-d49d61fc4803b680:19799",
+   "sc-ab2a746e4d3deaf9:61637",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-b054af6aaabcea54:22261",
+   "sc-8fcec41b4f558d04:29587",
+   "sc-f0f102bf1167f038:11457",
+   "sc-d49d61fc4803b680:30547",
+   "sc-737608da632f41d1:29117",
+   "sc-efbf193a24e75f12:11705",
+   "sc-d23901aaee6e01cd:1520",
+   "sc-1b274f17b9d58518:3882",
+   "sc-4b46818ade686364:18171",
+   "sc-f779aac6b4d00d4a:19177",
+   "sc-e33527bc07342672:17008",
+   "sc-4c4284c9c3e39208:6557",
+   "sc-abaf0e20b5b849c1:47738",
+   "sc-796c056cd27c4167:29380",
+   "sc-2844eb1ef658b157:11200",
+   "sc-992b890930eeaa89:4942"
+  ],
+  "ms": 278.5
+ },
+ {
+  "question": "R02",
+  "query": "financial difficulty economic duress invalidate settlement",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": 3,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 8
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 8
+   }
+  },
+  "shown": [
+   "sc-9675015a9a3e2793:10789",
+   "sc-ab2a746e4d3deaf9:6197",
+   "sc-ab2a746e4d3deaf9:63177",
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-c99fe723734e332b:23729",
+   "sc-649bcb272dd36a69:5700",
+   "sc-9675015a9a3e2793:7790",
+   "sc-d49d61fc4803b680:3444",
+   "sc-c99fe723734e332b:32089",
+   "sc-f779aac6b4d00d4a:17887",
+   "sc-f779aac6b4d00d4a:9400",
+   "sc-7999f6858ead3c76:25237",
+   "sc-03d72be4fab2889e:31025",
+   "sc-4baca4dc8846854a:6068",
+   "sc-649bcb272dd36a69:21800",
+   "sc-dbf4fc5fb3102d53:56799",
+   "sc-2844eb1ef658b157:8106",
+   "sc-e0d3efc5c258bc2d:4071",
+   "sc-45e5c37cca63743f:32727",
+   "sc-79a891c57de78137:8082"
+  ],
+  "ms": 307.5
+ },
+ {
+  "question": "R02",
+  "query": "financial difficulty economic duress invalidate settlement",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": 3,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 7
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 7
+   }
+  },
+  "shown": [
+   "sc-9675015a9a3e2793:10789",
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-ab2a746e4d3deaf9:63177",
+   "sc-c99fe723734e332b:23729",
+   "sc-9675015a9a3e2793:7790",
+   "sc-ab2a746e4d3deaf9:6197",
+   "sc-d49d61fc4803b680:3444",
+   "sc-7999f6858ead3c76:25237",
+   "sc-c99fe723734e332b:32089",
+   "sc-737608da632f41d1:1782",
+   "sc-7999f6858ead3c76:21924",
+   "sc-f779aac6b4d00d4a:9400",
+   "sc-79a891c57de78137:6382",
+   "sc-649bcb272dd36a69:21800",
+   "sc-2844eb1ef658b157:8106",
+   "sc-abaf0e20b5b849c1:53583",
+   "sc-e5d38b7e10ede3d0:28900",
+   "sc-649bcb272dd36a69:5700",
+   "sc-4c4284c9c3e39208:6557",
+   "sc-d23901aaee6e01cd:260"
+  ],
+  "ms": 260.0
+ },
+ {
+  "question": "R02",
+  "query": "economic duress pressure settlement binding financial distress",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": 1,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 5
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 5
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:63177",
+   "sc-ab2a746e4d3deaf9:6197",
+   "sc-9675015a9a3e2793:10789",
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-d49d61fc4803b680:19799",
+   "sc-649bcb272dd36a69:5700",
+   "sc-e0d3efc5c258bc2d:4071",
+   "sc-9675015a9a3e2793:7790",
+   "sc-c99fe723734e332b:23729",
+   "sc-efbf193a24e75f12:10087",
+   "sc-7999f6858ead3c76:21924",
+   "sc-649bcb272dd36a69:21800",
+   "sc-d49d61fc4803b680:3444",
+   "sc-c99fe723734e332b:32089",
+   "sc-1b274f17b9d58518:3882",
+   "sc-f779aac6b4d00d4a:11982",
+   "sc-8fcec41b4f558d04:17689",
+   "sc-dbf4fc5fb3102d53:56799",
+   "sc-7999f6858ead3c76:25237",
+   "sc-737608da632f41d1:17099"
+  ],
+  "ms": 276.1
+ },
+ {
+  "question": "R02",
+  "query": "economic duress pressure settlement binding financial distress",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": 8,
+    "judgment": 8
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 8
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 4
+   }
+  },
+  "shown": [
+   "sc-abaf0e20b5b849c1:29695",
+   "sc-9675015a9a3e2793:10789",
+   "sc-649bcb272dd36a69:5700",
+   "sc-d49d61fc4803b680:19799",
+   "sc-7999f6858ead3c76:21924",
+   "sc-9675015a9a3e2793:7790",
+   "sc-649bcb272dd36a69:21800",
+   "sc-ab2a746e4d3deaf9:63177",
+   "sc-d49d61fc4803b680:3444",
+   "sc-ab2a746e4d3deaf9:6197",
+   "sc-8fcec41b4f558d04:16724",
+   "sc-8fcec41b4f558d04:29587",
+   "sc-abaf0e20b5b849c1:34375",
+   "sc-03d72be4fab2889e:50854",
+   "sc-e0d3efc5c258bc2d:4071",
+   "sc-26aa2adfaf277f30:4872",
+   "sc-c99fe723734e332b:23729",
+   "sc-efbf193a24e75f12:10087",
+   "sc-7e4e483983b04ca5:8675",
+   "sc-7999f6858ead3c76:15617"
+  ],
+  "ms": 309.7
+ },
+ {
+  "question": "R02",
+  "query": "voluntary execution consideration economic pressure full and final settlement",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 3
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:41194",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-d49d61fc4803b680:18852",
+   "sc-d49d61fc4803b680:1155",
+   "sc-7999f6858ead3c76:12796",
+   "sc-7999f6858ead3c76:25237",
+   "sc-efbf193a24e75f12:13676",
+   "sc-1b274f17b9d58518:18940",
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-9675015a9a3e2793:10789",
+   "sc-03d72be4fab2889e:32709",
+   "sc-fbe5315b0e321695:43515",
+   "sc-f0f102bf1167f038:13157",
+   "sc-8fcec41b4f558d04:22792",
+   "sc-03d72be4fab2889e:53250",
+   "sc-1b274f17b9d58518:15712",
+   "sc-649bcb272dd36a69:22024",
+   "sc-bb8a46fc76b55876:14124",
+   "sc-10cf092d7ab21198:35211",
+   "sc-cfa7f5bb44d427fb:12803"
+  ],
+  "ms": 378.4
+ },
+ {
+  "question": "R02",
+  "query": "voluntary execution consideration economic pressure full and final settlement",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 3
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-ab2a746e4d3deaf9:43265",
+   "sc-d49d61fc4803b680:18852",
+   "sc-d49d61fc4803b680:1155",
+   "sc-7999f6858ead3c76:11621",
+   "sc-7999f6858ead3c76:25237",
+   "sc-abaf0e20b5b849c1:29215",
+   "sc-8fcec41b4f558d04:22792",
+   "sc-03d72be4fab2889e:31025",
+   "sc-03d72be4fab2889e:53250",
+   "sc-10cf092d7ab21198:31747",
+   "sc-1b274f17b9d58518:18940",
+   "sc-8fcec41b4f558d04:17689",
+   "sc-eca0bff456758075:75015",
+   "sc-10cf092d7ab21198:19855",
+   "sc-efbf193a24e75f12:13676",
+   "sc-9675015a9a3e2793:10789",
+   "sc-abaf0e20b5b849c1:25729",
+   "sc-fbe5315b0e321695:43515",
+   "sc-f0f102bf1167f038:13157"
+  ],
+  "ms": 301.0
+ },
+ {
+  "question": "R02",
+  "query": "burden of proof disputed certificate financial duress",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 2
+   },
+   "RE04": {
+    "passage": 5,
+    "judgment": 2
+   },
+   "RE05": {
+    "passage": 11,
+    "judgment": 11
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 11
+   }
+  },
+  "shown": [
+   "sc-6e67584e2c0476ab:16492",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-abaf0e20b5b849c1:29685",
+   "sc-efbf193a24e75f12:10087",
+   "sc-ab2a746e4d3deaf9:61439",
+   "sc-74f1b1c23655d62b:18039",
+   "sc-f0f102bf1167f038:17356",
+   "sc-f779aac6b4d00d4a:38517",
+   "sc-c99fe723734e332b:30802",
+   "sc-c99fe723734e332b:37426",
+   "sc-d49d61fc4803b680:21921",
+   "sc-efbf193a24e75f12:15333",
+   "sc-0edf5ac18a05548e:8691",
+   "sc-d49d61fc4803b680:3444",
+   "sc-cfcdca7344c4dff1:2532",
+   "sc-cfa7f5bb44d427fb:129527",
+   "sc-f0f102bf1167f038:12238",
+   "sc-d3ea0c802db5c7b7:24054",
+   "sc-64aee658f87c97d9:7214",
+   "sc-cfcdca7344c4dff1:6893"
+  ],
+  "ms": 259.7
+ },
+ {
+  "question": "R02",
+  "query": "burden of proof disputed certificate financial duress",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE04": {
+    "passage": 8,
+    "judgment": 4
+   },
+   "RE05": {
+    "passage": 19,
+    "judgment": 9
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": 9
+   }
+  },
+  "shown": [
+   "sc-abaf0e20b5b849c1:29685",
+   "sc-6e67584e2c0476ab:16492",
+   "sc-efbf193a24e75f12:10087",
+   "sc-ab2a746e4d3deaf9:49159",
+   "sc-f0f102bf1167f038:17356",
+   "sc-efbf193a24e75f12:15333",
+   "sc-cfcdca7344c4dff1:2532",
+   "sc-ab2a746e4d3deaf9:61439",
+   "sc-d49d61fc4803b680:2104",
+   "sc-cfcdca7344c4dff1:6893",
+   "sc-80c1d776f0a6abcd:6803",
+   "sc-c99fe723734e332b:5064",
+   "sc-74f1b1c23655d62b:18039",
+   "sc-136cc12d6adecfe4:1297",
+   "sc-f779aac6b4d00d4a:38517",
+   "sc-c99fe723734e332b:30802",
+   "sc-12cb93e0f0bcbd28:8158",
+   "sc-3654c4d3fa93d4e0:15709",
+   "sc-d49d61fc4803b680:21921",
+   "sc-1efc9b85b708eafe:9468"
+  ],
+  "ms": 274.7
+ },
+ {
+  "question": "R02",
+  "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE06": {
+    "passage": 9,
+    "judgment": 3
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-d49d61fc4803b680:18528",
+   "sc-efbf193a24e75f12:8343",
+   "sc-c99fe723734e332b:32089",
+   "sc-efbf193a24e75f12:15552",
+   "sc-be3a73f3012233ce:12734",
+   "sc-2438a5933b0f5db1:35307",
+   "sc-d49d61fc4803b680:31609",
+   "sc-4c4284c9c3e39208:7292",
+   "sc-f779aac6b4d00d4a:14807",
+   "sc-3b7650ffed923dad:26873",
+   "sc-9d4b1622c4a5b360:5165",
+   "sc-af6eccb2791bee1c:28136",
+   "sc-f779aac6b4d00d4a:10361",
+   "sc-f28f8bd84b889bdf:18839",
+   "sc-8fcec41b4f558d04:23585",
+   "sc-8fcec41b4f558d04:29913",
+   "sc-10cf092d7ab21198:27442",
+   "sc-20b8205f2493d30c:69184"
+  ],
+  "ms": 254.2
+ },
+ {
+  "question": "R02",
+  "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 7
+   },
+   "RE06": {
+    "passage": 11,
+    "judgment": 7
+   }
+  },
+  "shown": [
+   "sc-c99fe723734e332b:31554",
+   "sc-efbf193a24e75f12:8343",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-f779aac6b4d00d4a:12949",
+   "sc-4c4284c9c3e39208:7292",
+   "sc-d49d61fc4803b680:18528",
+   "sc-9d4b1622c4a5b360:5165",
+   "sc-abaf0e20b5b849c1:28715",
+   "sc-f779aac6b4d00d4a:9279",
+   "sc-d49d61fc4803b680:31609",
+   "sc-efbf193a24e75f12:15552",
+   "sc-1efc9b85b708eafe:12074",
+   "sc-9d4b1622c4a5b360:7587",
+   "sc-abaf0e20b5b849c1:48727",
+   "sc-737608da632f41d1:27215",
+   "sc-be3a73f3012233ce:12734",
+   "sc-2438a5933b0f5db1:35307",
+   "sc-3b7650ffed923dad:26873",
+   "sc-af6eccb2791bee1c:28136"
+  ],
+  "ms": 407.5
+ },
+ {
+  "question": "R02",
+  "query": "yes: A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE06": {
+    "passage": 8,
+    "judgment": 3
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-d49d61fc4803b680:18528",
+   "sc-efbf193a24e75f12:8343",
+   "sc-c99fe723734e332b:32089",
+   "sc-2438a5933b0f5db1:35307",
+   "sc-be3a73f3012233ce:12734",
+   "sc-d49d61fc4803b680:31609",
+   "sc-f779aac6b4d00d4a:14807",
+   "sc-f779aac6b4d00d4a:10361",
+   "sc-3b7650ffed923dad:26873",
+   "sc-9d4b1622c4a5b360:4625",
+   "sc-4c4284c9c3e39208:7292",
+   "sc-af6eccb2791bee1c:28136",
+   "sc-8fcec41b4f558d04:29913",
+   "sc-f28f8bd84b889bdf:18839",
+   "sc-10cf092d7ab21198:27442",
+   "sc-8fcec41b4f558d04:23585",
+   "sc-20b8205f2493d30c:69184",
+   "sc-8dc1834aef48911f:33276"
+  ],
+  "ms": 372.3
+ },
+ {
+  "question": "R02",
+  "query": "yes: A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 8
+   },
+   "RE06": {
+    "passage": 10,
+    "judgment": 8
+   }
+  },
+  "shown": [
+   "sc-efbf193a24e75f12:8343",
+   "sc-c99fe723734e332b:31554",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-f779aac6b4d00d4a:12949",
+   "sc-9d4b1622c4a5b360:4625",
+   "sc-f779aac6b4d00d4a:9279",
+   "sc-d49d61fc4803b680:18528",
+   "sc-4c4284c9c3e39208:7292",
+   "sc-d49d61fc4803b680:31609",
+   "sc-9d4b1622c4a5b360:7587",
+   "sc-9675015a9a3e2793:8817",
+   "sc-737608da632f41d1:27215",
+   "sc-abaf0e20b5b849c1:28715",
+   "sc-2438a5933b0f5db1:35307",
+   "sc-abaf0e20b5b849c1:48727",
+   "sc-be3a73f3012233ce:12734",
+   "sc-3b7650ffed923dad:26873",
+   "sc-af6eccb2791bee1c:28136",
+   "sc-8fcec41b4f558d04:29913"
+  ],
+  "ms": 450.4
+ },
+ {
+  "question": "R02",
+  "query": "no: A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 1
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 4
+   },
+   "RE06": {
+    "passage": 8,
+    "judgment": 4
+   }
+  },
+  "shown": [
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-efbf193a24e75f12:8343",
+   "sc-d49d61fc4803b680:18528",
+   "sc-c99fe723734e332b:32089",
+   "sc-efbf193a24e75f12:15333",
+   "sc-be3a73f3012233ce:12734",
+   "sc-d49d61fc4803b680:31609",
+   "sc-2438a5933b0f5db1:35307",
+   "sc-4c4284c9c3e39208:7292",
+   "sc-3b7650ffed923dad:26873",
+   "sc-f779aac6b4d00d4a:14807",
+   "sc-af6eccb2791bee1c:28136",
+   "sc-9d4b1622c4a5b360:5165",
+   "sc-f779aac6b4d00d4a:10361",
+   "sc-f28f8bd84b889bdf:18839",
+   "sc-8fcec41b4f558d04:29913",
+   "sc-10cf092d7ab21198:27442",
+   "sc-8dc1834aef48911f:33276",
+   "sc-8fcec41b4f558d04:23585"
+  ],
+  "ms": 252.0
+ },
+ {
+  "question": "R02",
+  "query": "no: A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": 3
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": 10
+   },
+   "RE06": {
+    "passage": 10,
+    "judgment": 10
+   }
+  },
+  "shown": [
+   "sc-efbf193a24e75f12:8343",
+   "sc-c99fe723734e332b:32089",
+   "sc-ab2a746e4d3deaf9:50684",
+   "sc-ab2a746e4d3deaf9:58209",
+   "sc-4c4284c9c3e39208:7292",
+   "sc-f779aac6b4d00d4a:12949",
+   "sc-abaf0e20b5b849c1:48727",
+   "sc-9d4b1622c4a5b360:5165",
+   "sc-f779aac6b4d00d4a:9279",
+   "sc-d49d61fc4803b680:31609",
+   "sc-d49d61fc4803b680:18528",
+   "sc-71a194b827fe7b96:43518",
+   "sc-efbf193a24e75f12:15333",
+   "sc-9d4b1622c4a5b360:7587",
+   "sc-9675015a9a3e2793:8817",
+   "sc-abaf0e20b5b849c1:28715",
+   "sc-737608da632f41d1:27215",
+   "sc-be3a73f3012233ce:12734",
+   "sc-2438a5933b0f5db1:35307",
+   "sc-3b7650ffed923dad:26873"
+  ],
+  "ms": 326.4
+ },
+ {
+  "question": "R02",
+  "query": "contrary view of the court",
+  "setup": "default",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-1efc9b85b708eafe:19740",
+   "sc-446023d711218a86:15918",
+   "sc-dd0668ed6ac0c7c3:7080",
+   "sc-169e9596b5d8ba4a:19406",
+   "sc-2438a5933b0f5db1:23467",
+   "sc-45e5c37cca63743f:47455",
+   "sc-1ec802041ee41294:13041",
+   "sc-1efc9b85b708eafe:24953",
+   "sc-1834b6bd92570f3f:37904",
+   "sc-46177ea269acd6e5:35152",
+   "sc-7999f6858ead3c76:27718",
+   "sc-cfa7f5bb44d427fb:2214",
+   "sc-2438a5933b0f5db1:15045",
+   "sc-fb51913248bb8089:74485",
+   "sc-a5d5fb4b33af8e5f:23297",
+   "sc-03d72be4fab2889e:5856",
+   "sc-169e9596b5d8ba4a:71775",
+   "sc-063a67367afddce7:22163",
+   "sc-6d3bed30d71b7af9:78768",
+   "sc-bec88fc1a11ac879:22041"
+  ],
+  "ms": 539.9
+ },
+ {
+  "question": "R02",
+  "query": "contrary view of the court",
+  "setup": "with metadata",
+  "places": {
+   "RE03": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE04": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE05": {
+    "passage": null,
+    "judgment": null
+   },
+   "RE06": {
+    "passage": null,
+    "judgment": null
+   }
+  },
+  "shown": [
+   "sc-dd0668ed6ac0c7c3:7080",
+   "sc-2438a5933b0f5db1:18080",
+   "sc-fe54c077efe58bec:4916",
+   "sc-1efc9b85b708eafe:59158",
+   "sc-fbe5315b0e321695:52044",
+   "sc-7999f6858ead3c76:27718",
+   "sc-0e96f9608e11acb1:62722",
+   "sc-1efc9b85b708eafe:19740",
+   "sc-446023d711218a86:15918",
+   "sc-063a67367afddce7:22163",
+   "sc-02cb57b113ddae02:30191",
+   "sc-86d9d750cf82d93e:22408",
+   "sc-bc16a238af94de98:31036",
+   "sc-169e9596b5d8ba4a:66743",
+   "sc-03d72be4fab2889e:5856",
+   "sc-64aee658f87c97d9:10544",
+   "sc-0e96f9608e11acb1:65715",
+   "sc-79a891c57de78137:4154",
+   "sc-90582fc2ad6db247:9256",
+   "sc-169e9596b5d8ba4a:19406"
+  ],
+  "ms": 382.4
+ }
+]

@@ -340,6 +340,32 @@ def test_uncovered_parts_go_back_into_the_plan_once(living):
     assert len(model.prompts("task")) == 2
 
 
+def test_the_ablation_removes_the_return_to_the_plan_and_nothing_else(living):
+    """The compared component is off. The supervisor's own check of the finished answer is another one."""
+    first = report(parts=[part("Who brings the lease?", "answered")])
+    run, model = living(ALL, reports=[first])
+    run.options.coverage_check = False
+    serve(run, "tomasz", ASK)
+    assert run.store.all("SELECT 1 FROM trace WHERE name = 'replan'") == []
+    assert len(model.prompts("task")) == 1
+    assert "Show the plan of the roof" in model.prompts("report")[1].split("Problems found")[1]
+
+
+def test_half_the_calls_is_the_only_change_of_the_smaller_budget(living, monkeypatch):
+    from eval import compare
+
+    run, _ = living(ALL, reports=[report()])
+    whole, tools, access = run.gateway.max_model_calls, run.gateway.max_tool_calls, [*run.gateway.tools]
+    monkeypatch.setattr(compare.session, "build_options", lambda *a: run.options)
+    monkeypatch.setattr(compare.Living, "reopen", lambda folder, options: run)
+    compare.reopen(run.folder, "adaptive", "structured", None, "half-budget")
+    assert run.gateway.max_model_calls == whole // 2 and run.options.coverage_check is True
+    assert (run.gateway.max_tool_calls, run.gateway.tools) == (tools, access)
+    serve(run, "tomasz", "Who brings the lease?")
+    assert run.gateway.max_model_calls == whole // 2, "the limit holds while a request is served"
+    assert run.gateway.max_tool_calls == tools
+
+
 def test_asking_sentences_are_found_without_any_list_of_topics():
     text = "I moved the file. Which copy counts? Please compare both. Keep it short."
     assert coverage.unreached(text, ["Which copy counts?"]) == ["Please compare both.", "Keep it short."]
