@@ -66,6 +66,10 @@ class LibraryError(Exception):
     """This one resource cannot be read. Others are not affected."""
 
 
+class UnknownJudgment(LibraryError):
+    """The library is fine, and has no such text."""
+
+
 class Library:
     def __init__(self, data: Path, index: Path, ranker: Ranker | None = None) -> None:
         self.data, self.ranker = data, ranker
@@ -300,8 +304,18 @@ class Library:
             raise LibraryError(f"source_version must be one of {', '.join(TEXTS)}")
         found = self._record(TEXTS[source_version], document_id)
         if found is None:
-            raise LibraryError(f"no judgment {document_id!r} in {source_version}")
+            raise UnknownJudgment(f"no judgment {document_id!r} in {source_version}")
         return found[1]["text"]
+
+    def judgment(self, document_id: str, source_version: str) -> dict[str, Any]:
+        """One whole text, for a person who opens a citation. No tool of the agent returns this much."""
+        text = self.text(document_id, source_version)
+        row = self.db.execute(
+            "SELECT * FROM records WHERE path = ? AND document_id = ?", (TEXTS[source_version], document_id)
+        ).fetchone()
+        about = {k: row[k] for k in ("title", "decided", "court")}
+        about |= {"length": len(text), "source_text_sha256": row["sha256"]}
+        return {"document_id": document_id, "source_version": source_version, **about, "text": text}
 
     def passage(self, document_id: str, source_version: str, start: int, end: int) -> dict[str, Any]:
         """Raw text between two offsets, with the version and the fingerprint of the whole text."""

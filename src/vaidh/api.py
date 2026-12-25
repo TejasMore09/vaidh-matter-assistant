@@ -14,9 +14,9 @@ import re
 import subprocess
 import sys
 import uuid
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator, Callable, Iterator
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Response
 from fastapi import Request as HttpRequest
@@ -24,331 +24,64 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict
 
 from vaidh import sandbox
-from vaidh.core.config import ROOT, RUNS_DIR
+from vaidh.api_models import (
+    ApprovalList,
+    ApproveBody,
+    Approved,
+    AskBody,
+    BreakReport,
+    Deleted,
+    DocumentText,
+    DocumentVersion,
+    Edition,
+    Graph,
+    Impact,
+    Investigation,
+    InvestigationInfo,
+    JudgmentText,
+    MemoryView,
+    MissingEvidence,
+    PersonInfo,
+    ProposalLine,
+    Queued,
+    RequestView,
+    ResumeRun,
+    RunInfo,
+    RunLimits,
+    Started,
+    StartRun,
+    State,
+    TimelineEntry,
+    ToolInfo,
+    TraceRow,
+    WindowView,
+)
+from vaidh.core.config import ROOT, RUNS_DIR, load_config
 from vaidh.core.db import Store
 from vaidh.core.scope import Scope
 from vaidh.insight import impact, missing
-from vaidh.session import approve_proposal, branch_name, desk, forget_memory, new_folder, queue
+from vaidh.session import (
+    DATA_DIR,
+    INDEX,
+    approve_proposal,
+    branch_name,
+    desk,
+    forget_memory,
+    new_folder,
+    queue,
+)
 from vaidh.storyformat import Actor, World
 from vaidh.supervisor import investigation, view
 from vaidh.supervisor.faults import Faults
 from vaidh.supervisor.living import RunBusy, is_busy
 from vaidh.tools.actions import approval_status, visible_approvals
 from vaidh.tools.base import ToolContext
+from vaidh.tools.library import Library, LibraryError, UnknownJudgment
 
 POLL_SECONDS = 0.4
 RUN_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,120}")
-
-
-class Model(BaseModel):
-    model_config = ConfigDict(extra="allow")
-
-
-class RunInfo(BaseModel):
-    run: str
-    scenario: str
-    strategy: str
-    memory: str
-    llm_mode: str
-    busy: bool
-    clock: str | None
-    seq: int
-    last_event: str | None
-    waiting_requests: int
-    sandbox_of: str | None = None
-
-
-class PersonInfo(BaseModel):
-    actor_id: str
-    name: str
-    role: str
-    matter: str
-    may_approve: bool
-    may_execute: bool
-
-
-class StartRun(BaseModel):
-    strategy: Literal["adaptive", "single", "pipeline"] = "adaptive"
-    memory: Literal["structured", "recent", "full", "summary"] = "structured"
-    until: str | None = None
-
-
-class ResumeRun(BaseModel):
-    from_event: str | None = None
-    until: str | None = None
-
-
-class Started(BaseModel):
-    run: str
-    status: Literal["started"] = "started"
-
-
-class AskBody(BaseModel):
-    text: str
-    request_id: str | None = None
-
-
-class Queued(BaseModel):
-    run: str
-    request_id: str
-    turn: int
-    status: Literal["queued"] = "queued"
-
-
-class ApproveBody(BaseModel):
-    action_id: str
-    payload_hash: str
-    carry_out: bool = False
-
-
-class Approved(BaseModel):
-    approval_id: str
-    action_id: str
-    request_id: str | None = None
-
-
-class RequestView(Model):
-    turn: int
-    request_id: str
-    delivery_id: str
-    kind: str
-    channel: str
-    actor_id: str
-    matter: str
-    visibility: str
-    text: str
-    attachments: dict[str, Any]
-    at: str | None
-    status: str
-    outcome: str | None
-    answer: str | None
-    facts: dict[str, Any]
-    clarification_questions: list[str]
-    deliverables: list[dict[str, Any]]
-    evidence_ids: list[str]
-    failure: str | None
-
-
-class DocumentVersion(BaseModel):
-    doc_id: str
-    version: int
-    label: str
-    matter: str
-    visibility: str
-    kind: str
-    sha256: str
-    arrived_seq: int
-    current: bool
-
-
-class DocumentText(DocumentVersion):
-    text: str
-
-
-class ProposalView(Model):
-    uid: str
-    version: int
-    type: str
-    fields: dict[str, Any]
-    payload_hash: str
-    status: str
-    sources: list[dict[str, str]]
-
-
-class ApprovalView(Model):
-    approval_id: str
-    approver: str
-    action_id: str
-    type: str
-    fields: dict[str, Any]
-    payload_hash: str
-    state: Literal["approved", "needs_approval", "carried_out"]
-    reason: str
-
-
-class ApprovalList(BaseModel):
-    proposals: list[ProposalView]
-    approvals: list[ApprovalView]
-    may_approve: bool
-
-
-class EventInfo(BaseModel):
-    seq: int | None
-    event_id: str | None
-    at: str | None
-
-
-class State(BaseModel):
-    event: EventInfo
-    documents: list[DocumentVersion]
-    artifacts: list[dict[str, Any]]
-    items: list[dict[str, Any]]
-    claims: list[dict[str, Any]]
-    followups: list[dict[str, Any]]
-    memory: list[dict[str, Any]]
-    proposals: list[ProposalView]
-    approvals: list[dict[str, Any]]
-    receipts: list[dict[str, Any]]
-    tasks: list[dict[str, Any]]
-    calendar: list[dict[str, Any]]
-    outbox: list[dict[str, Any]]
-    reviews: list[dict[str, Any]]
-    requests: list[RequestView]
-    research: list[dict[str, Any]] = []
-
-
-class MemoryView(BaseModel):
-    memory: list[dict[str, Any]]
-    claims: list[dict[str, Any]]
-    followups: list[dict[str, Any]]
-    contexts: list[dict[str, Any]]
-
-
-class Deleted(BaseModel):
-    uid: str
-    made_stale: list[str]
-    snapshots_cleaned: int
-    recorded_responses_removed: int
-
-
-class InvestigationInfo(BaseModel):
-    inquiry: int
-    request_id: str | None
-    question: str | None
-    last_turn: int
-    issues: int
-    findings: int
-    conclusions: int
-    reopened: int
-
-
-class Finding(BaseModel):
-    claim: str
-    status: str
-    issue: str | None
-    side: str | None
-    role: str | None
-    statement: str
-    sources: list[dict[str, Any]]
-    reason: str | None
-
-
-class Investigation(BaseModel):
-    inquiry: int
-    issues: list[dict[str, Any]]
-    facts: list[dict[str, Any]]
-    enquiries: list[dict[str, Any]]
-    evidence: list[dict[str, Any]]
-    findings: list[Finding]
-    rejected: list[Finding]
-    unavailable_authorities: list[dict[str, Any]]
-    authorities: list[dict[str, Any]]
-    challenges: list[dict[str, Any]]
-    conclusions: list[dict[str, Any]]
-    gaps: list[dict[str, Any]]
-    stops: list[dict[str, Any]]
-
-
-class WindowView(BaseModel):
-    window_id: int
-    event_id: str
-    strategy: str
-    actor_id: str
-    turn: int | None
-    decision: Literal["wait", "review", "no_review"]
-    reason: str | None
-    seq: int
-    opened: str
-    closed: str | None
-    documents: list[dict[str, Any]]
-    reviews: list[dict[str, Any]]
-
-
-class ProposalLine(Model):
-    uid: str
-    version: int
-    type: str
-    status: str
-    fields: dict[str, Any]
-    payload_hash: str
-    owner: str | None
-    due: str | None
-    about: dict[str, Any]
-    sources: list[dict[str, Any]]
-
-
-class Impact(BaseModel):
-    document: str
-    version: str
-    kind: str
-    event: str | None
-    seq: int
-    replaced: list[str]
-    stale: list[dict[str, Any]]
-    reopened_conclusions: list[dict[str, Any]]
-    approvals_no_longer_valid: list[dict[str, Any]]
-    left_alone: list[dict[str, Any]]
-
-
-class MissingEvidence(BaseModel):
-    open_conclusions: list[dict[str, Any]]
-    missing: list[dict[str, Any]]
-    without_a_named_gap: list[str]
-    note: str
-
-
-class BreakReport(BaseModel):
-    run: str
-    copy_of: str
-    change: dict[str, Any]
-    status: Literal["waiting", "working", "finished"]
-    result: dict[str, Any] | None
-
-
-class Node(BaseModel):
-    id: str
-    type: str
-    label: str
-    version: int
-    status: str
-
-
-class Edge(BaseModel):
-    child: str
-    parent: str
-    parent_version: int
-    current: bool
-
-
-class Graph(BaseModel):
-    nodes: list[Node]
-    edges: list[Edge]
-
-
-class TraceRow(BaseModel):
-    n: int
-    ts: str
-    seq: int
-    turn: int
-    task_id: str | None
-    kind: str
-    name: str
-    status: str
-    started: float | None
-    ended: float | None
-    input: Any
-    output: Any
-
-
-class TimelineEntry(BaseModel):
-    seq: int
-    event_id: str
-    type: str | None = None
-    at: str | None = None
-    request_id: str | None = None
 
 
 class Session:
@@ -360,6 +93,8 @@ class Session:
 
 
 router = APIRouter()
+# A field that a saved record does not have is not made up.
+AS_SAVED: Any = {"response_model_exclude_unset": True}
 
 
 def folder_of(run: str, http: HttpRequest) -> Path:
@@ -485,6 +220,19 @@ def events(me: As) -> list[TimelineEntry]:
     return entries
 
 
+@router.get("/api/runs/{run}/tools", response_model=list[ToolInfo])
+def tools(me: As) -> list[dict[str, Any]]:
+    """The tools that a request of this run has, and which of them the sandbox can switch off."""
+    return sandbox.tools()
+
+
+@router.get("/api/runs/{run}/limits", response_model=RunLimits)
+def limits(me: As) -> dict[str, Any]:
+    """What one request may use, for each kind of request, under the settings that hold now. The kinds are
+    those of `kind` in a request."""
+    return view.limits(me.world, load_config())
+
+
 # --- requests ----------------------------------------------------------------------------
 @router.get("/api/runs/{run}/requests", response_model=list[RequestView])
 def requests(me: As) -> list[dict[str, Any]]:
@@ -511,7 +259,7 @@ def ask(run: str, body: AskBody, me: As, folder: Folder, http: HttpRequest) -> Q
 
 
 # --- approvals ---------------------------------------------------------------------------
-@router.get("/api/runs/{run}/approvals", response_model=ApprovalList)
+@router.get("/api/runs/{run}/approvals", response_model=ApprovalList, **AS_SAVED)
 def approvals(me: As) -> dict[str, Any]:
     found = view.state(me.store, me.scope)
     approvers = me.world.approvers(me.scope.matter)
@@ -557,7 +305,7 @@ def approve(
 
 
 # --- the matter --------------------------------------------------------------------------
-@router.get("/api/runs/{run}/state", response_model=State)
+@router.get("/api/runs/{run}/state", response_model=State, **AS_SAVED)
 def state(
     me: As, event: Annotated[str | None, Query(description="event ID or number; now if left out")] = None
 ) -> dict[str, Any]:
@@ -586,7 +334,26 @@ def document_text(doc_id: str, me: As, version: str | None = None) -> dict[str, 
     raise HTTPException(404, "no such document")
 
 
-@router.get("/api/runs/{run}/memory", response_model=MemoryView)
+@router.get("/api/runs/{run}/library/{document_id}", response_model=JudgmentText)
+def judgment_text(
+    document_id: str, me: As, http: HttpRequest, version: Edition = "clean_v1"
+) -> dict[str, Any]:
+    """The whole text of one judgment in the edition that a citation names (`source_version`). The library
+    is public court text, the same for every person of the run."""
+    library = http.app.state.library()
+    if library is None:
+        raise HTTPException(503, "the court library is not installed")
+    try:
+        return library.judgment(document_id, version)
+    except UnknownJudgment:
+        raise HTTPException(404, "no such judgment in this edition") from None
+    except LibraryError as error:
+        raise HTTPException(503, f"the court library cannot be read: {error}") from None
+    finally:
+        library.close()
+
+
+@router.get("/api/runs/{run}/memory", response_model=MemoryView, **AS_SAVED)
 def memory(me: As) -> dict[str, Any]:
     """Saved memory, claims and follow-ups, and what each request's context included or left out."""
     found = view.state(me.store, me.scope)
@@ -619,7 +386,7 @@ def investigations(me: As) -> list[dict[str, Any]]:
     return investigation.listing(_reading(me))
 
 
-@router.get("/api/runs/{run}/investigations/{inquiry}", response_model=Investigation)
+@router.get("/api/runs/{run}/investigations/{inquiry}", response_model=Investigation, **AS_SAVED)
 def one_investigation(inquiry: int, me: As) -> dict[str, Any]:
     """Issues with both positions, enquiries with their reasons, evidence, findings with quotes and
     offsets, rejected claims, challenges, conclusions, authorities that are not available, and gaps."""
@@ -633,21 +400,21 @@ def _reading(me: Session) -> ToolContext:
     return ToolContext(me.store, me.scope, Faults(), frozenset())
 
 
-@router.get("/api/runs/{run}/windows", response_model=list[WindowView])
+@router.get("/api/runs/{run}/windows", response_model=list[WindowView], **AS_SAVED)
 def windows(me: As) -> list[dict[str, Any]]:
     """The observation windows after document changes: what the workflow strategy decided and why, and how
     the review of each document ended."""
     return view.windows(me.store, me.scope)
 
 
-@router.get("/api/runs/{run}/proposals", response_model=list[ProposalLine])
+@router.get("/api/runs/{run}/proposals", response_model=list[ProposalLine], **AS_SAVED)
 def proposals(me: As, status: str | None = None) -> list[dict[str, Any]]:
     """Every proposal with its owner, due date and sources, also those replaced, cancelled or carried out.
     An owner or a date that nobody named is null."""
     return [p for p in view.proposals(me.store, me.scope) if status in {None, p["status"]}]
 
 
-@router.get("/api/runs/{run}/documents/{doc_id}/impact", response_model=Impact)
+@router.get("/api/runs/{run}/documents/{doc_id}/impact", response_model=Impact, **AS_SAVED)
 def document_impact(doc_id: str, me: As, version: str | None = None) -> dict[str, Any]:
     """What one version of a document did: what became stale, which conclusions reopened, which approvals
     stopped being valid, and what was left alone and why. Read from the saved records; no model is used."""
@@ -657,7 +424,7 @@ def document_impact(doc_id: str, me: As, version: str | None = None) -> dict[str
         raise HTTPException(404, "no such document") from None
 
 
-@router.get("/api/runs/{run}/missing-evidence", response_model=MissingEvidence)
+@router.get("/api/runs/{run}/missing-evidence", response_model=MissingEvidence, **AS_SAVED)
 def missing_evidence(me: As, inquiry: int | None = None) -> dict[str, Any]:
     """For each open conclusion: the missing evidence, the premise it would test, and whether it could
     strengthen, weaken or reverse the conclusion. Ranked by how many conclusions depend on it."""
@@ -667,8 +434,9 @@ def missing_evidence(me: As, inquiry: int | None = None) -> dict[str, Any]:
 # --- the sandbox -------------------------------------------------------------------------
 @router.post("/api/runs/{run}/break", response_model=Started, status_code=202)
 def break_it(body: sandbox.Break, me: As, folder: Folder, http: HttpRequest) -> Started:
-    """Break a copy: kill the worker at a point, switch a tool off, or change a document. The run in the
-    address is only read. The answer names the copy; read what happened from its `break` endpoint."""
+    """Break a copy: kill the worker at a point, switch a tool off, change a document, or deliver once more
+    a message that was delivered already. The run in the address is only read. The answer names the copy;
+    read what happened from its `break` endpoint."""
     if body.from_event and body.from_event not in view.event_numbers(me.store):
         raise HTTPException(404, "the run has no such event")
     _refuse_if_busy(folder)
@@ -680,7 +448,7 @@ def break_it(body: sandbox.Break, me: As, folder: Folder, http: HttpRequest) -> 
     return Started(run=copy.name)
 
 
-@router.get("/api/runs/{run}/break", response_model=BreakReport)
+@router.get("/api/runs/{run}/break", response_model=BreakReport, **AS_SAVED)
 def break_report(me: As, folder: Folder) -> BreakReport:
     """What was broken in this copy, and what came of it."""
     about = sandbox.is_copy(me.store)
@@ -725,9 +493,15 @@ async def stream(
     return StreamingResponse(body, media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
 
-def create_app(runs: Path = RUNS_DIR, web: Path = ROOT / "web" / "out", launch: Any = None) -> FastAPI:
+def create_app(
+    runs: Path = RUNS_DIR,
+    web: Path = ROOT / "web" / "out",
+    launch: Any = None,
+    library: Callable[[], Library | None] | None = None,
+) -> FastAPI:
     app = FastAPI(title="VAIDH matter API", version="1", summary="A living legal matter, seen as one person")
     app.state.runs, app.state.launch = runs, launch or _launch
+    app.state.library = library or _library
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
     app.add_middleware(
         CORSMiddleware,
@@ -750,6 +524,10 @@ def _queue(folder: Path, actor_id: str, text: str, name: str, kind: str) -> int:
     if turn is None:
         raise HTTPException(409, "a request with this ID was already delivered")
     return turn
+
+
+def _library() -> Library | None:
+    return Library(DATA_DIR, INDEX) if DATA_DIR.exists() else None
 
 
 def _launch(arguments: list[str], run: str) -> None:

@@ -375,7 +375,7 @@ The brief has no bonus points, and says polish and extra agents earn nothing by 
 | `vaidh crash-matrix` | Kills a real worker at every point |
 | `vaidh golden check` | Checks the labels themselves |
 
-**Break it** (`POST /api/runs/{run}/break`) works on a copy. The original is opened read-only, the copy is marked, and only a marked copy can be broken. The stand-in model is the default.
+**Break it** (`POST /api/runs/{run}/break`) works on a copy. The original is opened read-only, the copy is marked, and only a marked copy can be broken. The stand-in model is the default. Its four faults are a killed worker, a tool that is off, a changed document and a message that is delivered twice.
 
 ## 13. Repository
 
@@ -392,7 +392,7 @@ src/vaidh/
   checks/      doctor trycase bundle history
   insight/     impact missing
   testing/     stand-in models and a small story of our own
-  api.py cli.py session.py sandbox.py crash.py fuzz.py adapter.py lessons.py
+  api.py api_models.py cli.py session.py sandbox.py crash.py fuzz.py adapter.py lessons.py
 prompts/       instruction files
 eval/          scoring, labels and the golden set (the only place that reads scoring files)
 examples/      a case to try

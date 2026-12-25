@@ -39,6 +39,13 @@ recorded run and are shortened (`...`).
 - **Errors** have the form `{"detail": "..."}`.
 - Everything is local and in a sandbox. No endpoint sends anything to a real person.
 
+- **Shapes.** `openapi.json` names the fields of every record. A record of an older run may lack a field
+  that is optional there, and it may have one that is not named.
+- **Offsets** of a quote (`start`, `end`, `span_start`, `span_end`) count Unicode code points of the text in
+  the version named beside them. In JavaScript, use `Array.from(text)`.
+- **Limits.** `limits` says what one request of each kind may use. There is no token limit for a request,
+  only one for each model call.
+
 ## Live stream
 
 `GET /api/runs/{run}/stream?actor=ID&after=N` is a server-sent event stream. `EventSource` cannot send
@@ -64,11 +71,14 @@ an example of the body and the report of the sandbox.
 
 `POST /api/runs/{run}/break` never writes to the run in the address. It makes a copy, applies the fault
 there, starts it in its own process and answers with the name of the copy, which is a run like any other
-(`sandbox_of` in its run record names the original). Three faults can be combined: `kill_worker_at` one of
+(`sandbox_of` in its run record names the original). Four faults can be combined: `kill_worker_at` one of
 """
     + POINT_NAMES
-    + """; `disable_tool` for the whole copy; `amend_document` with a new text for a document this
-person can see. `model` is `stand_in` unless `live` is asked for, so breaking things costs no quota.
+    + """; `disable_tool` for the whole copy, a name from `tools`; `amend_document` with a new text for a
+document this person can see; `resend_request` with the ID of a request this person has sent, which is then
+delivered once more, unchanged. Alone it asks nothing new, and `resent` in the report says whether the
+second delivery was accepted and how many requests there were before and after. `model` is `stand_in`
+unless `live` is asked for, so breaking things costs no quota.
 A point that the request never comes to kills nothing: `worker_killed` is then false.
 """
 )
@@ -214,6 +224,14 @@ BREAK = {
 }
 
 
+def judgment(client: TestClient, research: dict[str, Any]) -> dict[str, Any]:
+    """The text behind the first citation of the recorded investigation."""
+    cited = next(e for i in research["investigation"].values() for e in i["evidence"])
+    url = f"/api/runs/{research['run']}/library/{cited['document_id']}"
+    params = {"version": cited["source_version"]}
+    return client.get(url, headers={"X-Actor-Id": research["actor"]}, params=params).json()
+
+
 def shorten(value: Any, depth: int = 0) -> Any:
     if isinstance(value, str) and len(value) > 160:
         return value[:157] + "..."
@@ -309,6 +327,8 @@ def describe(
             elif changes and path.endswith("/impact"):
                 full = max(changes["impact"].values(), key=lambda i: len(i["replaced"]) + len(i["stale"]))
                 reply = shorten(full)
+            elif "/library/" in path:
+                reply = shorten(judgment(client, research)) if research else {}
             else:
                 url = path.replace("{run}", run).replace("{request_id}", first)
                 url = url.replace("{doc_id}", newest["doc_id"])

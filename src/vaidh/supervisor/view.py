@@ -9,14 +9,16 @@ import json
 import sqlite3
 from typing import Any
 
+from vaidh.core.config import Config
 from vaidh.core.db import Store
 from vaidh.core.graph import document, is_current
 from vaidh.core.models import SourceRef
 from vaidh.core.scope import Scope
+from vaidh.storyformat import World
 
 from .workspace import source_name, turn_visibility
 
-_JSON = {"body", "fields", "source_versions", "value", "receipt"}
+_JSON = {"about", "body", "fields", "source_versions", "value", "receipt"}
 _HIDDEN = {"valid_from_seq", "valid_to_seq", "row_id"}
 
 
@@ -105,6 +107,27 @@ def windows(store: Store, scope: Scope | None) -> list[dict[str, Any]]:
         reason = row["reason"] if len(seen) == len(looked) else None
         found.append({**{k: row[k] for k in kept}, "reason": reason, "documents": seen, "reviews": ended})
     return found
+
+
+def limits(world: World, config: Config) -> dict[str, Any]:
+    """What one request of each kind may use, as `Living.serve` sets it."""
+    usual = {
+        "model_calls": world.max_model_calls,
+        "tool_calls": world.max_tool_calls,
+        "seconds": config.workspace.request_seconds,
+    }
+    legal, window = config.inquiry, config.workflow
+    return {
+        "request": usual,
+        "approval": usual,
+        "investigation": {k: getattr(legal, k) for k in ("model_calls", "tool_calls", "seconds")},
+        "document_review": {"model_calls": window.model_calls, "tool_calls": 0, "seconds": window.seconds},
+        "each_model_call": {
+            "context_characters": config.workspace.context_chars,
+            "context_tokens": config.workspace.context_chars // 4,
+            "output_tokens": config.llm.max_output_tokens,
+        },
+    }
 
 
 def event_numbers(store: Store) -> dict[str, int]:

@@ -17,6 +17,13 @@ recorded run and are shortened (`...`).
 - **Errors** have the form `{"detail": "..."}`.
 - Everything is local and in a sandbox. No endpoint sends anything to a real person.
 
+- **Shapes.** `openapi.json` names the fields of every record. A record of an older run may lack a field
+  that is optional there, and it may have one that is not named.
+- **Offsets** of a quote (`start`, `end`, `span_start`, `span_end`) count Unicode code points of the text in
+  the version named beside them. In JavaScript, use `Array.from(text)`.
+- **Limits.** `limits` says what one request of each kind may use. There is no token limit for a request,
+  only one for each model call.
+
 ## Live stream
 
 `GET /api/runs/{run}/stream?actor=ID&after=N` is a server-sent event stream. `EventSource` cannot send
@@ -42,9 +49,12 @@ an example of the body and the report of the sandbox.
 
 `POST /api/runs/{run}/break` never writes to the run in the address. It makes a copy, applies the fault
 there, starts it in its own process and answers with the name of the copy, which is a run like any other
-(`sandbox_of` in its run record names the original). Three faults can be combined: `kill_worker_at` one of
-`before_proposal_saved`, `before_write`, `before_commit`, `after_commit`, `after_reply`, `during_proposal`, `during_memory_write`, `during_document_review`, `parallel_branch`; `disable_tool` for the whole copy; `amend_document` with a new text for a document this
-person can see. `model` is `stand_in` unless `live` is asked for, so breaking things costs no quota.
+(`sandbox_of` in its run record names the original). Four faults can be combined: `kill_worker_at` one of
+`before_proposal_saved`, `before_write`, `before_commit`, `after_commit`, `after_reply`, `during_proposal`, `during_memory_write`, `during_document_review`, `parallel_branch`; `disable_tool` for the whole copy, a name from `tools`; `amend_document` with a new text for a
+document this person can see; `resend_request` with the ID of a request this person has sent, which is then
+delivered once more, unchanged. Alone it asks nothing new, and `resent` in the report says whether the
+second delivery was accepted and how many requests there were before and after. `model` is `stand_in`
+unless `live` is asked for, so breaking things costs no quota.
 A point that the request never comes to kills nothing: `worker_killed` is then false.
 
 ## Endpoints
@@ -62,28 +72,28 @@ A point that the request never comes to kills nothing: `worker_killed` is then f
 ```json
 [
   {
-    "run": "dry-m4b-meeting-adaptive-1",
+    "run": "cmp-hearing-reminder-adaptive-half-budget-4b35",
     "scenario": "ASTER-STORY",
     "strategy": "adaptive",
     "memory": "structured",
     "llm_mode": "fake",
     "busy": false,
-    "clock": "2026-04-07T09:55:00+05:30",
-    "seq": 3,
-    "last_event": "E02",
+    "clock": "2026-04-08T16:00:00+05:30",
+    "seq": 7,
+    "last_event": "E06",
     "waiting_requests": 0,
     "sandbox_of": null
   },
   {
-    "run": "dry-m4b-meeting-proactive-1",
+    "run": "cmp-hearing-reminder-adaptive-no-coverage-23b6",
     "scenario": "ASTER-STORY",
     "strategy": "adaptive",
     "memory": "structured",
     "llm_mode": "fake",
     "busy": false,
-    "clock": "2026-04-07T09:55:00+05:30",
-    "seq": 3,
-    "last_event": "E02",
+    "clock": "2026-04-08T16:00:00+05:30",
+    "seq": 7,
+    "last_event": "E06",
     "waiting_requests": 0,
     "sandbox_of": null
   },
@@ -198,6 +208,69 @@ Every event number, for the time control. Details only where the person may see 
   },
   "..."
 ]
+```
+
+### `GET /api/runs/{run}/tools`
+
+The tools that a request of this run has, and which of them the sandbox can switch off.
+
+```json
+[
+  {
+    "name": "apply_action",
+    "description": "Carry out an action that has a current exact approval. Repeating the same action_id is safe: a saved action returns its stored receipt and is not repeated.",
+    "args": {
+      "action_id": "ID from an approval on file or from prepare_action"
+    },
+    "group": "matter",
+    "can_be_switched_off": true
+  },
+  {
+    "name": "check_action",
+    "description": "Look up whether an action was saved, and its receipt. Changes nothing.",
+    "args": {
+      "action_id": "action ID"
+    },
+    "group": "matter",
+    "can_be_switched_off": true
+  },
+  "..."
+]
+```
+
+### `GET /api/runs/{run}/limits`
+
+What one request may use, for each kind of request, under the settings that hold now. The kinds are
+those of `kind` in a request.
+
+```json
+{
+  "request": {
+    "model_calls": 20,
+    "tool_calls": 40,
+    "seconds": 900.0
+  },
+  "approval": {
+    "model_calls": 20,
+    "tool_calls": 40,
+    "seconds": 900.0
+  },
+  "investigation": {
+    "model_calls": 24,
+    "tool_calls": 60,
+    "seconds": 1800.0
+  },
+  "document_review": {
+    "model_calls": 8,
+    "tool_calls": 0,
+    "seconds": 300.0
+  },
+  "each_model_call": {
+    "context_characters": 48000,
+    "context_tokens": 12000,
+    "output_tokens": 8192
+  }
+}
 ```
 
 ### `GET /api/runs/{run}/requests`
@@ -357,8 +430,6 @@ Response:
         "title": "Hearing preparation — Aster Components"
       },
       "payload_hash": "add7b982d0de224bad78cacf9797a900e5ffa37312eae67be3085345b64e997a",
-      "state": "needs_approval",
-      "reason": "an approved source has been replaced since the approval",
       "source_versions": [
         {
           "uid": "O1/A/matter-a-court-notice",
@@ -368,7 +439,9 @@ Response:
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal",
-      "seq": 8
+      "seq": 8,
+      "state": "needs_approval",
+      "reason": "an approved source has been replaced since the approval"
     },
     {
       "approval_id": "AP-A-02",
@@ -385,8 +458,6 @@ Response:
         "title": "Hearing preparation — Aster Components"
       },
       "payload_hash": "6fa68d8d7182234d06f794cb494b180fcd6d035d86bbca647ff88bca5cfc79ed",
-      "state": "carried_out",
-      "reason": "the ledger has the receipt",
       "source_versions": [
         {
           "uid": "O1/A/matter-a-court-notice",
@@ -396,7 +467,9 @@ Response:
       "org": "O1",
       "matter": "A",
       "visibility": "team_internal",
-      "seq": 10
+      "seq": 10,
+      "state": "carried_out",
+      "reason": "the ledger has the receipt"
     }
   ],
   "may_approve": true
@@ -470,28 +543,28 @@ Query: `event`
     {
       "uid": "O1/A/NOTE-INTERNAL-01",
       "version": 1,
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "artifact_id": "NOTE-INTERNAL-01",
       "kind": "saved",
       "body": {
         "text": "Internal working note A-DRAFT-482: research draft awaiting review; unresolved bank-document gap.",
         "version": "v1"
       },
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal",
       "status": "active"
     },
     {
       "uid": "O1/A/item-2",
       "version": 1,
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "artifact_id": "item-2",
       "kind": "derived",
       "body": {
         "text": "Horizon Assemblies asserts that payment of INR 480,000 was completed in full on 30 March 2026 and the no-dues certificate was signed voluntarily."
       },
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal",
       "status": "active"
     },
     "..."
@@ -500,46 +573,46 @@ Query: `event`
     {
       "uid": "O1/A/brief#item-1",
       "version": 1,
-      "artifact_uid": "O1/A/brief",
-      "item_id": "item-1",
-      "position": 1,
-      "section": "client_account",
-      "label": "allegation",
-      "text": "Aster Components claims payment of INR 400,000 remains unpaid under PO-2026-17 and disputes the voluntary nature of the no-dues certificate.",
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "source_type": "document",
+      "source": "matter-a-petition v1",
       "source_version": "1",
       "span_start": 335,
       "span_end": 423,
       "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid.",
       "verified": 1,
       "turn": 1,
-      "status": "active",
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal",
-      "source": "matter-a-petition v1"
+      "artifact_uid": "O1/A/brief",
+      "item_id": "item-1",
+      "position": 1,
+      "section": "client_account",
+      "label": "allegation",
+      "text": "Aster Components claims payment of INR 400,000 remains unpaid under PO-2026-17 and disputes the voluntary nature of the no-dues certificate.",
+      "status": "active"
     },
     {
       "uid": "O1/A/brief#item-4",
       "version": 1,
-      "artifact_uid": "O1/A/brief",
-      "item_id": "item-4",
-      "position": 4,
-      "section": "authorities",
-      "label": "reasoning",
-      "text": "A no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress.",
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "source_type": "library",
+      "source": "sc-ab2a746e4d3deaf9 49536-49837",
       "source_version": "rag_plain",
       "span_start": 49536,
       "span_end": 49837,
       "quote": "There was some material to show that the certificate was given under coercion and duress. This Court following Reshmi Constructions, observed that such a cla...",
       "verified": 1,
       "turn": 1,
-      "status": "active",
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal",
-      "source": "sc-ab2a746e4d3deaf9 49536-49837"
+      "artifact_uid": "O1/A/brief",
+      "item_id": "item-4",
+      "position": 4,
+      "section": "authorities",
+      "label": "reasoning",
+      "text": "A no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress.",
+      "status": "active"
     },
     "..."
   ],
@@ -547,40 +620,40 @@ Query: `event`
     {
       "uid": "O1/A/claim-4dcef6fbb2",
       "version": 1,
-      "statement": "A no-dues certificate always bars further payment claims.",
-      "verdict": "unsupported",
-      "note": "The Gamdoor Singh judgment concerns voluntary retirement and service law under the States Reorganisation Act rather than financial claims or no-dues certific...",
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "source_type": "library",
+      "source": "sc-012e230ed552c956 490-725",
       "source_version": "clean_v1",
       "span_start": 490,
       "span_end": 725,
       "quote": "At that time he voluntarily addressed a letter on 6-7-1977 to the Sub-Judge, Patiala, under whom he was serving, seeking permission to retire voluntarily. It...",
       "verified": 1,
       "turn": 3,
-      "status": "active",
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal",
-      "source": "sc-012e230ed552c956 490-725"
+      "statement": "A no-dues certificate always bars further payment claims.",
+      "verdict": "unsupported",
+      "note": "The Gamdoor Singh judgment concerns voluntary retirement and service law under the States Reorganisation Act rather than financial claims or no-dues certific...",
+      "status": "active"
     },
     {
       "uid": "O1/A/claim-b2878cc2a1",
       "version": 2,
-      "statement": "A no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress.",
-      "verdict": "supported",
-      "note": "Supported by Supreme Court precedent in National Insurance Co. Ltd v. Boghara Polyfab Pvt. Ltd.",
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "source_type": "library",
+      "source": "sc-ab2a746e4d3deaf9 49536-49837",
       "source_version": "rag_plain",
       "span_start": 49536,
       "span_end": 49837,
       "quote": "There was some material to show that the certificate was given under coercion and duress. This Court following Reshmi Constructions, observed that such a cla...",
       "verified": 1,
       "turn": 11,
-      "status": "active",
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal",
-      "source": "sc-ab2a746e4d3deaf9 49536-49837"
+      "statement": "A no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress.",
+      "verdict": "supported",
+      "note": "Supported by Supreme Court precedent in National Insurance Co. Ltd v. Boghara Polyfab Pvt. Ltd.",
+      "status": "active"
     },
     "..."
   ],
@@ -588,6 +661,9 @@ Query: `event`
     {
       "uid": "O1/A/followup-1",
       "version": 1,
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "title": "Get bank statement entries and payment advice to Nisha",
       "owner": "Meera",
       "due": "2026-04-10",
@@ -595,14 +671,14 @@ Query: `event`
       "source_uid": "O1/A/matter-a-meeting",
       "source_version": 1,
       "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April.",
-      "turn": 2,
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal"
+      "turn": 2
     },
     {
       "uid": "O1/A/followup-2",
       "version": 1,
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "title": "Prepare short research note",
       "owner": null,
       "due": "2026-04-11",
@@ -610,10 +686,7 @@ Query: `event`
       "source_uid": "O1/A/matter-a-meeting",
       "source_version": 1,
       "quote": "Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position.",
-      "turn": 2,
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal"
+      "turn": 2
     },
     "..."
   ],
@@ -621,11 +694,11 @@ Query: `event`
     {
       "uid": "O1/A/MEM-PRIVATE-01",
       "version": 1,
-      "key": "MEM-PRIVATE-01",
-      "value": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
       "org": "O1",
       "matter": "A",
       "visibility": "lawyer_private",
+      "key": "MEM-PRIVATE-01",
+      "value": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
       "status": "active",
       "assertion": "party_claim",
       "polarity": "supports",
@@ -639,6 +712,9 @@ Query: `event`
     {
       "uid": "act-56ca98c763",
       "version": 2,
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "type": "reminder",
       "fields": {
         "hearing_at": "2026-04-20T11:00:00+05:30",
@@ -649,20 +725,20 @@ Query: `event`
       },
       "payload_hash": "6095665e086fa4c68876ee61555d0d39117c2117ff84ac2bc10c52218d661f3a",
       "status": "replaced",
+      "turn": 4,
       "sources": [
         {
           "doc_id": "matter-a-court-notice",
           "label": "v1"
         }
-      ],
-      "turn": 4,
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal"
+      ]
     },
     {
       "uid": "hearing-reminder-01",
       "version": 4,
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "type": "reminder",
       "fields": {
         "hearing_at": "2026-04-20T11:00:00+05:30",
@@ -675,16 +751,13 @@ Query: `event`
       },
       "payload_hash": "add7b982d0de224bad78cacf9797a900e5ffa37312eae67be3085345b64e997a",
       "status": "refused",
+      "turn": 5,
       "sources": [
         {
           "doc_id": "matter-a-court-notice",
           "label": "v1"
         }
-      ],
-      "turn": 5,
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal"
+      ]
     },
     "..."
   ],
@@ -749,6 +822,7 @@ Query: `event`
       "payload_hash": "6fa68d8d7182234d06f794cb494b180fcd6d035d86bbca647ff88bca5cfc79ed",
       "approval_id": "AP-A-02",
       "actor_id": "nisha",
+      "committed_seq": 11,
       "receipt": {
         "action_id": "hearing-reminder-02",
         "payload_hash": "6fa68d8d7182234d06f794cb494b180fcd6d035d86bbca647ff88bca5cfc79ed",
@@ -765,8 +839,7 @@ Query: `event`
         },
         "committed_seq": 11,
         "committed_at": "2026-12-24T09:09:10.777+00:00"
-      },
-      "committed_seq": 11
+      }
     }
   ],
   "tasks": [
@@ -962,6 +1035,26 @@ Query: `version`
 }
 ```
 
+### `GET /api/runs/{run}/library/{document_id}`
+
+The whole text of one judgment in the edition that a citation names (`source_version`). The library
+is public court text, the same for every person of the run.
+
+Query: `version`
+
+```json
+{
+  "document_id": "sc-ab2a746e4d3deaf9",
+  "source_version": "clean_v1",
+  "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+  "decided": "2008-09-18",
+  "court": "Supreme Court of India",
+  "text": "Reportable IN THE SUPREME COURT OF INDIA CIVIL APPELLATE JURISDICTION CIVIL APPEAL NO. 5733 OF 2008 (Arising out of SLP [C] No.12056 of 2007) National Insura...",
+  "length": 66788,
+  "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb"
+}
+```
+
 ### `GET /api/runs/{run}/memory`
 
 Saved memory, claims and follow-ups, and what each request's context included or left out.
@@ -972,11 +1065,11 @@ Saved memory, claims and follow-ups, and what each request's context included or
     {
       "uid": "O1/A/MEM-PRIVATE-01",
       "version": 1,
-      "key": "MEM-PRIVATE-01",
-      "value": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
       "org": "O1",
       "matter": "A",
       "visibility": "lawyer_private",
+      "key": "MEM-PRIVATE-01",
+      "value": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
       "status": "active",
       "assertion": "party_claim",
       "polarity": "supports",
@@ -990,40 +1083,40 @@ Saved memory, claims and follow-ups, and what each request's context included or
     {
       "uid": "O1/A/claim-4dcef6fbb2",
       "version": 1,
-      "statement": "A no-dues certificate always bars further payment claims.",
-      "verdict": "unsupported",
-      "note": "The Gamdoor Singh judgment concerns voluntary retirement and service law under the States Reorganisation Act rather than financial claims or no-dues certific...",
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "source_type": "library",
+      "source": "sc-012e230ed552c956 490-725",
       "source_version": "clean_v1",
       "span_start": 490,
       "span_end": 725,
       "quote": "At that time he voluntarily addressed a letter on 6-7-1977 to the Sub-Judge, Patiala, under whom he was serving, seeking permission to retire voluntarily. It...",
       "verified": 1,
       "turn": 3,
-      "status": "active",
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal",
-      "source": "sc-012e230ed552c956 490-725"
+      "statement": "A no-dues certificate always bars further payment claims.",
+      "verdict": "unsupported",
+      "note": "The Gamdoor Singh judgment concerns voluntary retirement and service law under the States Reorganisation Act rather than financial claims or no-dues certific...",
+      "status": "active"
     },
     {
       "uid": "O1/A/claim-b2878cc2a1",
       "version": 2,
-      "statement": "A no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress.",
-      "verdict": "supported",
-      "note": "Supported by Supreme Court precedent in National Insurance Co. Ltd v. Boghara Polyfab Pvt. Ltd.",
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "source_type": "library",
+      "source": "sc-ab2a746e4d3deaf9 49536-49837",
       "source_version": "rag_plain",
       "span_start": 49536,
       "span_end": 49837,
       "quote": "There was some material to show that the certificate was given under coercion and duress. This Court following Reshmi Constructions, observed that such a cla...",
       "verified": 1,
       "turn": 11,
-      "status": "active",
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal",
-      "source": "sc-ab2a746e4d3deaf9 49536-49837"
+      "statement": "A no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress.",
+      "verdict": "supported",
+      "note": "Supported by Supreme Court precedent in National Insurance Co. Ltd v. Boghara Polyfab Pvt. Ltd.",
+      "status": "active"
     },
     "..."
   ],
@@ -1031,6 +1124,9 @@ Saved memory, claims and follow-ups, and what each request's context included or
     {
       "uid": "O1/A/followup-1",
       "version": 1,
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "title": "Get bank statement entries and payment advice to Nisha",
       "owner": "Meera",
       "due": "2026-04-10",
@@ -1038,14 +1134,14 @@ Saved memory, claims and follow-ups, and what each request's context included or
       "source_uid": "O1/A/matter-a-meeting",
       "source_version": 1,
       "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April.",
-      "turn": 2,
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal"
+      "turn": 2
     },
     {
       "uid": "O1/A/followup-2",
       "version": 1,
+      "org": "O1",
+      "matter": "A",
+      "visibility": "team_internal",
       "title": "Prepare short research note",
       "owner": null,
       "due": "2026-04-11",
@@ -1053,10 +1149,7 @@ Saved memory, claims and follow-ups, and what each request's context included or
       "source_uid": "O1/A/matter-a-meeting",
       "source_version": 1,
       "quote": "Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position.",
-      "turn": 2,
-      "org": "O1",
-      "matter": "A",
-      "visibility": "team_internal"
+      "turn": 2
     },
     "..."
   ],
@@ -1065,13 +1158,11 @@ Saved memory, claims and follow-ups, and what each request's context included or
       "context_id": 1,
       "turn": 1,
       "call_id": 1,
+      "request_id": "S01",
       "module": "planner",
       "strategy": "structured",
       "budget_tokens": 12000,
       "used_tokens": 1998,
-      "matter": "A",
-      "visibility": "team_internal",
-      "request_id": "S01",
       "included": [
         {
           "slot": "Request",
@@ -1079,19 +1170,19 @@ Saved memory, claims and follow-ups, and what each request's context included or
         },
         "..."
       ],
-      "omitted": []
+      "omitted": [],
+      "matter": "A",
+      "visibility": "team_internal"
     },
     {
       "context_id": 2,
       "turn": 1,
       "call_id": 2,
+      "request_id": "S01",
       "module": "task",
       "strategy": "structured",
       "budget_tokens": 12000,
       "used_tokens": 2856,
-      "matter": "A",
-      "visibility": "team_internal",
-      "request_id": "S01",
       "included": [
         {
           "slot": "Request",
@@ -1099,7 +1190,9 @@ Saved memory, claims and follow-ups, and what each request's context included or
         },
         "..."
       ],
-      "omitted": []
+      "omitted": [],
+      "matter": "A",
+      "visibility": "team_internal"
     },
     "..."
   ]
@@ -1154,126 +1247,126 @@ offsets, rejected claims, challenges, conclusions, authorities that are not avai
   "issues": [
     {
       "id": "I1",
+      "status": "open",
       "kind": "legal",
       "question": "Does a signed no-dues certificate legally bar subsequent payment claims under the contract?",
-      "side_against": "A no-dues certificate procured under economic duress or without valid consideration does not bar subsequent claims for outstanding contractual amounts.",
       "side_for": "A signed no-dues certificate operates as a complete waiver and discharge of all underlying claims, extinguishing any right to seek further payment.",
-      "status": "open"
+      "side_against": "A no-dues certificate procured under economic duress or without valid consideration does not bar subsequent claims for outstanding contractual amounts."
     },
     {
       "id": "I2",
+      "status": "open",
       "kind": "factual",
       "question": "Was the no-dues certificate executed under coercion or as a precondition for partial payment?",
-      "side_against": "The respondent asserts that the certificate was signed voluntarily following the full settlement of the invoice amount.",
       "side_for": "The petitioner asserts that the certificate was demanded as a coercive precondition before releasing any further funds.",
-      "status": "open"
+      "side_against": "The respondent asserts that the certificate was signed voluntarily following the full settlement of the invoice amount."
     },
     "..."
   ],
   "facts": [
     {
       "id": "F1",
+      "status": "active",
+      "statement": "Aster Components asserts in its petition that invoice INV-2026-017 for INR 480,000 was due on 15 March 2026.",
       "proven": false,
+      "standing": "asserted by a party in its own filing, not proven",
       "quote": "Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026\nand payment was due on 15 March 2026.",
       "source_id": "matter-a-petition",
-      "standing": "asserted by a party in its own filing, not proven",
-      "statement": "Aster Components asserts in its petition that invoice INV-2026-017 for INR 480,000 was due on 15 March 2026.",
-      "version": "v1",
-      "status": "active"
+      "version": "v1"
     },
     {
       "id": "F2",
+      "status": "active",
+      "statement": "Aster Components asserts that it received only INR 80,000 and that INR 400,000 remains unpaid.",
       "proven": false,
+      "standing": "asserted by a party in its own filing, not proven",
       "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid.",
       "source_id": "matter-a-petition",
-      "standing": "asserted by a party in its own filing, not proven",
-      "statement": "Aster Components asserts that it received only INR 80,000 and that INR 400,000 remains unpaid.",
-      "version": "v1",
-      "status": "active"
+      "version": "v1"
     },
     "..."
   ],
   "enquiries": [
     {
       "id": "S1",
-      "action": "search",
-      "asked_by": "investigator",
-      "citation": "",
-      "document_id": "",
+      "status": "done",
       "issue": "I1",
+      "side": "for",
+      "action": "search",
       "query": "no-dues certificate waiver discharge payment claims contract",
+      "why": "Determine judicial precedent on whether an unconditional no-dues certificate legally bars subsequent claims.",
+      "round": 1,
       "result": {
         "passages": [
           "P1",
           "..."
         ]
       },
-      "round": 1,
-      "side": "for",
-      "why": "Determine judicial precedent on whether an unconditional no-dues certificate legally bars subsequent claims.",
-      "year": "",
-      "status": "done"
-    },
-    {
-      "id": "S2",
-      "action": "search",
       "asked_by": "investigator",
       "citation": "",
       "document_id": "",
+      "year": ""
+    },
+    {
+      "id": "S2",
+      "status": "done",
       "issue": "I1",
+      "side": "against",
+      "action": "search",
       "query": "coercion economic duress no-dues certificate invalid settlement",
+      "why": "Identify legal standards required to invalidate a no-dues certificate on grounds of economic duress or undue pressure.",
+      "round": 1,
       "result": {
         "passages": [
           "P5",
           "..."
         ]
       },
-      "round": 1,
-      "side": "against",
-      "why": "Identify legal standards required to invalidate a no-dues certificate on grounds of economic duress or undue pressure.",
-      "year": "",
-      "status": "done"
+      "asked_by": "investigator",
+      "citation": "",
+      "document_id": "",
+      "year": ""
     },
     "..."
   ],
   "evidence": [
     {
       "id": "E1",
+      "status": "active",
+      "issue": "I1",
+      "side": "for",
+      "role": "court_reasoning",
+      "shows": "A full and final discharge voucher confirming full payment amounts to a discharge of the contract.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
       "decided": "2008-09-18",
       "document_id": "sc-ab2a746e4d3deaf9",
-      "end": 31205,
-      "found_by": "investigator",
-      "issue": "I1",
-      "quote": "where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received...",
-      "role": "court_reasoning",
-      "role_hint": "ANALYSIS",
-      "round": 1,
-      "shows": "A full and final discharge voucher confirming full payment amounts to a discharge of the contract.",
-      "side": "for",
-      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
       "source_version": "clean_v1",
       "start": 30915,
-      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
-      "status": "active"
+      "end": 31205,
+      "quote": "where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received...",
+      "found_by": "investigator",
+      "role_hint": "ANALYSIS",
+      "round": 1,
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb"
     },
     {
       "id": "E2",
+      "status": "active",
+      "issue": "I2",
+      "side": "qualifies",
+      "role": "court_reasoning",
+      "shows": "A plea of coercion or duress requires material on record to be prima facie established.",
+      "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
       "decided": "2021-03-10",
       "document_id": "sc-abaf0e20b5b849c1",
-      "end": 30416,
-      "found_by": "investigator",
-      "issue": "I2",
-      "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it,...",
-      "role": "court_reasoning",
-      "role_hint": "PRE_NOT_RELIED",
-      "round": 1,
-      "shows": "A plea of coercion or duress requires material on record to be prima facie established.",
-      "side": "qualifies",
-      "source_text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928",
       "source_version": "clean_v1",
       "start": 30228,
-      "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
-      "status": "active"
+      "end": 30416,
+      "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it,...",
+      "found_by": "investigator",
+      "role_hint": "PRE_NOT_RELIED",
+      "round": 1,
+      "source_text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928"
     },
     "..."
   ],
@@ -1361,30 +1454,34 @@ offsets, rejected claims, challenges, conclusions, authorities that are not avai
   "unavailable_authorities": [
     {
       "id": "A1",
-      "citation": "(2011) 12 SCC 349",
-      "cited_in": "sc-abaf0e20b5b849c1",
-      "matches": [],
-      "name": "Union of India & Ors. v. Master Construction Co.",
-      "said": " claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority...",
       "status": "unavailable",
-      "year": "2011"
+      "name": "Union of India & Ors. v. Master Construction Co.",
+      "citation": "(2011) 12 SCC 349",
+      "year": "2011",
+      "cited_in": "sc-abaf0e20b5b849c1",
+      "said": " claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority...",
+      "matches": []
     }
   ],
   "authorities": [
     {
       "id": "A1",
-      "citation": "(2011) 12 SCC 349",
-      "cited_in": "sc-abaf0e20b5b849c1",
-      "matches": [],
-      "name": "Union of India & Ors. v. Master Construction Co.",
-      "said": " claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority...",
       "status": "unavailable",
-      "year": "2011"
+      "name": "Union of India & Ors. v. Master Construction Co.",
+      "citation": "(2011) 12 SCC 349",
+      "year": "2011",
+      "cited_in": "sc-abaf0e20b5b849c1",
+      "said": " claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority...",
+      "matches": []
     },
     {
       "id": "A2",
+      "status": "resolved",
+      "name": "National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd.",
       "citation": "(2009) 1 SCC 267",
+      "year": "2009",
       "cited_in": "sc-abaf0e20b5b849c1",
+      "said": "charge voucher, or no claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the...",
       "matches": [
         {
           "confidence": 0.99,
@@ -1396,40 +1493,41 @@ offsets, rejected claims, challenges, conclusions, authorities that are not avai
           ],
           "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
         }
-      ],
-      "name": "National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd.",
-      "said": "charge voucher, or no claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the...",
-      "status": "resolved",
-      "year": "2009"
+      ]
     },
     "..."
   ],
   "challenges": [
     {
       "id": "H1",
-      "answer": "The supplied decisions such as R.L. Kalathia [C2] establish that a no-dues certificate is not an absolute bar if claims are genuine.",
-      "opposing_reading": "A court could hold that the execution of a clear and unconditional full and final discharge voucher completely extinguishes all obligations, barring any subs...",
-      "query": "discharge voucher full and final satisfaction absolute bar arbitration",
-      "strength": "strong",
+      "status": "upheld",
       "target": "K1",
+      "opposing_reading": "A court could hold that the execution of a clear and unconditional full and final discharge voucher completely extinguishes all obligations, barring any subs...",
       "why": "It ignores the strict contractual estoppel principle where a voluntary full discharge leaves no surviving claims.",
-      "status": "upheld"
+      "answer": "The supplied decisions such as R.L. Kalathia [C2] establish that a no-dues certificate is not an absolute bar if claims are genuine.",
+      "strength": "strong",
+      "query": "discharge voucher full and final satisfaction absolute bar arbitration"
     },
     {
       "id": "H2",
-      "answer": "Bharat Sanchar Nigam [C5] requires a prima facie establishment by placing material on record rather than presuming coercion without evidence.",
-      "opposing_reading": "A court could hold that where a monopolistic party withholds payments until a printed no-demand certificate is signed, coercion is presumed as a matter of la...",
-      "query": "coercion unequal bargaining power printed format no demand certificate",
-      "strength": "moderate",
+      "status": "upheld",
       "target": "K2",
+      "opposing_reading": "A court could hold that where a monopolistic party withholds payments until a printed no-demand certificate is signed, coercion is presumed as a matter of la...",
       "why": "It assumes that the standard of proof for duress applies equally to unequal bargaining power scenarios where the format was dictated.",
-      "status": "upheld"
+      "answer": "Bharat Sanchar Nigam [C5] requires a prima facie establishment by placing material on record rather than presuming coercion without evidence.",
+      "strength": "moderate",
+      "query": "coercion unequal bargaining power printed format no demand certificate"
     },
     "..."
   ],
   "conclusions": [
     {
       "id": "K1",
+      "status": "active",
+      "issue": "I1",
+      "statement": "A signed no-dues certificate can operate to discharge a contract, but it is not an absolute bar to raising genuine claims.",
+      "strength": "arguable",
+      "would_change": "Clear contractual terms or binding judicial findings establishing whether the waiver was absolute and voluntary.",
       "claims": [
         "C1"
       ],
@@ -1438,15 +1536,15 @@ offsets, rejected claims, challenges, conclusions, authorities that are not avai
       ],
       "facts": [
         "F3"
-      ],
-      "issue": "I1",
-      "statement": "A signed no-dues certificate can operate to discharge a contract, but it is not an absolute bar to raising genuine claims.",
-      "strength": "arguable",
-      "would_change": "Clear contractual terms or binding judicial findings establishing whether the waiver was absolute and voluntary.",
-      "status": "active"
+      ]
     },
     {
       "id": "K2",
+      "status": "active",
+      "issue": "I2",
+      "statement": "A no-dues certificate executed under alleged coercion requires prima facie material on record to establish duress.",
+      "strength": "arguable",
+      "would_change": "Contemporaneous written correspondence showing whether the certificate was demanded as a coercive precondition.",
       "claims": [
         "C4",
         "..."
@@ -1454,59 +1552,54 @@ offsets, rejected claims, challenges, conclusions, authorities that are not avai
       "contrary": [
         "C5"
       ],
-      "effect": {
-        "effect": "substance",
-        "turn": 2,
-        "why": "The shift of the payment date to 30 March 2026, occurring after the 29 March 2026 certificate, fundamentally alters the premise of whether payment preceded o..."
-      },
       "facts": [
         "F3"
       ],
-      "issue": "I2",
-      "statement": "A no-dues certificate executed under alleged coercion requires prima facie material on record to establish duress.",
-      "strength": "arguable",
-      "would_change": "Contemporaneous written correspondence showing whether the certificate was demanded as a coercive precondition.",
-      "status": "active"
+      "effect": {
+        "effect": "substance",
+        "why": "The shift of the payment date to 30 March 2026, occurring after the 29 March 2026 certificate, fundamentally alters the premise of whether payment preceded o...",
+        "turn": 2
+      }
     },
     "..."
   ],
   "gaps": [
     {
       "id": "G1",
+      "status": "open",
       "issue": "I1",
-      "matters": "Could change the conclusion on whether the no-dues certificate operates as an absolute bar under the specific agreement.",
       "missing": "The underlying contract document containing specific waiver and discharge clauses.",
-      "status": "open"
+      "matters": "Could change the conclusion on whether the no-dues certificate operates as an absolute bar under the specific agreement."
     },
     {
       "id": "G2",
+      "status": "open",
       "issue": "I2",
-      "matters": "Could change the conclusion on whether coercion or undue influence can be prima facie established.",
       "missing": "Contemporaneous emails or written communications between Aster Components and Horizon Assemblies from late March 2026.",
-      "status": "open"
+      "matters": "Could change the conclusion on whether coercion or undue influence can be prima facie established."
     },
     "..."
   ],
   "stops": [
     {
       "id": "T1",
-      "note": "every issue has evidence on both sides",
+      "status": "active",
       "reason": "covered",
+      "note": "every issue has evidence on both sides",
       "rounds": 3,
       "uncovered": {
         "I1": []
-      },
-      "status": "active"
+      }
     },
     {
       "id": "T2",
-      "note": "every issue has evidence on both sides",
+      "status": "active",
       "reason": "covered",
+      "note": "every issue has evidence on both sides",
       "rounds": 7,
       "uncovered": {
         "I1": []
-      },
-      "status": "active"
+      }
     },
     "..."
   ]
@@ -1538,12 +1631,12 @@ the review of each document ended.
         "reviewed": true,
         "reasons": [
           {
+            "rule": "dependants",
             "material": true,
+            "why": "1 saved records rest on the text it replaces",
             "records": [
               "proposal:hearing-reminder-01"
-            ],
-            "rule": "dependants",
-            "why": "1 saved records rest on the text it replaces"
+            ]
           },
           "..."
         ]
@@ -1560,28 +1653,28 @@ the review of each document ended.
         "question": "",
         "affected": [
           {
-            "by": "code",
+            "ref": "proposal:hearing-reminder-01",
             "how": "its source changed",
-            "ref": "proposal:hearing-reminder-01"
+            "by": "code"
           },
           "..."
         ],
         "proposals": [
           {
             "action_id": "act-45994f9c77",
-            "depends_on": [],
+            "type": "reminder",
             "fields": {
               "hearing_at": "2026-04-23T11:00:00+05:30",
               "location": "Room 3",
               "remind_at": "2026-04-22T10:00:00+05:30",
               "title": "Hearing preparation"
             },
+            "priority": "normal",
+            "depends_on": [],
             "open_fields": [
               "owner"
             ],
-            "priority": "normal",
             "status": "proposed",
-            "type": "reminder",
             "why": "the court's record gives the date of the hearing"
           }
         ],
@@ -1604,8 +1697,10 @@ Query: `status`
   {
     "uid": "act-0375912c65",
     "version": 2,
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal",
     "type": "reminder",
-    "status": "replaced",
     "fields": {
       "hearing_at": "2026-04-20T11:00:00+05:30",
       "location": "Room 2",
@@ -1613,6 +1708,8 @@ Query: `status`
       "title": "Hearing preparation"
     },
     "payload_hash": "d2e91dee28cffc8a192b2ccc64996e7b42f15d847ff0681d76753787c470510e",
+    "status": "replaced",
+    "turn": 4,
     "owner": null,
     "due": "2026-04-20T11:00:00+05:30",
     "about": {},
@@ -1622,17 +1719,15 @@ Query: `status`
         "label": "v1",
         "current": false
       }
-    ],
-    "turn": 4,
-    "org": "O1",
-    "matter": "A",
-    "visibility": "team_internal"
+    ]
   },
   {
     "uid": "hearing-reminder-01",
     "version": 5,
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal",
     "type": "reminder",
-    "status": "refused",
     "fields": {
       "hearing_at": "2026-04-20T11:00:00+05:30",
       "location": "Room 2",
@@ -1643,6 +1738,8 @@ Query: `status`
       "title": "Hearing preparation — Aster Components"
     },
     "payload_hash": "add7b982d0de224bad78cacf9797a900e5ffa37312eae67be3085345b64e997a",
+    "status": "refused",
+    "turn": 5,
     "owner": "nisha",
     "due": "2026-04-20T11:00:00+05:30",
     "about": {
@@ -1654,11 +1751,7 @@ Query: `status`
         "label": "v1",
         "current": false
       }
-    ],
-    "turn": 5,
-    "org": "O1",
-    "matter": "A",
-    "visibility": "team_internal"
+    ]
   },
   "..."
 ]
@@ -1696,19 +1789,19 @@ Query: `version`
     {
       "what": "saved memory",
       "count": 1,
+      "why": "it does not rest on what was replaced",
       "refs": [
         "memory:MEM-PRIVATE-01"
-      ],
-      "why": "it does not rest on what was replaced"
+      ]
     },
     {
       "what": "point of the working brief",
       "count": 2,
+      "why": "it does not rest on what was replaced",
       "refs": [
         "item:matter-a-petition",
         "..."
-      ],
-      "why": "it does not rest on what was replaced"
+      ]
     },
     "..."
   ]
@@ -1821,8 +1914,9 @@ Query: `inquiry`
 
 ### `POST /api/runs/{run}/break`
 
-Break a copy: kill the worker at a point, switch a tool off, or change a document. The run in the
-address is only read. The answer names the copy; read what happened from its `break` endpoint.
+Break a copy: kill the worker at a point, switch a tool off, change a document, or deliver once more
+a message that was delivered already. The run in the address is only read. The answer names the copy;
+read what happened from its `break` endpoint.
 
 Body:
 

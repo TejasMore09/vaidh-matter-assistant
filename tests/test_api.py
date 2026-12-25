@@ -8,15 +8,19 @@ import threading
 import time
 
 import pytest
+from conftest import needs_data
 from fastapi.testclient import TestClient
 from stories import PRIVATE_NOTE, TO_APPROVAL, event, options, runner, write_story
 
+from vaidh import api_models
 from vaidh.api import create_app
+from vaidh.core.config import ROOT
+from vaidh.core.scope import Scope
 from vaidh.supervisor.living import Living, exclusive
 
 RUN = "own-run"
 PATHS = ("requests", "approvals", "state", "documents", "memory", "graph", "trace", "events")
-PATHS += ("windows", "proposals", "missing-evidence", "documents/{own}/impact")
+PATHS += ("windows", "proposals", "missing-evidence", "documents/{own}/impact", "tools", "limits")
 
 
 @pytest.fixture
@@ -158,6 +162,28 @@ def test_a_changed_document_in_a_copy_has_its_impact_there_only(client, monkeypa
     assert client.get(f"/api/runs/{copy}/windows", headers=me).json()[-1]["documents"]
 
 
+def test_a_message_sent_again_adds_nothing_and_the_copy_says_so(client, monkeypatch):
+    [first] = get(client, "requests")
+    result, copy = broken(client, monkeypatch, {"resend_request": first["request_id"]})
+    sent = result["resent"]
+    assert (sent["request_id"], sent["first_turn"], sent["accepted"]) == ("R2", first["turn"], False)
+    assert sent["requests_before"] == sent["requests_after"] == 2  # one is of another person
+    assert result["requests"] == [] and not any(result["new_effects"].values())
+    me = {"X-Actor-Id": "tomasz"}
+    assert client.get(f"/api/runs/{copy}/requests", headers=me).json() == [first]
+    last = client.get(f"/api/runs/{copy}/trace", headers=me).json()[-1]
+    assert (last["name"], last["status"]) == ("redeliver_request", "duplicate_delivery_ignored")
+
+
+def test_sending_again_can_be_combined_and_is_only_for_the_person_who_sent_it(client, monkeypatch):
+    refused = [post(client, "break", {"resend_request": "R2"}, "olga")]
+    refused.append(post(client, "break", {"resend_request": "R99"}, "olga"))
+    assert [r.status_code for r in refused] == [422, 422] and not client.launched
+    assert refused[0].json()["detail"].replace("R2", "R99") == refused[1].json()["detail"]
+    result, _ = broken(client, monkeypatch, {"resend_request": "R2", "disable_tool": "read_document"})
+    assert not result["resent"]["accepted"] and len(result["requests"]) == 1
+
+
 def test_break_it_refuses_what_it_cannot_do_and_leaves_nothing_behind(client, tmp_path):
     from vaidh import sandbox
 
@@ -263,3 +289,154 @@ def test_a_run_saved_before_investigations_existed_can_still_be_read(client):
     assert get(client, "state")["research"] == [] == get(client, "investigations")
     get(client, "approvals")
     get(client, "investigations/1", status=404)
+
+
+# --- what the web app asked for -----------------------------------------------------------------------
+def test_the_tools_on_the_list_are_those_the_sandbox_takes(client):
+    from vaidh.supervisor.gateway import TOOLS
+
+    listed = get(client, "tools")
+    assert {t["name"] for t in listed if t["group"] == "matter"} == set(TOOLS)
+    assert all(t["description"] for t in listed)
+    for tool in listed:
+        reply = post(client, "break", {"disable_tool": tool["name"]})
+        assert reply.status_code == (202 if tool["can_be_switched_off"] else 422), tool["name"]
+
+
+@pytest.mark.parametrize("kind", ["request", "approval", "investigation", "document_review"])
+def test_the_limits_shown_are_those_a_request_is_served_with(client, monkeypatch, kind):
+    from vaidh.session import queue
+
+    shown = get(client, "limits")
+    living = Living.reopen(client.folder, options())
+    seen = {}
+
+    def nothing(*_):
+        left = living.deadline - time.monotonic()
+        calls = living.gateway.max_model_calls, living.gateway.max_tool_calls
+        seen.update(model_calls=calls[0], tool_calls=calls[1], seconds=round(left))
+
+    for step in ("_pump", "_review_documents", "_list_commitments"):
+        monkeypatch.setattr(living, step, nothing)
+    try:
+        monkeypatch.setattr("vaidh.supervisor.investigation.assignment", lambda *_: {})
+        queue(living, "tomasz", "x", "X1", kind)
+        row = living.pending()
+        assert row is not None
+        living.serve(row)
+        assert seen == shown[kind]
+        config = living.options.config
+        call = shown["each_model_call"]
+        assert call["context_characters"] == config.workspace.context_chars
+        assert call["output_tokens"] == config.llm.max_output_tokens
+    finally:
+        living.close()
+
+
+def library_client(tmp_path, client, records):
+    """The same runs with a small library of our own."""
+    from vaidh.tools.library import Library
+
+    if records is not None:
+        (tmp_path / "data" / "documents").mkdir(parents=True)
+        lines = [json.dumps(r, ensure_ascii=False) + "\n" for r in records]
+        (tmp_path / "data" / "documents" / "judgments.jsonl").write_text("".join(lines), "utf-8")
+    app = create_app(
+        client.folder.parent,
+        tmp_path / "web",
+        library=lambda: Library(tmp_path / "data", tmp_path / "index" / "x.sqlite"),
+    )
+    return TestClient(app)
+
+
+def test_the_text_of_a_judgment_is_the_one_its_offsets_count_in(client, tmp_path):
+    text = "Heading\n\n\u0928\U0001d538 The appeal is allowed."
+    record = {"document_id": "J1", "title": "A v B", "decision_date": "2001-02-03", "text": text}
+    made = library_client(tmp_path, client, [record, {"document_id": "J2", "text": "other"}])
+    me, where = {"X-Actor-Id": "tomasz"}, f"/api/runs/{RUN}/library/"
+    found = made.get(where + "J1", headers=me).json()
+    start = text.index("The appeal")
+    assert found["text"][start : start + 10] == "The appeal" and found["length"] == len(text)
+    assert (found["title"], found["source_version"]) == ("A v B", "clean_v1")
+    assert made.get(where + "J1").status_code == 400
+    assert made.get(where + "J9", headers=me).status_code == 404
+    assert made.get(where + "J1", headers=me, params={"version": "../x"}).status_code == 422
+    assert made.get(where + "J1", headers=me, params={"version": "rag_plain"}).status_code == 503
+
+
+def test_without_a_library_the_judgment_is_unavailable_and_not_unknown(client, tmp_path):
+    app = create_app(client.folder.parent, tmp_path / "web", library=lambda: None)
+    reply = TestClient(app).get(f"/api/runs/{RUN}/library/J1", headers={"X-Actor-Id": "tomasz"})
+    assert reply.status_code == 503
+
+
+@needs_data
+def test_a_recorded_citation_is_found_in_the_judgment_the_api_returns(client):
+    recorded = json.loads((ROOT / "docs" / "fixtures" / "investigation_run.json").read_text("utf-8"))
+    cited = [e for i in recorded["investigation"].values() for e in i["evidence"]][:5]
+    assert cited
+    for e in cited:
+        found = get(client, f"library/{e['document_id']}", version=e["source_version"])
+        assert found["text"][e["start"] : e["end"]] == e["quote"]
+        assert found["source_text_sha256"] == e["source_text_sha256"]
+
+
+def test_typing_a_response_neither_drops_nor_adds_anything(client):
+    """The declared shapes describe the saved view. They do not change it."""
+    from vaidh.core.db import Store
+    from vaidh.supervisor import view
+
+    store = Store(client.folder / "state.sqlite", RUN, readonly=True)
+    try:
+        for actor in ("ingrid", "tomasz", "olga", "pavel"):
+            world = store.load_state("world")
+            scope = Scope.model_validate(next(a for a in world["actors"] if a["actor_id"] == actor)["scope"])
+            assert get(client, "state", actor) == json.loads(json.dumps(view.state(store, scope)))
+            assert get(client, "proposals", actor) == json.loads(json.dumps(view.proposals(store, scope)))
+            assert get(client, "windows", actor) == json.loads(json.dumps(view.windows(store, scope)))
+    finally:
+        store.close()
+
+
+@pytest.mark.parametrize("name", ["story_run", "investigation_run", "window_run"])
+def test_the_declared_shapes_fit_every_recorded_response(name):
+    recorded = json.loads((ROOT / "docs" / "fixtures" / f"{name}.json").read_text("utf-8"))
+
+    def same(shape, value):
+        made = shape.model_validate(value, strict=True).model_dump(mode="json", exclude_unset=True)
+        assert made == value
+
+    for number in recorded.get("investigation", {}).values():
+        same(api_models.Investigation, number)
+    if "missing_evidence" in recorded:
+        same(api_models.MissingEvidence, recorded["missing_evidence"])
+    for row in recorded.get("windows", []):
+        same(api_models.WindowView, row)
+    for row in recorded.get("proposals", []):
+        same(api_models.ProposalLine, row)
+    for row in recorded.get("impact", {}).values():
+        same(api_models.Impact, row)
+    if "break" in recorded:
+        same(api_models.BreakReport, recorded["break"]["report"])
+    for one in recorded.get("people", {}).values():
+        same(api_models.ApprovalList, one["approvals"])
+        same(api_models.MemoryView, one["memory"])
+
+
+def test_the_schema_on_file_is_that_of_the_code_and_leaves_no_record_open():
+    app = create_app()
+    schema = app.openapi()
+    on_file = json.loads((ROOT / "docs" / "openapi.json").read_text("utf-8"))
+    assert on_file == schema, "run scripts/build_api_docs.py"
+    named = {
+        "proposals": "ProposalView",
+        "approvals": "ApprovalRecord",
+        "items": "Item",
+        "receipts": "Receipt",
+        "calendar": "Effect",
+        "research": "ResearchRecord",
+    }
+    shapes = schema["components"]["schemas"]
+    for field, shape in named.items():
+        assert shapes["State"]["properties"][field]["items"] == {"$ref": f"#/components/schemas/{shape}"}
+    assert shapes["BreakReport"]["properties"]["result"]["anyOf"][0]["$ref"].endswith("/BreakResult")

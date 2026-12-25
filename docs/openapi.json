@@ -279,6 +279,122 @@
         }
       }
     },
+    "/api/runs/{run}/tools": {
+      "get": {
+        "summary": "Tools",
+        "description": "The tools that a request of this run has, and which of them the sandbox can switch off.",
+        "operationId": "tools_api_runs__run__tools_get",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ToolInfo"
+                  },
+                  "title": "Response Tools Api Runs  Run  Tools Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run}/limits": {
+      "get": {
+        "summary": "Limits",
+        "description": "What one request may use, for each kind of request, under the settings that hold now. The kinds are\nthose of `kind` in a request.",
+        "operationId": "limits_api_runs__run__limits_get",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunLimits"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/runs/{run}/requests": {
       "get": {
         "summary": "Requests",
@@ -782,6 +898,86 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DocumentText"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run}/library/{document_id}": {
+      "get": {
+        "summary": "Judgment Text",
+        "description": "The whole text of one judgment in the edition that a citation names (`source_version`). The library\nis public court text, the same for every person of the run.",
+        "operationId": "judgment_text_api_runs__run__library__document_id__get",
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
+            }
+          },
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "clean_v1",
+                "rag_plain",
+                "rag_metadata"
+              ],
+              "type": "string",
+              "default": "clean_v1",
+              "title": "Version"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JudgmentText"
                 }
               }
             }
@@ -1337,7 +1533,7 @@
     "/api/runs/{run}/break": {
       "post": {
         "summary": "Break It",
-        "description": "Break a copy: kill the worker at a point, switch a tool off, or change a document. The run in the\naddress is only read. The answer names the copy; read what happened from its `break` endpoint.",
+        "description": "Break a copy: kill the worker at a point, switch a tool off, change a document, or deliver once more\na message that was delivered already. The run in the address is only read. The answer names the copy;\nread what happened from its `break` endpoint.",
         "operationId": "break_it_api_runs__run__break_post",
         "parameters": [
           {
@@ -1696,6 +1892,33 @@
   },
   "components": {
     "schemas": {
+      "Affected": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "how": {
+            "type": "string",
+            "title": "How"
+          },
+          "by": {
+            "type": "string",
+            "enum": [
+              "code",
+              "review"
+            ],
+            "title": "By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref",
+          "how",
+          "by"
+        ],
+        "title": "Affected"
+      },
       "Amendment": {
         "properties": {
           "doc_id": {
@@ -1746,6 +1969,75 @@
         ],
         "title": "ApprovalList"
       },
+      "ApprovalRecord": {
+        "properties": {
+          "approval_id": {
+            "type": "string",
+            "title": "Approval Id"
+          },
+          "approver": {
+            "type": "string",
+            "title": "Approver"
+          },
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "fields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "type": "object",
+            "title": "Fields"
+          },
+          "payload_hash": {
+            "type": "string",
+            "title": "Payload Hash"
+          },
+          "source_versions": {
+            "items": {
+              "$ref": "#/components/schemas/SourceVersion"
+            },
+            "type": "array",
+            "title": "Source Versions"
+          },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          }
+        },
+        "type": "object",
+        "required": [
+          "approval_id",
+          "approver",
+          "action_id",
+          "type",
+          "fields",
+          "payload_hash",
+          "source_versions",
+          "org",
+          "matter",
+          "visibility",
+          "seq"
+        ],
+        "title": "ApprovalRecord"
+      },
       "ApprovalView": {
         "properties": {
           "approval_id": {
@@ -1765,13 +2057,38 @@
             "title": "Type"
           },
           "fields": {
-            "additionalProperties": true,
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
             "type": "object",
             "title": "Fields"
           },
           "payload_hash": {
             "type": "string",
             "title": "Payload Hash"
+          },
+          "source_versions": {
+            "items": {
+              "$ref": "#/components/schemas/SourceVersion"
+            },
+            "type": "array",
+            "title": "Source Versions"
+          },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
           },
           "state": {
             "type": "string",
@@ -1787,7 +2104,6 @@
             "title": "Reason"
           }
         },
-        "additionalProperties": true,
         "type": "object",
         "required": [
           "approval_id",
@@ -1796,6 +2112,11 @@
           "type",
           "fields",
           "payload_hash",
+          "source_versions",
+          "org",
+          "matter",
+          "visibility",
+          "seq",
           "state",
           "reason"
         ],
@@ -1853,6 +2174,62 @@
         ],
         "title": "Approved"
       },
+      "Artifact": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
+          "artifact_id": {
+            "type": "string",
+            "title": "Artifact Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "body": {
+            "$ref": "#/components/schemas/JsonValue"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "stale"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "version",
+          "org",
+          "matter",
+          "visibility",
+          "artifact_id",
+          "kind",
+          "body",
+          "status"
+        ],
+        "title": "Artifact"
+      },
       "AskBody": {
         "properties": {
           "text": {
@@ -1876,6 +2253,139 @@
           "text"
         ],
         "title": "AskBody"
+      },
+      "Authority": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "citation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          },
+          "cited_in": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cited In"
+          },
+          "said": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Said"
+          },
+          "matches": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Matches",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "title": "Authority"
+      },
+      "BearsOn": {
+        "properties": {
+          "conclusion": {
+            "type": "string",
+            "title": "Conclusion"
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          },
+          "tests": {
+            "items": {
+              "$ref": "#/components/schemas/Premise"
+            },
+            "type": "array",
+            "title": "Tests"
+          },
+          "premises_from": {
+            "type": "string",
+            "title": "Premises From"
+          },
+          "could": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "strengthen",
+                "weaken",
+                "reverse"
+              ]
+            },
+            "type": "array",
+            "title": "Could"
+          },
+          "basis": {
+            "type": "string",
+            "title": "Basis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "conclusion",
+          "statement",
+          "tests",
+          "premises_from",
+          "could",
+          "basis"
+        ],
+        "title": "BearsOn"
       },
       "Break": {
         "properties": {
@@ -1922,6 +2432,18 @@
               }
             ]
           },
+          "resend_request": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resend Request",
+            "description": "ID of a request of this person that was delivered already; it is delivered once more, unchanged. Alone, it asks nothing new"
+          },
           "request": {
             "anyOf": [
               {
@@ -1959,7 +2481,7 @@
         "additionalProperties": false,
         "type": "object",
         "title": "Break",
-        "description": "At least one of the three faults. They can be combined."
+        "description": "At least one of the four faults. They can be combined."
       },
       "BreakReport": {
         "properties": {
@@ -1972,9 +2494,7 @@
             "title": "Copy Of"
           },
           "change": {
-            "additionalProperties": true,
-            "type": "object",
-            "title": "Change"
+            "$ref": "#/components/schemas/Break"
           },
           "status": {
             "type": "string",
@@ -1988,14 +2508,12 @@
           "result": {
             "anyOf": [
               {
-                "additionalProperties": true,
-                "type": "object"
+                "$ref": "#/components/schemas/BreakResult"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Result"
+            ]
           }
         },
         "type": "object",
@@ -2007,6 +2525,606 @@
           "result"
         ],
         "title": "BreakReport"
+      },
+      "BreakResult": {
+        "properties": {
+          "requests": {
+            "items": {
+              "$ref": "#/components/schemas/ServedRequest"
+            },
+            "type": "array",
+            "title": "Requests"
+          },
+          "worker_killed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Worker Killed"
+          },
+          "workers_used": {
+            "type": "integer",
+            "title": "Workers Used"
+          },
+          "tool_calls_refused": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Calls Refused"
+          },
+          "resent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Resent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "new_effects": {
+            "$ref": "#/components/schemas/NewEffects"
+          },
+          "duplicate_effects": {
+            "type": "integer",
+            "title": "Duplicate Effects"
+          },
+          "audit_chain_intact": {
+            "type": "boolean",
+            "title": "Audit Chain Intact"
+          }
+        },
+        "type": "object",
+        "required": [
+          "requests",
+          "worker_killed",
+          "workers_used",
+          "tool_calls_refused",
+          "new_effects",
+          "duplicate_effects",
+          "audit_chain_intact"
+        ],
+        "title": "BreakResult"
+      },
+      "CallLimits": {
+        "properties": {
+          "context_characters": {
+            "type": "integer",
+            "title": "Context Characters"
+          },
+          "context_tokens": {
+            "type": "integer",
+            "title": "Context Tokens",
+            "description": "estimated as four characters per token"
+          },
+          "output_tokens": {
+            "type": "integer",
+            "title": "Output Tokens"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context_characters",
+          "context_tokens",
+          "output_tokens"
+        ],
+        "title": "CallLimits",
+        "description": "Limits of one model call. A request has no token limit of its own: it is bounded by these and by its\nnumber of calls."
+      },
+      "CaseFact": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          },
+          "proven": {
+            "type": "boolean",
+            "title": "Proven"
+          },
+          "standing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Standing"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "statement",
+          "proven",
+          "quote",
+          "source_id",
+          "version"
+        ],
+        "title": "CaseFact"
+      },
+      "Challenge": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "opposing_reading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opposing Reading"
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "target"
+        ],
+        "title": "Challenge"
+      },
+      "Changed": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "what": {
+            "type": "string",
+            "title": "What"
+          },
+          "text": {
+            "$ref": "#/components/schemas/JsonValue"
+          },
+          "rests_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rests On"
+          },
+          "now": {
+            "type": "string",
+            "title": "Now"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref",
+          "what",
+          "text",
+          "rests_on",
+          "now"
+        ],
+        "title": "Changed",
+        "description": "A record that a document made stale. `text` is a list of fields for an action, else words."
+      },
+      "Claim": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
+          "source_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "document",
+                  "library"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Type"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "source_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Version"
+          },
+          "span_start": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Span Start"
+          },
+          "span_end": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Span End"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "verified": {
+            "type": "integer",
+            "title": "Verified"
+          },
+          "turn": {
+            "type": "integer",
+            "title": "Turn"
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "partly",
+              "unsupported",
+              "uncertain"
+            ],
+            "title": "Verdict"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "stale"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "version",
+          "org",
+          "matter",
+          "visibility",
+          "source_type",
+          "source",
+          "source_version",
+          "span_start",
+          "span_end",
+          "quote",
+          "verified",
+          "turn",
+          "statement",
+          "verdict",
+          "note",
+          "status"
+        ],
+        "title": "Claim"
+      },
+      "Conclusion": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength"
+          },
+          "would_change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Would Change"
+          },
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Claims",
+            "default": []
+          },
+          "contrary": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contrary",
+            "default": []
+          },
+          "facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Facts",
+            "default": []
+          },
+          "effect": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConclusionEffect"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "statement"
+        ],
+        "title": "Conclusion"
+      },
+      "ConclusionEffect": {
+        "properties": {
+          "effect": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effect"
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why"
+          }
+        },
+        "type": "object",
+        "title": "ConclusionEffect"
+      },
+      "ContextRecord": {
+        "properties": {
+          "context_id": {
+            "type": "integer",
+            "title": "Context Id"
+          },
+          "turn": {
+            "type": "integer",
+            "title": "Turn"
+          },
+          "call_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Call Id"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "module": {
+            "type": "string",
+            "title": "Module"
+          },
+          "strategy": {
+            "type": "string",
+            "title": "Strategy"
+          },
+          "budget_tokens": {
+            "type": "integer",
+            "title": "Budget Tokens"
+          },
+          "used_tokens": {
+            "type": "integer",
+            "title": "Used Tokens"
+          },
+          "included": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Included"
+          },
+          "omitted": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Omitted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context_id",
+          "turn",
+          "call_id",
+          "request_id",
+          "module",
+          "strategy",
+          "budget_tokens",
+          "used_tokens",
+          "included",
+          "omitted"
+        ],
+        "title": "ContextRecord",
+        "description": "What one model call was shown, and what was left out and why."
       },
       "Deleted": {
         "properties": {
@@ -2038,6 +3156,80 @@
           "recorded_responses_removed"
         ],
         "title": "Deleted"
+      },
+      "DocumentReview": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "new_proposal",
+              "modified_proposal",
+              "cancelled_proposal",
+              "clarification",
+              "no_action"
+            ],
+            "title": "Outcome"
+          },
+          "what_changed": {
+            "type": "string",
+            "title": "What Changed"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "affected": {
+            "items": {
+              "$ref": "#/components/schemas/Affected"
+            },
+            "type": "array",
+            "title": "Affected"
+          },
+          "proposals": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewedProposal"
+            },
+            "type": "array",
+            "title": "Proposals"
+          },
+          "corrected": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Corrected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "label",
+          "outcome",
+          "what_changed",
+          "quote",
+          "reason",
+          "question",
+          "affected",
+          "proposals",
+          "corrected"
+        ],
+        "title": "DocumentReview"
       },
       "DocumentText": {
         "properties": {
@@ -2178,6 +3370,176 @@
         ],
         "title": "Edge"
       },
+      "Effect": {
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "title": "Record Id"
+          },
+          "body": {
+            "$ref": "#/components/schemas/JsonValue"
+          },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "fixture",
+              "action"
+            ],
+            "title": "Origin"
+          },
+          "action_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action Id"
+          },
+          "payload_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payload Hash"
+          },
+          "closed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "record_id",
+          "body",
+          "org",
+          "matter",
+          "visibility",
+          "origin",
+          "action_id",
+          "payload_hash",
+          "closed_by"
+        ],
+        "title": "Effect",
+        "description": "A task, a calendar entry or a message."
+      },
+      "Enquiry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Side"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query"
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why"
+          },
+          "round": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Round"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/JsonValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "action"
+        ],
+        "title": "Enquiry"
+      },
       "EventInfo": {
         "properties": {
           "seq": {
@@ -2221,6 +3583,115 @@
           "at"
         ],
         "title": "EventInfo"
+      },
+      "Evidence": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Side"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "shows": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shows"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "decided": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided"
+          },
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "source_version": {
+            "type": "string",
+            "title": "Source Version"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "document_id",
+          "source_version",
+          "start",
+          "end",
+          "quote"
+        ],
+        "title": "Evidence"
       },
       "Finding": {
         "properties": {
@@ -2271,8 +3742,7 @@
           },
           "sources": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/FindingSource"
             },
             "type": "array",
             "title": "Sources"
@@ -2301,6 +3771,210 @@
           "reason"
         ],
         "title": "Finding"
+      },
+      "FindingSource": {
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "source_version": {
+            "type": "string",
+            "title": "Source Version"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          }
+        },
+        "type": "object",
+        "required": [
+          "document_id",
+          "title",
+          "source_version",
+          "start",
+          "end",
+          "quote"
+        ],
+        "title": "FindingSource"
+      },
+      "Followup": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner"
+          },
+          "due": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due"
+          },
+          "owner_quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Quote"
+          },
+          "due_quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Quote"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "done",
+              "stale"
+            ],
+            "title": "Status"
+          },
+          "source_uid": {
+            "type": "string",
+            "title": "Source Uid"
+          },
+          "source_version": {
+            "type": "integer",
+            "title": "Source Version"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "turn": {
+            "type": "integer",
+            "title": "Turn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "version",
+          "org",
+          "matter",
+          "visibility",
+          "title",
+          "owner",
+          "due",
+          "status",
+          "source_uid",
+          "source_version",
+          "quote",
+          "turn"
+        ],
+        "title": "Followup"
+      },
+      "Gap": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "missing": {
+            "type": "string",
+            "title": "Missing"
+          },
+          "matters": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "missing"
+        ],
+        "title": "Gap"
       },
       "Graph": {
         "properties": {
@@ -2377,32 +4051,28 @@
           },
           "stale": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Changed"
             },
             "type": "array",
             "title": "Stale"
           },
           "reopened_conclusions": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Reopened"
             },
             "type": "array",
             "title": "Reopened Conclusions"
           },
           "approvals_no_longer_valid": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/LostApproval"
             },
             "type": "array",
             "title": "Approvals No Longer Valid"
           },
           "left_alone": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/LeftAlone"
             },
             "type": "array",
             "title": "Left Alone"
@@ -2431,32 +4101,28 @@
           },
           "issues": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Issue"
             },
             "type": "array",
             "title": "Issues"
           },
           "facts": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/CaseFact"
             },
             "type": "array",
             "title": "Facts"
           },
           "enquiries": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Enquiry"
             },
             "type": "array",
             "title": "Enquiries"
           },
           "evidence": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Evidence"
             },
             "type": "array",
             "title": "Evidence"
@@ -2477,48 +4143,42 @@
           },
           "unavailable_authorities": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Authority"
             },
             "type": "array",
             "title": "Unavailable Authorities"
           },
           "authorities": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Authority"
             },
             "type": "array",
             "title": "Authorities"
           },
           "challenges": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Challenge"
             },
             "type": "array",
             "title": "Challenges"
           },
           "conclusions": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Conclusion"
             },
             "type": "array",
             "title": "Conclusions"
           },
           "gaps": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Gap"
             },
             "type": "array",
             "title": "Gaps"
           },
           "stops": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Stop"
             },
             "type": "array",
             "title": "Stops"
@@ -2604,36 +4264,533 @@
         ],
         "title": "InvestigationInfo"
       },
+      "Issue": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "side_for": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Side For"
+          },
+          "side_against": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Side Against"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "question"
+        ],
+        "title": "Issue"
+      },
+      "Item": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
+          "source_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "document",
+                  "library"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Type"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "source_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Version"
+          },
+          "span_start": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Span Start"
+          },
+          "span_end": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Span End"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "verified": {
+            "type": "integer",
+            "title": "Verified"
+          },
+          "turn": {
+            "type": "integer",
+            "title": "Turn"
+          },
+          "artifact_uid": {
+            "type": "string",
+            "title": "Artifact Uid"
+          },
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "stale",
+              "removed"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "version",
+          "org",
+          "matter",
+          "visibility",
+          "source_type",
+          "source",
+          "source_version",
+          "span_start",
+          "span_end",
+          "quote",
+          "verified",
+          "turn",
+          "artifact_uid",
+          "item_id",
+          "position",
+          "section",
+          "label",
+          "text",
+          "status"
+        ],
+        "title": "Item"
+      },
+      "JsonValue": {},
+      "JudgmentText": {
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "source_version": {
+            "type": "string",
+            "enum": [
+              "clean_v1",
+              "rag_plain",
+              "rag_metadata"
+            ],
+            "title": "Source Version"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "decided": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided"
+          },
+          "court": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "length": {
+            "type": "integer",
+            "title": "Length"
+          },
+          "source_text_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Text Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "document_id",
+          "source_version",
+          "title",
+          "decided",
+          "court",
+          "text",
+          "length",
+          "source_text_sha256"
+        ],
+        "title": "JudgmentText",
+        "description": "One judgment of the public library. The offsets of a citation count the Unicode code points of\n`text` in the edition the citation names."
+      },
+      "KindLimits": {
+        "properties": {
+          "model_calls": {
+            "type": "integer",
+            "title": "Model Calls"
+          },
+          "tool_calls": {
+            "type": "integer",
+            "title": "Tool Calls"
+          },
+          "seconds": {
+            "type": "number",
+            "title": "Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_calls",
+          "tool_calls",
+          "seconds"
+        ],
+        "title": "KindLimits",
+        "description": "What one request of this kind may use. When a limit is reached, the request stops and says so."
+      },
+      "LeftAlone": {
+        "properties": {
+          "what": {
+            "type": "string",
+            "title": "What"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          },
+          "refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Refs",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "what",
+          "count",
+          "why"
+        ],
+        "title": "LeftAlone"
+      },
+      "LostApproval": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "what": {
+            "type": "string",
+            "title": "What"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          },
+          "used_later": {
+            "type": "boolean",
+            "title": "Used Later"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref",
+          "what",
+          "text",
+          "why",
+          "used_later"
+        ],
+        "title": "LostApproval"
+      },
+      "MemoryRecord": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "value": {
+            "$ref": "#/components/schemas/JsonValue"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "superseded",
+              "stale",
+              "deleted"
+            ],
+            "title": "Status"
+          },
+          "assertion": {
+            "type": "string",
+            "enum": [
+              "party_claim",
+              "confirmed",
+              "preference",
+              "lesson"
+            ],
+            "title": "Assertion"
+          },
+          "polarity": {
+            "type": "string",
+            "enum": [
+              "supports",
+              "qualifies",
+              "adverse"
+            ],
+            "title": "Polarity"
+          },
+          "authority": {
+            "type": "integer",
+            "title": "Authority"
+          },
+          "source_uid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Uid"
+          },
+          "source_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Version"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "version",
+          "org",
+          "matter",
+          "visibility",
+          "key",
+          "value",
+          "status",
+          "assertion",
+          "polarity",
+          "authority",
+          "source_uid",
+          "source_version",
+          "quote"
+        ],
+        "title": "MemoryRecord"
+      },
       "MemoryView": {
         "properties": {
           "memory": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/MemoryRecord"
             },
             "type": "array",
             "title": "Memory"
           },
           "claims": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Claim"
             },
             "type": "array",
             "title": "Claims"
           },
           "followups": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Followup"
             },
             "type": "array",
             "title": "Followups"
           },
           "contexts": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/ContextRecord"
             },
             "type": "array",
             "title": "Contexts"
@@ -2652,16 +4809,14 @@
         "properties": {
           "open_conclusions": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/OpenConclusion"
             },
             "type": "array",
             "title": "Open Conclusions"
           },
           "missing": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/MissingPiece"
             },
             "type": "array",
             "title": "Missing"
@@ -2686,6 +4841,100 @@
           "note"
         ],
         "title": "MissingEvidence"
+      },
+      "MissingPiece": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "missing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Missing"
+          },
+          "matters": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matters"
+          },
+          "also_named": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Also Named"
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gaps"
+          },
+          "conclusions": {
+            "type": "integer",
+            "title": "Conclusions"
+          },
+          "bears_on": {
+            "items": {
+              "$ref": "#/components/schemas/BearsOn"
+            },
+            "type": "array",
+            "title": "Bears On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "missing",
+          "matters",
+          "also_named",
+          "gaps",
+          "conclusions",
+          "bears_on"
+        ],
+        "title": "MissingPiece"
+      },
+      "NewEffects": {
+        "properties": {
+          "tasks": {
+            "type": "integer",
+            "title": "Tasks"
+          },
+          "calendar": {
+            "type": "integer",
+            "title": "Calendar"
+          },
+          "outbox": {
+            "type": "integer",
+            "title": "Outbox"
+          },
+          "ledger": {
+            "type": "integer",
+            "title": "Ledger"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tasks",
+          "calendar",
+          "outbox",
+          "ledger"
+        ],
+        "title": "NewEffects"
       },
       "Node": {
         "properties": {
@@ -2719,6 +4968,61 @@
           "status"
         ],
         "title": "Node"
+      },
+      "OpenConclusion": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "would_change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Would Change"
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gaps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref",
+          "statement",
+          "strength",
+          "status",
+          "would_change",
+          "gaps"
+        ],
+        "title": "OpenConclusion"
       },
       "PersonInfo": {
         "properties": {
@@ -2758,6 +5062,133 @@
         ],
         "title": "PersonInfo"
       },
+      "Premise": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "for",
+              "against"
+            ],
+            "title": "Side"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref",
+          "side",
+          "text"
+        ],
+        "title": "Premise"
+      },
+      "ProposalAbout": {
+        "properties": {
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "depends_on": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Depends On",
+            "default": []
+          },
+          "open_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Open Fields",
+            "default": []
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "from_window": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Window"
+          },
+          "replaces": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaces"
+          },
+          "replaced_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaced By"
+          },
+          "cancelled_because": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cancelled Because"
+          }
+        },
+        "type": "object",
+        "title": "ProposalAbout",
+        "description": "Why a review of new documents proposed it, and what became of it. Empty for other proposals."
+      },
       "ProposalLine": {
         "properties": {
           "uid": {
@@ -2768,22 +5199,49 @@
             "type": "integer",
             "title": "Version"
           },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
           "type": {
             "type": "string",
             "title": "Type"
           },
-          "status": {
-            "type": "string",
-            "title": "Status"
-          },
           "fields": {
-            "additionalProperties": true,
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
             "type": "object",
             "title": "Fields"
           },
           "payload_hash": {
             "type": "string",
             "title": "Payload Hash"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "submitted",
+              "executed",
+              "refused",
+              "stale",
+              "replaced",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "turn": {
+            "type": "integer",
+            "title": "Turn"
           },
           "owner": {
             "anyOf": [
@@ -2808,28 +5266,28 @@
             "title": "Due"
           },
           "about": {
-            "additionalProperties": true,
-            "type": "object",
-            "title": "About"
+            "$ref": "#/components/schemas/ProposalAbout"
           },
           "sources": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/SourceStatus"
             },
             "type": "array",
             "title": "Sources"
           }
         },
-        "additionalProperties": true,
         "type": "object",
         "required": [
           "uid",
           "version",
+          "org",
+          "matter",
+          "visibility",
           "type",
-          "status",
           "fields",
           "payload_hash",
+          "status",
+          "turn",
           "owner",
           "due",
           "about",
@@ -2847,12 +5305,26 @@
             "type": "integer",
             "title": "Version"
           },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
           "type": {
             "type": "string",
             "title": "Type"
           },
           "fields": {
-            "additionalProperties": true,
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
             "type": "object",
             "title": "Fields"
           },
@@ -2862,28 +5334,51 @@
           },
           "status": {
             "type": "string",
+            "enum": [
+              "proposed",
+              "submitted",
+              "executed",
+              "refused",
+              "stale",
+              "replaced",
+              "cancelled"
+            ],
             "title": "Status"
+          },
+          "turn": {
+            "type": "integer",
+            "title": "Turn"
+          },
+          "about": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProposalAbout"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "sources": {
             "items": {
-              "additionalProperties": {
-                "type": "string"
-              },
-              "type": "object"
+              "$ref": "#/components/schemas/SourceName"
             },
             "type": "array",
             "title": "Sources"
           }
         },
-        "additionalProperties": true,
         "type": "object",
         "required": [
           "uid",
           "version",
+          "org",
+          "matter",
+          "visibility",
           "type",
           "fields",
           "payload_hash",
           "status",
+          "turn",
           "sources"
         ],
         "title": "ProposalView"
@@ -2916,6 +5411,97 @@
           "turn"
         ],
         "title": "Queued"
+      },
+      "Receipt": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "payload_hash": {
+            "type": "string",
+            "title": "Payload Hash"
+          },
+          "approval_id": {
+            "type": "string",
+            "title": "Approval Id"
+          },
+          "actor_id": {
+            "type": "string",
+            "title": "Actor Id"
+          },
+          "committed_seq": {
+            "type": "integer",
+            "title": "Committed Seq"
+          },
+          "receipt": {
+            "$ref": "#/components/schemas/SavedReceipt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_id",
+          "type",
+          "payload_hash",
+          "approval_id",
+          "actor_id",
+          "committed_seq",
+          "receipt"
+        ],
+        "title": "Receipt"
+      },
+      "Reopened": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "what": {
+            "type": "string",
+            "title": "What"
+          },
+          "text": {
+            "$ref": "#/components/schemas/JsonValue"
+          },
+          "rests_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rests On"
+          },
+          "now": {
+            "type": "string",
+            "title": "Now"
+          },
+          "effect": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConclusionEffect"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref",
+          "what",
+          "text",
+          "rests_on",
+          "now"
+        ],
+        "title": "Reopened"
       },
       "RequestView": {
         "properties": {
@@ -2956,7 +5542,9 @@
             "title": "Text"
           },
           "attachments": {
-            "additionalProperties": true,
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
             "type": "object",
             "title": "Attachments"
           },
@@ -2998,7 +5586,9 @@
             "title": "Answer"
           },
           "facts": {
-            "additionalProperties": true,
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
             "type": "object",
             "title": "Facts"
           },
@@ -3011,7 +5601,9 @@
           },
           "deliverables": {
             "items": {
-              "additionalProperties": true,
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
               "type": "object"
             },
             "type": "array",
@@ -3036,7 +5628,6 @@
             "title": "Failure"
           }
         },
-        "additionalProperties": true,
         "type": "object",
         "required": [
           "turn",
@@ -3060,6 +5651,111 @@
           "failure"
         ],
         "title": "RequestView"
+      },
+      "ResearchRecord": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "org": {
+            "type": "string",
+            "title": "Org"
+          },
+          "matter": {
+            "type": "string",
+            "title": "Matter"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "Visibility"
+          },
+          "inquiry": {
+            "type": "integer",
+            "title": "Inquiry"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "item": {
+            "type": "string",
+            "title": "Item"
+          },
+          "body": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "type": "object",
+            "title": "Body"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "turn": {
+            "type": "integer",
+            "title": "Turn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "version",
+          "org",
+          "matter",
+          "visibility",
+          "inquiry",
+          "type",
+          "item",
+          "body",
+          "status",
+          "turn"
+        ],
+        "title": "ResearchRecord"
+      },
+      "Resent": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "delivery_id": {
+            "type": "string",
+            "title": "Delivery Id"
+          },
+          "first_turn": {
+            "type": "integer",
+            "title": "First Turn"
+          },
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          },
+          "requests_before": {
+            "type": "integer",
+            "title": "Requests Before"
+          },
+          "requests_after": {
+            "type": "integer",
+            "title": "Requests After"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "delivery_id",
+          "first_turn",
+          "accepted",
+          "requests_before",
+          "requests_after"
+        ],
+        "title": "Resent",
+        "description": "The same message, delivered a second time. `accepted` is false if it added nothing."
       },
       "ResumeRun": {
         "properties": {
@@ -3088,6 +5784,117 @@
         },
         "type": "object",
         "title": "ResumeRun"
+      },
+      "Review": {
+        "properties": {
+          "review_id": {
+            "type": "integer",
+            "title": "Review Id"
+          },
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "reviewer": {
+            "type": "string",
+            "title": "Reviewer"
+          },
+          "material": {
+            "type": "integer",
+            "title": "Material"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          }
+        },
+        "type": "object",
+        "required": [
+          "review_id",
+          "uid",
+          "version",
+          "reviewer",
+          "material",
+          "reason",
+          "quote",
+          "seq"
+        ],
+        "title": "Review"
+      },
+      "ReviewedProposal": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "fields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "type": "object",
+            "title": "Fields"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "depends_on": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Depends On",
+            "default": []
+          },
+          "open_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Open Fields",
+            "default": []
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_id",
+          "type",
+          "fields",
+          "status",
+          "why"
+        ],
+        "title": "ReviewedProposal"
       },
       "RunInfo": {
         "properties": {
@@ -3172,6 +5979,196 @@
         ],
         "title": "RunInfo"
       },
+      "RunLimits": {
+        "properties": {
+          "request": {
+            "$ref": "#/components/schemas/KindLimits"
+          },
+          "approval": {
+            "$ref": "#/components/schemas/KindLimits"
+          },
+          "investigation": {
+            "$ref": "#/components/schemas/KindLimits"
+          },
+          "document_review": {
+            "$ref": "#/components/schemas/KindLimits"
+          },
+          "each_model_call": {
+            "$ref": "#/components/schemas/CallLimits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request",
+          "approval",
+          "investigation",
+          "document_review",
+          "each_model_call"
+        ],
+        "title": "RunLimits"
+      },
+      "SavedReceipt": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          },
+          "payload_hash": {
+            "type": "string",
+            "title": "Payload Hash"
+          },
+          "approval_id": {
+            "type": "string",
+            "title": "Approval Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "fields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "type": "object",
+            "title": "Fields"
+          },
+          "committed_seq": {
+            "type": "integer",
+            "title": "Committed Seq"
+          },
+          "committed_at": {
+            "type": "string",
+            "title": "Committed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_id",
+          "payload_hash",
+          "approval_id",
+          "type",
+          "fields",
+          "committed_seq",
+          "committed_at"
+        ],
+        "title": "SavedReceipt"
+      },
+      "ServedRequest": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "turn": {
+            "type": "integer",
+            "title": "Turn"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "kind",
+          "turn",
+          "failure"
+        ],
+        "title": "ServedRequest"
+      },
+      "SourceName": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "label"
+        ],
+        "title": "SourceName"
+      },
+      "SourceStatus": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "current": {
+            "type": "boolean",
+            "title": "Current"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "label",
+          "current"
+        ],
+        "title": "SourceStatus"
+      },
+      "SourceVersion": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "version"
+        ],
+        "title": "SourceVersion"
+      },
       "StartRun": {
         "properties": {
           "strategy": {
@@ -3243,40 +6240,35 @@
           },
           "artifacts": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Artifact"
             },
             "type": "array",
             "title": "Artifacts"
           },
           "items": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Item"
             },
             "type": "array",
             "title": "Items"
           },
           "claims": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Claim"
             },
             "type": "array",
             "title": "Claims"
           },
           "followups": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Followup"
             },
             "type": "array",
             "title": "Followups"
           },
           "memory": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/MemoryRecord"
             },
             "type": "array",
             "title": "Memory"
@@ -3290,48 +6282,42 @@
           },
           "approvals": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/ApprovalRecord"
             },
             "type": "array",
             "title": "Approvals"
           },
           "receipts": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Receipt"
             },
             "type": "array",
             "title": "Receipts"
           },
           "tasks": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Effect"
             },
             "type": "array",
             "title": "Tasks"
           },
           "calendar": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Effect"
             },
             "type": "array",
             "title": "Calendar"
           },
           "outbox": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Effect"
             },
             "type": "array",
             "title": "Outbox"
           },
           "reviews": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Review"
             },
             "type": "array",
             "title": "Reviews"
@@ -3345,8 +6331,7 @@
           },
           "research": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/ResearchRecord"
             },
             "type": "array",
             "title": "Research",
@@ -3372,6 +6357,57 @@
           "requests"
         ],
         "title": "State"
+      },
+      "Stop": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "rounds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rounds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "title": "Stop"
       },
       "TimelineEntry": {
         "properties": {
@@ -3424,6 +6460,48 @@
         ],
         "title": "TimelineEntry"
       },
+      "ToolInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "args": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Args"
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "matter",
+              "library",
+              "unit"
+            ],
+            "title": "Group"
+          },
+          "can_be_switched_off": {
+            "type": "boolean",
+            "title": "Can Be Switched Off",
+            "description": "accepted by the sandbox as `disable_tool`"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "args",
+          "group",
+          "can_be_switched_off"
+        ],
+        "title": "ToolInfo"
+      },
       "TraceRow": {
         "properties": {
           "n": {
@@ -3474,7 +6552,8 @@
                 "type": "null"
               }
             ],
-            "title": "Started"
+            "title": "Started",
+            "description": "seconds since 1970"
           },
           "ended": {
             "anyOf": [
@@ -3551,6 +6630,68 @@
         ],
         "title": "ValidationError"
       },
+      "WindowDocument": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "title": "Reviewed"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/WindowReason"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "label",
+          "reviewed",
+          "reasons"
+        ],
+        "title": "WindowDocument"
+      },
+      "WindowReason": {
+        "properties": {
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "material": {
+            "type": "boolean",
+            "title": "Material"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          },
+          "records": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Records",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "rule",
+          "material",
+          "why"
+        ],
+        "title": "WindowReason"
+      },
       "WindowView": {
         "properties": {
           "window_id": {
@@ -3621,16 +6762,14 @@
           },
           "documents": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/WindowDocument"
             },
             "type": "array",
             "title": "Documents"
           },
           "reviews": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/DocumentReview"
             },
             "type": "array",
             "title": "Reviews"
