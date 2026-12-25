@@ -408,6 +408,35 @@ def test_measure_mode_never_reuses_an_answer_and_reuse_is_never_called_live(tmp_
     }
 
 
+def test_time_without_a_connection_is_given_back_to_the_request(tmp_path, monkeypatch):
+    from conftest import Desk, scenario
+
+    from vaidh.core.config import load_config
+    from vaidh.supervisor import gateway
+    from vaidh.supervisor.gateway import Llm
+    from vaidh.supervisor.quota import Quota
+    from vaidh.supervisor.run import Options
+
+    clock, there = [100.0], [False]
+    monkeypatch.setattr(gateway.time, "monotonic", lambda: clock[0])
+    config = load_config()
+    quota = Quota(tmp_path / "q.sqlite", config.limits, online=lambda: there[0])
+    desk = Desk(scenario(), Options("adaptive", {}, config, Llm(mode="measure", quota=quota)), tmp_path / "r")
+    desk._load()
+    body = {"role": "fast", "module": "task", "prompt_version": "1", "system": "", "user": "", "schema": {}}
+    ask = {"id": 1, "op": "llm_reserve", "request": body}
+    for _ in range(4):
+        reply = desk.gateway.handle(ask)
+        assert reply["error"]["code"] == "rate_limited" and reply["error"]["retry_after"] > 0
+        clock[0] += 30
+    there[0] = True
+    assert desk.gateway.handle(ask)["ok"]
+    assert desk.gateway.take_time_lost() == 120 and desk.gateway.take_time_lost() == 0
+    assert desk.gateway.model_calls() == 1, "waiting used no attempt"
+    assert len(desk.store.all("SELECT 1 FROM trace WHERE name = 'offline'")) == 1
+    desk.store.close()
+
+
 def test_an_older_run_gains_the_new_tables_when_it_is_opened_for_writing(tmp_path):
     store = Store(tmp_path / "s.sqlite", "s")
     store.db.executescript(

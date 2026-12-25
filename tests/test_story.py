@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 import pytest
 from conftest import DATA, needs_data
@@ -22,7 +23,7 @@ from eval.story_check import Checker
 from vaidh.core.scope import Scope
 from vaidh.session import branch
 from vaidh.storyformat import Request, load_story
-from vaidh.supervisor.living import RunBusy, exclusive
+from vaidh.supervisor.living import RunBusy, exclusive, is_busy
 
 STRATEGIES = ("adaptive", "single")
 STORY = DATA / "story"
@@ -230,6 +231,20 @@ def test_two_writers_cannot_work_on_one_run(tmp_path):
         pass
     with exclusive(tmp_path / "run"):
         pass
+
+
+def test_a_lock_from_before_a_restart_of_the_computer_does_not_hold(tmp_path):
+    """After a restart the number in the lock can belong to any other program."""
+    folder = tmp_path / "run"
+    with exclusive(folder):
+        assert is_busy(folder)
+    lock = folder / "run.lock"
+    lock.write_text(str(os.getppid()))
+    assert is_busy(folder), "that program ran when the lock was written"
+    os.utime(lock, (1_000_000_000, 1_000_000_000))  # long before that program started
+    assert not is_busy(folder)
+    with exclusive(folder):
+        assert is_busy(folder)
 
 
 def test_a_saved_run_can_be_reopened_without_the_story_files(play, tmp_path):

@@ -16,6 +16,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from vaidh.core.config import RUNS_DIR, load_config
+from vaidh.core.connection import online
 from vaidh.core.models import canonical, digest
 from vaidh.supervisor.process import load_api_key
 from vaidh.supervisor.quota import DailyLimitReached, Quota
@@ -174,7 +175,7 @@ class Desk:
         self.model = config.model_for("judge")
         self.settings = config.llm.model_dump()
         limits = RUNS_DIR / "llm_limits.sqlite"
-        self.quota = Quota(limits, config.limits, pause=config.pause, kind="evaluation")
+        self.quota = Quota(limits, config.limits, pause=config.pause, kind="evaluation", online=online)
         self.sent = 0
 
     def request(self, op: str, **fields: Any) -> dict[str, Any]:

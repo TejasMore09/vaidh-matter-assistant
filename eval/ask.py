@@ -37,6 +37,12 @@ class Asker:
         self.desk = _Desk(role, most, self.log)
         self.model_name = self.desk.model
 
+    def resume(self, log: list[dict[str, Any]]) -> None:
+        """Requests from before an interruption count against the same limit."""
+        self.log.extend(log)
+        if self.fake is None:
+            self.desk.sent += len(log)
+
     @property
     def sent(self) -> int:
         return len(self.log)

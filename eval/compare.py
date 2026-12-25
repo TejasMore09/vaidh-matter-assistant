@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import shutil
+import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -163,9 +164,12 @@ def trial(
     memory: str,
     model: str | None,
     variant: str = "full",
+    parts: Parts | None = None,
 ) -> dict:
     kind = memory if variant == "full" else variant
     name = f"cmp-{case['id']}-{orchestration}-{kind}-{uuid.uuid4().hex[:4]}"
+    if parts:
+        parts.add({"started": name})
     folder = copy_state(history, case.get("after") or case["at"], name)
     with exclusive(folder):
         living = reopen(folder, orchestration, memory, model, variant)
@@ -205,10 +209,15 @@ def cell(
     model: str | None,
     number_of: int = 1,
     variant: str = "full",
+    parts: Parts | None = None,
 ) -> list:
-    """The attempts of one case with one strategy: one, or two if the first was infrastructure-affected."""
-    attempts: list[dict[str, Any]] = []
-    for number in (1, 2):
+    """The attempts of one case with one strategy: one, or two if the first was infrastructure-affected.
+    Those that were finished before an interruption are taken from `parts`."""
+    key = [case["id"], orchestration, memory, variant, number_of]
+    attempts: list[dict[str, Any]] = parts.finished(key) if parts else []
+    if attempts and not attempts[-1]["infrastructure_affected"]:
+        return attempts
+    for number in range(len(attempts) + 1, 3):
         about = {"case": case["id"], "orchestration": orchestration, "memory": memory, "attempt": number}
         about |= {"trial": number_of, "variant": variant}
         left = room_left()
@@ -216,14 +225,42 @@ def cell(
             return [*attempts, {**about, "not_run": f"only {left} calls left under the call ceiling"}]
         attempts.append(
             {
-                **trial(history, case, orchestration, memory, model, variant),
+                **trial(history, case, orchestration, memory, model, variant, parts),
                 "attempt": number,
                 "trial": number_of,
             }
         )
+        if parts:
+            parts.add({"key": key, "attempt": attempts[-1]})
         if not attempts[-1]["infrastructure_affected"]:
             break
     return attempts
+
+
+class Parts:
+    """What a comparison has finished so far, one line for each attempt, beside its output file. After an
+    interruption the same command takes these and makes only the rest."""
+
+    def __init__(self, out: Path) -> None:
+        self.path, self._lock = out.with_name(f"{out.stem}.parts.jsonl"), threading.Lock()
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        text = self.path.read_text("utf-8") if self.path.exists() else ""
+        if text and not text.endswith("\n"):  # the last line was cut off while it was written
+            text = text[: text.rfind("\n") + 1]
+            self.path.write_text(text, "utf-8", newline="\n")
+        self.lines = [json.loads(line) for line in text.splitlines()]
+
+    def add(self, line: dict[str, Any]) -> None:
+        with self._lock, self.path.open("a", encoding="utf-8", newline="\n") as file:
+            file.write(json.dumps(line, ensure_ascii=False) + "\n")
+            self.lines.append(line)
+
+    def finished(self, key: list[Any]) -> list[dict[str, Any]]:
+        return [line["attempt"] for line in self.lines if line.get("key") == key]
+
+    def interrupted(self) -> list[str]:
+        ended = {line["attempt"]["run"] for line in self.lines if "key" in line}
+        return [line["started"] for line in self.lines if "started" in line and line["started"] not in ended]
 
 
 def room_left() -> int | None:
@@ -310,10 +347,11 @@ def main() -> None:
         for c in cases
         for n in names
     ]
+    parts = Parts(args.out) if args.out else None
     with ThreadPoolExecutor(max_workers=args.at_once) as pool:
         # Whole rounds one after the other, so that a day that ends early leaves even numbers.
         jobs = [(*pair, number) for number in range(args.first, args.first + args.trials) for pair in pairs]
-        cells = list(pool.map(lambda p: cell(history, p[0], p[1], p[2], args.model, p[4], p[3]), jobs))
+        cells = list(pool.map(lambda p: cell(history, p[0], p[1], p[2], args.model, p[4], p[3], parts), jobs))
     first, clean = views(cells)
     report = {
         "task": args.task,
@@ -327,6 +365,7 @@ def main() -> None:
         "attempts": [attempt for attempts in cells for attempt in attempts],
         "first_attempts": [_name(a) for a in first],
         "without_affected": [_name(a) for a in clean],
+        "interrupted": parts.interrupted() if parts else [],  # kept, and started again from the same state
     }
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

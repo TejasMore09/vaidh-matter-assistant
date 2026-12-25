@@ -56,7 +56,7 @@ def exclusive(folder: Path) -> Iterator[None]:
         raise RunBusy(f"run {folder.name} is being worked on")
     if path.exists():
         with contextlib.suppress(ValueError, OSError):
-            if psutil.pid_exists(int(path.read_text())) and int(path.read_text()) != os.getpid():
+            if _holder(path) not in (None, os.getpid()):
                 raise RunBusy(f"run {folder.name} is being worked on")
         path.unlink(missing_ok=True)
     try:
@@ -74,9 +74,22 @@ def exclusive(folder: Path) -> Iterator[None]:
 
 def is_busy(folder: Path) -> bool:
     try:
-        return psutil.pid_exists(int((folder / "run.lock").read_text()))
+        return _holder(folder / "run.lock") is not None
     except (OSError, ValueError):
         return False
+
+
+def _holder(lock: Path) -> int | None:
+    """The process that holds a lock. After a restart of the computer its number can belong to another
+    program, which then started later than the lock was written."""
+    number = int(lock.read_text())
+    try:
+        began = psutil.Process(number).create_time()
+    except psutil.AccessDenied:
+        return number
+    except psutil.Error:
+        return None
+    return number if began <= lock.stat().st_mtime + 2 else None
 
 
 class Living(Engine):

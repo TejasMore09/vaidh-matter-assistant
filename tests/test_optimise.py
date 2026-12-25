@@ -189,3 +189,79 @@ def test_the_proposer_sees_no_expected_value_and_no_other_case(tmp_path, prompts
     told = "\n".join(calls["asked"])
     assert "expected" not in told.lower() and "equals" not in told
     assert not any(case in told for case in CASES)
+
+
+# --- interruptions ----------------------------------------------------------------------------------------
+class PowerCut(BaseException):
+    pass
+
+
+@pytest.mark.parametrize("cut", [3, 8, 11, 15])
+def test_an_interrupted_optimiser_goes_on_without_paying_twice(cut, tmp_path, prompts, monkeypatch):
+    """Cut off at any run, also while the worse instruction is active, it ends as if nothing had been."""
+
+    def behaviour(case, text):
+        return ["outcome"] if case == "DEV6" or "whenever you can say something" in text else []
+
+    found = {"causes": [], "unclear": "", "categories": [], "seen": "It failed.", "rows": "1 run/start"}
+    monkeypatch.setattr(Optimiser, "cause", lambda self, one: (found, "final"))
+    ends = {}
+    for name, stop in (("whole", 0), ("cut", cut)):
+        folder, made, asked = tmp_path / name, [], []
+
+        def fake(module, text, asked=asked):
+            asked.append(text)
+            current = text.split("Current instruction:\n<<<\n")[1].split("\n>>>")[0]
+            rule = f"{current}\nRule {len(asked)}"
+            return {k: {"instruction": f"{rule} {k}.", "why": k} for k in ("first", "second")}
+
+        def runner(case, prompt_set, trial, folder=folder, made=made, stop=stop):
+            out = optimise.check_file(folder, case, prompt_set, trial)
+            if (before := optimise.saved(out)) is not None:
+                return before
+            made.append((case, trial))
+            if len(made) == stop:
+                raise PowerCut
+            one = line(case, behaviour(case, load_prompts(prompts, prompt_set)["final"].text))
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps([one]), "utf-8")
+            return one
+
+        def run(folder=folder, fake=fake, runner=runner, made=made):
+            optimise.begin(folder, prompts)
+            asker = Asker("optimiser", optimise.PROPOSER_CALLS, fake=fake)
+            proposer = optimise.Remembered(asker, folder / "proposer.json")
+            one = Optimiser(folder, runner, proposer, None, lambda: 4 * len(made), 1, prompts)
+            one.start = 0
+            return one, one.run("t")
+
+        before = (prompts / "active.json").read_bytes()
+        if stop:
+            with pytest.raises(PowerCut):
+                run()
+        one, report = run()
+        assert (prompts / "active.json").read_bytes() == before, "the pointer is where it was"
+        entries = [e["what"] for e in one.log if e["what"] != "resumed"]
+        ends[name] = (report["accepted"], report["rounds"], entries, len(asked), len(made) - bool(stop))
+    assert ends["cut"] == ends["whole"]
+
+
+def test_the_limit_of_questions_holds_over_an_interruption(tmp_path):
+    from pydantic import BaseModel
+
+    from vaidh.worker.llm import ModelUnavailable
+
+    class Said(BaseModel):
+        n: int
+
+    def role():
+        asker = Asker("optimiser", 2, fake=lambda module, text: {"n": len(text)})
+        return optimise.Remembered(asker, tmp_path / "answers.json")
+
+    first = role()
+    assert first.ask("m", "s", "one", Said).n == 3
+    again = role()
+    assert again.ask("m", "s", "one", Said).n == 3 and len(again.log) == 1, "not asked a second time"
+    again.ask("m", "s", "other", Said)
+    with pytest.raises(ModelUnavailable):
+        role().ask("m", "s", "third", Said)

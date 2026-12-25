@@ -126,6 +126,7 @@ def main() -> None:
     parser.add_argument("--stages", nargs="*", help="client record versions that arrive one after another")
     parser.add_argument("--fail-tool", nargs="*", default=[], help="tools that are unavailable in this run")
     parser.add_argument("--no-rerun", action="store_true")
+    parser.add_argument("--resume", action="store_true", help="skip what the output file has already")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if os.environ.get("VAIDH_LLM_MODE", "live") not in {"measure", "fake", "replay"}:
@@ -134,11 +135,18 @@ def main() -> None:
     stages = [s.split() for s in args.stages] if args.stages else [asked["context_versions"]]
     saved = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else []
     for strategy in args.strategies:
-        for attempt in (1, 2):
+        before = [x for x in saved if x["strategy"] == strategy] if args.resume else []
+        made = max((x["attempt"] for x in before), default=0)
+        last = [x for x in before if x["attempt"] == made]
+        if last and (args.no_rerun or not any(x["infrastructure_affected"] for x in last)):
+            continue
+        for attempt in range(made + 1, 3):
             lines = run_once(asked, strategy, stages, args.fail_tool)
             about = {"question": asked["question_id"], "strategy": strategy, "attempt": attempt}
             saved += [{**about, "code": code_version(), **item} for item in lines]
-            args.out.write_text(json.dumps(saved, ensure_ascii=False, indent=1), encoding="utf-8")
+            new = args.out.with_suffix(".new")  # put in place whole, so that an interruption loses no line
+            new.write_text(json.dumps(saved, ensure_ascii=False, indent=1), encoding="utf-8")
+            os.replace(new, args.out)
             for item in lines:
                 shown = ("run", "outcome", "failure", "infrastructure_affected", "model_calls", "stop")
                 print(

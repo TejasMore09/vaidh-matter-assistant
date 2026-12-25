@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, get_args
 
 from vaidh.core.config import RUNS_DIR, SENDS, LlmMode, load_config
+from vaidh.core.connection import online
 from vaidh.core.guard import block_scoring_files
 from vaidh.core.models import ApprovalInput, Event, NewDocument, RunResult, Scenario
 from vaidh.core.prompts import benchmark_set, load_prompts
@@ -135,7 +136,7 @@ def prepare(case: dict[str, Any], strategy: str, mode: LlmMode) -> tuple[Scenari
     else:
         llm.recorder = Recorder(RUNS_DIR / "llm_cache")
     if mode in SENDS:
-        llm.quota = Quota(RUNS_DIR / "llm_limits.sqlite", config.limits, pause=config.pause)
+        llm.quota = Quota(RUNS_DIR / "llm_limits.sqlite", config.limits, pause=config.pause, online=online)
         api_key = load_api_key()
         if api_key is None:
             raise SystemExit(f"{KEY_NAME} is not set. Add it to .env, or set VAIDH_LLM_MODE=fake.")

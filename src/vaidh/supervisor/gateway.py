@@ -159,6 +159,9 @@ class Gateway:
     side_step: bool = False
     # Number of the worker whose requests count.
     generation: int = 0
+    # Since when there is no connection to the provider, and the time lost that way and not yet given back.
+    offline_since: float | None = None
+    time_lost: float = 0.0
     structured: bool = True
     extra_tools: dict[str, ToolSpec] = field(default_factory=dict)
     library: Library | None = None
@@ -451,6 +454,7 @@ class Gateway:
             wait = self.llm.quota.take(model)
         except DailyLimitReached as error:
             raise ToolError("daily_limit_reached", str(error)) from None
+        self._note_connection(self.llm.quota.offline)
         if wait > 0:
             if (pause := self.llm.quota.paused(model)) > 2:  # shorter waits would fill the trace
                 output = {"model": model, "seconds": round(pause, 1)}
@@ -458,6 +462,19 @@ class Gateway:
             raise ToolError(
                 "rate_limited", f"wait {wait:.1f} s for {model}", retryable=True, retry_after=round(wait, 2)
             )
+
+    def _note_connection(self, offline: bool) -> None:
+        """Time without a connection is not the request's time, for any strategy."""
+        at = time.monotonic()
+        if self.offline_since is not None:
+            self.time_lost += at - self.offline_since
+        elif offline:
+            self.store.trace("llm", "offline", status="waiting_for_a_connection")
+        self.offline_since = at if offline else None
+
+    def take_time_lost(self) -> float:
+        lost, self.time_lost = self.time_lost, 0.0
+        return lost
 
     def _llm_report(self, message: dict[str, Any]) -> dict[str, Any]:
         call = self.store.one("SELECT * FROM llm_calls WHERE call_id = ?", message.get("call_id"))

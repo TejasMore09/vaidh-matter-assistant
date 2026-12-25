@@ -47,6 +47,20 @@ def test_clustered_failures_pause_every_process_and_one_call_tests_the_provider(
     assert two.take("m") == 0.0, "one success ends the pause"
 
 
+def test_without_a_connection_nothing_is_sent_and_nothing_is_counted(tmp_path):
+    clock, there = [1_900_000_000.0], [False]
+    limits = {"m": ModelLimit(per_minute=5, per_day=5)}
+    quota = Quota(tmp_path / "q.sqlite", limits, lambda: clock[0], online=lambda: there[0])
+    for _ in range(20):
+        assert quota.take("m") > 0 and quota.offline
+        clock[0] += 5
+    assert quota.used_today("m") == 0 and quota.used_since(0) == 0
+    there[0] = True
+    assert quota.take("m") == 0.0 and not quota.offline
+    assert quota.used_today("m") == 1 and quota.used_since(clock[0]) == 1
+    assert quota.was_offline(clock[0] - 10, clock[0]) and not quota.was_offline(clock[0] + 1, clock[0] + 9)
+
+
 def test_a_pause_uses_no_call_and_old_failures_are_forgotten(shared):
     clock, one, _ = shared
     for _ in range(3):
@@ -127,7 +141,7 @@ def test_an_affected_trial_is_kept_and_run_again_exactly_once(monkeypatch, tmp_p
     results = iter([["step_removed"], ["budget_exhausted"], [], ["step_removed"], []])
     line = {"cut_by_call_limit": False}
 
-    def trial(history, case, orchestration, memory, model, variant):
+    def trial(history, case, orchestration, memory, model, variant, parts):
         about = {"case": case["id"], "orchestration": orchestration, "memory": memory}
         return {**about, **line, "infrastructure_affected": next(results)}
 

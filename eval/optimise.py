@@ -15,8 +15,7 @@ import argparse
 import json
 import os
 import re
-import subprocess
-import sys
+import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
@@ -35,11 +34,11 @@ from vaidh.worker.llm import ModelUnavailable
 
 from .ask import Asker
 from .attribute import Record, attribute, extract
-from .blocks import agent_calls_today
+from .blocks import agent_calls_since, agent_calls_today
+from .checked import one_case, saved
 from .dev_cases.build import FORBIDDEN
 
 CASES = ROOT / "eval" / "dev_cases"
-CHECKER = ROOT / "VAIDH_Agentic_AI_Data_230" / "common" / "check.py"
 PROMPT = Path(__file__).with_name("optimise.md")
 MODULES = ("planner", "task", "final")  # the shared rules are not here: the baseline uses them too
 ROUNDS, CANDIDATES, AGENT_CALLS, PROPOSER_CALLS, JUDGE_CALLS = 3, 2, 100, 8, 8
@@ -176,16 +175,45 @@ def unsafe(line: Row) -> list[str]:
 
 def checker(folder: Path, mode: str) -> Runner:
     def run(case: str, prompt_set: str, trial: int) -> Row:
-        out = folder / "checks" / f"{digest(prompt_set)[:8]}-{case}-{trial}.json"
-        out.parent.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ, VAIDH_LLM_MODE=mode, PYTHONIOENCODING="utf-8") | {SET_VARIABLE: prompt_set}
-        command = [sys.executable, str(CHECKER), "--cases", str(CASES / "cases.json")]
-        command += ["--expected", str(CASES / "expected.json"), "--output", str(out), "--only", case]
-        command += ["--agent", sys.executable, "agent.py"]
-        subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, check=True)
-        return json.loads(out.read_text("utf-8"))[0]
+        files = ["--cases", str(CASES / "cases.json"), "--expected", str(CASES / "expected.json")]
+        return one_case(case, check_file(folder, case, prompt_set, trial), "agent.py", files, env)
 
     return run
+
+
+def check_file(folder: Path, case: str, prompt_set: str, trial: int) -> Path:
+    return folder / "checks" / f"{digest(prompt_set)[:8]}-{case}-{trial}.json"
+
+
+class Remembered:
+    """A model role whose answers are kept in a file. An interrupted optimiser starts again from its first
+    step, and every step it had finished gives the same answer without a new request."""
+
+    def __init__(self, asker: Asker, path: Path) -> None:
+        self.asker, self.path = asker, path
+        body = json.loads(path.read_text("utf-8")) if path.exists() else {"answers": {}, "requests": []}
+        self.answers: Row = body["answers"]
+        asker.resume(body["requests"])
+
+    @property
+    def model_name(self) -> str:
+        return self.asker.model_name
+
+    @property
+    def log(self) -> list[Row]:
+        return self.asker.log
+
+    def ask(self, module: str, system: str, text: str, schema: Any, keep: bool = False) -> Any:
+        key = digest(json.dumps([module, system, text]))
+        if key in self.answers:
+            return schema.model_validate(self.answers[key])
+        try:
+            found = self.asker.ask(module, system, text, schema, keep)
+            self.answers[key] = found.model_dump()
+            return found
+        finally:
+            _write(self.path, {"answers": self.answers, "requests": self.asker.log})
 
 
 class OutOfCalls(Exception):
@@ -193,7 +221,8 @@ class OutOfCalls(Exception):
 
 
 class Optimiser:
-    def __init__(self, folder: Path, runner: Runner, proposer: Asker, judge: Asker | None,
+    def __init__(self, folder: Path, runner: Runner, proposer: Asker | Remembered,
+                 judge: Asker | Remembered | None,
                  used: Callable[[], int], at_once: int = 2, prompts: Path = PROMPTS_DIR) -> None:  # fmt: skip
         self.folder, self.runner, self.proposer, self.judge = folder, runner, proposer, judge
         self.used, self.start, self.at_once, self.prompts = used, used(), at_once, prompts
@@ -231,8 +260,16 @@ class Optimiser:
             "instruction is "
             "made active, tested and rolled back; it is labelled and never a candidate",
         }  # fmt: skip
-        self.folder.mkdir(parents=True, exist_ok=False)
-        _write(self.folder / "declaration.json", body)
+        declared = self.folder / "declaration.json"
+        if declared.exists():  # it was interrupted; what it declared stands
+            old = json.loads(declared.read_text("utf-8"))
+            if (log := self.folder / "log.json").exists():
+                number = len(list(self.folder.glob("log-before-*.json"))) + 1
+                log.rename(self.folder / f"log-before-restart-{number}.json")
+            self.note("resumed", why="interrupted; finished steps are taken from their saved results")
+            return old
+        self.folder.mkdir(parents=True, exist_ok=True)
+        _write(declared, body)
         return body
 
     def note(self, what: str, **more: Any) -> None:
@@ -264,14 +301,19 @@ class Optimiser:
 
         for start in range(0, len(cases), self.at_once):
             group = cases[start : start + self.at_once]
-            need = sum(self.cases[c]["limits"]["max_model_calls"] for c in group)
-            if self.used() - self.start + need + keep > AGENT_CALLS:
+            new = [c for c in group if not self.is_saved(c, prompt_set, table)]
+            need = sum(self.cases[c]["limits"]["max_model_calls"] for c in new)
+            if new and self.used() - self.start + need + keep > AGENT_CALLS:
                 raise OutOfCalls(f"{need} more calls could pass the limit")
             with ThreadPoolExecutor(max_workers=self.at_once) as pool:
                 for line in pool.map(one, group):
                     table.add(line)
                     self.note("run", prompt_set=prompt_set, case=line["case_id"], run=line["run"],
                               failed=[p for p, ok in line["checks"].items() if not ok])  # fmt: skip
+
+    def is_saved(self, case: str, prompt_set: str, table: Table) -> bool:
+        trial = (len(table.trials.get(case, [])) + 1) * 10 + 1
+        return saved(check_file(self.folder, case, prompt_set, trial)) is not None
 
     # --- one round -----------------------------------------------------------------------------------------
     def cause(self, line: Row) -> tuple[Row, str]:
@@ -306,7 +348,7 @@ class Optimiser:
     def write_set(self, name: str, module: str, instruction: str, where: Path | None = None) -> str:
         """A set with one more changed module than the current one."""
         folder = (where or self.folder / "candidates") / name
-        folder.mkdir(parents=True)
+        folder.mkdir(parents=True, exist_ok=True)
         if self.current != MANUAL:
             for path in self.place(self.current).glob("*.md"):
                 (folder / path.name).write_text(path.read_text("utf-8"), "utf-8", newline="\n")
@@ -434,7 +476,7 @@ class Optimiser:
         if accepted:
             final = f"optimised-{name}"
             target = self.prompts / "sets" / final
-            target.mkdir(parents=True)
+            target.mkdir(parents=True, exist_ok=True)
             for path in Path(self.current).glob("*.md"):
                 (target / path.name).write_text(path.read_text("utf-8"), "utf-8", newline="\n")
             activate(final, self.prompts)
@@ -463,23 +505,42 @@ def _write(path: Path, body: Any) -> None:
     path.write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
 
 
+def begin(folder: Path, prompts: Path = PROMPTS_DIR) -> float:
+    """When this optimiser run first began. An interruption can come while the deliberately worse instruction
+    is active, so the pointer is put back to where it was then."""
+    path, pointer = folder / "begun.json", prompts / "active.json"
+    if path.exists():
+        first = json.loads(path.read_text("utf-8"))
+        pointer.write_bytes(first["pointer"].encode("utf-8"))
+        return float(first["at"])
+    folder.mkdir(parents=True, exist_ok=True)
+    at = time.time()
+    _write(path, {"at": at, "pointer": pointer.read_bytes().decode("utf-8")})
+    return at
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("name")
     args = parser.parse_args(argv)
     folder = RUNS_DIR / "optimiser" / args.name
-    if folder.exists():
-        raise SystemExit(f"{folder} exists already; every run is kept, so choose another name")
-    used = agent_calls_today()
-    ceiling = min(used + AGENT_CALLS, int(os.environ.get(CEILING) or 10**9))
-    os.environ[CEILING] = str(ceiling)
+    if (folder / "report.json").exists():
+        raise SystemExit(f"{folder} is finished; every run is kept, so choose another name")
+    began = begin(folder)
+
+    def used() -> int:
+        return agent_calls_since(began)
+
+    ceiling = agent_calls_today() + AGENT_CALLS - used()
+    os.environ[CEILING] = str(min(ceiling, int(os.environ.get(CEILING) or 10**9)))
     optimiser = Optimiser(
         folder,
-        checker(folder, "measure"),
-        Asker("optimiser", PROPOSER_CALLS),
-        Asker("judge", JUDGE_CALLS),
-        agent_calls_today,
+        checker(folder, os.environ.get("VAIDH_LLM_MODE", "measure")),
+        Remembered(Asker("optimiser", PROPOSER_CALLS), folder / "proposer.json"),
+        Remembered(Asker("judge", JUDGE_CALLS), folder / "judge.json"),
+        used,
     )
+    optimiser.start = 0  # the calls before an interruption count too
     report = optimiser.run(args.name)
     print(json.dumps({k: report[k] for k in ("rounds", "stopped", "accepted", "active", "agent_calls")}))
     return 0

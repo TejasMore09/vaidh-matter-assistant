@@ -16,6 +16,7 @@ from typing import Any, get_args
 
 from vaidh import lessons
 from vaidh.core.config import ROOT, RUNS_DIR, SENDS, Config, LlmMode, load_config
+from vaidh.core.connection import online
 from vaidh.core.graph import document
 from vaidh.core.models import ApprovalInput, Payload
 from vaidh.core.prompts import load_workspace_prompts
@@ -57,7 +58,7 @@ def build_options(
     else:
         llm.recorder = Recorder(RUNS_DIR / "llm_cache")
     if mode in SENDS:
-        llm.quota = Quota(RUNS_DIR / "llm_limits.sqlite", config.limits, pause=config.pause)
+        llm.quota = Quota(RUNS_DIR / "llm_limits.sqlite", config.limits, pause=config.pause, online=online)
         api_key = load_api_key()
         if api_key is None:
             raise SystemExit(f"{KEY_NAME} is not set. Add it to .env, or set VAIDH_LLM_MODE=fake.")

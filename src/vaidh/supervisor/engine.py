@@ -196,7 +196,9 @@ class Engine:
         )
         if not self.gateway.scope.permits(doc.org, doc.matter, doc.visibility):
             return arrival  # the worker is not told that a record it may not read exists
-        replaced = [row["doc_id"] for uid in arrival.superseded if (row := document(self.store, uid))]
+        may = self.gateway.scope.permits
+        before = [row for uid in arrival.superseded if (row := document(self.store, uid))]
+        replaced = [r["doc_id"] for r in before if may(r["org"], r["matter"], r["visibility"])]
         if arrival.ref.version > 1:
             replaced.append(doc.doc_id)
         here = f"{self.store.turn}:"
@@ -263,6 +265,7 @@ class Engine:
             try:
                 message = worker.receive(self.deadline)
                 reply = self.gateway.handle(message, worker.generation)
+                self.deadline += self.gateway.take_time_lost()
                 self._after_request()
                 if self.restart_requested:
                     # The worker is stopped before it can see the reply, as in a real crash.

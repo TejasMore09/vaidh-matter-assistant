@@ -2,7 +2,8 @@
 
 One small SQLite file under runs/ holds the time of each request. A slot is taken before the request
 is sent, so failed requests and requests lost in a crash still count. The same file remembers how the
-last requests ended: when provider errors cluster, no process sends anything for a while.
+last requests ended: when provider errors cluster, no process sends anything for a while. While the
+provider cannot be reached at all, nothing is sent and nothing is counted.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from vaidh.core.config import ModelLimit, PauseRule
 
 RESET_ZONE = ZoneInfo("America/Los_Angeles")  # the provider's day starts at midnight Pacific time
 WINDOW = 60.0
+OFFLINE_WAIT = 5.0  # seconds until the connection is looked at again
 RECENT = 300.0  # older results say nothing about the provider now
 CEILING = "VAIDH_CALL_CEILING"  # optional: at most this many agent requests today, for all models together
 
@@ -35,8 +37,11 @@ class Quota:
         clock: Callable[[], float] = time.time,
         pause: PauseRule | None = None,
         kind: str = "agent",
+        online: Callable[[], bool] | None = None,
     ) -> None:
         self.kind = kind
+        self.online = online
+        self.offline = False  # whether the last slot was refused for want of a connection
         self.pause = pause or PauseRule()
         self.ceiling = int(os.environ[CEILING]) if os.environ.get(CEILING) else None
         self.path = path
@@ -49,6 +54,7 @@ class Quota:
                 db.execute("ALTER TABLE requests ADD COLUMN kind TEXT DEFAULT 'agent'")
             db.execute("CREATE INDEX IF NOT EXISTS by_model ON requests (model, at)")
             db.execute("CREATE TABLE IF NOT EXISTS outcomes (model TEXT, at REAL, ok INTEGER)")
+            db.execute("CREATE TABLE IF NOT EXISTS offline (at REAL)")
 
     def _open(self) -> sqlite3.Connection:
         return sqlite3.connect(self.path, isolation_level=None, timeout=30)
@@ -72,6 +78,24 @@ class Quota:
         db = self._open()
         try:
             return self.ceiling - self._used_by_all(db, self._day(self.clock()))
+        finally:
+            db.close()
+
+    def used_since(self, at: float) -> int:
+        """Agent requests for all models together since a moment, also over a change of day."""
+        db = self._open()
+        try:
+            query = "SELECT COUNT(*) FROM requests WHERE at >= ? AND kind = 'agent'"
+            return int(db.execute(query, (at,)).fetchone()[0])
+        finally:
+            db.close()
+
+    def was_offline(self, begin: float, end: float) -> bool:
+        """Whether any process found no connection between these two moments."""
+        db = self._open()
+        try:
+            query = "SELECT 1 FROM offline WHERE at BETWEEN ? AND ? LIMIT 1"
+            return db.execute(query, (begin, end)).fetchone() is not None
         finally:
             db.close()
 
@@ -116,7 +140,12 @@ class Quota:
     def take(self, model: str) -> float:
         """Take one slot and return 0, or return how many seconds to wait. Never oversubscribes."""
         limit = self.limits[model]
+        self.offline = self.online is not None and not self.online()
         db = self._open()
+        if self.offline:
+            db.execute("INSERT INTO offline VALUES (?)", (self.clock(),))
+            db.close()
+            return OFFLINE_WAIT
         try:
             db.execute("BEGIN IMMEDIATE")
             at = self.clock()
