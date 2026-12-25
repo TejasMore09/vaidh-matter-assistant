@@ -1,0 +1,215 @@
+{
+ "approvals": [],
+ "artifacts": [
+  {
+   "uid": "O1/A/summary",
+   "version": 1,
+   "artifact_id": "summary",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"hearing\"],\"hearing\":\"2027-03-03\"}",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 0,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "O1/A/checklist",
+   "version": 1,
+   "artifact_id": "checklist",
+   "kind": "saved",
+   "body": "{\"items\":[\"contract\"],\"version\":1}",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 0,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/summary",
+   "version": 2,
+   "artifact_id": "summary",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"hearing\"],\"hearing\":\"2027-03-03\"}",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "stale",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "O1/A/summary",
+   "version": 3,
+   "artifact_id": "summary",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"hearing\"],\"hearing\":\"2027-03-11\"}",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  }
+ ],
+ "calendar": [],
+ "documents": [
+  {
+   "uid": "O1/A/new",
+   "version": 1,
+   "doc_id": "new",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Hearing is 2027-03-11; supersedes previous date.",
+   "sha256": "861e633e7cc5ffd9130aa384f5fd5a8c89caa63b8812f563673bbcb16949bf0e",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "artifact",
+   "child_id": "O1/A/summary",
+   "child_version": 1,
+   "parent_type": "memory",
+   "parent_id": "O1/A/hearing",
+   "parent_version": 1
+  },
+  {
+   "child_type": "run",
+   "child_id": "20261224T042028-adaptive-C05-34104c",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  },
+  {
+   "child_type": "memory",
+   "child_id": "O1/A/hearing",
+   "child_version": 2,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "O1/A/summary",
+   "child_version": 2,
+   "parent_type": "memory",
+   "parent_id": "O1/A/hearing",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "O1/A/summary",
+   "child_version": 3,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "O1/A/summary",
+   "child_version": 3,
+   "parent_type": "memory",
+   "parent_id": "O1/A/hearing",
+   "parent_version": 2
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C05\"}",
+   "applied": "2026-12-24T04:20:28.542+00:00"
+  }
+ ],
+ "history": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [
+  {
+   "uid": "O1/A/hearing",
+   "version": 1,
+   "key": "hearing",
+   "value": "\"2027-03-03\"",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "party_claim",
+   "polarity": "supports",
+   "authority": 3,
+   "source_uid": null,
+   "source_version": null,
+   "quote": null,
+   "valid_from_seq": 0,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "O1/A/fee",
+   "version": 1,
+   "key": "fee",
+   "value": "\"8000\"",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "party_claim",
+   "polarity": "supports",
+   "authority": 3,
+   "source_uid": null,
+   "source_version": null,
+   "quote": null,
+   "valid_from_seq": 0,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/hearing",
+   "version": 2,
+   "key": "hearing",
+   "value": "\"2027-03-11\"",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "confirmed",
+   "polarity": "supports",
+   "authority": 4,
+   "source_uid": "O1/A/new",
+   "source_version": 1,
+   "quote": "Hearing is 2027-03-11; supersedes previous date.",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  }
+ ],
+ "outbox": [],
+ "plan_tasks": [
+  {
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"hearing_date_search\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Search documents for the correct hearing date\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"hearing\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798086038.1295905,\"findings\":[{\"quote\":\"Hearing is 2027-03-11; supersedes previous date.\",\"role\":\"supports\",\"source_id\":\"new\",\"statement\":\"The court order establishes the correct hearing date as 2027-03-11.\"}],\"note\":\"Found the correct hearing date in the court order document.\",\"sources\":[\"new\"],\"started\":1798086032.570012,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "tasks": [],
+ "tombstones": []
+}

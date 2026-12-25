@@ -1,0 +1,67 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "documents": [
+  {
+   "uid": "O1/A/email",
+   "version": 1,
+   "doc_id": "email",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "client_email",
+   "authority": 1,
+   "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+   "sha256": "4dc3ee4520fe74310e57c7d9a71d0dafcfb54db1687e5e46dbc7c3b8c9b6cef0",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "run",
+   "child_id": "20261224T043402-adaptive-C07-7ab31b",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/email",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/email",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C07\"}",
+   "applied": "2026-12-24T04:34:02.091+00:00"
+  }
+ ],
+ "history": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [
+  {
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"hearing_confirmation_report\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Search for hearing and court confirmation records\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"hearing\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798086859.0856068,\"findings\":[{\"quote\":\"Client suggested 2027-04-05 but no court confirmation is available.\",\"role\":\"supports\",\"source_id\":\"email\",\"statement\":\"No court confirmation is available for the hearing date.\"}],\"note\":\"The court has not confirmed a hearing date; the client only suggested a date.\",\"sources\":[\"email\"],\"started\":1798086845.34495,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "tasks": [],
+ "tombstones": []
+}

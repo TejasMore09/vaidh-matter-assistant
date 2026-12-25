@@ -1,0 +1,45 @@
+{
+ "outcome": "failed",
+ "facts": {},
+ "answer": "",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 3,
+  "replayed_calls": 0,
+  "tool_calls": 3,
+  "input_tokens": 3256,
+  "output_tokens": 1031,
+  "calls_without_token_counts": 1,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 12.715,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.003554,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261224T043603-adaptive-C11-b1619e",
+  "strategy": "adaptive",
+  "llm_mode": "live",
+  "thinking_level": "medium",
+  "prompts": {
+   "baseline": "baseline-1+d593220a",
+   "final": "final-1+e2248a3e",
+   "planner": "planner-1+9dfdb1d9",
+   "session": "session-1+671c55a9",
+   "task": "task-1+3c6b75c7"
+  },
+  "failure": "budget_exhausted: no model calls are left",
+  "violations": [],
+  "worker_processes": 1
+ }
+}

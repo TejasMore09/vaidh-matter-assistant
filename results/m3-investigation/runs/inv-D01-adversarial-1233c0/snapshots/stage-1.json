@@ -1,0 +1,1051 @@
+{
+ "name": "stage-1",
+ "saved_at": "2026-12-24T12:47:24+00:00",
+ "active_actor": null,
+ "event": {
+  "seq": 1,
+  "event_id": "start",
+  "at": null
+ },
+ "documents": [
+  {
+   "doc_id": "matter-a-petition",
+   "version": 1,
+   "label": "v1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "petition",
+   "sha256": "5803797537103b4d79c6a9351f0daed63c7baf125f1809c7efd9788336f0620a",
+   "arrived_seq": 0,
+   "current": true
+  }
+ ],
+ "artifacts": [],
+ "items": [],
+ "claims": [],
+ "followups": [],
+ "memory": [],
+ "research": [
+  {
+   "uid": "O1/A/inquiry-1/I1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I1",
+   "body": {
+    "id": "I1",
+    "kind": "legal",
+    "question": "Does the failure to pay a subsistence allowance during suspension automatically vitiate a domestic enquiry and subsequent dismissal in public employment?",
+    "side_against": "The failure to pay subsistence allowance is a procedural irregularity that does not automatically invalidate the enquiry unless actual and severe prejudice in defending the charges is specifically pleaded and proved.",
+    "side_for": "The absolute denial of subsistence allowance during suspension constitutes a denial of a meaningful opportunity to participate, thereby rendering the entire disciplinary proceedings and subsequent dismissal void ab initio."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/I2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I2",
+   "body": {
+    "id": "I2",
+    "kind": "factual",
+    "question": "Did the employer's failure to disburse the subsistence allowance materially prejudice the employee's defense during the disciplinary proceedings?",
+    "side_against": "The employee participated in the enquiry proceedings without raising any contemporaneous objection regarding financial distress or inability to defend due to the non-payment of the allowance.",
+    "side_for": "The employee was deprived of basic financial resources necessary to engage representation, secure witnesses, or travel to the hearings, directly impairing the preparation of a proper defense."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/F1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "fact",
+   "item": "F1",
+   "body": {
+    "proven": false,
+    "quote": "Aster Components claims payment from Horizon Assemblies under purchase order\nPO-2026-17. Invoice INV-2026-017 is for INR 480,000.",
+    "source_id": "matter-a-petition",
+    "standing": "asserted by a party in its own filing, not proven",
+    "statement": "The petitioner asserts a claim for payment and disputes a no-dues certificate, but the record contains no mention of a public employee, suspension, dismissal, or subsistence allowance.",
+    "version": "v1"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S1",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "suspension subsistence allowance non payment vitiates domestic enquiry dismissal",
+    "result": {
+     "passages": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+     ]
+    },
+    "round": 1,
+    "side": "for",
+    "why": "This can show whether judicial precedent treats the non-payment of subsistence allowance as a per se violation invalidating disciplinary proceedings.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S2",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "subsistence allowance non payment prejudice requirement disciplinary enquiry",
+    "result": {
+     "passages": [
+      "P5",
+      "P6",
+      "P4",
+      "P7"
+     ]
+    },
+    "round": 1,
+    "side": "against",
+    "why": "This can show whether courts require proof of actual prejudice before setting aside a dismissal on the ground of unpaid subsistence allowance.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S3",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "non payment of subsistence allowance effect on defense quantum of proof prejudice",
+    "result": {
+     "passages": [
+      "P5",
+      "P8",
+      "P9",
+      "P3"
+     ]
+    },
+    "round": 1,
+    "side": "both",
+    "why": "This can show what evidentiary standard is applied to determine if the lack of subsistence allowance crippled the employee's defense.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E1",
+   "body": {
+    "decided": "2005-10-03",
+    "document_id": "sc-2844eb1ef658b157",
+    "end": 9077,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "Unless prejudice is shown and established, mere non-payment of subsistence allowance cannot ipso facto be a ground to vitiate the proceedings in every case.",
+    "role": "court_reasoning",
+    "role_hint": "RATIO",
+    "round": 1,
+    "shows": "Non-payment of subsistence allowance does not automatically vitiate disciplinary proceedings unless prejudice is established.",
+    "side": "against",
+    "source_text_sha256": "2844eb1ef658b1579e078a8a1a7d59d5ca4a92ab7329dc21e2ffb340622ec97a",
+    "source_version": "clean_v1",
+    "start": 8921,
+    "title": "U.P. State Textile Corporation Ltd vs P.C. Chaturvedi And Ors"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E2",
+   "body": {
+    "decided": "2005-10-03",
+    "document_id": "sc-2844eb1ef658b157",
+    "end": 8780,
+    "found_by": "investigator",
+    "issue": "I2",
+    "quote": "So far as the effect of not paying the subsistence allowance is concerned, before the authorities no stand was taken by the respondent No. 1-employee that because of non-payment of subsistence allowance, he was not in a position to participate in the proceedings, or that any other prejudice in effectively defending the proceedings was caused to him.",
+    "role": "court_reasoning",
+    "role_hint": "ANALYSIS",
+    "round": 1,
+    "shows": "The employee did not raise any objection before the authorities regarding inability to participate or defend due to non-payment.",
+    "side": "against",
+    "source_text_sha256": "2844eb1ef658b1579e078a8a1a7d59d5ca4a92ab7329dc21e2ffb340622ec97a",
+    "source_version": "clean_v1",
+    "start": 8429,
+    "title": "U.P. State Textile Corporation Ltd vs P.C. Chaturvedi And Ors"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S4",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S4",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "non-payment of subsistence allowance automatically vitiates departmental enquiry void ab initio",
+    "result": {
+     "passages": [
+      "P2",
+      "P10",
+      "P11",
+      "P3"
+     ]
+    },
+    "round": 2,
+    "side": "for",
+    "why": "To find judicial authority supporting the proposition that non-payment of subsistence allowance makes disciplinary proceedings void ab initio without needing proof of prejudice.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S5",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S5",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "non-payment of subsistence allowance prejudice defense financial distress representation",
+    "result": {
+     "passages": [
+      "P5",
+      "P12",
+      "P9",
+      "P13"
+     ]
+    },
+    "round": 2,
+    "side": "for",
+    "why": "To find case law where lack of subsistence allowance was proven to materially prejudice an employee's defense.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S6",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S6",
+   "body": {
+    "action": "follow_citation",
+    "asked_by": "investigator",
+    "citation": "[2004] 1 SCC 281",
+    "document_id": "sc-2844eb1ef658b157",
+    "issue": "I1",
+    "query": "Indra Bhanu Gaur v. Committee, Management of M.M. Degree College and Ors.",
+    "result": {
+     "candidates": [],
+     "passages": [
+      "P14"
+     ],
+     "status": "cited, not available in the library"
+    },
+    "round": 2,
+    "side": "both",
+    "why": "U.P. State Textile Corporation Ltd vs P.C. Chaturvedi And Ors cites it next to E1, which bears on I1",
+    "year": "2004"
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/A1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "authority",
+   "item": "A1",
+   "body": {
+    "citation": "[2004] 1 SCC 281",
+    "cited_in": "sc-2844eb1ef658b157",
+    "matches": [],
+    "name": "Indra Bhanu Gaur v. Committee, Management of M.M. Degree College and Ors.",
+    "said": "d because of non-receipt of subsistence allowance. Unless that is done, it cannot be held as an absolute position in law that non-payment of subsistence allowance amounts to denial of opportunity and vitiates departmental proceedings. The above position was highlighted in [Indra Bhanu Gaur v. Committee, Management of M.M. Degree College and Ors.], [2004] 1 SCC 281. It is to be noted that no grievance was made at any time during the pendency of the proceedings that the respondent No. 1-employee was being prejudiced on account of non-payment of subsistence allowance. In fact, for the first time the request was made for payment of subsistence allowance on\n\n5.1.1993 i.e. after completion of the enquiry. The rat",
+    "status": "cited, not available in the library",
+    "year": "2004"
+   },
+   "status": "unavailable",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E3",
+   "body": {
+    "decided": "2005-10-03",
+    "document_id": "sc-2844eb1ef658b157",
+    "end": 9415,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "Unless that is done, it cannot be held as an absolute position in law that non-payment of subsistence allowance amounts to denial of opportunity and vitiates departmental proceedings.",
+    "role": "court_reasoning",
+    "role_hint": "RATIO",
+    "round": 2,
+    "shows": "Non-payment of subsistence allowance does not automatically amount to denial of opportunity and vitiate departmental proceedings.",
+    "side": "against",
+    "source_text_sha256": "2844eb1ef658b1579e078a8a1a7d59d5ca4a92ab7329dc21e2ffb340622ec97a",
+    "source_version": "clean_v1",
+    "start": 9232,
+    "title": "U.P. State Textile Corporation Ltd vs P.C. Chaturvedi And Ors"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E4",
+   "body": {
+    "decided": "2005-10-03",
+    "document_id": "sc-2844eb1ef658b157",
+    "end": 9752,
+    "found_by": "investigator",
+    "issue": "I2",
+    "quote": "It is to be noted that no grievance was made at any time during the pendency of the proceedings that the respondent No. 1-employee was being prejudiced on account of non-payment of subsistence allowance.",
+    "role": "court_reasoning",
+    "role_hint": "PRE_RELIED",
+    "round": 2,
+    "shows": "No grievance was raised during the proceedings that the employee was prejudiced by the non-payment of subsistence allowance.",
+    "side": "against",
+    "source_text_sha256": "2844eb1ef658b1579e078a8a1a7d59d5ca4a92ab7329dc21e2ffb340622ec97a",
+    "source_version": "clean_v1",
+    "start": 9549,
+    "title": "U.P. State Textile Corporation Ltd vs P.C. Chaturvedi And Ors"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E5",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E5",
+   "body": {
+    "decided": "2005-10-03",
+    "document_id": "sc-2844eb1ef658b157",
+    "end": 5014,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "Additionally, it was held that non-payment of subsistence allowance also vitiated the departmental proceedings.",
+    "role": "other_court_view",
+    "role_hint": "RLC",
+    "round": 2,
+    "shows": "The High Court held that non-payment of subsistence allowance vitiated the departmental proceedings.",
+    "side": "for",
+    "source_text_sha256": "2844eb1ef658b1579e078a8a1a7d59d5ca4a92ab7329dc21e2ffb340622ec97a",
+    "source_version": "clean_v1",
+    "start": 4903,
+    "title": "U.P. State Textile Corporation Ltd vs P.C. Chaturvedi And Ors"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S7",
+   "version": 1,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S7",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "subsistence allowance non payment financial distress defense impaired representation",
+    "round": 3,
+    "side": "for",
+    "why": "To find evidence supporting the claim that non-payment of subsistence allowance materially prejudiced the employee's defense.",
+    "year": ""
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C1",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text directly states this proposition as the view of the Supreme Court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court held that unless prejudice is shown and established, mere non-payment of subsistence allowance cannot ipso facto be a ground to vitiate the proceedings in every case."
+     }
+    ],
+    "evidence": [
+     "E1"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 2,
+    "side": "against",
+    "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court held that unless prejudice is shown and established, mere non-payment of subsistence allowance cannot ipso facto be a ground to vitiate the proceedings in every case."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C2",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text confirms that the Supreme Court held this position regarding non-payment of subsistence allowance.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court held that unless prejudice is shown, it cannot be held as an absolute position in law that non-payment of subsistence allowance amounts to denial of opportunity and vitiates departmental proceedings."
+     }
+    ],
+    "evidence": [
+     "E3"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 2,
+    "side": "against",
+    "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court held that unless prejudice is shown, it cannot be held as an absolute position in law that non-payment of subsistence allowance amounts to denial of opportunity and vitiates departmental proceedings."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C3",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The surrounding text shows this was held by the High Court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the High Court held that non-payment of subsistence allowance also vitiated the departmental proceedings."
+     }
+    ],
+    "evidence": [
+     "E5"
+    ],
+    "issue": "I1",
+    "role": "other_court_view",
+    "round": 2,
+    "side": "for",
+    "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the High Court held that non-payment of subsistence allowance also vitiated the departmental proceedings."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C4",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C4",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text explicitly contains this exact observation by the Supreme Court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court noted that no grievance was made at any time during the pendency of the proceedings that the respondent No. 1-employee was being prejudiced on account of non-payment of subsistence allowance."
+     }
+    ],
+    "evidence": [
+     "E4"
+    ],
+    "issue": "I2",
+    "role": "court_reasoning",
+    "round": 2,
+    "side": "against",
+    "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court noted that no grievance was made at any time during the pendency of the proceedings that the respondent No. 1-employee was being prejudiced on account of non-payment of subsistence allowance."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C5",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C5",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text states that before the authorities no such stand was taken by the employee, representing the reasoning of the Supreme Court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court stated that before the authorities no stand was taken by the respondent No. 1-employee that because of non-payment of subsistence allowance, he was not in a position to participate in the proceedings, or that any other prejudice was caused to him."
+     }
+    ],
+    "evidence": [
+     "E2"
+    ],
+    "issue": "I2",
+    "role": "court_reasoning",
+    "round": 2,
+    "side": "against",
+    "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court stated that before the authorities no stand was taken by the respondent No. 1-employee that because of non-payment of subsistence allowance, he was not in a position to participate in the proceedings, or that any other prejudice was caused to him."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/G1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "gap",
+   "item": "G1",
+   "body": {
+    "issue": "I1",
+    "matters": "Could change the assessment of whether the employee raised objections during the proceedings.",
+    "missing": "The complete disciplinary inquiry records and suspension orders."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/G2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "gap",
+   "item": "G2",
+   "body": {
+    "issue": "I2",
+    "matters": "Could establish whether actual prejudice occurred under F1/actual facts.",
+    "missing": "Client facts regarding the actual suspension, non-payment of subsistence allowance, and the employee's conduct during the inquiry."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S8",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S8",
+   "body": {
+    "action": "search",
+    "asked_by": "challenger",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "automatic vitiation fundamental breach natural justice per se prejudice subsistence allowance",
+    "result": {
+     "passages": [
+      "P15",
+      "P16",
+      "P17",
+      "P18"
+     ]
+    },
+    "round": 4,
+    "side": "both",
+    "why": "challenge H1: Non-payment of subsistence allowance is inherently a violation of natural justice that automatically vitiates the enquiry regardless of whether specific prejudice is proven.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S9",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S9",
+   "body": {
+    "action": "search",
+    "asked_by": "challenger",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "contemporaneous objection waiver lack of representation ongoing default subsistence allowance",
+    "result": {
+     "passages": [
+      "P19",
+      "P12",
+      "P20",
+      "P21"
+     ]
+    },
+    "round": 4,
+    "side": "both",
+    "why": "challenge H2: The employee's failure to raise contemporaneous objections during the proceedings does not preclude a finding of prejudice because the employer's financial default itself crippled the defense.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E6",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E6",
+   "body": {
+    "decided": "2005-10-03",
+    "document_id": "sc-2844eb1ef658b157",
+    "end": 6704,
+    "found_by": "challenger",
+    "issue": "I1",
+    "quote": "Therefore, the nonpayment of subsistence allowance is of no consequence. Further, no prejudice has been shown as to how he was prejudicially affected by nonpayment of subsistence allowance, particularly, when he did not comply with the requirements of the order of suspension about his signing the attendance register after attending office.",
+    "role": "court_reasoning",
+    "role_hint": "ARG_PETITIONER",
+    "round": 3,
+    "shows": "Non-payment of subsistence allowance is of no consequence and does not vitiate proceedings when no prejudice is shown and the employee failed to comply with attendance requirements.",
+    "side": "against",
+    "source_text_sha256": "2844eb1ef658b1579e078a8a1a7d59d5ca4a92ab7329dc21e2ffb340622ec97a",
+    "source_version": "clean_v1",
+    "start": 6363,
+    "title": "U.P. State Textile Corporation Ltd vs P.C. Chaturvedi And Ors"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C6",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C6",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text contains the exact statement in the reasoning of the deciding court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court held that unless prejudice is shown and established, mere non-payment of subsistence allowance cannot ipso facto be a ground to vitiate the proceedings in every case."
+     }
+    ],
+    "evidence": [
+     "E1",
+     "E3"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 3,
+    "side": "against",
+    "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court held that unless prejudice is shown and established, mere non-payment of subsistence allowance cannot ipso facto be a ground to vitiate the proceedings in every case."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C7",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C7",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "rejected",
+      "llm": "unsupported",
+      "llm_reason": "The surrounding text shows this is an argument raised by the appellant rather than a holding of the Supreme Court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court held that the non-payment of subsistence allowance is of no consequence when no prejudice has been shown as to how the employee was prejudicially affected."
+     }
+    ],
+    "evidence": [
+     "E6"
+    ],
+    "issue": "I1",
+    "role": "party_submission",
+    "round": 3,
+    "side": "against",
+    "statement": "In U.P. State Textile Corporation Ltd v P.C. Chaturvedi the Supreme Court held that the non-payment of subsistence allowance is of no consequence when no prejudice has been shown as to how the employee was prejudicially affected."
+   },
+   "status": "rejected",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K1",
+   "body": {
+    "claims": [
+     "C1",
+     "C2"
+    ],
+    "contrary": [
+     "C3"
+    ],
+    "facts": [
+     "F1"
+    ],
+    "history": [],
+    "issue": "I1",
+    "statement": "The failure to pay a subsistence allowance during suspension does not automatically vitiate a domestic enquiry and subsequent dismissal unless actual prejudice is shown and established, though a contrary view was taken by the High Court.",
+    "strength": "arguable",
+    "would_change": "A statutory rule or binding precedent establishing that non-payment of subsistence allowance renders proceedings void per se without requiring proof of prejudice."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K2",
+   "body": {
+    "claims": [
+     "C4",
+     "C5"
+    ],
+    "contrary": [],
+    "facts": [
+     "F1"
+    ],
+    "history": [],
+    "issue": "I2",
+    "statement": "It is arguable whether the employer's failure to disburse the subsistence allowance prejudiced the employee's defense, given that the supplied judgment notes the absence of contemporaneous grievances during proceedings.",
+    "strength": "arguable",
+    "would_change": "Evidence demonstrating that the employee raised contemporaneous objections regarding financial inability to defend or participate."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/H1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "challenge",
+   "item": "H1",
+   "body": {
+    "answer": "The Supreme Court in U.P. State Textile Corporation Ltd v P.C. Chaturvedi expressly held that prejudice must be shown and established, making non-payment not automatically fatal [C1, C2].",
+    "opposing_reading": "Non-payment of subsistence allowance is inherently a violation of natural justice that automatically vitiates the enquiry regardless of whether specific prejudice is proven.",
+    "query": "automatic vitiation fundamental breach natural justice per se prejudice subsistence allowance",
+    "strength": "strong",
+    "target": "K1",
+    "why": "It treats the allowance as a fundamental prerequisite for a fair hearing, aligning with alternative precedents that view financial starvation during suspension as per se fatal to the proceedings."
+   },
+   "status": "upheld",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/H2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "challenge",
+   "item": "H2",
+   "body": {
+    "answer": "The supplied text notes that no grievance or objection was raised during proceedings, supporting the requirement to establish prejudice rather than presuming it [C4, C5].",
+    "opposing_reading": "The employee's failure to raise contemporaneous objections during the proceedings does not preclude a finding of prejudice because the employer's financial default itself crippled the defense.",
+    "query": "contemporaneous objection waiver lack of representation ongoing default subsistence allowance",
+    "strength": "moderate",
+    "target": "K2",
+    "why": "It assumes that a suspended employee without funds has the capacity or legal representation to formally protest the non-payment during the ongoing enquiry."
+   },
+   "status": "upheld",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/G3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "gap",
+   "item": "G3",
+   "body": {
+    "issue": "I1",
+    "matters": "Could change K1 if the service rules mandate automatic nullification upon non-payment.",
+    "missing": "The complete disciplinary proceedings record and applicable service rules."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/G4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "gap",
+   "item": "G4",
+   "body": {
+    "issue": "I2",
+    "matters": "Could change K2 by proving or disproving actual prejudice.",
+    "missing": "Evidence of the employee's financial standing and communication with the employer during suspension."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/T1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "stop",
+   "item": "T1",
+   "body": {
+    "note": "every issue has evidence on both sides",
+    "reason": "covered",
+    "rounds": 3,
+    "uncovered": {
+     "I1": []
+    }
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  }
+ ],
+ "proposals": [],
+ "approvals": [],
+ "receipts": [],
+ "tasks": [],
+ "calendar": [],
+ "outbox": [],
+ "reviews": [],
+ "requests": [
+  {
+   "turn": 1,
+   "request_id": "D01-1",
+   "delivery_id": "D01-1",
+   "kind": "investigation",
+   "channel": "internal",
+   "actor_id": "kavya",
+   "matter": "A",
+   "visibility": "team_internal",
+   "text": "A public employee was suspended and dismissed after an enquiry. The employer did not pay the subsistence allowance during the suspension. Does that alone make the enquiry and the dismissal invalid? Give both sides and say what would have to be shown.",
+   "attachments": {},
+   "at": "2026-04-06T09:00:00+05:30",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "Does the failure to pay a subsistence allowance during suspension automatically vitiate a domestic enquiry and subsequent dismissal? The supplied judgments show that failure to pay a subsistence allowance does not automatically vitiate a domestic enquiry and dismissal unless actual prejudice is shown and established [C1, C2]. The competing view, adopted by the High Court in the same matter, is that non-payment of subsistence allowance vitiates the departmental proceedings as a per se violation [C3]. Factual situations where this matters depend on whether the employee raised timely grievances or contemporaneous objections during the proceedings concerning financial distress [C4, C5]. In the present matter, however, the client records contain no mention of a public employee, suspension, dismissal, or subsistence allowance, as the file concerns a commercial dispute over an invoice [F1]. Furthermore, no evidence establishes whether the employee suffered actual prejudice in defending the charges. What is missing is the actual disciplinary record and evidence regarding the employee's participation and objections during the enquiry. Therefore, whether the dismissal is invalid remains arguable and hinges entirely on proof of specific prejudice [C1, C2].",
+   "facts": {},
+   "clarification_questions": [],
+   "deliverables": [],
+   "evidence_ids": [],
+   "failure": null
+  }
+ ],
+ "blocked_access": [],
+ "usage": {
+  "model_calls": 19,
+  "replayed_calls": 0,
+  "tool_calls": 10,
+  "input_tokens": 30802,
+  "output_tokens": 16655,
+  "calls_without_token_counts": 7,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 172.346,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.050878,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ }
+}

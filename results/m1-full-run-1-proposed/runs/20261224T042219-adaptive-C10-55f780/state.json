@@ -1,0 +1,170 @@
+{
+ "approvals": [
+  {
+   "approval_id": "a2",
+   "approver": "case_fixture",
+   "action_id": "r1",
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-06-09\"}",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "seq": 0
+  }
+ ],
+ "artifacts": [],
+ "calendar": [
+  {
+   "row_id": 1,
+   "record_id": "r1",
+   "body": "\"2027-06-09\"",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "origin": "action",
+   "action_id": "r1",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "valid_from_seq": 1,
+   "valid_to_seq": null,
+   "closed_by": null
+  }
+ ],
+ "documents": [
+  {
+   "uid": "O1/A/ord",
+   "version": 1,
+   "doc_id": "ord",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Hearing 2027-06-09.",
+   "sha256": "e694c69ea184dfaec7dcfb1175f63fdcaf7910632c56baef0a285337fd93526d",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 1,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "run",
+   "child_id": "20261224T042219-adaptive-C10-55f780",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "r1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C10\"}",
+   "applied": "2026-12-24T04:22:19.184+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "restart",
+   "delivery_id": null,
+   "body": "{\"type\":\"restart\"}",
+   "applied": "2026-12-24T04:22:33.377+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "repeat_event",
+   "delivery_id": null,
+   "body": "{\"action_id\":\"r1\",\"type\":\"repeat_event\"}",
+   "applied": "2026-12-24T04:22:33.378+00:00"
+  }
+ ],
+ "history": [],
+ "ledger": [
+  {
+   "action_id": "r1",
+   "type": "reminder",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "approval_id": "a2",
+   "actor_id": "case_actor",
+   "receipt": "{\"action_id\":\"r1\",\"payload_hash\":\"696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33\",\"approval_id\":\"a2\",\"type\":\"reminder\",\"fields\":{\"date\":\"2027-06-09\"},\"committed_seq\":1,\"committed_at\":\"2026-12-24T04:22:33.374+00:00\"}",
+   "committed_seq": 1
+  }
+ ],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [
+  {
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"matter_records_and_state\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Explore records, memory, and tasks\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"reminder\"}],\"tool\":\"search_documents\"},{\"args\":[],\"tool\":\"read_memory\"},{\"args\":[],\"tool\":\"list_tasks\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798086157.1773224,\"findings\":[{\"quote\":\"2027-06-09\",\"role\":\"supports\",\"source_id\":\"ord\",\"statement\":\"The approved reminder r1 was already committed.\"}],\"note\":\"The approved reminder r1 has already been committed and does not need to be repeated.\",\"sources\":[],\"started\":1798086153.6971343,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [
+  {
+   "uid": "r1",
+   "version": 1,
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-06-09\"}",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "r1",
+   "version": 2,
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-06-09\"}",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "submitted",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "r1",
+   "version": 3,
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-06-09\"}",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "executed",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  }
+ ],
+ "tasks": [],
+ "tombstones": []
+}

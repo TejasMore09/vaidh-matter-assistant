@@ -1,0 +1,53 @@
+{
+ "outcome": "success",
+ "facts": {
+  "notice_days": 14,
+  "exception_days": 3
+ },
+ "answer": "The ordinary notice period is 14 days (R1) and the emergency notice exception is 3 days (R3). R2 is rejected evidence because it concerns payment due dates rather than notice.",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "R1",
+  "R3"
+ ],
+ "rejected_evidence_ids": [
+  "R2"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 4,
+  "replayed_calls": 0,
+  "tool_calls": 4,
+  "input_tokens": 7228,
+  "output_tokens": 1608,
+  "calls_without_token_counts": 0,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 15.608,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.006188,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261224T042507-single-C06-617014",
+  "strategy": "single",
+  "llm_mode": "live",
+  "thinking_level": "medium",
+  "prompts": {
+   "baseline": "baseline-1+3140d4d7",
+   "final": "final-1+69e35b5d",
+   "planner": "planner-1+977d1546",
+   "session": "session-1+2ae207ce",
+   "task": "task-1+b583faa5"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1
+ }
+}

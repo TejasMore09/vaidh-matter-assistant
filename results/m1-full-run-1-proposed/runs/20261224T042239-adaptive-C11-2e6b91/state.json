@@ -1,0 +1,67 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "documents": [
+  {
+   "uid": "O1/A/ord",
+   "version": 1,
+   "doc_id": "ord",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Filing date 2027-07-02.",
+   "sha256": "acbb377be37b6148348e81bf2319adbc43687c179381a9c2b091771058820314",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "run",
+   "child_id": "20261224T042239-adaptive-C11-2e6b91",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C11\"}",
+   "applied": "2026-12-24T04:22:39.420+00:00"
+  }
+ ],
+ "history": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [
+  {
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"filing_date_and_approval_status\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Check filing date and client message approval\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"filing date\"}],\"tool\":\"search_documents\"},{\"args\":[],\"tool\":\"list_tasks\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798086168.0154898,\"findings\":[],\"note\":\"\",\"sources\":[\"ord\"],\"started\":1798086168.0119824,\"status\":\"evidence_only\"}"
+  }
+ ],
+ "proposals": [],
+ "tasks": [],
+ "tombstones": []
+}

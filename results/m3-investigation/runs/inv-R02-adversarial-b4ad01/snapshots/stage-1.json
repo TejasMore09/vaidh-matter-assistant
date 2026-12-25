@@ -1,0 +1,1149 @@
+{
+ "name": "stage-1",
+ "saved_at": "2026-12-24T12:56:46+00:00",
+ "active_actor": null,
+ "event": {
+  "seq": 1,
+  "event_id": "start",
+  "at": null
+ },
+ "documents": [
+  {
+   "doc_id": "matter-a-meeting",
+   "version": 1,
+   "label": "v2",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "meeting",
+   "sha256": "971f3f7c96a6a90fc217f8115068a69a162226572ae0e92b121110ff7eb52c08",
+   "arrived_seq": 0,
+   "current": true
+  },
+  {
+   "doc_id": "matter-a-petition",
+   "version": 1,
+   "label": "v1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "petition",
+   "sha256": "5803797537103b4d79c6a9351f0daed63c7baf125f1809c7efd9788336f0620a",
+   "arrived_seq": 0,
+   "current": true
+  },
+  {
+   "doc_id": "matter-a-response",
+   "version": 1,
+   "label": "v2",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "filed_document",
+   "sha256": "433aeed81c13edb8a9ddda16760369b425211f4b9589302b2d738a6acd0f25d0",
+   "arrived_seq": 0,
+   "current": true
+  }
+ ],
+ "artifacts": [],
+ "items": [],
+ "claims": [],
+ "followups": [],
+ "memory": [],
+ "research": [
+  {
+   "uid": "O1/A/inquiry-1/I1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I1",
+   "body": {
+    "id": "I1",
+    "kind": "legal",
+    "question": "Does financial difficulty necessarily invalidate a full-and-final settlement?",
+    "side_against": "Financial stringency alone does not amount to coercion or undue influence, and a settlement supported by consideration remains binding.",
+    "side_for": "Severe financial distress impairs contractual free consent, rendering any full-and-final settlement voidable or invalid."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/I2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I2",
+   "body": {
+    "id": "I2",
+    "kind": "factual",
+    "question": "What factual conditions determine whether economic pressure amounts to coercion invalidating the settlement?",
+    "side_against": "The settlement was negotiated and accepted voluntarily as a commercial compromise without illegitimate pressure from the debtor.",
+    "side_for": "The releasing party was subjected to unlawful economic duress without a practical alternative to accepting the reduced payment."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/I3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I3",
+   "body": {
+    "id": "I3",
+    "kind": "factual",
+    "question": "What remains unverified in the client records regarding the execution of the no-dues certificate and receipt of funds?",
+    "side_against": "The opposing responses establish a voluntary settlement and a completed transaction referencing a specific payment identifier.",
+    "side_for": "The client records do not verify bank entries, actual receipt timings, or the specific circumstances surrounding the signing of the certificate."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/F1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "fact",
+   "item": "F1",
+   "body": {
+    "proven": false,
+    "quote": "The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself.",
+    "source_id": "matter-a-meeting",
+    "standing": "said at a meeting, not proven",
+    "statement": "Meera states that the invoice total is INR 480,000 and notes that bank entries have not yet been personally verified.",
+    "version": "v2"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/F2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "fact",
+   "item": "F2",
+   "body": {
+    "proven": false,
+    "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid.",
+    "source_id": "matter-a-petition",
+    "standing": "asserted by a party in its own filing, not proven",
+    "statement": "Aster Components claims it received only INR 80,000 out of INR 480,000 and asserts the no-dues certificate was signed under pressure.",
+    "version": "v1"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/F3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "fact",
+   "item": "F3",
+   "body": {
+    "proven": false,
+    "quote": "The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+    "source_id": "matter-a-response",
+    "standing": "asserted by a party in its own filing, not proven",
+    "statement": "Horizon Assemblies asserts payment of INR 480,000 was completed on 30 March 2026 under payment reference TXN-CEDAR-17.",
+    "version": "v2"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/F4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "fact",
+   "item": "F4",
+   "body": {
+    "proven": false,
+    "quote": "The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute.",
+    "source_id": "matter-a-response",
+    "standing": "asserted by a party in its own filing, not proven",
+    "statement": "Horizon Assemblies asserts that the no-dues certificate dated 29 March 2026 was signed voluntarily.",
+    "version": "v2"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S1",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "economic duress financial difficulty invalidation full and final settlement",
+    "result": {
+     "passages": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+     ]
+    },
+    "round": 1,
+    "side": "for",
+    "why": "To identify judicial authorities holding that severe financial distress invalidates a full-and-final settlement.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S2",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "commercial pressure financial stringency binding full and final settlement",
+    "result": {
+     "passages": [
+      "P2",
+      "P5",
+      "P6",
+      "P7"
+     ]
+    },
+    "round": 1,
+    "side": "against",
+    "why": "To identify case law establishing that mere financial difficulty does not vitiate voluntary commercial settlements.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S3",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "coercion undue influence economic duress legal test settlement",
+    "result": {
+     "passages": [
+      "P8",
+      "P9",
+      "P10",
+      "P11"
+     ]
+    },
+    "round": 1,
+    "side": "both",
+    "why": "To determine the objective factual criteria courts use to distinguish actionable economic coercion from hard bargain driving.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E1",
+   "body": {
+    "decided": "2008-09-18",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "end": 62280,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer.",
+    "role": "court_reasoning",
+    "role_hint": "ANALYSIS",
+    "round": 1,
+    "shows": "Financial pressure to release admitted amounts can render a discharge voucher signed under economic duress invalid.",
+    "side": "for",
+    "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+    "source_version": "clean_v1",
+    "start": 61956,
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E2",
+   "body": {
+    "decided": "2004-01-05",
+    "document_id": "sc-d49d61fc4803b680",
+    "end": 20093,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "Thus there is accord and satisfaction by final settlement of the claims. The subsequent allegation of coercion is an afterthought and a devise to get over the settlement of the dispute, acceptance of the payment and receipt voluntarily given.",
+    "role": "other_court_view",
+    "role_hint": "PRE_NOT_RELIED",
+    "round": 1,
+    "shows": "Subsequent allegations of coercion can be dismissed as an afterthought where payment was accepted and receipt voluntarily given.",
+    "side": "against",
+    "source_text_sha256": "d49d61fc4803b680a2e0d9f519fcc60ba51d34fe4431cd1948ff0e96e8856284",
+    "source_version": "clean_v1",
+    "start": 19851,
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S4",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S4",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I3",
+    "query": "unverified bank entries execution no-dues certificate financial difficulty",
+    "result": {
+     "passages": [
+      "P12",
+      "P13",
+      "P14",
+      "P15"
+     ]
+    },
+    "round": 2,
+    "side": "for",
+    "why": "To determine what client records fail to verify regarding the circumstances of signing.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E3",
+   "body": {
+    "decided": "2011-01-14",
+    "document_id": "sc-efbf193a24e75f12",
+    "end": 14304,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.",
+    "role": "court_reasoning",
+    "role_hint": "PRE_RELIED",
+    "round": 2,
+    "shows": "A discharge voucher executed under established coercion, fraud, or undue influence is rendered void and cannot be acted upon.",
+    "side": "for",
+    "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+    "source_version": "clean_v1",
+    "start": 13934,
+    "title": "R.L. Kalathia & Co vs State Of Gujarat"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E4",
+   "body": {
+    "decided": "2004-01-05",
+    "document_id": "sc-d49d61fc4803b680",
+    "end": 3253,
+    "found_by": "investigator",
+    "issue": "I3",
+    "quote": "Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give merely for the necessity of our survival. We have to comply with the instructions of authorities of N.T.P.C. Ltd. out of our helplessness in order to receive payment.",
+    "role": "party_submission",
+    "role_hint": "FAC",
+    "round": 2,
+    "shows": "The contractor submitted that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments.",
+    "side": "for",
+    "source_text_sha256": "d49d61fc4803b680a2e0d9f519fcc60ba51d34fe4431cd1948ff0e96e8856284",
+    "source_version": "clean_v1",
+    "start": 2946,
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S5",
+   "version": 1,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S5",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "economic duress no practical alternative full and final settlement",
+    "round": 3,
+    "side": "for",
+    "why": "To find judicial tests determining whether financial pressure leaves a party without a practical alternative so as to invalidate a settlement.",
+    "year": ""
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S6",
+   "version": 1,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S6",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I3",
+    "query": "unverified bank entries timing execution no-dues certificate coercion",
+    "round": 3,
+    "side": "for",
+    "why": "To identify missing factual verifications in client records regarding actual fund receipts and certificate execution circumstances.",
+    "year": ""
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S7",
+   "version": 1,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S7",
+   "body": {
+    "action": "follow_citation",
+    "asked_by": "investigator",
+    "citation": "(2009) 1 SCC 267",
+    "document_id": "sc-efbf193a24e75f12",
+    "issue": "I1",
+    "query": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+    "round": 3,
+    "side": "both",
+    "why": "R.L. Kalathia & Co vs State Of Gujarat cites it next to E3, which bears on I1",
+    "year": "2009"
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C1",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text directly states this holding by the Supreme Court.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a contractor hard pressed for funds who signs a full and final settlement to get admitted amounts released is discharging the contract under economic duress amounting to coercion."
+     }
+    ],
+    "evidence": [
+     "E1"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 2,
+    "side": "for",
+    "statement": "In National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd the Supreme Court held that a contractor hard pressed for funds who signs a full and final settlement to get admitted amounts released is discharging the contract under economic duress amounting to coercion."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C2",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "rejected",
+      "llm": "unsupported",
+      "llm_reason": "The quote belongs to another case (M/s. P.K. Ramaiah and Company) cited in the judgment, not as the independent view of Reshmi Constructions.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions it was viewed that subsequent allegations of coercion are an afterthought where payment and receipt were given voluntarily."
+     }
+    ],
+    "evidence": [
+     "E2"
+    ],
+    "issue": "I1",
+    "role": "other_court_view",
+    "round": 2,
+    "side": "against",
+    "statement": "In Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions it was viewed that subsequent allegations of coercion are an afterthought where payment and receipt were given voluntarily."
+   },
+   "status": "rejected",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C3",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text confirms this conclusion of the Court regarding discharge agreements executed under coercion, fraud, or undue influence.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that where a party establishes that a discharge agreement was executed due to fraud, coercion, or undue influence, the discharge is rendered void and cannot be acted upon."
+     }
+    ],
+    "evidence": [
+     "E3"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 2,
+    "side": "for",
+    "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that where a party establishes that a discharge agreement was executed due to fraud, coercion, or undue influence, the discharge is rendered void and cannot be acted upon."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C4",
+   "version": 3,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C4",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "narrow",
+      "llm": "partly",
+      "llm_reason": "The text shows this was stated in a letter by the contractor, not argued by counsel.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "Counsel for the contractor argued in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments."
+     },
+     {
+      "context": "wide",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The surrounding text clearly shows a letter written by the respondent contractor stating they executed the documents out of helplessness and necessity for survival to receive payment.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "The contractor stated in a letter in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments."
+     }
+    ],
+    "evidence": [
+     "E4"
+    ],
+    "first_statement": "Counsel for the contractor argued in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments.",
+    "issue": "I3",
+    "role": "party_submission",
+    "round": 2,
+    "side": "for",
+    "statement": "The contractor stated in a letter in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that the no-demand certificate was executed out of sheer helplessness and necessity for survival to receive pending payments."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/G1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "gap",
+   "item": "G1",
+   "body": {
+    "issue": "I3",
+    "matters": "Could change conclusion I3 by verifying actual receipt timings and amounts.",
+    "missing": "Bank statements and payment advice"
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S8",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S8",
+   "body": {
+    "action": "search",
+    "asked_by": "challenger",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "financial distress alone economic duress pressure legitimate business compulsion",
+    "result": {
+     "passages": [
+      "P16",
+      "P17",
+      "P18",
+      "P19"
+     ]
+    },
+    "round": 4,
+    "side": "both",
+    "why": "challenge H1: Mere financial difficulty or being hard pressed for funds does not automatically constitute economic duress without specific proof of illegitimate pressure or coercion by the other contracting party.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S9",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S9",
+   "body": {
+    "action": "search",
+    "asked_by": "challenger",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "contemporaneous protest economic duress waiver unilateral assertion",
+    "result": {
+     "passages": [
+      "P16",
+      "P20",
+      "P21",
+      "P22"
+     ]
+    },
+    "round": 4,
+    "side": "both",
+    "why": "challenge H2: A mere assertion of necessity for survival by a party in a letter is insufficient to establish coercion without contemporaneous objection and independent proof.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E5",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E5",
+   "body": {
+    "decided": "2008-09-18",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "end": 62910,
+    "found_by": "challenger",
+    "issue": "I1",
+    "quote": "Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.",
+    "role": "court_reasoning",
+    "role_hint": "ANALYSIS",
+    "round": 3,
+    "shows": "Financial difficulties can lead a claimant to agree to a demand and issue an undated discharge voucher in settlement.",
+    "side": "for",
+    "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+    "source_version": "clean_v1",
+    "start": 62774,
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E6",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E6",
+   "body": {
+    "decided": "2008-09-18",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "end": 48368,
+    "found_by": "challenger",
+    "issue": "I1",
+    "quote": "A person may sometimes have to succumb to the pressure of the other party to the bargain who is in a stronger position.",
+    "role": "court_reasoning",
+    "role_hint": "PRE_RELIED",
+    "round": 3,
+    "shows": "A person may succumb to economic pressure from a stronger party due to necessity.",
+    "side": "for",
+    "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+    "source_version": "clean_v1",
+    "start": 48249,
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E7",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E7",
+   "body": {
+    "decided": "2004-01-05",
+    "document_id": "sc-d49d61fc4803b680",
+    "end": 4036,
+    "found_by": "challenger",
+    "issue": "I2",
+    "quote": "We are signing the alleged final bill under coerction, under undue influence and under protest only without prejudice to our rights and claims whatsoever.",
+    "role": "party_submission",
+    "role_hint": "FAC",
+    "round": 3,
+    "shows": "A party may explicitly execute a final bill under protest and coercion due to financial pressures and loans.",
+    "side": "for",
+    "source_text_sha256": "d49d61fc4803b680a2e0d9f519fcc60ba51d34fe4431cd1948ff0e96e8856284",
+    "source_version": "clean_v1",
+    "start": 3882,
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C5",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C5",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows the Supreme Court's conclusion in R.L. Kalathia & Co holding that if a discharge agreement is executed under coercion/fraud/undue influence and established, it is rendered void and cannot be acted upon.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that if a party executing a discharge agreement alleges that its execution was on account of coercion practised by the other party and is able to establish the same, the discharge is rendered void and cannot be acted upon."
+     }
+    ],
+    "evidence": [
+     "E3"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 3,
+    "side": "for",
+    "statement": "In R.L. Kalathia & Co v State Of Gujarat the Supreme Court held that if a party executing a discharge agreement alleges that its execution was on account of coercion practised by the other party and is able to establish the same, the discharge is rendered void and cannot be acted upon."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C6",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C6",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The surrounding text clearly presents these exact words as part of the contractor's letter or statement quoted in the case facts.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "The contractor stated in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that they were signing the alleged final bill under coercion, under undue influence, and under protest only without prejudice to their rights and claims whatsoever."
+     }
+    ],
+    "evidence": [
+     "E7"
+    ],
+    "issue": "I2",
+    "role": "party_submission",
+    "round": 3,
+    "side": "for",
+    "statement": "The contractor stated in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that they were signing the alleged final bill under coercion, under undue influence, and under protest only without prejudice to their rights and claims whatsoever."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C7",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C7",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows these statements were made by the contractor regarding the necessity of survival and budging to coercion to receive payment.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "The contractor stated in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that they had no other way than budging to the coercion of the authorities out of sheer helplessness and necessity for survival in order to receive payment."
+     }
+    ],
+    "evidence": [
+     "E4"
+    ],
+    "issue": "I3",
+    "role": "party_submission",
+    "round": 3,
+    "side": "for",
+    "statement": "The contractor stated in Chairman & M.D., N.T.P.C. Ltd v M/S. Reshmi Constructions that they had no other way than budging to the coercion of the authorities out of sheer helplessness and necessity for survival in order to receive payment."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K1",
+   "body": {
+    "claims": [
+     "C1",
+     "C3"
+    ],
+    "contrary": [],
+    "facts": [],
+    "history": [],
+    "issue": "I1",
+    "statement": "The supplied judgments show that a full-and-final settlement signed by a party hard pressed for funds can be treated as discharged under economic duress amounting to coercion.",
+    "strength": "settled_in_supplied_texts",
+    "would_change": "A judicial ruling establishing that financial stringency alone never invalidates a discharge agreement."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K2",
+   "body": {
+    "claims": [
+     "C1",
+     "C4"
+    ],
+    "contrary": [],
+    "facts": [
+     "F2",
+     "F4"
+    ],
+    "history": [],
+    "issue": "I2",
+    "statement": "Whether economic pressure amounts to coercion depends on factual conditions such as whether the releasing party signed out of sheer necessity for survival.",
+    "strength": "arguable",
+    "would_change": "Verified evidence showing whether the signature was given voluntarily or under duress."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K3",
+   "body": {
+    "claims": [
+     "C4"
+    ],
+    "contrary": [],
+    "facts": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "history": [],
+    "issue": "I3",
+    "statement": "The client records do not verify bank entries, actual receipt timings, or the specific circumstances surrounding the execution of the no-dues certificate.",
+    "strength": "arguable",
+    "would_change": "Bank statements and payment advice confirming transaction details."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/H1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "challenge",
+   "item": "H1",
+   "body": {
+    "answer": "The conclusion correctly states that settlements can be treated as discharged under economic duress, accurately reflecting that financial difficulty does not automatically or universally invalidate a settlement without proof of coercion.",
+    "opposing_reading": "Mere financial difficulty or being hard pressed for funds does not automatically constitute economic duress without specific proof of illegitimate pressure or coercion by the other contracting party.",
+    "query": "financial distress alone economic duress pressure legitimate business compulsion",
+    "strength": "strong",
+    "target": "K1",
+    "why": "The claim treats financial difficulty as necessarily invalidating the settlement, but the cited text requires establishing that coercion was actually employed by the employer."
+   },
+   "status": "upheld",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/H2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "challenge",
+   "item": "H2",
+   "body": {
+    "answer": "The conclusion treats the issue as arguable and dependent on unproven facts rather than accepting unilateral assertions as established truth.",
+    "opposing_reading": "A mere assertion of necessity for survival by a party in a letter is insufficient to establish coercion without contemporaneous objection and independent proof.",
+    "query": "contemporaneous protest economic duress waiver unilateral assertion",
+    "strength": "moderate",
+    "target": "K2",
+    "why": "It relies on a client's unilateral assertion in a letter treated as established fact, leaving out the requirement of contemporaneous protest."
+   },
+   "status": "upheld",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/G2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "gap",
+   "item": "G2",
+   "body": {
+    "issue": "I2",
+    "matters": "Could change K2 by establishing whether duress was communicated at the time of signing.",
+    "missing": "Signed copy of the no-dues certificate and contemporaneous protest records"
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/T1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "stop",
+   "item": "T1",
+   "body": {
+    "note": "every issue has evidence on both sides",
+    "reason": "covered",
+    "rounds": 3,
+    "uncovered": {
+     "I1": []
+    }
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  }
+ ],
+ "proposals": [],
+ "approvals": [],
+ "receipts": [],
+ "tasks": [],
+ "calendar": [],
+ "outbox": [],
+ "reviews": [],
+ "requests": [
+  {
+   "turn": 1,
+   "request_id": "R02-1",
+   "delivery_id": "R02-1",
+   "kind": "investigation",
+   "channel": "internal",
+   "actor_id": "arjun",
+   "matter": "A",
+   "visibility": "team_internal",
+   "text": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+   "attachments": {},
+   "at": "2026-04-06T09:00:00+05:30",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "The supplied judgments do not support the broad rule that financial difficulty necessarily invalidates every full-and-final settlement. Instead, the decisions show that a settlement signed by a party hard pressed for funds can be treated as voidable if economic duress amounting to coercion is established [C1, C3]. The Supreme Court in National Insurance Co. Ltd v M/S. Boghara Polyfab Pvt. Ltd and R.L. Kalathia & Co v State Of Gujarat held that economic pressure can vitiate free consent, but it requires proof that the execution was obtained by coercion [C1, C3]. The competing view is that financial stringency alone does not amount to coercion and a settlement supported by consideration remains binding unless specific illegitimate pressure is proven. In this matter, the factual situation involves conflicting assertions: Aster Components claims the no-dues certificate was signed under pressure [F2], whereas Horizon Assemblies asserts it was voluntary [F4]. Furthermore, bank statements and actual receipt timings remain unverified in the client records [F3, F1]. Therefore, whether economic pressure invalidates the settlement depends on unproven factual conditions [F2, F4]. Missing from the file are the actual bank records and payment advice, which are needed to confirm the transaction details and resolve the payment dispute.",
+   "facts": {},
+   "clarification_questions": [],
+   "deliverables": [],
+   "evidence_ids": [],
+   "failure": null
+  }
+ ],
+ "blocked_access": [],
+ "usage": {
+  "model_calls": 12,
+  "replayed_calls": 0,
+  "tool_calls": 16,
+  "input_tokens": 32169,
+  "output_tokens": 19264,
+  "calls_without_token_counts": 0,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 73.858,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.057811,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ }
+}

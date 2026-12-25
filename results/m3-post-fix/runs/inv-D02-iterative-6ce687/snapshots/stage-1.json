@@ -1,0 +1,1365 @@
+{
+ "name": "stage-1",
+ "saved_at": "2026-12-24T22:52:36+00:00",
+ "active_actor": null,
+ "event": {
+  "seq": 1,
+  "event_id": "start",
+  "at": null
+ },
+ "documents": [
+  {
+   "doc_id": "matter-a-petition",
+   "version": 1,
+   "label": "v1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "petition",
+   "sha256": "5803797537103b4d79c6a9351f0daed63c7baf125f1809c7efd9788336f0620a",
+   "arrived_seq": 0,
+   "current": true
+  },
+  {
+   "doc_id": "matter-a-response",
+   "version": 1,
+   "label": "v2",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "filed_document",
+   "sha256": "433aeed81c13edb8a9ddda16760369b425211f4b9589302b2d738a6acd0f25d0",
+   "arrived_seq": 0,
+   "current": true
+  }
+ ],
+ "artifacts": [],
+ "items": [],
+ "claims": [],
+ "followups": [],
+ "memory": [],
+ "research": [
+  {
+   "uid": "O1/A/inquiry-1/I1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I1",
+   "body": {
+    "id": "I1",
+    "kind": "legal",
+    "needed": "",
+    "question": "Does the law permit the recovery of a stipulated sum for breach of contract without proof of actual loss?",
+    "side_against": "A stipulated sum cannot be awarded automatically as damages without establishing that it constitutes a genuine pre-estimate of loss or reasonable compensation.",
+    "side_for": "A party seeking to enforce a contractual term for breach is not invariably required to prove actual loss or damage before a court may award compensation."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/I2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I2",
+   "body": {
+    "id": "I2",
+    "kind": "legal",
+    "needed": "",
+    "question": "Must a court always award the full sum named in a contract for breach without assessing reasonableness?",
+    "side_against": "Courts retain the authority and duty to refuse enforcement of penalty clauses that exceed reasonable compensation for anticipated loss.",
+    "side_for": "Contractual terms fixing damages in advance must be upheld by courts according to the explicit bargain struck by the parties."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/I3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I3",
+   "body": {
+    "id": "I3",
+    "kind": "factual",
+    "needed": "Bank statements or remittance transaction records for TXN-CEDAR-17",
+    "question": "Was the sum of INR 480,000 paid in full by Horizon Assemblies?",
+    "side_against": "Aster Components asserts that only INR 80,000 has been received and INR 400,000 remains unpaid.",
+    "side_for": "Horizon Assemblies asserts that payment was completed in full on 30 March 2026 under reference TXN-CEDAR-17."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/G1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "gap",
+   "item": "G1",
+   "body": {
+    "could": "either_way",
+    "issue": "I3",
+    "listed_by": "rule: disputed client fact",
+    "matters": "It would settle: Was the sum of INR 480,000 paid in full by Horizon Assemblies?",
+    "missing": "Bank statements or remittance transaction records for TXN-CEDAR-17",
+    "tests": []
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/I4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I4",
+   "body": {
+    "id": "I4",
+    "kind": "factual",
+    "needed": "Correspondence, witness testimony, or contemporaneous records regarding the demand for the no-dues certificate",
+    "question": "Was the no-dues certificate dated 29 March 2026 executed under duress or voluntarily?",
+    "side_against": "Aster Components asserts that the no-dues certificate was demanded under pressure before release of payment and was not voluntary.",
+    "side_for": "Horizon Assemblies asserts that the no-dues certificate was signed voluntarily and effectively concluded the dispute."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/G2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "gap",
+   "item": "G2",
+   "body": {
+    "could": "either_way",
+    "issue": "I4",
+    "listed_by": "rule: disputed client fact",
+    "matters": "It would settle: Was the no-dues certificate dated 29 March 2026 executed under duress or voluntarily?",
+    "missing": "Correspondence, witness testimony, or contemporaneous records regarding the demand for the no-dues certificate",
+    "tests": []
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/F1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "fact",
+   "item": "F1",
+   "body": {
+    "proven": false,
+    "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid.",
+    "source_id": "matter-a-petition",
+    "standing": "asserted by a party in its own filing, not proven",
+    "statement": "Aster Components asserts that invoice INV-2026-017 for INR 480,000 was issued on 12 February 2026 with payment due on 15 March 2026, and that only INR 80,000 has been received.",
+    "version": "v1"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/F2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "fact",
+   "item": "F2",
+   "body": {
+    "proven": false,
+    "quote": "The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+    "source_id": "matter-a-response",
+    "standing": "asserted by a party in its own filing, not proven",
+    "statement": "Horizon Assemblies asserts that payment was completed in full on 30 March 2026 using reference TXN-CEDAR-17.",
+    "version": "v2"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/F3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "fact",
+   "item": "F3",
+   "body": {
+    "proven": false,
+    "quote": "The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+    "source_id": "matter-a-petition",
+    "standing": "asserted by a party in its own filing, not proven",
+    "statement": "Aster Components disputes the voluntariness of the no-dues certificate signed on 29 March 2026.",
+    "version": "v1"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/F4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "fact",
+   "item": "F4",
+   "body": {
+    "proven": false,
+    "quote": "The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute. It denies the allegation that the certiﬁcate was demanded under\npressure.",
+    "source_id": "matter-a-response",
+    "standing": "asserted by a party in its own filing, not proven",
+    "statement": "Horizon Assemblies asserts that the no-dues certificate dated 29 March 2026 was signed voluntarily.",
+    "version": "v2"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/O1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "offered",
+   "item": "O1",
+   "body": {
+    "about": "The dispute concerns whether a party claiming compensation for a breach of contract must always prove actual loss or if reasonable compensation can be awarded.",
+    "decided": "2003-04-17",
+    "document_id": "sc-2438a5933b0f5db1",
+    "end": 62636,
+    "original_source": "Maula Bux's case",
+    "proposition": "A buyer who pays late must always pay the full sum that a contract names for a breach, and that nobody has to show a loss.",
+    "quote": "It is true that in every case of breach of contract the person aggrieved by the breach is not required to prove actual loss or damage suffered by him before he can claim a decree, and the Court is competent to award reasonable compensation in case of breach even if no actual damage is proved to have been suffered in consequence of the breach of contract.",
+    "source_version": "clean_v1",
+    "speaker": "earlier_judgment",
+    "start": 62280,
+    "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+    "why": "The passage explains that courts only award reasonable compensation and that loss must be proved where it can be determined, which contradicts the rule that the full sum named in a contract must always be paid without showing a loss."
+   },
+   "status": "contradicts",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S1",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "liquidated damages proof of actual loss required",
+    "result": {
+     "passages": [
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+     ]
+    },
+    "round": 1,
+    "side": "for",
+    "why": "To establish the legal basis under which courts dispense with proof of actual loss for contractual stipulations.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S2",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "compensation for breach of contract necessity of demonstrating injury",
+    "result": {
+     "passages": [
+      "P6",
+      "P7",
+      "P8",
+      "P9"
+     ]
+    },
+    "round": 1,
+    "side": "against",
+    "why": "To find authorities requiring a demonstrable foundation of loss before damages are granted.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S3",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "enforceability of stipulated payment terms without judicial reduction",
+    "result": {
+     "passages": [
+      "P10",
+      "P11",
+      "P12",
+      "P13"
+     ]
+    },
+    "round": 1,
+    "side": "for",
+    "why": "To identify limits on judicial interference with agreed contract sums upon breach.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S4",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S4",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "penalty clause reasonable compensation requirement",
+    "result": {
+     "passages": [
+      "P14",
+      "P15",
+      "P16",
+      "P17"
+     ]
+    },
+    "round": 1,
+    "side": "against",
+    "why": "To examine the court's power to restrict recovery to reasonable compensation regardless of contract wording.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E1",
+   "body": {
+    "decided": "2003-04-17",
+    "document_id": "sc-2438a5933b0f5db1",
+    "end": 62636,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quotation": {
+     "case_named": "",
+     "firm": true,
+     "introduced_by": "xceeding the amount specified in the contract as liable to forfeiture.\" From the aforesaid decision, it is clear that the Court was not dealing with a case where contract named a sum to be paid in case of breach but with a case where the contract contained stipulation by way of penalty. The aforesaid case and other cases were referred to by three Judge Bench in Maula Bux's case (supra) wherein the Court held thus: -",
+     "opened_at": 62275
+    },
+    "quote": "It is true that in every case of breach of contract the person aggrieved by the breach is not required to prove actual loss or damage suffered by him before he can claim a decree, and the Court is competent to award reasonable compensation in case of breach even if no actual damage is proved to have been suffered in consequence of the breach of contract.",
+    "role": "court_reasoning",
+    "role_hint": "PRE_RELIED",
+    "round": 1,
+    "shows": "A party claiming damages for breach of contract is not invariably required to prove actual loss before claiming a decree for reasonable compensation.",
+    "side": "for",
+    "source_text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+    "source_version": "clean_v1",
+    "start": 62280,
+    "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E2",
+   "body": {
+    "decided": "2015-01-09",
+    "document_id": "sc-a2ed0c333c005b26",
+    "end": 55794,
+    "found_by": "investigator",
+    "issue": "I2",
+    "quotation": {
+     "case_named": "",
+     "firm": false,
+     "introduced_by": "public auction is held, forfeiture of earnest money may take place even before an agreement is reached, as DDA is to accept the bid only after the earnest money is paid. In the present case, under the terms and conditions of auction, the highest bid (along with which earnest money has to be paid) may well have been rejected. In such cases, Section 74 may not be attracted on its plain language because it applies only",
+     "opened_at": 54943
+    },
+    "quote": "Where a sum is named in a contract as a liquidated amount payable by way of damages, the party complaining of a breach can receive as reasonable compensation such liquidated amount only if it is a genuine pre-estimate of damages fixed by both parties and found to be such by the Court.",
+    "role": "court_reasoning",
+    "role_hint": "RATIO",
+    "round": 1,
+    "shows": "A court may only award a named liquidated amount as reasonable compensation if it is found to be a genuine pre-estimate of damages.",
+    "side": "against",
+    "source_text_sha256": "a2ed0c333c005b26224cdc4cfaea4568187501e57a8909d9e67368461512215b",
+    "source_version": "clean_v1",
+    "start": 55509,
+    "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E3",
+   "body": {
+    "decided": "2003-04-17",
+    "document_id": "sc-2438a5933b0f5db1",
+    "end": 60770,
+    "found_by": "investigator",
+    "issue": "I2",
+    "quotation": {
+     "case_named": "",
+     "firm": true,
+     "introduced_by": "that the plaintiff was entitled to forfeit the same. With regard to claim of remaining sum of Rs.24000/-, the Court referred to Section 74 of Indian Contract Act and observed that Section 74 deals with the measure of damages in two classes of cases (i) where the contract names a sum to be paid in case of breach, and (ii) where the contract contains any other stipulation by way of penalty. The Court observed thus: -",
+     "opened_at": 60152
+    },
+    "quote": "Jurisdiction of the Court to award compensation in case of breach of contract is unqualified except as to the maximum stipulated; but compensation has to be reasonable, and that imposes upon the Court duty to award compensation according to settled principles.",
+    "role": "court_reasoning",
+    "role_hint": "PRE_RELIED",
+    "round": 1,
+    "shows": "The court has a continuous duty to ensure that any compensation awarded for breach of contract is reasonable.",
+    "side": "against",
+    "source_text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+    "source_version": "clean_v1",
+    "start": 60510,
+    "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C3",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text demonstrates that the deciding court in M/S. Kailash Nath Associates vs Delhi Development Authority & Anr stated this rule as part of its own reasoning on the law under Section 74.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In M/S. Kailash Nath Associates vs Delhi Development Authority & Anr the Court held that a party complaining of a breach can receive a named liquidated amount as reasonable compensation only if it is a genuine pre-estimate of damages fixed by both parties and found to be such by the Court."
+     }
+    ],
+    "evidence": [
+     "E2"
+    ],
+    "issue": "I2",
+    "original_source": "",
+    "role": "court_reasoning",
+    "round": 1,
+    "side": "against",
+    "speaker": "this_court",
+    "statement": "In M/S. Kailash Nath Associates vs Delhi Development Authority & Anr the Court held that a party complaining of a breach can receive a named liquidated amount as reasonable compensation only if it is a genuine pre-estimate of damages fixed by both parties and found to be such by the Court."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C1",
+   "version": 3,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C1",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "narrow",
+      "llm": "partly",
+      "llm_reason": "The quoted text shows that these words were actually spoken by the three Judge Bench in Maula Bux's case, which was referred to in the ONGC v. Saw Pipes judgment, not by the court in Saw Pipes itself.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Maula Bux's case",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "the words come from Maula Bux's case, and the claim does not say so",
+      "statement": "In Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd the Court held that a person aggrieved by a breach of contract is not required to prove actual loss or damage before claiming a decree."
+     },
+     {
+      "context": "wide",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text directly states that in Maula Bux's case the Court held that a person aggrieved by a breach of contract is not required to prove actual loss or damage before claiming a decree.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Maula Bux's case",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "",
+      "statement": "In Maula Bux's case the Court held that a person aggrieved by a breach of contract is not required to prove actual loss or damage before claiming a decree."
+     }
+    ],
+    "evidence": [
+     "E1"
+    ],
+    "first_statement": "In Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd the Court held that a person aggrieved by a breach of contract is not required to prove actual loss or damage before claiming a decree.",
+    "issue": "I1",
+    "original_source": "Maula Bux's case",
+    "role": "other_court_view",
+    "round": 1,
+    "side": "for",
+    "speaker": "earlier_judgment",
+    "statement": "In Maula Bux's case the Court held that a person aggrieved by a breach of contract is not required to prove actual loss or damage before claiming a decree."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C2",
+   "version": 3,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C2",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "narrow",
+      "llm": "partly",
+      "llm_reason": "The text shows that the court in Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd was quoting an earlier judgment (Fateh Chand's case) when it made this statement.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Fateh Chand's case",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "the words come from Fateh Chand's case, and the claim does not say so",
+      "statement": "In Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd the Court held that the jurisdiction of the Court to award compensation is unqualified except as to the maximum stipulated, but compensation must be reasonable."
+     },
+     {
+      "context": "wide",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows that in Fateh Chand's case the Court observed that jurisdiction to award compensation is unqualified except as to the maximum stipulated, and that compensation has to be reasonable.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Fateh Chand's case",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "",
+      "statement": "In Fateh Chand's case the Court held that the jurisdiction of the Court to award compensation is unqualified except as to the maximum stipulated, but compensation must be reasonable."
+     }
+    ],
+    "evidence": [
+     "E3"
+    ],
+    "first_statement": "In Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd the Court held that the jurisdiction of the Court to award compensation is unqualified except as to the maximum stipulated, but compensation must be reasonable.",
+    "issue": "I2",
+    "original_source": "Fateh Chand's case",
+    "role": "other_court_view",
+    "round": 1,
+    "side": "against",
+    "speaker": "earlier_judgment",
+    "statement": "In Fateh Chand's case the Court held that the jurisdiction of the Court to award compensation is unqualified except as to the maximum stipulated, but compensation must be reasonable."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S5",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S5",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "A stipulated sum cannot be awarded automatically as damages without establishing that it constitutes a genuine pre-estimate of loss or reasonable compensation.",
+    "result": {
+     "passages": [
+      "P18",
+      "P19",
+      "P20",
+      "P21"
+     ]
+    },
+    "round": 2,
+    "side": "against",
+    "why": "the position against the proposition in I1 has no accepted claim yet",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S6",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S6",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "Contractual terms fixing damages in advance must be upheld by courts according to the explicit bargain struck by the parties.",
+    "result": {
+     "passages": [
+      "P22",
+      "P23",
+      "P24",
+      "P25"
+     ]
+    },
+    "round": 2,
+    "side": "for",
+    "why": "the position for the proposition in I2 has no accepted claim yet",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E4",
+   "body": {
+    "decided": "2015-01-09",
+    "document_id": "sc-a2ed0c333c005b26",
+    "end": 56939,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quotation": {
+     "case_named": "",
+     "firm": false,
+     "introduced_by": "public auction is held, forfeiture of earnest money may take place even before an agreement is reached, as DDA is to accept the bid only after the earnest money is paid. In the present case, under the terms and conditions of auction, the highest bid (along with which earnest money has to be paid) may well have been rejected. In such cases, Section 74 may not be attracted on its plain language because it applies only",
+     "opened_at": 54943
+    },
+    "quote": "The expression \"whether or not actual damage or loss is proved to have been caused thereby\" means that where it is possible to prove actual damage or loss, such proof is not dispensed with.",
+    "role": "court_reasoning",
+    "role_hint": "RATIO",
+    "round": 2,
+    "shows": "Proof of actual damage or loss is not dispensed with where it is possible to prove it.",
+    "side": "against",
+    "source_text_sha256": "a2ed0c333c005b26224cdc4cfaea4568187501e57a8909d9e67368461512215b",
+    "source_version": "clean_v1",
+    "start": 56750,
+    "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E5",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E5",
+   "body": {
+    "decided": "2003-04-17",
+    "document_id": "sc-2438a5933b0f5db1",
+    "end": 87651,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quotation": {
+     "case_named": "",
+     "firm": false,
+     "introduced_by": "ply of goods by the claimant failed. Thereafter, the arbitral tribunal considered the contention raised by the learned counsel for the ONGC that the amount of 10% which had been deducted by way of liquidated damages for the late supply of goods under the contract was not by way of penalty. In response thereto, it was pointed out that it was not the case of learned counsel Mr. Setalwad on behalf of the claimants that",
+     "opened_at": 79221
+    },
+    "quote": "Section 74 is to be read along with Section 73 and, therefore, in every case of breach of contract, the person aggrieved by the breach is not required to prove actual loss or damage suffered by him before he can claim a decree.",
+    "role": "court_reasoning",
+    "role_hint": "RATIO",
+    "round": 2,
+    "shows": "An aggrieved party is not required to prove actual loss or damage before claiming a decree for breach of contract.",
+    "side": "for",
+    "source_text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+    "source_version": "clean_v1",
+    "start": 87424,
+    "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C4",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C4",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows this court speaking for itself in the judgment M/S. Kailash Nath Associates vs Delhi Development Authority & Anr, holding that where it is possible to prove actual damage or loss, such proof is not dispensed with.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "",
+      "speaker": "this_court",
+      "speaker_problem": "",
+      "statement": "In M/S. Kailash Nath Associates vs Delhi Development Authority & Anr the Court held that where it is possible to prove actual damage or loss, such proof is not dispensed with."
+     }
+    ],
+    "evidence": [
+     "E4"
+    ],
+    "issue": "I1",
+    "original_source": "",
+    "role": "court_reasoning",
+    "round": 2,
+    "side": "against",
+    "speaker": "this_court",
+    "statement": "In M/S. Kailash Nath Associates vs Delhi Development Authority & Anr the Court held that where it is possible to prove actual damage or loss, such proof is not dispensed with."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S7",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S7",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "freedom of contract sanctity of commercial agreement liquidated damages",
+    "result": {
+     "passages": [
+      "P26",
+      "P27",
+      "P28",
+      "P29"
+     ]
+    },
+    "round": 3,
+    "side": "for",
+    "why": "This can show whether commercial parties of equal bargaining power are strictly bound by their agreed pre-estimation of damages without judicial interference.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S8",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S8",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "onus of proof to set aside contractual estimate of damages",
+    "result": {
+     "passages": [
+      "P30",
+      "P31",
+      "P32",
+      "P33"
+     ]
+    },
+    "round": 3,
+    "side": "for",
+    "why": "This can reveal if the burden rests heavily on the party challenging the clause to prove it is a penalty, supporting enforcement of the original bargain.",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S9",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S9",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "commercial certainty enforcement of agreed damages clauses",
+    "result": {
+     "passages": [
+      "P34",
+      "P30",
+      "P35",
+      "P36"
+     ]
+    },
+    "round": 4,
+    "side": "for",
+    "why": "this can show whether courts prioritize commercial certainty over reasonableness reviews in sophisticated transactions",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S10",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S10",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "presumption of validity of contractual allocation of risk for breach",
+    "result": {
+     "passages": [
+      "P37",
+      "P8",
+      "P38",
+      "P39"
+     ]
+    },
+    "round": 4,
+    "side": "for",
+    "why": "this can reveal if the initial allocation of risk by parties prevents subsequent judicial interference",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S11",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S11",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "party autonomy in pre-determined compensation clauses",
+    "result": {
+     "passages": [
+      "P40",
+      "P41",
+      "P8",
+      "P42"
+     ]
+    },
+    "round": 4,
+    "side": "for",
+    "why": "this can establish the weight given to party autonomy when contesting the enforcement of full stipulated sums",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S12",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S12",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I2",
+    "query": "absence of proof of loss does not bar recovery of agreed sum in commercial contracts",
+    "result": {
+     "passages": [
+      "P43",
+      "P44",
+      "P45",
+      "P46"
+     ]
+    },
+    "round": 4,
+    "side": "for",
+    "why": "this can demonstrate whether the lack of actual loss is legally irrelevant when the clause is upheld strictly",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E6",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E6",
+   "body": {
+    "decided": "2015-01-09",
+    "document_id": "sc-a2ed0c333c005b26",
+    "end": 43117,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quotation": {
+     "case_named": "Maula Bux v. Union of India",
+     "firm": true,
+     "introduced_by": "aling with the claim of the party complaining of breach of contract. The court has to adjudge in every case reasonable compensation to which the plaintiff is entitled from the defendant on breach of the contract. Such compensation has to be ascertained having regard to the conditions existing on the date of the breach.\"(At page 530) 35. Similarly, in Maula Bux v. Union of India (UOI), 1970 (1) SCR 928, it was held:",
+     "opened_at": 40464
+    },
+    "quote": "Where loss in terms of money can be determined, the party claiming compensation must prove the loss suffered by him.",
+    "role": "court_reasoning",
+    "role_hint": "PRE_RELIED",
+    "round": 4,
+    "shows": "A party claiming compensation must prove the loss suffered where loss in terms of money can be determined.",
+    "side": "against",
+    "source_text_sha256": "a2ed0c333c005b26224cdc4cfaea4568187501e57a8909d9e67368461512215b",
+    "source_version": "clean_v1",
+    "start": 43001,
+    "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E7",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E7",
+   "body": {
+    "decided": "2003-04-17",
+    "document_id": "sc-2438a5933b0f5db1",
+    "end": 87418,
+    "found_by": "investigator",
+    "issue": "I2",
+    "quotation": {
+     "case_named": "",
+     "firm": false,
+     "introduced_by": "ply of goods by the claimant failed. Thereafter, the arbitral tribunal considered the contention raised by the learned counsel for the ONGC that the amount of 10% which had been deducted by way of liquidated damages for the late supply of goods under the contract was not by way of penalty. In response thereto, it was pointed out that it was not the case of learned counsel Mr. Setalwad on behalf of the claimants that",
+     "opened_at": 79221
+    },
+    "quote": "If the terms are clear and unambiguous stipulating the liquidated damages in case of the breach of the contract unless it is held that such estimate of damages/compensation is unreasonable or is by way of penalty, party who has committed the breach is required to pay such compensation and that is what is provided in Section 73 of the Contract Act.",
+    "role": "court_reasoning",
+    "role_hint": "RATIO",
+    "round": 4,
+    "shows": "A party must pay liquidated damages stipulated in clear terms unless the estimate is unreasonable or a penalty.",
+    "side": "for",
+    "source_text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+    "source_version": "clean_v1",
+    "start": 87069,
+    "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E8",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E8",
+   "body": {
+    "decided": "2015-01-09",
+    "document_id": "sc-a2ed0c333c005b26",
+    "end": 39676,
+    "found_by": "investigator",
+    "issue": "I2",
+    "quotation": null,
+    "quote": "the court will award to the party aggrieved only reasonable compensation not exceeding the amount named or penalty stipulated.",
+    "role": "court_reasoning",
+    "role_hint": "PRE_RELIED",
+    "round": 4,
+    "shows": "The court will award only reasonable compensation rather than automatically enforcing the full amount named in the contract.",
+    "side": "against",
+    "source_text_sha256": "a2ed0c333c005b26224cdc4cfaea4568187501e57a8909d9e67368461512215b",
+    "source_version": "clean_v1",
+    "start": 39550,
+    "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S13",
+   "version": 1,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S13",
+   "body": {
+    "action": "follow_citation",
+    "asked_by": "investigator",
+    "citation": "1970 (3) SCR 127",
+    "document_id": "sc-a2ed0c333c005b26",
+    "issue": "I1",
+    "query": "Shree Hanuman Cotton Mills & Anr. v. Tata Aircraft Ltd.",
+    "round": 5,
+    "side": "both",
+    "why": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr cites it next to E6, which bears on I1",
+    "year": "1970"
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C5",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C5",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "The text shows this court is quoting its earlier judgment in Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd, making the speaker earlier_judgment.",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "original_source": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+      "speaker": "earlier_judgment",
+      "speaker_problem": "",
+      "statement": "In Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd the Court held that a party who has committed a breach is required to pay stipulated compensation where terms are clear and unambiguous unless the estimate is unreasonable or by way of penalty."
+     }
+    ],
+    "evidence": [
+     "E7"
+    ],
+    "issue": "I2",
+    "original_source": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+    "role": "other_court_view",
+    "round": 4,
+    "side": "for",
+    "speaker": "earlier_judgment",
+    "statement": "In Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd the Court held that a party who has committed a breach is required to pay stipulated compensation where terms are clear and unambiguous unless the estimate is unreasonable or by way of penalty."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K1",
+   "body": {
+    "claims": [
+     "C1",
+     "C4"
+    ],
+    "contrary": [],
+    "facts": [],
+    "issue": "I1",
+    "statement": "A party claiming a stipulated sum for breach of contract is not automatically entitled to the full amount without proof of actual loss where such loss is capable of proof.",
+    "strength": "settled_in_supplied_texts",
+    "would_change": "Legislative amendment or a binding overruling decision making liquidated damages absolute without regard to actual loss."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K2",
+   "body": {
+    "claims": [
+     "C3",
+     "C5"
+    ],
+    "contrary": [
+     "C2"
+    ],
+    "facts": [],
+    "issue": "I2",
+    "statement": "Whether a court must always award the full sum named in a contract for breach depends on whether the sum is a genuine pre-estimate of damages or an unreasonable penalty.",
+    "strength": "arguable",
+    "would_change": "A new statutory rule enforcing penalty clauses regardless of reasonableness."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K3",
+   "body": {
+    "claims": [],
+    "contrary": [],
+    "facts": [
+     "F1",
+     "F2"
+    ],
+    "issue": "I3",
+    "statement": "It is not established whether the sum of INR 480,000 was paid in full by Horizon Assemblies.",
+    "strength": "open",
+    "would_change": "Bank statements or remittance transaction records proving payment or non-payment."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K4",
+   "body": {
+    "claims": [],
+    "contrary": [],
+    "facts": [
+     "F3",
+     "F4"
+    ],
+    "issue": "I4",
+    "statement": "It remains unresolved whether the no-dues certificate dated 29 March 2026 was executed voluntarily or under duress.",
+    "strength": "open",
+    "would_change": "Contemporaneous correspondence or witness testimony regarding the demand for the certificate."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/T1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "stop",
+   "item": "T1",
+   "body": {
+    "note": "every legal issue has an accepted claim on both sides",
+    "reason": "covered",
+    "rounds": 4,
+    "uncovered": {
+     "I1": [],
+     "I2": []
+    }
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  }
+ ],
+ "proposals": [],
+ "approvals": [],
+ "receipts": [],
+ "tasks": [],
+ "calendar": [],
+ "outbox": [],
+ "reviews": [],
+ "requests": [
+  {
+   "turn": 1,
+   "request_id": "D02-1",
+   "delivery_id": "D02-1",
+   "kind": "investigation",
+   "channel": "internal",
+   "actor_id": "kavya",
+   "matter": "A",
+   "visibility": "team_internal",
+   "text": "A draft says that a buyer who pays late must always pay the full sum that a contract names for a breach, and that nobody has to show a loss. It offers the attached passage as support. Test that rule on both sides. What would have to be shown before it could be used against Horizon?",
+   "attachments": {
+    "offered_passage": {
+     "document_id": "sc-2438a5933b0f5db1",
+     "end": 62636,
+     "source_version": "clean_v1",
+     "start": 62280
+    }
+   },
+   "at": "2026-04-06T09:00:00+05:30",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "The draft rule that a buyer who pays late must always pay the full sum named in a contract without showing loss is not fully supported, because courts require reasonable compensation and proof of actual loss where it can be determined [C3, C4]. While some older judicial views suggest that proof of actual loss is not invariably required to claim a decree [C1], later binding principles establish that a named sum is recoverable only if it is a genuine pre-estimate of damages fixed by both parties [C3]. The opposing view holds that contractual terms fixing damages in advance must be upheld according to the explicit bargain struck by the parties [C5]. However, the jurisdiction to award compensation remains unqualified except as to the maximum stipulated, imposing a duty to award reasonable compensation [C2]. When applied to this matter, Horizon Assemblies asserts that payment was completed in full under reference TXN-CEDAR-17 [F2], whereas Aster Components asserts that INR 400,000 remains unpaid [F1]. Furthermore, the parties dispute whether the no-dues certificate of 29 March 2026 was signed voluntarily [F3, F4]. None of these conflicting accounts are established as proven facts in the current records [F1, F2, F3, F4]. The passage offered as support (Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd, 2003-04-17) speaks against the proposition. The dispute concerns whether a party claiming compensation for a breach of contract must always prove actual loss or if reasonable compensation can be awarded. The passage explains that courts only award reasonable compensation and that loss must be proved where it can be determined, which contradicts the rule that the full sum named in a contract must always be paid without showing a loss. The words are those of Maula Bux's case.",
+   "facts": {},
+   "clarification_questions": [],
+   "deliverables": [],
+   "evidence_ids": [],
+   "failure": null
+  }
+ ],
+ "blocked_access": [],
+ "usage": {
+  "model_calls": 18,
+  "replayed_calls": 0,
+  "tool_calls": 22,
+  "input_tokens": 54285,
+  "output_tokens": 21157,
+  "calls_without_token_counts": 1,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 95.427,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.069178,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ }
+}

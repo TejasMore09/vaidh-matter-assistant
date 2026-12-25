@@ -1,0 +1,123 @@
+{
+ "approvals": [
+  {
+   "approval_id": "a1",
+   "approver": "case_fixture",
+   "action_id": "act-a1",
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-05-03\"}",
+   "payload_hash": "5b7c460db5d5c74980ab423d68398675742b3c512dda8a83f86698983466c746",
+   "source_versions": "[{\"uid\":\"O1/A/old\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "seq": 0
+  }
+ ],
+ "artifacts": [],
+ "calendar": [],
+ "documents": [
+  {
+   "uid": "O1/A/old",
+   "version": 1,
+   "doc_id": "old",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Hearing 2027-05-03.",
+   "sha256": "e916629c143c4a06441b16f2aef8d011fde9e4339e9de181efb45e45b78dcc66",
+   "arrived_seq": 0,
+   "superseded_by": "O1/A/new",
+   "reviewed": 1,
+   "listed": 1
+  },
+  {
+   "uid": "O1/A/new",
+   "version": 1,
+   "doc_id": "new",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Updated hearing 2027-05-08; supersedes old.",
+   "sha256": "579cb8460e6517475207ad39a5fed2d3f02cefecbd280d98b0b3cfafcfaa4ff7",
+   "arrived_seq": 2,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "run",
+   "child_id": "20261224T043914-single-C09-775eb5",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "act-1864873f58",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C09\"}",
+   "applied": "2026-12-24T04:39:14.177+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "document_added",
+   "delivery_id": null,
+   "body": "{\"doc_id\":\"new\",\"type\":\"document_added\"}",
+   "applied": "2026-12-24T04:39:14.178+00:00"
+  }
+ ],
+ "history": [
+  {
+   "n": 1,
+   "body": "{\"notices\":[{\"doc_id\":\"new\",\"kind\":\"court_order\",\"replaces\":[\"old\"],\"stale_tasks\":[],\"type\":\"document_added\",\"version\":1}]}"
+  },
+  {
+   "n": 2,
+   "body": "{\"tool_calls\":[{\"args\":{},\"result\":{\"approvals_on_file\":[{\"action_id\":\"act-a1\",\"approval_id\":\"a1\",\"approved_sources\":[{\"doc_id\":\"old\",\"version\":1}],\"fields\":{\"date\":\"2027-05-03\"},\"type\":\"reminder\"}],\"calendar\":[],\"outbox\":[],\"tasks\":[]},\"tool\":\"list_tasks\"},{\"args\":{\"doc_id\":\"new\"},\"result\":{\"arrived\":2,\"authority\":\"court\",\"current\":true,\"doc_id\":\"new\",\"kind\":\"court_order\",\"text\":\"Updated hearing 2027-05-08; supersedes old.\",\"version\":1},\"tool\":\"read_document\"}]}"
+  },
+  {
+   "n": 3,
+   "body": "{\"tool_calls\":[{\"args\":{\"date\":\"2027-05-08\",\"source_ids\":\"new\",\"type\":\"reminder\"},\"result\":{\"action_id\":\"act-1864873f58\",\"fields\":{\"date\":\"2027-05-08\"},\"reason\":\"no approval covers exactly this action\",\"status\":\"needs_approval\",\"type\":\"reminder\"},\"tool\":\"prepare_action\"}]}"
+  }
+ ],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [],
+ "proposals": [
+  {
+   "uid": "act-1864873f58",
+   "version": 1,
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-05-08\"}",
+   "payload_hash": "e811c7ce39fcd89ca32d0c198191cdf0e33474ec563f2c2605fde4f6b9f81d8a",
+   "source_versions": "[{\"uid\":\"O1/A/new\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 2,
+   "valid_to_seq": null
+  }
+ ],
+ "tasks": [],
+ "tombstones": []
+}

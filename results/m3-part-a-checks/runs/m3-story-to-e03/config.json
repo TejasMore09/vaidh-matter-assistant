@@ -1,0 +1,42 @@
+{
+ "run": "m3-story-to-e03",
+ "trace_chain_intact": true,
+ "answers_from": "live",
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "settings": {
+  "max_output_tokens": 8192,
+  "thinking_level": "medium",
+  "timeout_seconds": 45.0
+ },
+ "prompts": [
+  "baseline: baseline-2+0fda17d6",
+  "baseline_report: baseline-report-3+e6c6ab14",
+  "commitments: commitments-2+6ec8f3e5",
+  "final: final-2+921a26ca",
+  "lessons: lessons-1+841a2cdd",
+  "planner: planner-2w+dcf7f4c0",
+  "report: report-3+54c1443b",
+  "session: session-1+b18c5cc8",
+  "summary: summary-1+90f28f77",
+  "task: task-2w+d2c9182d"
+ ],
+ "options": {
+  "llm_mode": "measure",
+  "memory": "structured",
+  "strategy": "adaptive"
+ },
+ "code": [
+  {
+   "changed_files": 42,
+   "clean": false,
+   "commit": "c312dba57227deb98774515c520fc30c6b140d18",
+   "source_hash": "3aabb525785a56179b2227312a04500842cdc76cdb6742e887b07a1dafc14dfd"
+  }
+ ],
+ "rows": {
+  "trace": 93,
+  "llm_calls": 22
+ }
+}

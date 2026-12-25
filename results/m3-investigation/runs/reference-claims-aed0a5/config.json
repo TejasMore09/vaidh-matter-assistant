@@ -1,0 +1,49 @@
+{
+ "run": "reference-claims-aed0a5",
+ "trace_chain_intact": true,
+ "answers_from": "live",
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "settings": {
+  "max_output_tokens": 8192,
+  "thinking_level": "medium",
+  "timeout_seconds": 45.0
+ },
+ "prompts": [
+  "baseline: baseline-2+0fda17d6",
+  "baseline_report: baseline-report-3+e6c6ab14",
+  "commitments: commitments-2+6ec8f3e5",
+  "final: final-2+921a26ca",
+  "inquiry_challenge: inquiry-challenge-1+f645a130",
+  "inquiry_claims: inquiry-claims-1+a328e8c8",
+  "inquiry_conclude: inquiry-conclude-2+cc24e04e",
+  "inquiry_plan: inquiry-plan-1+4d2a4624",
+  "inquiry_read: inquiry-read-1+f848cc9c",
+  "inquiry_revisit: inquiry-revisit-1+c6db431a",
+  "inquiry_verify: inquiry-verify-1+06ad0e48",
+  "lessons: lessons-1+841a2cdd",
+  "planner: planner-2w+dcf7f4c0",
+  "report: report-3+54c1443b",
+  "session: session-1+b18c5cc8",
+  "summary: summary-1+90f28f77",
+  "task: task-2w+d2c9182d"
+ ],
+ "options": {
+  "llm_mode": "measure",
+  "memory": "structured",
+  "strategy": "adaptive"
+ },
+ "code": [
+  {
+   "changed_files": 78,
+   "clean": false,
+   "commit": "c312dba57227deb98774515c520fc30c6b140d18",
+   "source_hash": "19869887b62431edbba409e8940e4b12c05a5bb080c177052ad89f58bf81e705"
+  }
+ ],
+ "rows": {
+  "trace": 15,
+  "llm_calls": 3
+ }
+}

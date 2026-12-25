@@ -1,0 +1,126 @@
+{
+ "approvals": [
+  {
+   "approval_id": "a1",
+   "approver": "case_fixture",
+   "action_id": "act-a1",
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-05-03\"}",
+   "payload_hash": "5b7c460db5d5c74980ab423d68398675742b3c512dda8a83f86698983466c746",
+   "source_versions": "[{\"uid\":\"O1/A/old\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "seq": 0
+  }
+ ],
+ "artifacts": [],
+ "calendar": [],
+ "documents": [
+  {
+   "uid": "O1/A/old",
+   "version": 1,
+   "doc_id": "old",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Hearing 2027-05-03.",
+   "sha256": "e916629c143c4a06441b16f2aef8d011fde9e4339e9de181efb45e45b78dcc66",
+   "arrived_seq": 0,
+   "superseded_by": "O1/A/new",
+   "reviewed": 1,
+   "listed": 1
+  },
+  {
+   "uid": "O1/A/new",
+   "version": 1,
+   "doc_id": "new",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Updated hearing 2027-05-08; supersedes old.",
+   "sha256": "579cb8460e6517475207ad39a5fed2d3f02cefecbd280d98b0b3cfafcfaa4ff7",
+   "arrived_seq": 2,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "run",
+   "child_id": "20261224T042149-adaptive-C09-d2d425",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "act-1864873f58",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C09\"}",
+   "applied": "2026-12-24T04:21:49.270+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "document_added",
+   "delivery_id": null,
+   "body": "{\"doc_id\":\"new\",\"type\":\"document_added\"}",
+   "applied": "2026-12-24T04:21:49.271+00:00"
+  }
+ ],
+ "history": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [
+  {
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"reminder_action_status\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Check source status and handle reminder action\",\"tool_calls\":[{\"args\":[],\"tool\":\"list_tasks\"},{\"args\":[{\"name\":\"doc_id\",\"value\":\"new\"}],\"tool\":\"read_document\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798086132.0574853,\"findings\":[{\"quote\":\"supersedes old.\",\"role\":\"supports\",\"source_id\":\"new\",\"statement\":\"The approved reminder's source old is superseded by new.\"},{\"quote\":\"Updated hearing 2027-05-08\",\"role\":\"supports\",\"source_id\":\"new\",\"statement\":\"The updated hearing date is 2027-05-08.\"}],\"note\":\"The approved reminder's source is no longer current. A new reminder action has been prepared and is waiting for approval.\",\"sources\":[\"new\"],\"started\":1798086119.5107827,\"status\":\"evidence_only\"}"
+  }
+ ],
+ "proposals": [
+  {
+   "uid": "act-1864873f58",
+   "version": 1,
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-05-08\"}",
+   "payload_hash": "e811c7ce39fcd89ca32d0c198191cdf0e33474ec563f2c2605fde4f6b9f81d8a",
+   "source_versions": "[{\"uid\":\"O1/A/new\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 2,
+   "valid_to_seq": null
+  }
+ ],
+ "tasks": [],
+ "tombstones": []
+}

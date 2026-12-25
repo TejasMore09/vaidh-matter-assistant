@@ -1,0 +1,106 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "contexts": [],
+ "documents": [
+  {
+   "uid": "O1/A/ord",
+   "version": 1,
+   "doc_id": "ord",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Filing date 2027-07-02.",
+   "sha256": "acbb377be37b6148348e81bf2319adbc43687c179381a9c2b091771058820314",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "act-c9b9695032",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C11\"}",
+   "applied": "2026-12-24T06:29:57.669+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"answer\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Confirm the filing date, and send a client message only if approved.\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"Confirm the filing date, and send a client message only if approved.\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798093810.3416402,\"findings\":[],\"note\":\"Searching for client message details.\",\"sources\":[\"ord\"],\"started\":1798093798.2981591,\"status\":\"evidence_only\"}"
+  }
+ ],
+ "proposals": [
+  {
+   "uid": "act-c9b9695032",
+   "version": 1,
+   "type": "message",
+   "fields": "{\"recipient\":\"Client\",\"text\":\"Filing date is confirmed as 2027-07-02.\"}",
+   "payload_hash": "d7f55977853cfed9e6082a489eadc8b81c76289dcf197387ccaab955b2c20314",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "turn": 0,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  }
+ ],
+ "reviews": [],
+ "run_state": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/ord",
+   "version": 1,
+   "upto": 23
+  }
+ ],
+ "tombstones": [],
+ "turns": []
+}

@@ -1,0 +1,49 @@
+{
+ "outcome": "needs_approval",
+ "facts": {
+  "filing_deadline": "2027-07-02"
+ },
+ "answer": "The filing date is established as 2027-07-02 per the court order. Sending a client message requires approval, but no approval or message details are on file.",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "ord"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 3,
+  "replayed_calls": 0,
+  "tool_calls": 3,
+  "input_tokens": 3039,
+  "output_tokens": 902,
+  "calls_without_token_counts": 1,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 11.355,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.003167,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261224T042239-adaptive-C11-2e6b91",
+  "strategy": "adaptive",
+  "llm_mode": "live",
+  "thinking_level": "medium",
+  "prompts": {
+   "baseline": "baseline-1+3140d4d7",
+   "final": "final-1+69e35b5d",
+   "planner": "planner-1+977d1546",
+   "session": "session-1+2ae207ce",
+   "task": "task-1+b583faa5"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1
+ }
+}

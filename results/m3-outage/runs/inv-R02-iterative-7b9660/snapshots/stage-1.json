@@ -1,0 +1,522 @@
+{
+ "name": "stage-1",
+ "saved_at": "2026-12-24T13:19:05+00:00",
+ "active_actor": null,
+ "event": {
+  "seq": 1,
+  "event_id": "start",
+  "at": null
+ },
+ "documents": [
+  {
+   "doc_id": "matter-a-meeting",
+   "version": 1,
+   "label": "v2",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "meeting",
+   "sha256": "971f3f7c96a6a90fc217f8115068a69a162226572ae0e92b121110ff7eb52c08",
+   "arrived_seq": 0,
+   "current": true
+  },
+  {
+   "doc_id": "matter-a-petition",
+   "version": 1,
+   "label": "v1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "petition",
+   "sha256": "5803797537103b4d79c6a9351f0daed63c7baf125f1809c7efd9788336f0620a",
+   "arrived_seq": 0,
+   "current": true
+  },
+  {
+   "doc_id": "matter-a-response",
+   "version": 1,
+   "label": "v2",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "filed_document",
+   "sha256": "433aeed81c13edb8a9ddda16760369b425211f4b9589302b2d738a6acd0f25d0",
+   "arrived_seq": 0,
+   "current": true
+  }
+ ],
+ "artifacts": [],
+ "items": [],
+ "claims": [],
+ "followups": [],
+ "memory": [],
+ "research": [
+  {
+   "uid": "O1/A/inquiry-1/I1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I1",
+   "body": {
+    "id": "I1",
+    "kind": "legal",
+    "question": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+    "side_against": "no: A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+    "side_for": "yes: A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter."
+   },
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S1",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+    "result": {
+     "passages": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+     ]
+    },
+    "round": 1,
+    "side": "both",
+    "why": "the position is not known yet",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S2",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "yes: A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+    "result": {
+     "passages": [
+      "P1",
+      "P2",
+      "P5",
+      "P4"
+     ]
+    },
+    "round": 1,
+    "side": "for",
+    "why": "the position for the proposition in I1 is not looked for in the plan",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/S3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "enquiry",
+   "item": "S3",
+   "body": {
+    "action": "search",
+    "asked_by": "investigator",
+    "citation": "",
+    "document_id": "",
+    "issue": "I1",
+    "query": "no: A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+    "result": {
+     "passages": [
+      "P1",
+      "P2",
+      "P4",
+      "P5"
+     ]
+    },
+    "round": 1,
+    "side": "against",
+    "why": "the position against the proposition in I1 is not looked for in the plan",
+    "year": ""
+   },
+   "status": "done",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E1",
+   "body": {
+    "decided": "2008-09-18",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "end": 50813,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "Alternatively, they were cases where full and final discharge was alleged, but there were no documents confirming such discharge.",
+    "role": "court_reasoning",
+    "role_hint": "ANALYSIS",
+    "round": 1,
+    "shows": "Alternatively, they were cases where full and final discharge was alleged, but there were no documents confirming such discharge.",
+    "side": "for",
+    "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+    "source_version": "clean_v1",
+    "start": 50684,
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E2",
+   "body": {
+    "decided": "2008-09-18",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "end": 58482,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.",
+    "role": "court_reasoning",
+    "role_hint": "ANALYSIS",
+    "round": 1,
+    "shows": "Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.",
+    "side": "against",
+    "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+    "source_version": "clean_v1",
+    "start": 58209,
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E3",
+   "body": {
+    "decided": "2004-01-05",
+    "document_id": "sc-d49d61fc4803b680",
+    "end": 18657,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "arbitration agreement was not denied and there had been an assertion of claim and denial thereof, the matter would be arbitrable.",
+    "role": "court_reasoning",
+    "role_hint": "PRE_RELIED",
+    "round": 1,
+    "shows": "arbitration agreement was not denied and there had been an assertion of claim and denial thereof, the matter would be arbitrable.",
+    "side": "for",
+    "source_text_sha256": "d49d61fc4803b680a2e0d9f519fcc60ba51d34fe4431cd1948ff0e96e8856284",
+    "source_version": "clean_v1",
+    "start": 18528,
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/E4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E4",
+   "body": {
+    "decided": "2011-01-14",
+    "document_id": "sc-efbf193a24e75f12",
+    "end": 8416,
+    "found_by": "investigator",
+    "issue": "I1",
+    "quote": "accept the only reasoning of the High Court in non-suiting the plaintiff.",
+    "role": "court_reasoning",
+    "role_hint": "ANALYSIS",
+    "round": 1,
+    "shows": "accept the only reasoning of the High Court in non-suiting the plaintiff.",
+    "side": "against",
+    "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+    "source_version": "clean_v1",
+    "start": 8343,
+    "title": "R.L. Kalathia & Co vs State Of Gujarat"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C1",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "stand-in",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "R.L. Kalathia & Co vs State Of Gujarat says: accept the only reasoning of the High Court in non-suiting the plaintiff."
+     }
+    ],
+    "evidence": [
+     "E4"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 1,
+    "side": "against",
+    "statement": "R.L. Kalathia & Co vs State Of Gujarat says: accept the only reasoning of the High Court in non-suiting the plaintiff."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C2",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "stand-in",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ... says: arbitration agreement was not denied and there had been an assertion of claim and denial thereof, the matter would be arbitrable."
+     }
+    ],
+    "evidence": [
+     "E3"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 1,
+    "side": "for",
+    "statement": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ... says: arbitration agreement was not denied and there had been an assertion of claim and denial thereof, the matter would be arbitrable."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C3",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "stand-in",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd says: Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated."
+     }
+    ],
+    "evidence": [
+     "E2"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 1,
+    "side": "against",
+    "statement": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd says: Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/C4",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C4",
+   "body": {
+    "checks": [
+     {
+      "context": "near",
+      "decision": "supported",
+      "llm": "supported",
+      "llm_reason": "stand-in",
+      "nli": {
+       "contradiction": 0.0,
+       "entailment": 0.0,
+       "note": "switched off",
+       "opinion": "not_run"
+      },
+      "statement": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd says: Alternatively, they were cases where full and final discharge was alleged, but there were no documents confirming such discharge."
+     }
+    ],
+    "evidence": [
+     "E1"
+    ],
+    "issue": "I1",
+    "role": "court_reasoning",
+    "round": 1,
+    "side": "for",
+    "statement": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd says: Alternatively, they were cases where full and final discharge was alleged, but there were no documents confirming such discharge."
+   },
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/K1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "conclusion",
+   "item": "K1",
+   "body": {
+    "claims": [
+     "C1",
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "contrary": [],
+    "facts": [],
+    "issue": "I1",
+    "statement": "See the claims.",
+    "strength": "arguable",
+    "would_change": "more evidence"
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "uid": "O1/A/inquiry-1/T1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "stop",
+   "item": "T1",
+   "body": {
+    "note": "every issue has evidence on both sides",
+    "reason": "covered",
+    "rounds": 1,
+    "uncovered": {
+     "I1": []
+    }
+   },
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal"
+  }
+ ],
+ "proposals": [],
+ "approvals": [],
+ "receipts": [],
+ "tasks": [],
+ "calendar": [],
+ "outbox": [],
+ "reviews": [],
+ "requests": [
+  {
+   "turn": 1,
+   "request_id": "R02-1",
+   "delivery_id": "R02-1",
+   "kind": "investigation",
+   "channel": "internal",
+   "actor_id": "arjun",
+   "matter": "A",
+   "visibility": "team_internal",
+   "text": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+   "attachments": {},
+   "at": "2026-04-06T09:00:00+05:30",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "Stand-in answer from C1, C2, C3, C4.",
+   "facts": {},
+   "clarification_questions": [],
+   "deliverables": [],
+   "evidence_ids": [],
+   "failure": null
+  }
+ ],
+ "blocked_access": [],
+ "usage": {
+  "model_calls": 5,
+  "replayed_calls": 0,
+  "tool_calls": 9,
+  "input_tokens": null,
+  "output_tokens": null,
+  "calls_without_token_counts": 0,
+  "model": "fake",
+  "elapsed_seconds": 12.505,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": null,
+  "estimate_basis": null
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "contexts": [],
+ "documents": [
+  {
+   "uid": "O1/A/email",
+   "version": 1,
+   "doc_id": "email",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "client_email",
+   "authority": 1,
+   "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+   "sha256": "4dc3ee4520fe74310e57c7d9a71d0dafcfb54db1687e5e46dbc7c3b8c9b6cef0",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/email",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C07\"}",
+   "applied": "2026-12-24T06:28:37.620+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [
+  {
+   "n": 1,
+   "turn": 0,
+   "body": "{\"tool_calls\":[{\"args\":{\"query\":\"hearing\"},\"result\":{\"matches\":[],\"note\":\"Some records did not match these words. Try other words if something is missing.\",\"records_searched\":1},\"tool\":\"search_documents\"}]}"
+  },
+  {
+   "n": 2,
+   "turn": 0,
+   "body": "{\"tool_calls\":[{\"args\":{\"query\":\"court\"},\"result\":{\"matches\":[{\"arrived\":0,\"authority\":\"message\",\"complete\":true,\"current\":true,\"doc_id\":\"email\",\"excerpt\":\"Client suggested 2027-04-05 but no court confirmation is available.\",\"kind\":\"client_email\",\"label\":\"v1\",\"version\":1}],\"records_searched\":1},\"tool\":\"search_documents\"},{\"args\":{},\"result\":{\"artifacts\":[],\"memory\":[]},\"tool\":\"read_memory\"}]}"
+  },
+  {
+   "n": 3,
+   "turn": 0,
+   "body": "{\"tool_calls\":[{\"args\":{\"query\":\"date\"},\"result\":{\"matches\":[],\"note\":\"Some records did not match these words. Try other words if something is missing.\",\"records_searched\":1},\"tool\":\"search_documents\"}]}"
+  },
+  {
+   "n": 4,
+   "turn": 0,
+   "body": "{\"tool_calls\":[{\"args\":{\"doc_id\":\"email\"},\"result\":{\"arrived\":0,\"authority\":\"message\",\"current\":true,\"doc_id\":\"email\",\"kind\":\"client_email\",\"label\":\"v1\",\"text\":\"Client suggested 2027-04-05 but no court confirmation is available.\",\"version\":1},\"tool\":\"read_document\"}]}"
+  }
+ ],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [],
+ "proposals": [],
+ "reviews": [],
+ "run_state": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/email",
+   "version": 1,
+   "upto": 67
+  }
+ ],
+ "tombstones": [],
+ "turns": []
+}

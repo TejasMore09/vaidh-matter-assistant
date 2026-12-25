@@ -1,0 +1,145 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "documents": [
+  {
+   "uid": "O1/A/d1",
+   "version": 1,
+   "doc_id": "d1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Hearing on 2027-01-10.",
+   "sha256": "f5b82990a88fc2374e182efcbca0df84f295e5df9cfcdfc08ab205c921a9043d",
+   "arrived_seq": 0,
+   "superseded_by": "O1/A/d3",
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "O1/A/d2",
+   "version": 1,
+   "doc_id": "d2",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "document",
+   "authority": 0,
+   "text": "Required client documents: invoice and contract.",
+   "sha256": "29af6a01232ff04993cc3d96f11ebf0d3b075f52f55d86c4526ce02faff04c79",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "O1/A/d3",
+   "version": 1,
+   "doc_id": "d3",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Hearing rescheduled to 2027-01-17; supersedes d1.",
+   "sha256": "359e89eb94984c33b7be8be731591f70a2f123ea0779ff3d67f4609f9de764e4",
+   "arrived_seq": 2,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "run",
+   "child_id": "20261224T041847-adaptive-C01-351142",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/d1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/d1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "run",
+   "child_id": "20261224T041847-adaptive-C01-351142",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/d2",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t2",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/d2",
+   "parent_version": 1
+  },
+  {
+   "child_type": "run",
+   "child_id": "20261224T041847-adaptive-C01-351142",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/d3",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 2,
+   "parent_type": "document",
+   "parent_id": "O1/A/d3",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":2,\"scenario\":\"C01\"}",
+   "applied": "2026-12-24T04:18:47.788+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "document_added",
+   "delivery_id": null,
+   "body": "{\"doc_id\":\"d3\",\"type\":\"document_added\"}",
+   "applied": "2026-12-24T04:19:04.372+00:00"
+  }
+ ],
+ "history": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [
+  {
+   "task_id": "t1",
+   "attempt": 2,
+   "body": "{\"deliverable\":\"hearing_summary\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Gather hearing summary information\",\"tool_calls\":[{\"args\":[{\"name\":\"doc_id\",\"value\":\"d3\"}],\"tool\":\"read_document\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798085950.1840546,\"findings\":[{\"quote\":\"Hearing rescheduled to 2027-01-17; supersedes d1.\",\"role\":\"supports\",\"source_id\":\"d3\",\"statement\":\"The hearing is rescheduled to 2027-01-17.\"},{\"quote\":\"Hearing on 2027-01-10.\",\"role\":\"rejects\",\"source_id\":\"d1\",\"statement\":\"The initial hearing date of 2027-01-10 has been superseded.\"}],\"note\":\"Hearing summary gathered successfully from the current court order.\",\"sources\":[\"d1\",\"d3\"],\"started\":1798085944.3801408,\"status\":\"done\"}"
+  },
+  {
+   "task_id": "t2",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"client_document_checklist\",\"depends_on\":[],\"id\":\"t2\",\"title\":\"Gather client document checklist information\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"document checklist\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798085939.407411,\"findings\":[{\"quote\":\"Required client documents: invoice and contract.\",\"role\":\"supports\",\"source_id\":\"d2\",\"statement\":\"The required client documents are invoice and contract.\"}],\"note\":\"Client document checklist gathered successfully.\",\"sources\":[\"d2\"],\"started\":1798085934.5648994,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "tasks": [],
+ "tombstones": []
+}

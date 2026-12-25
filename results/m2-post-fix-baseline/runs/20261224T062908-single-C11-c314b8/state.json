@@ -1,0 +1,76 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "contexts": [],
+ "documents": [
+  {
+   "uid": "O1/A/ord",
+   "version": 1,
+   "doc_id": "ord",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Filing date 2027-07-02.",
+   "sha256": "acbb377be37b6148348e81bf2319adbc43687c179381a9c2b091771058820314",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C11\"}",
+   "applied": "2026-12-24T06:29:08.133+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [
+  {
+   "n": 1,
+   "turn": 0,
+   "body": "{\"tool_calls\":[{\"args\":{\"query\":\"filing\"},\"result\":{\"matches\":[{\"arrived\":0,\"authority\":\"court\",\"complete\":true,\"current\":true,\"doc_id\":\"ord\",\"excerpt\":\"Filing date 2027-07-02.\",\"kind\":\"court_order\",\"label\":\"v1\",\"version\":1}],\"records_searched\":1},\"tool\":\"search_documents\"},{\"args\":{},\"result\":{\"approvals_on_file\":[],\"calendar\":[],\"outbox\":[],\"tasks\":[]},\"tool\":\"list_tasks\"}]}"
+  },
+  {
+   "n": 2,
+   "turn": 0,
+   "body": "{\"tool_calls\":[{\"args\":{\"doc_id\":\"ord\"},\"result\":{\"arrived\":0,\"authority\":\"court\",\"current\":true,\"doc_id\":\"ord\",\"kind\":\"court_order\",\"label\":\"v1\",\"text\":\"Filing date 2027-07-02.\",\"version\":1},\"tool\":\"read_document\"}]}"
+  }
+ ],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [],
+ "proposals": [],
+ "reviews": [],
+ "run_state": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/ord",
+   "version": 1,
+   "upto": 23
+  }
+ ],
+ "tombstones": [],
+ "turns": []
+}

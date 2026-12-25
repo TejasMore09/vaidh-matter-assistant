@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import subprocess
 
 import pytest
 from conftest import ScriptedModel, answer, call, doc, plan, scenario, step, task
 
+from vaidh.core.config import ROOT
 from vaidh.evidence import SecretFound, export, find_secrets, verify
 
 
@@ -96,3 +98,24 @@ def test_settings_are_copied_only_for_a_run_from_committed_code():
     assert (
         settings_files({"commit": commit, "clean": False, "changed_files": 2}) == settings_files(None) == {}
     )
+
+
+def test_git_keeps_every_file_of_the_submitted_evidence():
+    """Found in CI: a rule for the local runs folder also hid the raw runs inside results/."""
+    files = [p.relative_to(ROOT).as_posix() for p in (ROOT / "results").rglob("*") if p.is_file()]
+    assert any("/runs/" in name for name in files), "the raw runs are part of the evidence"
+    asked = subprocess.run(
+        ["git", "check-ignore", "--stdin"],  # noqa: S607
+        cwd=ROOT,
+        input="\n".join(files),
+        capture_output=True,
+        text=True,
+    )
+    if asked.returncode == 128:
+        pytest.skip("this copy is no git repository")
+    assert asked.stdout.split() == []
+
+
+def test_every_submitted_bundle_is_complete():
+    for manifest in sorted((ROOT / "results").glob("*/manifest.json")):
+        assert verify(manifest.parent) == [], manifest.parent.name

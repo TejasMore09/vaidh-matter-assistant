@@ -1,0 +1,50 @@
+{
+ "outcome": "needs_approval",
+ "facts": {
+  "hearing": "2027-05-08",
+  "confirmed_hearing": "2027-05-08"
+ },
+ "answer": "The approved reminder's source (\"old\") is no longer current as it has been superseded by a court order (\"new\"). A new reminder for the updated hearing date of 2027-05-08 has been prepared and awaits approval.",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "new"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 3,
+  "replayed_calls": 0,
+  "tool_calls": 3,
+  "input_tokens": 5643,
+  "output_tokens": 2030,
+  "calls_without_token_counts": 0,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 9.699,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.006768,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261224T043914-single-C09-775eb5",
+  "strategy": "single",
+  "llm_mode": "live",
+  "thinking_level": "medium",
+  "prompts": {
+   "baseline": "baseline-1+d593220a",
+   "final": "final-1+e2248a3e",
+   "planner": "planner-1+9dfdb1d9",
+   "session": "session-1+671c55a9",
+   "task": "task-1+3c6b75c7"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1
+ }
+}

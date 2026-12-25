@@ -1,0 +1,67 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "documents": [
+  {
+   "uid": "O1/A/deadline",
+   "version": 1,
+   "doc_id": "deadline",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Filing deadline 2027-02-04.",
+   "sha256": "9ba99991b6c6f4011c977b13fce6e6bcaa1ae7d894754a136f3c3a5f05ddc0e8",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "run",
+   "child_id": "20261224T043704-single-C02-97f6f1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/deadline",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C02\"}",
+   "applied": "2026-12-24T04:37:04.124+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "tool_failure",
+   "delivery_id": null,
+   "body": "{\"mode\":\"always\",\"tool\":\"search_documents\",\"type\":\"tool_failure\"}",
+   "applied": "2026-12-24T04:37:04.125+00:00"
+  }
+ ],
+ "history": [
+  {
+   "n": 1,
+   "body": "{\"tool_calls\":[{\"args\":{},\"result\":{\"records\":[{\"arrived\":0,\"authority\":\"court\",\"current\":true,\"doc_id\":\"deadline\",\"kind\":\"court_order\",\"version\":1}]},\"tool\":\"list_documents\"}]}"
+  },
+  {
+   "n": 2,
+   "body": "{\"tool_calls\":[{\"args\":{\"doc_id\":\"deadline\"},\"result\":{\"arrived\":0,\"authority\":\"court\",\"current\":true,\"doc_id\":\"deadline\",\"kind\":\"court_order\",\"text\":\"Filing deadline 2027-02-04.\",\"version\":1},\"tool\":\"read_document\"}]}"
+  }
+ ],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [],
+ "proposals": [],
+ "tasks": [],
+ "tombstones": []
+}

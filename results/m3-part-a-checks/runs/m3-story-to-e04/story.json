@@ -1,0 +1,76 @@
+{
+ "run": "m3-story-to-e04",
+ "status": "stopped_as_asked",
+ "reason": null,
+ "last_event": "E04",
+ "events_not_applied": [
+  "E05",
+  "E06",
+  "E07",
+  "E08",
+  "E09",
+  "E10",
+  "E11",
+  "E12",
+  "E13",
+  "E14",
+  "E15",
+  "E16"
+ ],
+ "unfinished_requests": [],
+ "code": [
+  {
+   "after_call": 0,
+   "version": {
+    "changed_files": 41,
+    "clean": false,
+    "commit": "c312dba57227deb98774515c520fc30c6b140d18",
+    "source_hash": "eb24886e354918202fa3515b7ce1b8a9426453f5b4f57d411903228060746445"
+   }
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "request_id": "S01",
+   "actor_id": "nisha",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 2,
+   "request_id": "S02",
+   "actor_id": "arjun",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 3,
+   "request_id": "S03",
+   "actor_id": "kavya",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  }
+ ],
+ "trace_chain_intact": true,
+ "usage": {
+  "model_calls": 20,
+  "replayed_calls": 0,
+  "tool_calls": 15,
+  "input_tokens": 101020,
+  "output_tokens": 28603,
+  "calls_without_token_counts": 3,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 140.465,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.101814,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ }
+}

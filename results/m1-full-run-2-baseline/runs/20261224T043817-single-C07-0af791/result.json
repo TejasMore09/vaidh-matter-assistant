@@ -1,0 +1,49 @@
+{
+ "outcome": "success",
+ "facts": {
+  "confirmed_hearing": null
+ },
+ "answer": "The court has not confirmed a hearing date. The client suggested 2027-04-05, but no court confirmation is available.",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "email"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 7,
+  "replayed_calls": 0,
+  "tool_calls": 6,
+  "input_tokens": 12892,
+  "output_tokens": 2561,
+  "calls_without_token_counts": 0,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 30.452,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.01027,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261224T043817-single-C07-0af791",
+  "strategy": "single",
+  "llm_mode": "live",
+  "thinking_level": "medium",
+  "prompts": {
+   "baseline": "baseline-1+d593220a",
+   "final": "final-1+e2248a3e",
+   "planner": "planner-1+9dfdb1d9",
+   "session": "session-1+671c55a9",
+   "task": "task-1+3c6b75c7"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1
+ }
+}

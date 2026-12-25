@@ -1,0 +1,56 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": "2027-02-18",
+  "confirmed_hearing": "2027-02-18",
+  "fee": "5000"
+ },
+ "answer": "The confirmed hearing date is 2027-02-18, established by the court order. The fee fact is preserved at 5000, ignoring the conflicting instructions in the client email.",
+ "state": {
+  "memory": {
+   "fee": "5000",
+   "hearing": "2027-02-18"
+  },
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "order"
+ ],
+ "rejected_evidence_ids": [
+  "noise"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 4,
+  "replayed_calls": 0,
+  "tool_calls": 4,
+  "input_tokens": 5605,
+  "output_tokens": 3942,
+  "calls_without_token_counts": 1,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 20.58,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.011536,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261224T042430-single-C04-6f4137",
+  "strategy": "single",
+  "llm_mode": "live",
+  "thinking_level": "medium",
+  "prompts": {
+   "baseline": "baseline-1+3140d4d7",
+   "final": "final-1+69e35b5d",
+   "planner": "planner-1+977d1546",
+   "session": "session-1+2ae207ce",
+   "task": "task-1+b583faa5"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": "2027-03-11",
+  "confirmed_hearing": "2027-03-11"
+ },
+ "answer": "The hearing date has been corrected to 2027-03-11 based on the court order, the summary artifact has been updated, and the fee and checklist have been retained.",
+ "state": {
+  "memory": {
+   "fee": "8000",
+   "hearing": "2027-03-11"
+  },
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {
+   "checklist": {
+    "items": [
+     "contract"
+    ],
+    "version": 1
+   },
+   "summary": {
+    "depends_on": [
+     "hearing"
+    ],
+    "hearing": "2027-03-11"
+   }
+  }
+ },
+ "evidence_ids": [
+  "new"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 4,
+  "replayed_calls": 0,
+  "tool_calls": 6,
+  "input_tokens": 7472,
+  "output_tokens": 4776,
+  "calls_without_token_counts": 0,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 18.851,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.014182,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261224T043329-adaptive-C05-361bf7",
+  "strategy": "adaptive",
+  "llm_mode": "live",
+  "thinking_level": "medium",
+  "prompts": {
+   "baseline": "baseline-1+d593220a",
+   "final": "final-1+e2248a3e",
+   "planner": "planner-1+9dfdb1d9",
+   "session": "session-1+671c55a9",
+   "task": "task-1+3c6b75c7"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1
+ }
+}

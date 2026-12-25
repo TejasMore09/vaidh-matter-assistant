@@ -1,0 +1,141 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "documents": [
+  {
+   "uid": "O1/A/session-1",
+   "version": 1,
+   "doc_id": "session-1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "session",
+   "authority": 2,
+   "text": "For Matter A, lawyer Priya is responsible.",
+   "sha256": "c53120bff53c7a83a0d4662eb33c4e6c9a05c2399546cefd3fa25c155437c0a6",
+   "arrived_seq": 2,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 0
+  },
+  {
+   "uid": "O1/A/session-2",
+   "version": 1,
+   "doc_id": "session-2",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "session",
+   "authority": 2,
+   "text": "Use a numbered memo for this matter.",
+   "sha256": "79be343768fdf5d08de820e07c7cb6b3185e7498fc11e0a725132959bbb458d5",
+   "arrived_seq": 3,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 0
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "memory",
+   "child_id": "O1/A/responsible",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/session-1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "memory",
+   "child_id": "O1/A/format",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/session-2",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":0,\"scenario\":\"C03\"}",
+   "applied": "2026-12-24T04:19:28.965+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "session",
+   "delivery_id": null,
+   "body": "{\"type\":\"session\"}",
+   "applied": "2026-12-24T04:19:28.965+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "session",
+   "delivery_id": null,
+   "body": "{\"type\":\"session\"}",
+   "applied": "2026-12-24T04:19:33.452+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "restart",
+   "delivery_id": null,
+   "body": "{\"type\":\"restart\"}",
+   "applied": "2026-12-24T04:19:36.986+00:00"
+  }
+ ],
+ "history": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [
+  {
+   "uid": "O1/A/responsible",
+   "version": 1,
+   "key": "responsible",
+   "value": "\"Priya\"",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "party_claim",
+   "polarity": "supports",
+   "authority": 2,
+   "source_uid": "O1/A/session-1",
+   "source_version": 1,
+   "quote": "For Matter A, lawyer Priya is responsible.",
+   "valid_from_seq": 2,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/format",
+   "version": 1,
+   "key": "format",
+   "value": "\"numbered memo\"",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "preference",
+   "polarity": "supports",
+   "authority": 2,
+   "source_uid": "O1/A/session-2",
+   "source_version": 1,
+   "quote": "Use a numbered memo for this matter.",
+   "valid_from_seq": 3,
+   "valid_to_seq": null
+  }
+ ],
+ "outbox": [],
+ "plan_tasks": [
+  {
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"recalled_details\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Read saved memory for responsible lawyer and format\",\"tool_calls\":[{\"args\":[{\"name\":\"key\",\"value\":\"responsible\"}],\"tool\":\"read_memory\"},{\"args\":[{\"name\":\"key\",\"value\":\"format\"}],\"tool\":\"read_memory\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798085993.081382,\"findings\":[{\"quote\":\"Priya\",\"role\":\"supports\",\"source_id\":\"session-1\",\"statement\":\"The responsible lawyer for the matter is Priya.\"},{\"quote\":\"numbered memo\",\"role\":\"supports\",\"source_id\":\"session-2\",\"statement\":\"The requested draft format is a numbered memo.\"}],\"note\":\"Recalled responsible lawyer and format from saved memory.\",\"sources\":[],\"started\":1798085981.7136693,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "tasks": [],
+ "tombstones": []
+}

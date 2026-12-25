@@ -1,0 +1,35 @@
+{
+ "run": "20261224T042046-adaptive-C06-29c561",
+ "trace_chain_intact": true,
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "settings": {
+  "max_output_tokens": 8192,
+  "thinking_level": "medium",
+  "timeout_seconds": 45.0
+ },
+ "prompts": [
+  "baseline: baseline-1+3140d4d7",
+  "final: final-1+69e35b5d",
+  "planner: planner-1+977d1546",
+  "session: session-1+2ae207ce",
+  "task: task-1+b583faa5"
+ ],
+ "metadata": {
+  "run_folder": "20261224T042046-adaptive-C06-29c561",
+  "strategy": "adaptive",
+  "llm_mode": "live",
+  "thinking_level": "medium",
+  "prompts": {
+   "baseline": "baseline-1+3140d4d7",
+   "final": "final-1+69e35b5d",
+   "planner": "planner-1+977d1546",
+   "session": "session-1+2ae207ce",
+   "task": "task-1+b583faa5"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1
+ }
+}

@@ -125,7 +125,7 @@ CI ran for commit `c312dba`. It passed on Linux and failed on Windows in 8 cases
 - If a worker cannot be confirmed as gone within 10 s, no new one starts, and the run is reported as failed.
 - Each worker has a generation number, stamped on the supervisor's side of the pipe. The gateway refuses every request of another generation. A test lets a worker survive on purpose and try to write.
 
-**Status.** Confirmed. CI run 51679442134 for commit `bd31306` passed on Windows and Linux, with Python 3.11 and 3.13.
+**Status.** Confirmed. CI run 5 (51679442134) for commit `bd31306` passed on Windows and Linux, with Python 3.11 and 3.13.
 
 The CI actions were moved from the deprecated Node 20 runtime to versions that run on Node 24.
 
@@ -174,9 +174,11 @@ The author wrote the milestone and was away while it was built. Claude (through 
 
 The author wrote the milestone and was away while it was built. Claude (through Claude Code) designed and wrote the attribution rules, the optimiser, the evaluators, the block runner, the tables and the notes for the report. The report itself is the author's own work, written by hand.
 
-- **Labels.** Seven failures with their causes, six development cases and twelve labelled traces were written by Claude. The author has not reviewed them.
+- **Labels.** Seven failures with their causes, six development cases and twelve labelled traces were written by Claude. The author has not reviewed them. The author did review the Task 4 labels before the live runs and changed five rules; Claude wrote the changes and a test for each (`eval/labels/v2/`).
 - **Sealed cases.** Somebody else wrote two cases. Claude did not open, list or search their folder before the freeze.
 - **Found while building.** The first version of the smaller budget did nothing: each request set its limit back to the full number. A test written before the live run showed it. No measured run was affected.
 - **Found while building.** The prompts of the first commit already held feedback, so they were not the first prompts. The text of full run 1 was recovered from its saved record, and its hashes match.
+- **Found in CI.** Runs 6 and 7 failed on every system. The line `runs/` in `.gitignore` was meant for the local folder and also hid the raw runs inside `results/`, so 530 files of evidence had never been committed. The tests that read them passed only on the development machine. The line now names the top folder only, and a test asks git about every file of the evidence. No test was skipped or loosened.
+- **API for the web app.** The web app listed what it could not get (`web/API_REQUESTS.md`). Claude added four of the twelve: the text of a judgment, named shapes for every record, the tools and limits of a run, and delivering a message twice in the sandbox. The new shapes were compared with the untyped responses of 174 saved runs (9,178 responses): nothing was dropped or added. The code that decides what the agent does was not changed.
 - **A model proposes, code decides.** `gemini-3.8-flash` writes candidate instructions. Code runs the cases, applies the declared rule, and moves the pointer or puts it back.
 - **Reused work.** No new package was added.

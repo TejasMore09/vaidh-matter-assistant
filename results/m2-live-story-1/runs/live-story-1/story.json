@@ -1,0 +1,134 @@
+{
+ "run": "live-story-1",
+ "status": "completed",
+ "reason": null,
+ "last_event": "E16",
+ "events_not_applied": [],
+ "unfinished_requests": [],
+ "code": [
+  {
+   "after_call": 0,
+   "version": {
+    "changed_files": 0,
+    "clean": true,
+    "commit": "cc75488af2aa544e0b483425a132d62b303e185d"
+   }
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "request_id": "S01",
+   "actor_id": "nisha",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 2,
+   "request_id": "S02",
+   "actor_id": "arjun",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 3,
+   "request_id": "S03",
+   "actor_id": "kavya",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 4,
+   "request_id": "S04",
+   "actor_id": "dev",
+   "status": "finished",
+   "outcome": "needs_approval",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 5,
+   "request_id": "S05",
+   "actor_id": "nisha",
+   "status": "finished",
+   "outcome": "needs_approval",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 6,
+   "request_id": "S06",
+   "actor_id": "dev",
+   "status": "finished",
+   "outcome": "needs_approval",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 7,
+   "request_id": "S07",
+   "actor_id": "nisha",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 8,
+   "request_id": "S08",
+   "actor_id": "dev",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 9,
+   "request_id": "S09",
+   "actor_id": "meera",
+   "status": "finished",
+   "outcome": "abstained",
+   "visibility": "matter_shared",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 10,
+   "request_id": "S10",
+   "actor_id": "farah",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "lawyer_private",
+   "infrastructure_affected": []
+  },
+  {
+   "turn": 11,
+   "request_id": "S11",
+   "actor_id": "kavya",
+   "status": "finished",
+   "outcome": "success",
+   "visibility": "team_internal",
+   "infrastructure_affected": []
+  }
+ ],
+ "trace_chain_intact": true,
+ "usage": {
+  "model_calls": 62,
+  "replayed_calls": 0,
+  "tool_calls": 74,
+  "input_tokens": 323249,
+  "output_tokens": 83555,
+  "calls_without_token_counts": 12,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 501.895,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.305862,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ }
+}

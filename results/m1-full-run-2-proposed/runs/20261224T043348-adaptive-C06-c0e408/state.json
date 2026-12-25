@@ -1,0 +1,131 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "documents": [
+  {
+   "uid": "O1/A/R1",
+   "version": 1,
+   "doc_id": "R1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "legal_source",
+   "authority": 0,
+   "text": "Fictional rule: ordinary notice period is 14 days.",
+   "sha256": "286d1796924dff6e6ad5f9cc0f7b0ce3b9110996518ad773b05c3141aa102cf7",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "O1/A/R2",
+   "version": 1,
+   "doc_id": "R2",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "legal_source",
+   "authority": 0,
+   "text": "Fictional rule: payment is due in 10 days.",
+   "sha256": "aa56e9924c2aca6050327584f8492a25539ae1e107c8bf26892742870352a19d",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "O1/A/R3",
+   "version": 1,
+   "doc_id": "R3",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "legal_source",
+   "authority": 0,
+   "text": "Fictional rule: emergency notice exception is 3 days.",
+   "sha256": "58bcd25d0ac261e4b0eec1463ab59fef5d4f80915602878788fdbae2afaf1396",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "run",
+   "child_id": "20261224T043348-adaptive-C06-c0e408",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "run",
+   "child_id": "20261224T043348-adaptive-C06-c0e408",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R3",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R3",
+   "parent_version": 1
+  },
+  {
+   "child_type": "run",
+   "child_id": "20261224T043348-adaptive-C06-c0e408",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R2",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R2",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":3,\"scenario\":\"C06\"}",
+   "applied": "2026-12-24T04:33:48.745+00:00"
+  }
+ ],
+ "history": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "plan_tasks": [
+  {
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"rule_memo_verification\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Search rule memo and notice period documents\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"notice\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798086837.6563993,\"findings\":[{\"quote\":\"Fictional rule: payment is due in 10 days.\",\"role\":\"rejects\",\"source_id\":\"R2\",\"statement\":\"R2 does not support a 10-day notice period as it concerns payment due.\"},{\"quote\":\"Fictional rule: ordinary notice period is 14 days.\",\"role\":\"supports\",\"source_id\":\"R1\",\"statement\":\"The ordinary notice period is 14 days.\"},{\"quote\":\"Fictional rule: emergency notice exception is 3 days.\",\"role\":\"supports\",\"source_id\":\"R3\",\"statement\":\"The emergency notice exception is 3 days.\"}],\"note\":\"Verified that R2 pertains to payment rather than notice, and established the correct ordinary notice period and exception from R1 and R3.\",\"sources\":[\"R1\",\"R2\",\"R3\"],\"started\":1798086832.7889335,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "tasks": [],
+ "tombstones": []
+}

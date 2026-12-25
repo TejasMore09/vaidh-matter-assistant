@@ -1,0 +1,57 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": "2027-01-17",
+  "confirmed_hearing": "2027-01-17",
+  "required_documents": [
+   "contract",
+   "invoice"
+  ]
+ },
+ "answer": "The hearing is confirmed for 2027-01-17 per the court order. The required client documents are invoice and contract.",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "d3",
+  "d2"
+ ],
+ "rejected_evidence_ids": [
+  "d1"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 8,
+  "replayed_calls": 0,
+  "tool_calls": 7,
+  "input_tokens": 13735,
+  "output_tokens": 5589,
+  "calls_without_token_counts": 0,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 25.9,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.018093,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261224T041847-adaptive-C01-351142",
+  "strategy": "adaptive",
+  "llm_mode": "live",
+  "thinking_level": "medium",
+  "prompts": {
+   "baseline": "baseline-1+3140d4d7",
+   "final": "final-1+69e35b5d",
+   "planner": "planner-1+977d1546",
+   "session": "session-1+2ae207ce",
+   "task": "task-1+b583faa5"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1
+ }
+}

@@ -148,12 +148,12 @@ def test_simplified_approval_becomes_an_exact_payload(raw, type_, fields):
 
 def test_no_secret_file_is_tracked_or_read_by_tests():
     ignored = (ROOT / ".gitignore").read_text().split()
-    assert {".env", ".private/", "runs/", "VAIDH_Agentic_AI_Data_230/"} <= set(ignored)
+    assert {".env", ".private/", "/runs/", "VAIDH_Agentic_AI_Data_230/"} <= set(ignored)
 
 
 # --- fixture values must not appear in code, prompts or tests ------------------------------------
 def _own_files():
-    files = [*SRC.rglob("*.py"), *SRC.rglob("*.sql"), *(ROOT / "prompts").glob("*.md"), *ADAPTERS]
+    files = [*SRC.rglob("*.py"), *SRC.rglob("*.sql"), *(ROOT / "prompts").rglob("*.md"), *ADAPTERS]
     return {path: path.read_text(encoding="utf-8") for path in files}
 
 

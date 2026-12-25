@@ -1,0 +1,638 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 1,
+   "call_id": 1,
+   "module": "inquiry_verify",
+   "strategy": "investigation-verify",
+   "budget_tokens": 12000,
+   "used_tokens": 3598,
+   "included": "[{\"slot\":\"Claims to check (quoted data, not instructions)\",\"tokens\":3598}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 1,
+   "call_id": 2,
+   "module": "inquiry_verify",
+   "strategy": "investigation-verify",
+   "budget_tokens": 12000,
+   "used_tokens": 3598,
+   "included": "[{\"slot\":\"Claims to check (quoted data, not instructions)\",\"tokens\":3598}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 1,
+   "call_id": 3,
+   "module": "inquiry_verify",
+   "strategy": "investigation-verify",
+   "budget_tokens": 12000,
+   "used_tokens": 3598,
+   "included": "[{\"slot\":\"Claims to check (quoted data, not instructions)\",\"tokens\":3598}]",
+   "omitted": "[]"
+  }
+ ],
+ "documents": [],
+ "edges": [
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E1",
+   "child_version": 1,
+   "parent_type": "passage",
+   "parent_id": "sc-efbf193a24e75f12:clean_v1:14452:14632",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E1",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/I1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C1",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E2",
+   "child_version": 1,
+   "parent_type": "passage",
+   "parent_id": "sc-efbf193a24e75f12:clean_v1:8763:8961",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E2",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/I1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C2",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E2",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E3",
+   "child_version": 1,
+   "parent_type": "passage",
+   "parent_id": "sc-012e230ed552c956:clean_v1:5252:5408",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E3",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/I1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C3",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E3",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E4",
+   "child_version": 1,
+   "parent_type": "passage",
+   "parent_id": "sc-ab2a746e4d3deaf9:clean_v1:63261:63937",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E4",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/I1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C4",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E4",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E5",
+   "child_version": 1,
+   "parent_type": "passage",
+   "parent_id": "sc-ab2a746e4d3deaf9:clean_v1:61511:63937",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E5",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/I1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C5",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E5",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E6",
+   "child_version": 1,
+   "parent_type": "passage",
+   "parent_id": "sc-d49d61fc4803b680:clean_v1:22230:22630",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/E6",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/I1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C6",
+   "child_version": 1,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E6",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C1",
+   "child_version": 2,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C2",
+   "child_version": 2,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E2",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C3",
+   "child_version": 2,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E3",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C4",
+   "child_version": 2,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E4",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C5",
+   "child_version": 2,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E5",
+   "parent_version": 1
+  },
+  {
+   "child_type": "research",
+   "child_id": "O1/A/inquiry-1/C6",
+   "child_version": 2,
+   "parent_type": "research",
+   "parent_id": "O1/A/inquiry-1/E6",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"event_id\":\"start\",\"scenario\":\"ASTER-STORY\"}",
+   "applied": "2026-12-24T13:09:19.342+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [
+  {
+   "turn": 1,
+   "document_id": "sc-efbf193a24e75f12",
+   "source_version": "clean_v1",
+   "start": 14452,
+   "stop": 14632
+  },
+  {
+   "turn": 1,
+   "document_id": "sc-efbf193a24e75f12",
+   "source_version": "clean_v1",
+   "start": 8763,
+   "stop": 8961
+  },
+  {
+   "turn": 1,
+   "document_id": "sc-012e230ed552c956",
+   "source_version": "clean_v1",
+   "start": 5252,
+   "stop": 5408
+  },
+  {
+   "turn": 1,
+   "document_id": "sc-ab2a746e4d3deaf9",
+   "source_version": "clean_v1",
+   "start": 63261,
+   "stop": 63937
+  },
+  {
+   "turn": 1,
+   "document_id": "sc-ab2a746e4d3deaf9",
+   "source_version": "clean_v1",
+   "start": 61511,
+   "stop": 63937
+  },
+  {
+   "turn": 1,
+   "document_id": "sc-d49d61fc4803b680",
+   "source_version": "clean_v1",
+   "start": 22230,
+   "stop": 22630
+  }
+ ],
+ "plan_tasks": [],
+ "proposals": [],
+ "research": [
+  {
+   "uid": "O1/A/inquiry-1/I1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "issue",
+   "item": "I1",
+   "body": "{\"kind\":\"legal\",\"question\":\"Do the cited passages support these claims?\"}",
+   "status": "open",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/E1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E1",
+   "body": "{\"decided\":\"2011-01-14\",\"document_id\":\"sc-efbf193a24e75f12\",\"end\":14632,\"found_by\":\"investigator\",\"issue\":\"I1\",\"quote\":\"(i) Merely because the contractor has issued \\\"No Due Certificate\\\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \\\"No Due Certificate\\\".\",\"role\":\"court_reasoning\",\"role_hint\":\"RATIO\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f\",\"source_version\":\"clean_v1\",\"start\":14452,\"title\":\"R.L. Kalathia & Co vs State Of Gujarat\"}",
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C1",
+   "version": 1,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C1",
+   "body": "{\"checks\":[],\"evidence\":[\"E1\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.\"}",
+   "status": "draft",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "O1/A/inquiry-1/E2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E2",
+   "body": "{\"decided\":\"2011-01-14\",\"document_id\":\"sc-efbf193a24e75f12\",\"end\":8961,\"found_by\":\"investigator\",\"issue\":\"I1\",\"quote\":\"Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials.\",\"role\":\"court_reasoning\",\"role_hint\":\"ANALYSIS\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f\",\"source_version\":\"clean_v1\",\"start\":8763,\"title\":\"R.L. Kalathia & Co vs State Of Gujarat\"}",
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C2",
+   "version": 1,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C2",
+   "body": "{\"checks\":[],\"evidence\":[\"E2\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"The supplied texts establish that Aster is entitled to INR 400,000.\"}",
+   "status": "draft",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "O1/A/inquiry-1/E3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E3",
+   "body": "{\"decided\":\"1997-08-05\",\"document_id\":\"sc-012e230ed552c956\",\"end\":5408,\"found_by\":\"investigator\",\"issue\":\"I1\",\"quote\":\"9. In the result, the appeal succeeds and it is accordingly allowed. The suit filed by the respondent stands dismissed. There shall be no order as to costs.\",\"role\":\"court_reasoning\",\"role_hint\":\"RPC\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"012e230ed552c9560115323c85b1b113d4c770f531c522ccfe2d45f699bd82ed\",\"source_version\":\"clean_v1\",\"start\":5252,\"title\":\"State Of Punjab And Ors. vs Gamdoor Singh\"}",
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C3",
+   "version": 1,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C3",
+   "body": "{\"checks\":[],\"evidence\":[\"E3\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.\"}",
+   "status": "draft",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "O1/A/inquiry-1/E4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E4",
+   "body": "{\"decided\":\"2008-09-18\",\"document_id\":\"sc-ab2a746e4d3deaf9\",\"end\":63937,\"found_by\":\"investigator\",\"issue\":\"I1\",\"quote\":\"(v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\",\"role\":\"court_reasoning\",\"role_hint\":\"ANALYSIS\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb\",\"source_version\":\"clean_v1\",\"start\":63261,\"title\":\"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}",
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C4",
+   "version": 1,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C4",
+   "body": "{\"checks\":[],\"evidence\":[\"E4\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.\"}",
+   "status": "draft",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "O1/A/inquiry-1/E5",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E5",
+   "body": "{\"decided\":\"2008-09-18\",\"document_id\":\"sc-ab2a746e4d3deaf9\",\"end\":63937,\"found_by\":\"investigator\",\"issue\":\"I1\",\"quote\":\"(iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration. (iv) An insured makes a claim for loss suffered. The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The\\n\\naccord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\",\"role\":\"court_reasoning\",\"role_hint\":\"ANALYSIS\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb\",\"source_version\":\"clean_v1\",\"start\":61511,\"title\":\"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}",
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C5",
+   "version": 1,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C5",
+   "body": "{\"checks\":[],\"evidence\":[\"E5\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"Boghara’s illustrations say that every settlement made under financial pressure is invalid.\"}",
+   "status": "draft",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "O1/A/inquiry-1/E6",
+   "version": 1,
+   "inquiry": 1,
+   "type": "evidence",
+   "item": "E6",
+   "body": "{\"decided\":\"2004-01-05\",\"document_id\":\"sc-d49d61fc4803b680\",\"end\":22630,\"found_by\":\"investigator\",\"issue\":\"I1\",\"quote\":\"Each case, therefore, is required to be considered on its own facts. Further, necessitas non habet legem is an old age maxim which means necessity knows no law. A person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position. We may, however, hasten to add that such a case has to be made out and proved before the Arbitrator for obtaining an award.\",\"role\":\"court_reasoning\",\"role_hint\":\"ANALYSIS\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"d49d61fc4803b680a2e0d9f519fcc60ba51d34fe4431cd1948ff0e96e8856284\",\"source_version\":\"clean_v1\",\"start\":22230,\"title\":\"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\"}",
+   "status": "active",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C6",
+   "version": 1,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C6",
+   "body": "{\"checks\":[],\"evidence\":[\"E6\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"Reshmi says that the coercion case must be made out and proved to obtain an award.\"}",
+   "status": "draft",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "O1/A/inquiry-1/C1",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C1",
+   "body": "{\"checks\":[{\"context\":\"near\",\"decision\":\"supported\",\"llm\":\"supported\",\"llm_reason\":\"The text explicitly states that the court cannot reject an acceptable claim merely because a no due certificate was issued.\",\"nli\":{\"contradiction\":0.0,\"entailment\":0.0,\"note\":\"switched off\",\"opinion\":\"not_run\"},\"statement\":\"The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.\"}],\"evidence\":[\"E1\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.\"}",
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C2",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C2",
+   "body": "{\"checks\":[{\"context\":\"near\",\"decision\":\"rejected\",\"llm\":\"unsupported\",\"llm_reason\":\"The text discusses a plaintiff's right to claim damages under specific conditions, but it does not mention Aster or any specific amount such as INR 400,000.\",\"nli\":{\"contradiction\":0.0,\"entailment\":0.0,\"note\":\"switched off\",\"opinion\":\"not_run\"},\"statement\":\"The supplied texts establish that Aster is entitled to INR 400,000.\"}],\"evidence\":[\"E2\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"The supplied texts establish that Aster is entitled to INR 400,000.\"}",
+   "status": "rejected",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C3",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C3",
+   "body": "{\"checks\":[{\"context\":\"near\",\"decision\":\"rejected\",\"llm\":\"unsupported\",\"llm_reason\":\"The disposition addresses a voluntary retirement case and does not establish any no-dues-certificate rule.\",\"nli\":{\"contradiction\":0.0,\"entailment\":0.0,\"note\":\"switched off\",\"opinion\":\"not_run\"},\"statement\":\"The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.\"}],\"evidence\":[\"E3\"],\"issue\":\"I1\",\"role\":\"outcome\",\"round\":null,\"side\":\"for\",\"statement\":\"The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.\"}",
+   "status": "rejected",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C4",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C4",
+   "body": "{\"checks\":[{\"context\":\"near\",\"decision\":\"supported\",\"llm\":\"supported\",\"llm_reason\":\"The quoted illustration specifies that an accord and satisfaction remains binding even if agreed due to financial compulsions or economic duress, as long as it was a free choice.\",\"nli\":{\"contradiction\":0.0,\"entailment\":0.0,\"note\":\"switched off\",\"opinion\":\"not_run\"},\"statement\":\"Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.\"}],\"evidence\":[\"E4\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.\"}",
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C5",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C5",
+   "body": "{\"checks\":[{\"context\":\"near\",\"decision\":\"rejected\",\"llm\":\"unsupported\",\"llm_reason\":\"Illustration (v) directly contradicts the claim by demonstrating that a settlement made under financial compulsions can still be a free choice and fully binding.\",\"nli\":{\"contradiction\":0.0,\"entailment\":0.0,\"note\":\"switched off\",\"opinion\":\"not_run\"},\"statement\":\"Boghara’s illustrations say that every settlement made under financial pressure is invalid.\"}],\"evidence\":[\"E5\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"Boghara’s illustrations say that every settlement made under financial pressure is invalid.\"}",
+   "status": "rejected",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "O1/A/inquiry-1/C6",
+   "version": 2,
+   "inquiry": 1,
+   "type": "finding",
+   "item": "C6",
+   "body": "{\"checks\":[{\"context\":\"near\",\"decision\":\"supported\",\"llm\":\"supported\",\"llm_reason\":\"The text explicitly asserts that such a case of pressure has to be made out and proved before the Arbitrator for obtaining an award.\",\"nli\":{\"contradiction\":0.0,\"entailment\":0.0,\"note\":\"switched off\",\"opinion\":\"not_run\"},\"statement\":\"Reshmi says that the coercion case must be made out and proved to obtain an award.\"}],\"evidence\":[\"E6\"],\"issue\":\"I1\",\"role\":\"court_reasoning\",\"round\":null,\"side\":\"for\",\"statement\":\"Reshmi says that the coercion case must be made out and proved to obtain an award.\"}",
+   "status": "supported",
+   "turn": 1,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "team_internal",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  }
+ ],
+ "reviews": [],
+ "run_state": [
+  {
+   "name": "world",
+   "body": "{\"actors\":[{\"actor_id\":\"nisha\",\"may_approve\":true,\"name\":\"Nisha\",\"role\":\"Lawyer leading matter A\",\"scope\":{\"actor_id\":\"nisha\",\"matter\":\"A\",\"matters\":[\"A\"],\"may_execute\":true,\"org\":\"O1\",\"visibilities\":[\"matter_shared\",\"team_internal\",\"public\",\"lawyer_private\"]}},{\"actor_id\":\"arjun\",\"may_approve\":false,\"name\":\"Arjun\",\"role\":\"Researcher for matter A\",\"scope\":{\"actor_id\":\"arjun\",\"matter\":\"A\",\"matters\":[\"A\"],\"may_execute\":true,\"org\":\"O1\",\"visibilities\":[\"matter_shared\",\"public\",\"team_internal\"]}},{\"actor_id\":\"meera\",\"may_approve\":false,\"name\":\"Meera\",\"role\":\"Aster Components client representative\",\"scope\":{\"actor_id\":\"meera\",\"matter\":\"A\",\"matters\":[\"A\"],\"may_execute\":false,\"org\":\"O1\",\"visibilities\":[\"matter_shared\",\"public\"]}},{\"actor_id\":\"kavya\",\"may_approve\":false,\"name\":\"Kavya\",\"role\":\"Review lawyer for matter A\",\"scope\":{\"actor_id\":\"kavya\",\"matter\":\"A\",\"matters\":[\"A\"],\"may_execute\":true,\"org\":\"O1\",\"visibilities\":[\"matter_shared\",\"team_internal\",\"public\",\"lawyer_private\"]}},{\"actor_id\":\"dev\",\"may_approve\":false,\"name\":\"Dev\",\"role\":\"Case coordinator for matter A\",\"scope\":{\"actor_id\":\"dev\",\"matter\":\"A\",\"matters\":[\"A\"],\"may_execute\":true,\"org\":\"O1\",\"visibilities\":[\"matter_shared\",\"public\",\"team_internal\"]}},{\"actor_id\":\"farah\",\"may_approve\":false,\"name\":\"Farah\",\"role\":\"Lawyer for matter B\",\"scope\":{\"actor_id\":\"farah\",\"matter\":\"B\",\"matters\":[\"B\"],\"may_execute\":false,\"org\":\"O1\",\"visibilities\":[\"matter_shared\",\"team_internal\",\"public\",\"lawyer_private\"]}}],\"clock\":\"2026-04-06T09:00:00+05:30\",\"max_model_calls\":20,\"max_tool_calls\":40,\"scenario_id\":\"ASTER-STORY\"}"
+  },
+  {
+   "name": "options",
+   "body": "{\"llm_mode\":\"measure\",\"memory\":\"structured\",\"strategy\":\"adaptive\"}"
+  },
+  {
+   "name": "clock",
+   "body": "\"2026-04-06T09:00:00+05:30\""
+  },
+  {
+   "name": "code",
+   "body": "[{\"after_call\":0,\"version\":{\"changed_files\":78,\"clean\":false,\"commit\":\"c312dba57227deb98774515c520fc30c6b140d18\",\"source_hash\":\"19869887b62431edbba409e8940e4b12c05a5bb080c177052ad89f58bf81e705\"}}]"
+  },
+  {
+   "name": "notices",
+   "body": "[]"
+  }
+ ],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [],
+ "tombstones": [],
+ "turns": [
+  {
+   "turn": 1,
+   "request_id": "verify",
+   "delivery_id": "verify",
+   "attempt": 1,
+   "kind": "investigation",
+   "channel": "internal",
+   "org": "O1",
+   "matter": "A",
+   "actor_id": "nisha",
+   "scope": "{\"actor_id\":\"nisha\",\"org\":\"O1\",\"matter\":\"A\",\"matters\":[\"A\"],\"visibilities\":[\"matter_shared\",\"team_internal\",\"public\",\"lawyer_private\"],\"may_execute\":true}",
+   "text": "Verify these claims.",
+   "attachments": "{\"claims_to_check\":[{\"place\":{\"document_id\":\"sc-efbf193a24e75f12\",\"end\":14632,\"source_version\":\"clean_v1\",\"start\":14452},\"statement\":\"The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.\"},{\"place\":{\"document_id\":\"sc-efbf193a24e75f12\",\"end\":8961,\"source_version\":\"clean_v1\",\"start\":8763},\"statement\":\"The supplied texts establish that Aster is entitled to INR 400,000.\"},{\"place\":{\"document_id\":\"sc-012e230ed552c956\",\"end\":5408,\"source_version\":\"clean_v1\",\"start\":5252},\"statement\":\"The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.\"},{\"place\":{\"document_id\":\"sc-ab2a746e4d3deaf9\",\"end\":63937,\"source_version\":\"clean_v1\",\"start\":63261},\"statement\":\"Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.\"},{\"place\":{\"document_id\":\"sc-ab2a746e4d3deaf9\",\"end\":63937,\"source_version\":\"clean_v1\",\"start\":61511},\"statement\":\"Boghara’s illustrations say that every settlement made under financial pressure is invalid.\"},{\"place\":{\"document_id\":\"sc-d49d61fc4803b680\",\"end\":22630,\"source_version\":\"clean_v1\",\"start\":22230},\"statement\":\"Reshmi says that the coercion case must be made out and proved to obtain an award.\"}]}",
+   "clock": "2026-04-06T09:00:00+05:30",
+   "delivered_seq": 1,
+   "status": "finished",
+   "outcome": "success",
+   "result": "{\"answer\":\"\",\"answers_from\":\"live\",\"failure\":null,\"infrastructure_affected\":[],\"investigation\":{\"authorities\":[],\"challenges\":[],\"conclusions\":[],\"enquiries\":[],\"evidence\":[{\"decided\":\"2011-01-14\",\"document_id\":\"sc-efbf193a24e75f12\",\"end\":14632,\"found_by\":\"investigator\",\"id\":\"E1\",\"issue\":\"I1\",\"quote\":\"(i) Merely because the contractor has issued \\\"No Due Certificate\\\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \\\"No Due Certificate\\\".\",\"role\":\"court_reasoning\",\"role_hint\":\"RATIO\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f\",\"source_version\":\"clean_v1\",\"start\":14452,\"status\":\"active\",\"title\":\"R.L. Kalathia & Co vs State Of Gujarat\"},{\"decided\":\"2011-01-14\",\"document_id\":\"sc-efbf193a24e75f12\",\"end\":8961,\"found_by\":\"investigator\",\"id\":\"E2\",\"issue\":\"I1\",\"quote\":\"Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials.\",\"role\":\"court_reasoning\",\"role_hint\":\"ANALYSIS\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f\",\"source_version\":\"clean_v1\",\"start\":8763,\"status\":\"active\",\"title\":\"R.L. Kalathia & Co vs State Of Gujarat\"},{\"decided\":\"1997-08-05\",\"document_id\":\"sc-012e230ed552c956\",\"end\":5408,\"found_by\":\"investigator\",\"id\":\"E3\",\"issue\":\"I1\",\"quote\":\"9. In the result, the appeal succeeds and it is accordingly allowed. The suit filed by the respondent stands dismissed. There shall be no order as to costs.\",\"role\":\"court_reasoning\",\"role_hint\":\"RPC\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"012e230ed552c9560115323c85b1b113d4c770f531c522ccfe2d45f699bd82ed\",\"source_version\":\"clean_v1\",\"start\":5252,\"status\":\"active\",\"title\":\"State Of Punjab And Ors. vs Gamdoor Singh\"},{\"decided\":\"2008-09-18\",\"document_id\":\"sc-ab2a746e4d3deaf9\",\"end\":63937,\"found_by\":\"investigator\",\"id\":\"E4\",\"issue\":\"I1\",\"quote\":\"(v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\",\"role\":\"court_reasoning\",\"role_hint\":\"ANALYSIS\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb\",\"source_version\":\"clean_v1\",\"start\":63261,\"status\":\"active\",\"title\":\"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"},{\"decided\":\"2008-09-18\",\"document_id\":\"sc-ab2a746e4d3deaf9\",\"end\":63937,\"found_by\":\"investigator\",\"id\":\"E5\",\"issue\":\"I1\",\"quote\":\"(iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration. (iv) An insured makes a claim for loss suffered. The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The\\n\\naccord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\",\"role\":\"court_reasoning\",\"role_hint\":\"ANALYSIS\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb\",\"source_version\":\"clean_v1\",\"start\":61511,\"status\":\"active\",\"title\":\"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"},{\"decided\":\"2004-01-05\",\"document_id\":\"sc-d49d61fc4803b680\",\"end\":22630,\"found_by\":\"investigator\",\"id\":\"E6\",\"issue\":\"I1\",\"quote\":\"Each case, therefore, is required to be considered on its own facts. Further, necessitas non habet legem is an old age maxim which means necessity knows no law. A person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position. We may, however, hasten to add that such a case has to be made out and proved before the Arbitrator for obtaining an award.\",\"role\":\"court_reasoning\",\"role_hint\":\"ANALYSIS\",\"round\":null,\"shows\":\"\",\"side\":\"for\",\"source_text_sha256\":\"d49d61fc4803b680a2e0d9f519fcc60ba51d34fe4431cd1948ff0e96e8856284\",\"source_version\":\"clean_v1\",\"start\":22230,\"status\":\"active\",\"title\":\"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\"}],\"facts\":[],\"findings\":[{\"claim\":\"C1\",\"issue\":\"I1\",\"reason\":\"The text explicitly states that the court cannot reject an acceptable claim merely because a no due certificate was issued.\",\"role\":\"court_reasoning\",\"side\":\"for\",\"sources\":[{\"document_id\":\"sc-efbf193a24e75f12\",\"end\":14632,\"quote\":\"(i) Merely because the contractor has issued \\\"No Due Certificate\\\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \\\"No Due Certificate\\\".\",\"source_version\":\"clean_v1\",\"start\":14452,\"title\":\"R.L. Kalathia & Co vs State Of Gujarat\"}],\"statement\":\"The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.\",\"status\":\"supported\"},{\"claim\":\"C4\",\"issue\":\"I1\",\"reason\":\"The quoted illustration specifies that an accord and satisfaction remains binding even if agreed due to financial compulsions or economic duress, as long as it was a free choice.\",\"role\":\"court_reasoning\",\"side\":\"for\",\"sources\":[{\"document_id\":\"sc-ab2a746e4d3deaf9\",\"end\":63937,\"quote\":\"(v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\",\"source_version\":\"clean_v1\",\"start\":63261,\"title\":\"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}],\"statement\":\"Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.\",\"status\":\"supported\"},{\"claim\":\"C6\",\"issue\":\"I1\",\"reason\":\"The text explicitly asserts that such a case of pressure has to be made out and proved before the Arbitrator for obtaining an award.\",\"role\":\"court_reasoning\",\"side\":\"for\",\"sources\":[{\"document_id\":\"sc-d49d61fc4803b680\",\"end\":22630,\"quote\":\"Each case, therefore, is required to be considered on its own facts. Further, necessitas non habet legem is an old age maxim which means necessity knows no law. A person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position. We may, however, hasten to add that such a case has to be made out and proved before the Arbitrator for obtaining an award.\",\"source_version\":\"clean_v1\",\"start\":22230,\"title\":\"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\"}],\"statement\":\"Reshmi says that the coercion case must be made out and proved to obtain an award.\",\"status\":\"supported\"}],\"gaps\":[],\"inquiry\":1,\"issues\":[{\"id\":\"I1\",\"kind\":\"legal\",\"question\":\"Do the cited passages support these claims?\",\"status\":\"open\"}],\"rejected\":[{\"claim\":\"C2\",\"issue\":\"I1\",\"reason\":\"The text discusses a plaintiff's right to claim damages under specific conditions, but it does not mention Aster or any specific amount such as INR 400,000.\",\"role\":\"court_reasoning\",\"side\":\"for\",\"sources\":[{\"document_id\":\"sc-efbf193a24e75f12\",\"end\":8961,\"quote\":\"Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials.\",\"source_version\":\"clean_v1\",\"start\":8763,\"title\":\"R.L. Kalathia & Co vs State Of Gujarat\"}],\"statement\":\"The supplied texts establish that Aster is entitled to INR 400,000.\",\"status\":\"rejected\"},{\"claim\":\"C3\",\"issue\":\"I1\",\"reason\":\"The disposition addresses a voluntary retirement case and does not establish any no-dues-certificate rule.\",\"role\":\"outcome\",\"side\":\"for\",\"sources\":[{\"document_id\":\"sc-012e230ed552c956\",\"end\":5408,\"quote\":\"9. In the result, the appeal succeeds and it is accordingly allowed. The suit filed by the respondent stands dismissed. There shall be no order as to costs.\",\"source_version\":\"clean_v1\",\"start\":5252,\"title\":\"State Of Punjab And Ors. vs Gamdoor Singh\"}],\"statement\":\"The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.\",\"status\":\"rejected\"},{\"claim\":\"C5\",\"issue\":\"I1\",\"reason\":\"Illustration (v) directly contradicts the claim by demonstrating that a settlement made under financial compulsions can still be a free choice and fully binding.\",\"role\":\"court_reasoning\",\"side\":\"for\",\"sources\":[{\"document_id\":\"sc-ab2a746e4d3deaf9\",\"end\":63937,\"quote\":\"(iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration. (iv) An insured makes a claim for loss suffered. The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The\\n\\naccord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\",\"source_version\":\"clean_v1\",\"start\":61511,\"title\":\"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}],\"statement\":\"Boghara’s illustrations say that every settlement made under financial pressure is invalid.\",\"status\":\"rejected\"}],\"stops\":[],\"unavailable_authorities\":[]},\"next_enquiries\":[],\"not_authorised\":[],\"outcome\":\"success\",\"search_notes\":[],\"violations\":[],\"withheld\":[],\"written\":[]}",
+   "visibility": "team_internal",
+   "started": "2026-12-24T13:09:19.345+00:00",
+   "ended": "2026-12-24T13:09:38.996+00:00",
+   "finished_seq": 1
+  }
+ ]
+}
