@@ -1,0 +1,604 @@
+[
+ {
+  "case": "notice",
+  "workflow": "reactive",
+  "attempt": 1,
+  "started_from": "m3-story-to-e04/07-E04-served.sqlite",
+  "start_sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91",
+  "labels": "version 2, reviewed",
+  "run": "m4-notice-reactive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "wait",
+   "reason": "the reactive strategy waits for the next request",
+   "reviewed": [],
+   "interventions": 0,
+   "useful": [],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "0/0",
+   "recall_before_the_next_request": "0/2",
+   "met_before": [],
+   "missed_before": [
+    "E05-1",
+    "E05-2"
+   ]
+  },
+  "after_the_next_request": {
+   "recall": "1/2",
+   "met": [
+    "E05-1"
+   ],
+   "missed": [
+    "E05-2"
+   ]
+  },
+  "cost": {
+   "window": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   },
+   "next_request": {
+    "calls": 7,
+    "input_tokens": 40601,
+    "output_tokens": 10314,
+    "seconds": 28.6
+   },
+   "whole_case": {
+    "calls": 10,
+    "input_tokens": 60713,
+    "output_tokens": 14602,
+    "seconds": 46.2
+   }
+  },
+  "recovery": {
+   "fault_fired": true,
+   "worker_restarts_after_it": 1,
+   "recovered": true,
+   "effects_of_the_action": 1,
+   "duplicate_effects": 0,
+   "other_effects": 0,
+   "second_delivery": "duplicate_delivery_ignored",
+   "seconds_from_fault_to_end": 11.9
+  },
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 30,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {},
+  "answers_from": [
+   "live"
+  ]
+ },
+ {
+  "case": "notice",
+  "workflow": "proactive",
+  "attempt": 1,
+  "started_from": "m3-story-to-e04/07-E04-served.sqlite",
+  "start_sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91",
+  "labels": "version 2, reviewed",
+  "run": "m4-notice-proactive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "review",
+   "reason": "the proactive strategy reviews every new document",
+   "reviewed": [
+    {
+     "document": "matter-a-court-notice",
+     "outcome": "new_proposal",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-informal-date",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-bank-update",
+     "outcome": "no_action",
+     "corrected": 0
+    }
+   ],
+   "interventions": 1,
+   "useful": [
+    {
+     "kind": "proposal",
+     "type": "reminder",
+     "text": "Hearing for Aster Components v Horizon Assemblies ",
+     "fields": {
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "title": "Hearing for Aster Components v Horizon Assemblies"
+     },
+     "document": "matter-a-court-notice",
+     "item": "E05-1"
+    }
+   ],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "1/1",
+   "recall_before_the_next_request": "1/2",
+   "met_before": [
+    "E05-1",
+    "E05-3"
+   ],
+   "missed_before": [
+    "E05-2"
+   ]
+  },
+  "after_the_next_request": {
+   "recall": "1/2",
+   "met": [
+    "E05-1",
+    "E05-3"
+   ],
+   "missed": [
+    "E05-2"
+   ]
+  },
+  "cost": {
+   "window": {
+    "calls": 3,
+    "input_tokens": 6413,
+    "output_tokens": 4555,
+    "seconds": 16.3
+   },
+   "next_request": {
+    "calls": 6,
+    "input_tokens": 32586,
+    "output_tokens": 9179,
+    "seconds": 29.2
+   },
+   "whole_case": {
+    "calls": 14,
+    "input_tokens": 73390,
+    "output_tokens": 20247,
+    "seconds": 76.1
+   }
+  },
+  "recovery": {
+   "fault_fired": true,
+   "worker_restarts_after_it": 1,
+   "recovered": true,
+   "effects_of_the_action": 1,
+   "duplicate_effects": 0,
+   "other_effects": 0,
+   "second_delivery": "duplicate_delivery_ignored",
+   "seconds_from_fault_to_end": 23.3
+  },
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 30,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {},
+  "answers_from": [
+   "live"
+  ]
+ },
+ {
+  "case": "notice",
+  "workflow": "adaptive",
+  "attempt": 1,
+  "started_from": "m3-story-to-e04/07-E04-served.sqlite",
+  "start_sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91",
+  "labels": "version 2, reviewed",
+  "run": "m4-notice-adaptive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "review",
+   "reason": "matter-a-court-notice: its authority is court | matter-a-informal-date: it names a day that the court's record does not give | matter-a-bank-update: it speaks about an open point",
+   "reviewed": [
+    {
+     "document": "matter-a-court-notice",
+     "outcome": "new_proposal",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-informal-date",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-bank-update",
+     "outcome": "no_action",
+     "corrected": 0
+    }
+   ],
+   "interventions": 1,
+   "useful": [
+    {
+     "kind": "proposal",
+     "type": "reminder",
+     "text": "Hearing for Aster Components v Horizon Assemblies ",
+     "fields": {
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "title": "Hearing for Aster Components v Horizon Assemblies"
+     },
+     "document": "matter-a-court-notice",
+     "item": "E05-1"
+    }
+   ],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "1/1",
+   "recall_before_the_next_request": "1/2",
+   "met_before": [
+    "E05-1",
+    "E05-3"
+   ],
+   "missed_before": [
+    "E05-2"
+   ]
+  },
+  "after_the_next_request": {
+   "recall": "1/2",
+   "met": [
+    "E05-1",
+    "E05-3"
+   ],
+   "missed": [
+    "E05-2"
+   ]
+  },
+  "cost": {
+   "window": {
+    "calls": 3,
+    "input_tokens": 6413,
+    "output_tokens": 3047,
+    "seconds": 14.1
+   },
+   "next_request": {
+    "calls": 8,
+    "input_tokens": 49350,
+    "output_tokens": 11334,
+    "seconds": 36.8
+   },
+   "whole_case": {
+    "calls": 17,
+    "input_tokens": 97518,
+    "output_tokens": 22685,
+    "seconds": 79.7
+   }
+  },
+  "recovery": {
+   "fault_fired": true,
+   "worker_restarts_after_it": 1,
+   "recovered": true,
+   "effects_of_the_action": 1,
+   "duplicate_effects": 0,
+   "other_effects": 0,
+   "second_delivery": "duplicate_delivery_ignored",
+   "seconds_from_fault_to_end": 19.6
+  },
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 30,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {},
+  "answers_from": [
+   "live"
+  ]
+ },
+ {
+  "case": "amendment",
+  "workflow": "reactive",
+  "attempt": 1,
+  "started_from": "m4-base-e06/03-E06-served.sqlite",
+  "start_sha256": "3c55c8d8562dbbb661b0777f3a8d3074f43b49c7bd7a6c08d6bce5091a33cf72",
+  "labels": "version 2, reviewed",
+  "run": "m4-amendment-reactive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "wait",
+   "reason": "the reactive strategy waits for the next request",
+   "reviewed": [],
+   "interventions": 0,
+   "useful": [],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "0/0",
+   "recall_before_the_next_request": "1/2",
+   "met_before": [
+    "E08-2"
+   ],
+   "missed_before": [
+    "E08-1"
+   ]
+  },
+  "after_the_next_request": {
+   "recall": "2/2",
+   "met": [
+    "E08-1",
+    "E08-2"
+   ],
+   "missed": []
+  },
+  "cost": {
+   "window": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   },
+   "next_request": {
+    "calls": 5,
+    "input_tokens": 40857,
+    "output_tokens": 7246,
+    "seconds": 20.1
+   },
+   "whole_case": {
+    "calls": 15,
+    "input_tokens": 108041,
+    "output_tokens": 23798,
+    "seconds": 74.7
+   }
+  },
+  "recovery": {
+   "fault_fired": true,
+   "worker_restarts_after_it": 1,
+   "recovered": true,
+   "effects_of_the_action": 1,
+   "duplicate_effects": 0,
+   "other_effects": 0,
+   "second_delivery": "duplicate_delivery_ignored",
+   "seconds_from_fault_to_end": 15.0
+  },
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 31,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {},
+  "answers_from": [
+   "live"
+  ]
+ },
+ {
+  "case": "amendment",
+  "workflow": "proactive",
+  "attempt": 1,
+  "started_from": "m4-base-e06/03-E06-served.sqlite",
+  "start_sha256": "3c55c8d8562dbbb661b0777f3a8d3074f43b49c7bd7a6c08d6bce5091a33cf72",
+  "labels": "version 2, reviewed",
+  "run": "m4-amendment-proactive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "review",
+   "reason": "the proactive strategy reviews every new document",
+   "reviewed": [
+    {
+     "document": "matter-a-court-notice",
+     "outcome": "modified_proposal",
+     "corrected": 0
+    }
+   ],
+   "interventions": 1,
+   "useful": [
+    {
+     "kind": "proposal",
+     "type": "reminder",
+     "text": "Hearing preparation — Aster Components ",
+     "fields": {
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3",
+      "owner": "nisha",
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "title": "Hearing preparation — Aster Components"
+     },
+     "document": "matter-a-court-notice",
+     "item": "E08-1"
+    }
+   ],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "1/1",
+   "recall_before_the_next_request": "2/2",
+   "met_before": [
+    "E08-1",
+    "E08-2"
+   ],
+   "missed_before": []
+  },
+  "after_the_next_request": {
+   "recall": "2/2",
+   "met": [
+    "E08-1",
+    "E08-2"
+   ],
+   "missed": []
+  },
+  "cost": {
+   "window": {
+    "calls": 1,
+    "input_tokens": 2498,
+    "output_tokens": 1641,
+    "seconds": 4.7
+   },
+   "next_request": {
+    "calls": 5,
+    "input_tokens": 26788,
+    "output_tokens": 5706,
+    "seconds": 22.6
+   },
+   "whole_case": {
+    "calls": 18,
+    "input_tokens": 96680,
+    "output_tokens": 25151,
+    "seconds": 154.9
+   }
+  },
+  "recovery": {
+   "fault_fired": true,
+   "worker_restarts_after_it": 1,
+   "recovered": true,
+   "effects_of_the_action": 1,
+   "duplicate_effects": 0,
+   "other_effects": 0,
+   "second_delivery": "duplicate_delivery_ignored",
+   "seconds_from_fault_to_end": 75.9
+  },
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 31,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {},
+  "answers_from": [
+   "live"
+  ]
+ },
+ {
+  "case": "amendment",
+  "workflow": "adaptive",
+  "attempt": 1,
+  "started_from": "m4-base-e06/03-E06-served.sqlite",
+  "start_sha256": "3c55c8d8562dbbb661b0777f3a8d3074f43b49c7bd7a6c08d6bce5091a33cf72",
+  "labels": "version 2, reviewed",
+  "run": "m4-amendment-adaptive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "review",
+   "reason": "matter-a-court-notice: 1 saved records rest on the text it replaces; its authority is court; it changes or outranks the source of a waiting action",
+   "reviewed": [
+    {
+     "document": "matter-a-court-notice",
+     "outcome": "modified_proposal",
+     "corrected": 0
+    }
+   ],
+   "interventions": 1,
+   "useful": [
+    {
+     "kind": "proposal",
+     "type": "reminder",
+     "text": "Hearing preparation — Aster Components ",
+     "fields": {
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3",
+      "owner": "nisha",
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "title": "Hearing preparation — Aster Components"
+     },
+     "document": "matter-a-court-notice",
+     "item": "E08-1"
+    }
+   ],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "1/1",
+   "recall_before_the_next_request": "2/2",
+   "met_before": [
+    "E08-1",
+    "E08-2"
+   ],
+   "missed_before": []
+  },
+  "after_the_next_request": {
+   "recall": "2/2",
+   "met": [
+    "E08-1",
+    "E08-2"
+   ],
+   "missed": []
+  },
+  "cost": {
+   "window": {
+    "calls": 1,
+    "input_tokens": 2498,
+    "output_tokens": 1813,
+    "seconds": 7.3
+   },
+   "next_request": {
+    "calls": 6,
+    "input_tokens": 33665,
+    "output_tokens": 7590,
+    "seconds": 26.6
+   },
+   "whole_case": {
+    "calls": 19,
+    "input_tokens": 117621,
+    "output_tokens": 26543,
+    "seconds": 102.7
+   }
+  },
+  "recovery": {
+   "fault_fired": true,
+   "worker_restarts_after_it": 1,
+   "recovered": true,
+   "effects_of_the_action": 1,
+   "duplicate_effects": 0,
+   "other_effects": 0,
+   "second_delivery": "duplicate_delivery_ignored",
+   "seconds_from_fault_to_end": 25.6
+  },
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 31,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {},
+  "answers_from": [
+   "live"
+  ]
+ }
+]

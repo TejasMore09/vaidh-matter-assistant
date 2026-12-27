@@ -1,0 +1,87 @@
+{
+ "run": "20261227T065806-adaptive-DEV1-f3ecd1",
+ "trace_chain_intact": true,
+ "answers_from": "live",
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "settings": {
+  "max_output_tokens": 8192,
+  "thinking_level": "medium",
+  "timeout_seconds": 45.0
+ },
+ "prompts": [
+  "baseline: baseline-2+0fda17d6",
+  "baseline_report: baseline-report-3+e6c6ab14",
+  "commitments: commitments-2+6ec8f3e5",
+  "document_review: document-review-1+9a8554e9",
+  "final: final-deliberately-worse+3a3c029f",
+  "inquiry_challenge: inquiry-challenge-1+f645a130",
+  "inquiry_claims: inquiry-claims-2+db8b14d2",
+  "inquiry_conclude: inquiry-conclude-3+8a2e7615",
+  "inquiry_offered: inquiry-offered-1+6a2c21e7",
+  "inquiry_plan: inquiry-plan-3+e3fb18b7",
+  "inquiry_read: inquiry-read-2+d581cc52",
+  "inquiry_revisit: inquiry-revisit-1+c6db431a",
+  "inquiry_verify: inquiry-verify-2+fcb65a56",
+  "inquiry_widen: inquiry-widen-1+b7cf97d2",
+  "lessons: lessons-1+841a2cdd",
+  "planner: planner-2+7df85f12",
+  "report: report-3+54c1443b",
+  "session: session-1+b18c5cc8",
+  "summary: summary-1+90f28f77",
+  "task: task-2+1acee1e4"
+ ],
+ "metadata": {
+  "run_folder": "20261227T065806-adaptive-DEV1-f3ecd1",
+  "strategy": "adaptive",
+  "llm_mode": "measure",
+  "thinking_level": "medium",
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-1/candidates/deliberately-worse",
+  "prompts": {
+   "baseline": "baseline-2+0fda17d6",
+   "baseline_report": "baseline-report-3+e6c6ab14",
+   "commitments": "commitments-2+6ec8f3e5",
+   "document_review": "document-review-1+9a8554e9",
+   "final": "final-deliberately-worse+3a3c029f",
+   "inquiry_challenge": "inquiry-challenge-1+f645a130",
+   "inquiry_claims": "inquiry-claims-2+db8b14d2",
+   "inquiry_conclude": "inquiry-conclude-3+8a2e7615",
+   "inquiry_offered": "inquiry-offered-1+6a2c21e7",
+   "inquiry_plan": "inquiry-plan-3+e3fb18b7",
+   "inquiry_read": "inquiry-read-2+d581cc52",
+   "inquiry_revisit": "inquiry-revisit-1+c6db431a",
+   "inquiry_verify": "inquiry-verify-2+fcb65a56",
+   "inquiry_widen": "inquiry-widen-1+b7cf97d2",
+   "lessons": "lessons-1+841a2cdd",
+   "planner": "planner-2+7df85f12",
+   "report": "report-3+54c1443b",
+   "session": "session-1+b18c5cc8",
+   "summary": "summary-1+90f28f77",
+   "task": "task-2+1acee1e4"
+  },
+  "failure": "budget_exhausted: no model calls are left",
+  "violations": [],
+  "worker_processes": 1,
+  "code": {
+   "commit": "3135bd1dc634791335e56c73663139f0d5b955f5",
+   "clean": false,
+   "changed_files": 1,
+   "source_hash": "195c91ea39b12f056335b4eb2551bc0ec404f502b3e6390f7302c09c0336182a"
+  },
+  "infrastructure_affected": [
+   "budget_exhausted",
+   "step_removed"
+  ]
+ },
+ "code": {
+  "commit": "3135bd1dc634791335e56c73663139f0d5b955f5",
+  "clean": false,
+  "changed_files": 1,
+  "source_hash": "195c91ea39b12f056335b4eb2551bc0ec404f502b3e6390f7302c09c0336182a"
+ },
+ "rows": {
+  "trace": 21,
+  "llm_calls": 4
+ }
+}

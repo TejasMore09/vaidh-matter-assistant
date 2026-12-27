@@ -1,0 +1,16 @@
+{
+ "name": "dev-1",
+ "rounds": 3,
+ "stopped": "",
+ "accepted": [],
+ "active": "manual",
+ "agent_calls": 43,
+ "proposer": {
+  "model": "gemini-3.8-flash",
+  "requests": []
+ },
+ "judge": {
+  "model": "gemini-3.1-flash-lite",
+  "requests": []
+ }
+}

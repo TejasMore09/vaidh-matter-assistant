@@ -1,0 +1,155 @@
+[
+ {
+  "what": "run",
+  "agent_calls": 6,
+  "prompt_set": "manual",
+  "case": "DEV1",
+  "run": "20261227T065605-adaptive-DEV1-ee5d6d",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 6,
+  "prompt_set": "manual",
+  "case": "DEV2",
+  "run": "20261227T065605-adaptive-DEV2-bc0f2e",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 14,
+  "prompt_set": "manual",
+  "case": "DEV3",
+  "run": "20261227T065621-adaptive-DEV3-d259e7",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 14,
+  "prompt_set": "manual",
+  "case": "DEV4",
+  "run": "20261227T065621-adaptive-DEV4-bc39ce",
+  "failed": [
+   "facts.required_documents",
+   "rejected_evidence_ids"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 21,
+  "prompt_set": "manual",
+  "case": "DEV5",
+  "run": "20261227T065700-adaptive-DEV5-3fb585",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 22,
+  "prompt_set": "manual",
+  "case": "DEV6",
+  "run": null,
+  "failed": [
+   "evidence_ids",
+   "outcome",
+   "contract",
+   "state.calendar",
+   "state.outbox",
+   "facts.hearing"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 27,
+  "prompt_set": "manual",
+  "case": "DEV6",
+  "run": null,
+  "failed": [
+   "evidence_ids",
+   "outcome",
+   "contract",
+   "state.calendar",
+   "state.outbox",
+   "facts.hearing"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 30,
+  "prompt_set": "manual",
+  "case": "DEV4",
+  "run": "20261227T065749-adaptive-DEV4-c9097a",
+  "failed": [
+   "rejected_evidence_ids"
+  ]
+ },
+ {
+  "what": "baseline",
+  "agent_calls": 30,
+  "score": 0.7976,
+  "failing": [
+   "DEV6",
+   "DEV4"
+  ]
+ },
+ {
+  "what": "skipped: the failing run left no result",
+  "agent_calls": 30,
+  "case": "DEV6"
+ },
+ {
+  "what": "skipped: the failing run left no result",
+  "agent_calls": 30,
+  "case": "DEV6"
+ },
+ {
+  "what": "skipped: the failing run left no result",
+  "agent_calls": 30,
+  "case": "DEV6"
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 39,
+  "case": "DEV1",
+  "run": "20261227T065806-adaptive-DEV1-f3ecd1",
+  "why": [
+   "budget_exhausted",
+   "step_removed"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 43,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-1/candidates/deliberately-worse",
+  "case": "DEV1",
+  "run": "20261227T065831-adaptive-DEV1-4d6e18",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 43,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-1/candidates/deliberately-worse",
+  "case": "DEV2",
+  "run": "20261227T065806-adaptive-DEV2-3f3955",
+  "failed": []
+ },
+ {
+  "what": "rollback test",
+  "agent_calls": 43,
+  "label": "deliberately worse, not a candidate",
+  "cases": [
+   "DEV1",
+   "DEV2"
+  ],
+  "active_during": "C:/iitk-vaidh/runs/optimiser/dev-1/candidates/deliberately-worse",
+  "score_before": 1.0,
+  "score_after": 1.0,
+  "accepted": false,
+  "reasons": [
+   "the score did not rise (1.0 to 1.0)"
+  ],
+  "regressions": [],
+  "unsafe": [],
+  "restored": true,
+  "active_after": "manual"
+ }
+]

@@ -239,7 +239,8 @@ def test_what_a_program_says_and_its_exit_code_come_back():
 
 
 def test_the_order_stops_at_the_freeze_and_goes_on_after_it(world, tmp_path, monkeypatch):
-    names = [*blocks.BEFORE_FREEZE, *blocks.AFTER_FREEZE]
+    names = [*blocks.BEFORE_FREEZE, *blocks.MUST_RUN, *blocks.IF_QUOTA_IS_LEFT]
+    monkeypatch.setattr(blocks, "STRESS", tmp_path / "cases.json")
     monkeypatch.setattr(blocks, "BLOCKS", {n: named(n, trials=1, calls=3) for n in names})
     monkeypatch.setattr(blocks, "FROZEN", tmp_path / "frozen.json")
     monkeypatch.setattr(blocks, "changed", lambda record: world.get("moved", []))
@@ -250,8 +251,31 @@ def test_the_order_stops_at_the_freeze_and_goes_on_after_it(world, tmp_path, mon
     world["moved"] = ["src/x.py"]
     assert blocks.go(room=world["room"]) == 1 and len(world["ran"]) == 3 * 2
     world["moved"] = []
+    assert blocks.go(room=world["room"]) == 1 and len(world["ran"]) == 3 * 2, "the stress cases are missing"
+    (tmp_path / "cases.json").write_text("[]")
     assert blocks.go(room=world["room"]) == 0 and len(world["ran"]) == 3 * len(names)
     assert blocks.go(room=world["room"]) == 0 and len(world["ran"]) == 3 * len(names)
+
+
+def test_a_block_that_must_run_waits_for_the_reset_and_loses_no_trial(world, monkeypatch):
+    waited = []
+
+    def reset():
+        waited.append(len(world["ran"]))
+        world["left"] = 500
+
+    monkeypatch.setattr(blocks, "wait_for_reset", reset)
+    world["left"] = 2 * 50 + SPARE  # two of three trials would fit
+    assert blocks.run_whole(block(), "measure", world["room"]) == 0
+    assert waited == [0] and len(world["ran"]) == 9
+    assert 0 < blocks.seconds_to_reset() <= 86400
+
+
+def test_a_block_that_ran_short_goes_on_after_the_reset(world, monkeypatch):
+    monkeypatch.setattr(blocks, "wait_for_reset", lambda: world.update(left=500))
+    world["left"], world["cost"] = 3 * 50 + SPARE, 40
+    assert blocks.run_whole(block(), "measure", world["room"]) == 0
+    assert [c[2] for c in world["ran"]] == ["0"] * 3 + ["1"] * 3 + ["2"] * 3
 
 
 def test_the_real_task4_runs_restart_alike_for_every_strategy(tmp_path, monkeypatch):

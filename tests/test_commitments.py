@@ -408,6 +408,28 @@ def test_measure_mode_never_reuses_an_answer_and_reuse_is_never_called_live(tmp_
     }
 
 
+def test_a_statement_about_an_entry_that_is_only_a_day_does_not_stop_the_run(tmp_path):
+    """Two runs of a development case ended without any result here: the entry was saved as a plain day."""
+    from vaidh import adapter
+    from vaidh.core.config import ROOT
+    from vaidh.supervisor.run import Supervisor
+    from vaidh.testing import fake_model
+
+    cases = json.loads((ROOT / "eval" / "dev_cases" / "cases.json").read_text("utf-8"))
+    case = next(c for c in cases if c["id"] == "DEV6")
+    said = "The approved reminder for 2028-11-02 has been saved."
+
+    def respond(request):
+        reply = json.loads(fake_model.respond(request))
+        return json.dumps(reply | ({"answer": said} if request["module"] == "final" else {}))
+
+    scenario, options, _ = adapter.prepare(case, "adaptive", "fake")
+    options.llm.fake = respond
+    result = Supervisor(scenario, options, tmp_path / "run").run()
+    assert result.state["calendar"] == {"rem-6": "2028-11-02"}
+    assert said in result.answer and "Reminder saved: 2028-11-02" in result.answer
+
+
 def test_time_without_a_connection_is_given_back_to_the_request(tmp_path, monkeypatch):
     from conftest import Desk, scenario
 

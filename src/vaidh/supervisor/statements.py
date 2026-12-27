@@ -116,7 +116,7 @@ def _items(ctx: ToolContext, kind: str, any_time: bool) -> int:
 def _exists(ctx: ToolContext, kind: str, clause: str) -> bool:
     if kind == "reminder":
         dates = dates_in(clause)
-        entries = [json.loads(r["body"]) for r in _effects(ctx, "calendar")]
+        entries = [_fields(r) for r in _effects(ctx, "calendar")]
         return any(not dates or dates & _dates(body) for body in entries)
     if kind == "message":
         return bool(_effects(ctx, "outbox"))
@@ -124,6 +124,12 @@ def _exists(ctx: ToolContext, kind: str, clause: str) -> bool:
         kept = _rows(ctx, "followups") or _effects(ctx, "tasks")
         return bool(kept) and not commitments.unsaved(ctx)
     return _items(ctx, kind, bool(_EARLIER.search(clause))) > 0
+
+
+def _fields(entry: sqlite3.Row) -> dict[str, Any]:
+    """A calendar entry that is only a day is saved as that day, as the format of the cases asks for."""
+    body = json.loads(entry["body"])
+    return body if isinstance(body, dict) else {"date": body}
 
 
 def _dates(body: dict[str, Any]) -> set[str]:
@@ -137,7 +143,7 @@ def describe(ctx: ToolContext, kind: str) -> str:
     if kind == "reminder":
         entries = _effects(ctx, "calendar")
         waiting = [r for r in pending_proposals(ctx) if r["type"] == "reminder"]
-        said = [f"{_when(json.loads(r['body']))} (action {r['action_id']})" for r in entries]
+        said = [f"{_when(_fields(r))} (action {r['action_id']})" for r in entries]
         line = f"Reminder saved: {'; '.join(said)}." if said else "No reminder has been saved."
         if waiting:
             line += f" Waiting for approval: {'; '.join(_when(json.loads(r['fields'])) for r in waiting)}."

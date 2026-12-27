@@ -39,7 +39,7 @@ from vaidh.core.config import ROOT, RUNS_DIR, load_config
 from vaidh.core.version import code_version
 from vaidh.supervisor.living import RunBusy, exclusive, is_busy
 from vaidh.supervisor.proctree import Tree
-from vaidh.supervisor.quota import CEILING, Quota
+from vaidh.supervisor.quota import CEILING, RESET_ZONE, Quota
 
 from .freeze import changed
 
@@ -269,7 +269,7 @@ BLOCKS: dict[str, Block] = {
     "task1": Block("task1", 3, _task1),
     "task2": Block("task2", 3, _task2, part=True),
     "common": Block("common", 1, _common),
-    "task3": Block("task3", 2, _task3),
+    "task3": Block("task3", 1, _task3),  # a second trial beside the one of round 1
     "prompts": Block("prompts", 2, _prompts),
     "variants": Block("variants", 2, _variants),
     "story": Block("story", 1, _story),
@@ -278,7 +278,9 @@ BLOCKS: dict[str, Block] = {
 
 # The planned order. What follows the freeze starts only when the frozen files are on record and unchanged.
 BEFORE_FREEZE = ("task4", "optimiser")
-AFTER_FREEZE = ("task1", "task2", "common", "task3", "prompts", "variants", "story")
+MUST_RUN = ("common", "prompts", "variants")  # with all their trials, if need be after the next reset
+IF_QUOTA_IS_LEFT = ("task3", "task1", "task2", "story")
+STRESS = ROOT / "eval" / "stress" / "cases.json"  # opened and copied there after the freeze
 FROZEN = ROOT / "results" / "final" / "frozen.json"
 
 
@@ -605,7 +607,52 @@ def go(mode: str = "measure", room: Callable[[], dict[str, int]] = left) -> int:
     if moved := changed(FROZEN):
         print(f"Not started: these frozen files have changed: {', '.join(moved[:5])}")
         return 1
-    return run_all([BLOCKS[n] for n in AFTER_FREEZE], mode, room)
+    if not STRESS.exists():
+        print("Not started: the stress cases are not in eval/stress yet.")
+        return 1
+    for name in MUST_RUN:
+        if failed := run_whole(BLOCKS[name], mode, room):
+            return failed
+    optional = [BLOCKS[n] for n in IF_QUOTA_IS_LEFT if progress().get(n, {}).get("status") != "complete"]
+    need = total([one for b in optional for one in b.sets(b.trials)])
+    if optional and not fits(need, room()) and seconds_to_reset() < 3600:
+        wait_for_reset()
+    failed = run_all(optional, mode, room)
+    done = progress()
+    for name in (*MUST_RUN, *IF_QUOTA_IS_LEFT):
+        status = done.get(name, {}).get(
+            "status", "not run: its round 1 result stays, marked as before the freeze"
+        )
+        print(f"{name:9} {status}", flush=True)
+    return failed
+
+
+def run_whole(block: Block, mode: str, room: Callable[[], dict[str, int]]) -> int:
+    """All trials of a block. Where the quota is too small for that, it waits for the reset."""
+    while progress().get(block.name, {}).get("status") != "complete":
+        begun = "trials" in progress().get(block.name, {})
+        if not begun and affordable(block, room()) < block.trials:
+            wait_for_reset()
+            continue
+        report = run_block(block, mode, room)
+        print(f"{block.name}: {report['status']}; calls {report.get('calls', {})}", flush=True)
+        if report["status"].startswith("stopped in"):
+            return 1
+        if report["status"].startswith("stopped before"):
+            wait_for_reset()
+    return 0
+
+
+def seconds_to_reset() -> float:
+    now = datetime.now(RESET_ZONE)
+    return (datetime.combine(now.date() + timedelta(days=1), datetime.min.time(), RESET_ZONE) - now).seconds
+
+
+def wait_for_reset() -> None:
+    due = time.time() + seconds_to_reset() + 60
+    print(f"waiting for the new quota at {datetime.fromtimestamp(due):%H:%M}", flush=True)
+    while time.time() < due:
+        time.sleep(min(60.0, max(0.5, due - time.time())))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,49 @@
+{
+ "run": "m4-amendment-reactive-1",
+ "trace_chain_intact": true,
+ "answers_from": "live",
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "settings": {
+  "max_output_tokens": 8192,
+  "thinking_level": "medium",
+  "timeout_seconds": 45.0
+ },
+ "prompts": [
+  "baseline: baseline-2+0fda17d6",
+  "baseline_report: baseline-report-3+e6c6ab14",
+  "commitments: commitments-1+5745bcb8",
+  "final: final-2+921a26ca",
+  "lessons: lessons-1+841a2cdd",
+  "planner: planner-2w+dcf7f4c0",
+  "report: report-3+54c1443b",
+  "session: session-1+b18c5cc8",
+  "summary: summary-1+90f28f77",
+  "task: task-2w+d2c9182d"
+ ],
+ "options": {
+  "llm_mode": "measure",
+  "memory": "structured",
+  "strategy": "adaptive",
+  "workflow": "reactive"
+ },
+ "code": [
+  {
+   "changed_files": 41,
+   "clean": false,
+   "commit": "c312dba57227deb98774515c520fc30c6b140d18",
+   "source_hash": "eb24886e354918202fa3515b7ce1b8a9426453f5b4f57d411903228060746445"
+  },
+  {
+   "changed_files": 0,
+   "clean": true,
+   "commit": "3135bd1dc634791335e56c73663139f0d5b955f5",
+   "source_hash": "7f91bf8ee471776e9898e6a6eccd1775883fcdf156a6d14790ad6b15e5ba708e"
+  }
+ ],
+ "rows": {
+  "trace": 238,
+  "llm_calls": 41
+ }
+}
