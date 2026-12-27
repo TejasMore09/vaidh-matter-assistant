@@ -269,6 +269,24 @@ Attempt 2 tested no candidate either. It reached the right case (DEV4), but all 
 
 **Attempt 3** (`dev-3`) is the one rerun that the infrastructure rule allows, and the last. New in it: after two provider failures for one proposal, `gemini-3.1-flash-lite` writes that proposal, with a limit of eight requests of its own. Every candidate is logged with the model that wrote it. The tested agent, cases, labels, scoring, acceptance rule and limit of 100 agent calls are the same. All three attempts are reported. If attempt 3 tests no candidate, the automatically optimised condition counts as not completed, not as equal to the manual prompts.
 
+**What the three attempts gave**
+
+| Attempt | Agent calls | Score before | Candidates tested | Result |
+|---|---|---|---|---|
+| `dev-1` | 43 | 0.7976 | 0 | invalid: a crash in our code |
+| `dev-2` | 44 | 0.9524 | 0 | not completed: the proposer failed at the provider |
+| `dev-3` | 90 | 0.9643 | 3 | `r1a` accepted at 0.9762; `r1b` only screened, on DEV4, because `r1a` was accepted first; `r2a` rejected, no better on DEV4 (0.86 to 0.86). It stopped at the call limit in round 2 |
+
+`gemini-3.1-flash-lite` wrote all three candidates, because `gemini-3.8-flash` failed twice for each proposal.
+
+**What the gain is worth: very little, and it may be chance.**
+- It is one check in one run. In DEV4, `required_documents` passes for "rent ledger" and fails for "the rent ledger". With the manual prompts it failed in 4 of 6 runs over the three attempts; with `r1a` it passed in both.
+- The accepted line is about `rejected_evidence_ids`, not about that check. The check that it was written for still fails in every run, so DEV4 still fails.
+- The score with the same manual prompts moved from 0.9524 to 0.9643 between attempts 2 and 3. That difference is as large as the gain.
+- The rollback test put the pointer back, but the deliberately worse instruction scored 1.0, the same as the prompt it was made from, in all three attempts. The development cases cannot show that a worse prompt is worse.
+
+So `optimised-dev-3` is accepted by the declared rule and is run in the comparison of prompts, but it is not made the default.
+
 ### Live runs on a poor connection
 `python -m eval.blocks go` starts or resumes the planned order. Its state is in `runs/blocks/progress.json`.
 - **A finished run is skipped, an interrupted one is kept.** It starts again from the same saved state under a new name. Which one counts is decided by whether it ended with a report, never by its strategy or its answer.

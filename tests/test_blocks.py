@@ -257,6 +257,21 @@ def test_the_order_stops_at_the_freeze_and_goes_on_after_it(world, tmp_path, mon
     assert blocks.go(room=world["room"]) == 0 and len(world["ran"]) == 3 * len(names)
 
 
+def test_only_the_comparison_of_prompts_uses_another_set_than_manual():
+    from vaidh.core.prompts import active_set, load_prompts
+
+    assert active_set("benchmark") == active_set("living") == "manual", "the choice in docs/FAIRNESS.md"
+
+    def sets(name):
+        found = [c for one in blocks.BLOCKS[name].sets(1) for c in one.commands]
+        return [c[0].partition("=")[2] for c in found if isinstance(c, list) and "SET=" in c[0]]
+
+    assert sets("common") == ["manual"] * 4
+    assert sets("prompts") == ["static", "manual", "optimised-dev-3"]
+    manual, optimised = load_prompts(set_name="manual"), load_prompts(set_name="optimised-dev-3")
+    assert [n for n in manual if manual[n] != optimised[n]] == ["task"], "one module, not the baseline's"
+
+
 def test_a_block_that_must_run_waits_for_the_reset_and_loses_no_trial(world, monkeypatch):
     waited = []
 

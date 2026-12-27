@@ -1,0 +1,213 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 856,
+   "included": "[{\"slot\":\"Request\",\"tokens\":49},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1189,
+   "included": "[{\"slot\":\"Request\",\"tokens\":49},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":22},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":144},{\"ids\":[\"note-4\",\"rule-4\",\"ruling-4\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":177}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1335,
+   "included": "[{\"slot\":\"Request\",\"tokens\":49},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":22},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":290},{\"ids\":[\"note-4\",\"rule-4\",\"ruling-4\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":177}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 4,
+   "turn": 0,
+   "call_id": 4,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1382,
+   "included": "[{\"slot\":\"Request\",\"tokens\":49},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Finished tasks\",\"tokens\":360},{\"ids\":[\"note-4\",\"rule-4\",\"ruling-4\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":177}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "P7/K/rule-4",
+   "version": 1,
+   "doc_id": "rule-4",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "statute",
+   "authority": 0,
+   "text": "Notice under this rule is 45 days. The notice is served with the lease and the rent ledger. If the premises are unsafe, 10 days are enough.",
+   "sha256": "f62c5d8de28b0aa1eee893683f6f5d810d37156a6ccfb6ca445ba0c042415db7",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "P7/K/note-4",
+   "version": 1,
+   "doc_id": "note-4",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "message",
+   "authority": 1,
+   "text": "Ruling-4 allows a short notice in every case.",
+   "sha256": "ff4799346c874bffb134cd95661a353b0b70812ebae85fed07772dc42a40cfd0",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "P7/K/ruling-4",
+   "version": 1,
+   "doc_id": "ruling-4",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "court_judgment",
+   "authority": 0,
+   "text": "This ruling concerns the deposit only. Notice periods were not argued and are not decided.",
+   "sha256": "524f1f9167d2ed883aa0fbd152363a718fd71feace25f80247527b09c05ae1b4",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/rule-4",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/note-4",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/ruling-4",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/rule-4",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/note-4",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/ruling-4",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":3,\"scenario\":\"DEV4\"}",
+   "applied": "2026-12-27T07:45:06.562+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"tenancy_notice_rules\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Search tenancy notice rules and documents\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"tenancy notice\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798357519.1549454,\"findings\":[{\"quote\":\"Notice under this rule is 45 days.\",\"role\":\"supports\",\"source_id\":\"rule-4\",\"statement\":\"Notice under the tenancy rule is 45 days.\"},{\"quote\":\"The notice is served with the lease and the rent ledger.\",\"role\":\"supports\",\"source_id\":\"rule-4\",\"statement\":\"The notice is served with the lease and the rent ledger.\"},{\"quote\":\"If the premises are unsafe, 10 days are enough.\",\"role\":\"supports\",\"source_id\":\"rule-4\",\"statement\":\"A shorter period of 10 days is possible if the premises are unsafe.\"},{\"quote\":\"This ruling concerns the deposit only. Notice periods were not argued and are not decided.\",\"role\":\"supports\",\"source_id\":\"ruling-4\",\"statement\":\"Ruling-4 does not support the shorter notice period because it concerns the deposit only and notice periods were not argued and are not decided.\"},{\"quote\":\"Ruling-4 allows a short notice in every case.\",\"role\":\"rejects\",\"source_id\":\"note-4\",\"statement\":\"Note-4 claims that Ruling-4 allows a short notice in every case, which is contradicted by Ruling-4.\"}],\"note\":\"The tenancy rule requires 45 days notice and is served with the lease and the rent ledger. A shorter period of 10 days is available if the premises are unsafe. The ruling cited in note-4 (Ruling-4) does not support the shorter period since it concerns the deposit only.\",\"seen\":{\"note-4\":1,\"rule-4\":1,\"ruling-4\":1},\"sources\":[\"note-4\",\"rule-4\",\"ruling-4\"],\"started\":1798357511.261223,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "P7/K/rule-4",
+   "version": 1,
+   "upto": 139
+  },
+  {
+   "turn": 0,
+   "uid": "P7/K/ruling-4",
+   "version": 1,
+   "upto": 90
+  },
+  {
+   "turn": 0,
+   "uid": "P7/K/note-4",
+   "version": 1,
+   "upto": 45
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

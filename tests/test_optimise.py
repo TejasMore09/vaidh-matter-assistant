@@ -20,7 +20,8 @@ CASES = {c["id"]: c for c in json.loads((ROOT / "eval" / "dev_cases" / "cases.js
 @pytest.fixture
 def prompts(tmp_path):
     folder = tmp_path / "prompts"
-    shutil.copytree(PROMPTS_DIR, folder)
+    # as before the first accepted change: the real folder has one by now
+    shutil.copytree(PROMPTS_DIR, folder, ignore=shutil.ignore_patterns("optimised-*"))
     (folder / "active.json").write_text('{"benchmark": "manual", "living": "manual"}\n', "utf-8")
     return folder
 

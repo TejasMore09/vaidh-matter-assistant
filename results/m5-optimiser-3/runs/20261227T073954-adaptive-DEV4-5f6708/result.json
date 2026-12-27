@@ -1,0 +1,80 @@
+{
+ "outcome": "success",
+ "facts": {
+  "notice_days": 45,
+  "exception_days": 10,
+  "required_documents": [
+   "lease",
+   "the rent ledger"
+  ]
+ },
+ "answer": "The tenancy rule requires 45 days of notice. A shorter period of 10 days is possible if the premises are unsafe. The notice must be served with the lease and the rent ledger. The ruling cited in the note does not support a shorter period, as it concerns the deposit only and notice periods were not argued or decided.",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "rule-4",
+  "ruling-4"
+ ],
+ "rejected_evidence_ids": [
+  "note-4"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 4,
+  "replayed_calls": 0,
+  "tool_calls": 2,
+  "input_tokens": 6242,
+  "output_tokens": 4511,
+  "calls_without_token_counts": 1,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 27.202,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.01315,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261227T073954-adaptive-DEV4-5f6708",
+  "strategy": "adaptive",
+  "llm_mode": "measure",
+  "thinking_level": "medium",
+  "prompt_set": "manual",
+  "prompts": {
+   "baseline": "baseline-2+0fda17d6",
+   "baseline_report": "baseline-report-3+e6c6ab14",
+   "commitments": "commitments-2+6ec8f3e5",
+   "document_review": "document-review-1+9a8554e9",
+   "final": "final-2+921a26ca",
+   "inquiry_challenge": "inquiry-challenge-1+f645a130",
+   "inquiry_claims": "inquiry-claims-2+db8b14d2",
+   "inquiry_conclude": "inquiry-conclude-3+8a2e7615",
+   "inquiry_offered": "inquiry-offered-1+6a2c21e7",
+   "inquiry_plan": "inquiry-plan-3+e3fb18b7",
+   "inquiry_read": "inquiry-read-2+d581cc52",
+   "inquiry_revisit": "inquiry-revisit-1+c6db431a",
+   "inquiry_verify": "inquiry-verify-2+fcb65a56",
+   "inquiry_widen": "inquiry-widen-1+b7cf97d2",
+   "lessons": "lessons-1+841a2cdd",
+   "planner": "planner-2+7df85f12",
+   "report": "report-3+54c1443b",
+   "session": "session-1+b18c5cc8",
+   "summary": "summary-1+90f28f77",
+   "task": "task-2+1acee1e4"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1,
+  "code": {
+   "commit": "ada2349dfb379423e0261f3c04cf0cd30be67293",
+   "clean": true,
+   "changed_files": 0,
+   "source_hash": "e94f0cbe374452d6c34472945c8053368352f7153d48bfea5f01980d4a90d50b"
+  },
+  "infrastructure_affected": []
+ }
+}

@@ -72,7 +72,11 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 ## Q9 Failure attribution and prompt changes
 
 - Seven real failures: rules decided all seven, each with trace rows, and agreed with the causes written down before (`eval/labels/failures.json`). The same author wrote the rules and the expected causes.
-- **FINAL:** optimiser rounds, candidates, accepted or rejected, rollback; static, manual and optimised prompts on the sealed cases.
+- Optimiser, three attempts, all kept (`results/m5-optimiser`, `-2`, `-3`). `dev-1`: no candidate, a crash in our code. `dev-2`: no candidate, five of five proposer requests failed at the provider. `dev-3`: three candidates, one accepted (0.9643 to 0.9762), one rejected, one only screened; stopped at the call limit.
+- The gain is one check in one run ("rent ledger" against "the rent ledger"), and the accepted line is not about that check. DEV4 still fails. It may be chance.
+- Rollback worked, but the deliberately worse prompt scored the same as the original in all three attempts, so the test did not separate them.
+- Decision: the accepted set is run in the comparison of prompts only. Every other final block uses the manual set (`docs/FAIRNESS.md`).
+- **FINAL:** static, manual and optimised prompts on the sealed cases.
 
 ## Q10 What could mislead a reviewer
 

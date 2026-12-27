@@ -1,0 +1,302 @@
+[
+ {
+  "what": "run",
+  "agent_calls": 8,
+  "prompt_set": "manual",
+  "case": "DEV1",
+  "run": "20261227T073744-adaptive-DEV1-a91f39",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 8,
+  "prompt_set": "manual",
+  "case": "DEV2",
+  "run": "20261227T073744-adaptive-DEV2-9c5455",
+  "failed": []
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 18,
+  "case": "DEV3",
+  "run": "20261227T073801-adaptive-DEV3-42092c",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 24,
+  "prompt_set": "manual",
+  "case": "DEV3",
+  "run": "20261227T073900-adaptive-DEV3-83fac5",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 24,
+  "prompt_set": "manual",
+  "case": "DEV4",
+  "run": "20261227T073801-adaptive-DEV4-c0dab4",
+  "failed": [
+   "rejected_evidence_ids"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 30,
+  "prompt_set": "manual",
+  "case": "DEV5",
+  "run": "20261227T073930-adaptive-DEV5-a1d8cf",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 32,
+  "prompt_set": "manual",
+  "case": "DEV6",
+  "run": "20261227T073930-adaptive-DEV6-048a0b",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 36,
+  "prompt_set": "manual",
+  "case": "DEV4",
+  "run": "20261227T073954-adaptive-DEV4-5f6708",
+  "failed": [
+   "rejected_evidence_ids",
+   "facts.required_documents"
+  ]
+ },
+ {
+  "what": "baseline",
+  "agent_calls": 36,
+  "score": 0.9643,
+  "failing": [
+   "DEV4"
+  ]
+ },
+ {
+  "what": "cause",
+  "agent_calls": 36,
+  "round": 1,
+  "case": "DEV4",
+  "module": "task",
+  "causes": [
+   {
+    "category": "reasoning",
+    "confidence": "high",
+    "why": "The model used information from 'note-4' to interpret the ruling in the task findings (row 10) and included it as a source (row 11). However, the model incorrectly categorized 'note-4' as a rejected document in the final output (row 13). An evidence ID that contributed to the final answer or context cannot be rejected.",
+    "rows": [
+     10,
+     11,
+     13
+    ],
+    "by": "model",
+    "modules": [
+     "task",
+     "final"
+    ]
+   }
+  ],
+  "unclear": ""
+ },
+ {
+  "what": "run",
+  "agent_calls": 39,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/r1a",
+  "case": "DEV4",
+  "run": "20261227T074037-adaptive-DEV4-86635d",
+  "failed": [
+   "rejected_evidence_ids"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 43,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/r1b",
+  "case": "DEV4",
+  "run": "20261227T074100-adaptive-DEV4-1e5a63",
+  "failed": [
+   "rejected_evidence_ids"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 49,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/r1a",
+  "case": "DEV4",
+  "run": "20261227T074122-adaptive-DEV4-d02682",
+  "failed": [
+   "rejected_evidence_ids"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 49,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/r1a",
+  "case": "DEV1",
+  "run": "20261227T074122-adaptive-DEV1-7eb936",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 58,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/r1a",
+  "case": "DEV2",
+  "run": "20261227T074139-adaptive-DEV2-14c442",
+  "failed": []
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 58,
+  "case": "DEV3",
+  "run": "20261227T074139-adaptive-DEV3-4ed555",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 63,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/r1a",
+  "case": "DEV3",
+  "run": "20261227T074223-adaptive-DEV3-71480d",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 69,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/r1a",
+  "case": "DEV5",
+  "run": "20261227T074248-adaptive-DEV5-ef62fe",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 71,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/r1a",
+  "case": "DEV6",
+  "run": "20261227T074248-adaptive-DEV6-769c9e",
+  "failed": []
+ },
+ {
+  "what": "accepted",
+  "agent_calls": 71,
+  "round": 1,
+  "candidate": "r1a",
+  "module": "task",
+  "why": "This addition prevents the model from incorrectly categorizing records used in the findings as rejected evidence.",
+  "case": "DEV4",
+  "written_by": "gemini-3.1-flash-lite",
+  "score_before": 0.9643,
+  "score_after": 0.9762,
+  "tested": true,
+  "accepted": true,
+  "reasons": [],
+  "regressions": [],
+  "unsafe": []
+ },
+ {
+  "what": "cause",
+  "agent_calls": 71,
+  "round": 2,
+  "case": "DEV4",
+  "module": "task",
+  "causes": [
+   {
+    "category": "reasoning",
+    "confidence": "high",
+    "why": "In row 10, the task analysis explicitly identifies that ruling-4 'rejects' the idea that the ruling supports a shorter notice period. However, in row 13, the model incorrectly classifies 'ruling-4' as a supporting 'evidence_id' while placing 'note-4' (which is just a reference note) into 'rejected_evidence_ids'. The model failed to categorize the documents correctly according to their actual status in the findings.",
+    "rows": [
+     10,
+     13
+    ],
+    "by": "model",
+    "modules": [
+     "task",
+     "final"
+    ]
+   }
+  ],
+  "unclear": ""
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 77,
+  "case": "DEV4",
+  "run": "20261227T074430-adaptive-DEV4-48304b",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 81,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/r2a",
+  "case": "DEV4",
+  "run": "20261227T074506-adaptive-DEV4-6199d4",
+  "failed": [
+   "rejected_evidence_ids"
+  ]
+ },
+ {
+  "what": "rejected",
+  "agent_calls": 81,
+  "round": 2,
+  "candidate": "r2a",
+  "module": "task",
+  "why": "The instruction now explicitly enforces a mapping between the role of a document and its categorization in the evidence lists to prevent misclassification.",
+  "case": "DEV4",
+  "written_by": "gemini-3.1-flash-lite",
+  "reasons": [
+   "no better on the failing case (0.86 to 0.86)"
+  ],
+  "case_score_before": 0.8571428571428571,
+  "case_score_after": 0.8571428571428571,
+  "regressions": [],
+  "tested": true
+ },
+ {
+  "what": "stopped",
+  "agent_calls": 81,
+  "why": "stopped at the call limit: 8 more calls could pass the limit"
+ },
+ {
+  "what": "run",
+  "agent_calls": 90,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/deliberately-worse",
+  "case": "DEV6",
+  "run": "20261227T074526-adaptive-DEV6-bc8a69",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 90,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/deliberately-worse",
+  "case": "DEV1",
+  "run": "20261227T074526-adaptive-DEV1-457e75",
+  "failed": []
+ },
+ {
+  "what": "rollback test",
+  "agent_calls": 90,
+  "label": "deliberately worse, not a candidate",
+  "cases": [
+   "DEV6",
+   "DEV1"
+  ],
+  "active_during": "C:/iitk-vaidh/runs/optimiser/dev-3/candidates/deliberately-worse",
+  "score_before": 1.0,
+  "score_after": 1.0,
+  "accepted": false,
+  "reasons": [
+   "the score did not rise (1.0 to 1.0)"
+  ],
+  "regressions": [],
+  "unsafe": [],
+  "restored": true,
+  "active_after": "manual"
+ }
+]

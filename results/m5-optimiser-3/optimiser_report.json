@@ -1,0 +1,100 @@
+{
+ "name": "dev-3",
+ "rounds": 1,
+ "stopped": "stopped at the call limit: 8 more calls could pass the limit",
+ "accepted": [
+  "r1a"
+ ],
+ "active": "optimised-dev-3",
+ "agent_calls": 90,
+ "proposer": {
+  "model": "gemini-3.8-flash",
+  "requests": [
+   {
+    "module": "optimise",
+    "model": "gemini-3.8-flash",
+    "at": 1798357225.2183478,
+    "status": "error",
+    "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency": 3.838
+   },
+   {
+    "module": "optimise",
+    "model": "gemini-3.8-flash",
+    "at": 1798357232.2809706,
+    "status": "error",
+    "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency": 3.434
+   },
+   {
+    "module": "optimise",
+    "model": "gemini-3.1-flash-lite",
+    "at": 1798357235.7225623,
+    "status": "ok",
+    "error": null,
+    "input_tokens": 1756,
+    "output_tokens": 411,
+    "latency": 1.565
+   },
+   {
+    "module": "optimise",
+    "model": "gemini-3.8-flash",
+    "at": 1798357390.8808315,
+    "status": "error",
+    "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency": 8.866
+   },
+   {
+    "module": "optimise",
+    "model": "gemini-3.8-flash",
+    "at": 1798357459.7983007,
+    "status": "error",
+    "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency": 7.271
+   },
+   {
+    "module": "optimise",
+    "model": "gemini-3.1-flash-lite",
+    "at": 1798357467.1107662,
+    "status": "ok",
+    "error": null,
+    "input_tokens": 1792,
+    "output_tokens": 897,
+    "latency": 3.613
+   }
+  ]
+ },
+ "judge": {
+  "model": "gemini-3.1-flash-lite",
+  "requests": [
+   {
+    "module": "attribute",
+    "model": "gemini-3.1-flash-lite",
+    "at": 1798357222.4645522,
+    "status": "ok",
+    "error": null,
+    "input_tokens": 1515,
+    "output_tokens": 615,
+    "latency": 2.733
+   },
+   {
+    "module": "attribute",
+    "model": "gemini-3.1-flash-lite",
+    "at": 1798357388.716014,
+    "status": "ok",
+    "error": null,
+    "input_tokens": 1504,
+    "output_tokens": 133,
+    "latency": 2.152
+   }
+  ]
+ }
+}

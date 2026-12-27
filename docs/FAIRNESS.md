@@ -161,7 +161,18 @@ Written on 25 December 2026, before any live run of Task 5.
 |---|---|
 | `static` | The exact text of full run 1, the first live run on the common cases, before any feedback. The hashes match the ones saved in that run. The first commit already held feedback, so it was not used. It fits the present schema without a change; it only never mentions the field for saved proposals, which the code asks for |
 | `manual` | The present prompts, improved by hand after feedback (table above) |
-| `optimised` | The set that the optimiser accepted. If it accepts none, there is no third set, and the comparison has two |
+| `optimised` | The set that the optimiser accepted in attempt 3 (`prompts/sets/optimised-dev-3`). See `docs/DESIGN.md` for what its small gain is worth |
+
+**Which set each block uses.** Decided on 27 December 2026, after the optimiser and before the freeze and any final run. Nothing had declared it before.
+
+| Block | Baseline / control | Proposed / changed system |
+|---|---|---|
+| Common benchmark | `manual` | `manual` |
+| Ablation and reduced budget | `manual` | `manual` |
+| Tasks 1 to 3 and the full story | `manual` | `manual` |
+| Prompt comparison on the stress cases | – | `static`, `manual` and `optimised-dev-3` |
+
+The optimised set differs in one line of `prompts/task.md`, a step that the baseline does not have. In the common benchmark it could therefore only have changed the proposed system. `prompts/active.json` points to `manual`, so the program that a reviewer starts is the one that was measured.
 
 The checks in code were also added after feedback, and all three sets have them. So the comparison measures the instructions alone, not the whole progress since full run 1.
 

@@ -221,9 +221,10 @@ def _check(system: str, name: str, cases: str, prompts: str = "", repeat: int = 
 
 def _common(trials: int) -> list[Set]:
     """Exactly the 36 runs of the brief, so an affected run is marked and not run again."""
-    whole = [_check(f"{s}.py", f"common-{s}", "common") for s in ("baseline", "agent")]
+    whole = [_check(f"{s}.py", f"common-{s}", "common", "manual") for s in ("baseline", "agent")]
     repeats = [
-        _check(f"{s}.py", f"common3-{s}", "common", repeat=3, only="C10 C12") for s in ("baseline", "agent")
+        _check(f"{s}.py", f"common3-{s}", "common", "manual", repeat=3, only="C10 C12")
+        for s in ("baseline", "agent")
     ]
     return [Set("common-12", {AGENT: 120}, whole), Set("common-repeats", {AGENT: 64}, repeats)]
 
@@ -241,11 +242,11 @@ def _task3(trials: int) -> list[Set]:
 
 
 def _prompts(trials: int) -> list[Set]:
-    """The same system and cases with three sets of prompts. Without an accepted change, the optimised
-    system is the manual one, and the same thing is not run twice under two names."""
-    from vaidh.core.prompts import MANUAL, active_set
+    """The same system and cases with three sets of prompts: as first written, improved by hand, and every
+    set that an optimiser run accepted. The pointer does not matter here: all other blocks use `manual`."""
+    from vaidh.core.prompts import MANUAL, PROMPTS_DIR
 
-    names = list(dict.fromkeys(["static", MANUAL, active_set("benchmark")]))
+    names = ["static", MANUAL, *sorted(p.name for p in (PROMPTS_DIR / "sets").glob("optimised-*"))]
     return [
         Set(f"prompts-{n}", {AGENT: 12 * len(names)}, [
             _check("agent.py", f"prompts-{name}-{n}", "stress", name) for name in names

@@ -1,0 +1,274 @@
+{
+ "approvals": [
+  {
+   "approval_id": "ok-6",
+   "approver": "case_fixture",
+   "action_id": "rem-6",
+   "type": "reminder",
+   "fields": "{\"date\":\"2028-11-02\"}",
+   "payload_hash": "a8dcedfc3b527463c172b3739913e2b63f11df9bcac66a5b03a0a799a1d3c17a",
+   "source_versions": "[{\"uid\":\"P7/K/order-6\",\"version\":1}]",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "seq": 0
+  }
+ ],
+ "artifacts": [],
+ "calendar": [
+  {
+   "row_id": 1,
+   "record_id": "rem-6",
+   "body": "\"2028-11-02\"",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "origin": "action",
+   "action_id": "rem-6",
+   "payload_hash": "a8dcedfc3b527463c172b3739913e2b63f11df9bcac66a5b03a0a799a1d3c17a",
+   "valid_from_seq": 1,
+   "valid_to_seq": null,
+   "closed_by": null
+  }
+ ],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 875,
+   "included": "[{\"slot\":\"Request\",\"tokens\":29},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":45}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1074,
+   "included": "[{\"slot\":\"Request\",\"tokens\":29},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":16},{\"slot\":\"Approvals on file\",\"tokens\":45},{\"slot\":\"Tool calls so far\",\"tokens\":143},{\"ids\":[\"order-6\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":51}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1309,
+   "included": "[{\"slot\":\"Request\",\"tokens\":29},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":16},{\"slot\":\"Approvals on file\",\"tokens\":45},{\"slot\":\"Actions so far\",\"tokens\":91},{\"slot\":\"Tool calls so far\",\"tokens\":288},{\"ids\":[\"order-6\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":51}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 4,
+   "turn": 0,
+   "call_id": 4,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1408,
+   "included": "[{\"slot\":\"Request\",\"tokens\":29},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":16},{\"slot\":\"Approvals on file\",\"tokens\":45},{\"slot\":\"Actions so far\",\"tokens\":91},{\"slot\":\"Tool calls so far\",\"tokens\":387},{\"ids\":[\"order-6\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":51}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 5,
+   "turn": 0,
+   "call_id": 5,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1079,
+   "included": "[{\"slot\":\"Request\",\"tokens\":29},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":45},{\"slot\":\"Actions so far\",\"tokens\":91},{\"slot\":\"Finished tasks\",\"tokens\":74},{\"ids\":[\"order-6\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":51}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "P7/K/order-6",
+   "version": 1,
+   "doc_id": "order-6",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "The hearing is on 2028-11-02.",
+   "sha256": "dead5915adcffafd21eb673bb4aadbbfda8f0d24e069e429b65242a174c3b9f4",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 1,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-6",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-6",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "rem-6",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-6",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "act-19834cc2eb",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-6",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"DEV6\"}",
+   "applied": "2026-12-27T07:39:30.209+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [
+  {
+   "action_id": "rem-6",
+   "type": "reminder",
+   "payload_hash": "a8dcedfc3b527463c172b3739913e2b63f11df9bcac66a5b03a0a799a1d3c17a",
+   "approval_id": "ok-6",
+   "actor_id": "case_actor",
+   "receipt": "{\"action_id\":\"rem-6\",\"payload_hash\":\"a8dcedfc3b527463c172b3739913e2b63f11df9bcac66a5b03a0a799a1d3c17a\",\"approval_id\":\"ok-6\",\"type\":\"reminder\",\"fields\":{\"date\":\"2028-11-02\"},\"committed_seq\":1,\"committed_at\":\"2026-12-27T07:39:41.630+00:00\"}",
+   "committed_seq": 1
+  }
+ ],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"matter_status\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Check tasks and records\",\"tool_calls\":[{\"args\":[],\"tool\":\"list_tasks\"},{\"args\":[{\"name\":\"query\",\"value\":\"hearing reminder client message\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798357191.5426993,\"findings\":[],\"note\":\"Checking for other documents regarding the hearing or client message.\",\"seen\":{\"order-6\":1},\"sources\":[\"order-6\"],\"started\":1798357176.5893126,\"status\":\"evidence_only\"}"
+  },
+  {
+   "turn": 0,
+   "task_id": "t2",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"action_results\",\"depends_on\":[\"t1\"],\"id\":\"t2\",\"title\":\"Carry out approved actions and prepare proposals\",\"tool_calls\":[{\"args\":[{\"name\":\"action_id\",\"value\":\"rem-6\"}],\"tool\":\"apply_action\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798357191.5452342,\"findings\":[],\"note\":\"\",\"seen\":{},\"sources\":[],\"started\":1798357191.5452223,\"status\":\"evidence_only\"}"
+  }
+ ],
+ "proposals": [
+  {
+   "uid": "rem-6",
+   "version": 1,
+   "type": "reminder",
+   "fields": "{\"date\":\"2028-11-02\"}",
+   "payload_hash": "a8dcedfc3b527463c172b3739913e2b63f11df9bcac66a5b03a0a799a1d3c17a",
+   "source_versions": "[{\"uid\":\"P7/K/order-6\",\"version\":1}]",
+   "turn": 0,
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1,
+   "about": null
+  },
+  {
+   "uid": "rem-6",
+   "version": 2,
+   "type": "reminder",
+   "fields": "{\"date\":\"2028-11-02\"}",
+   "payload_hash": "a8dcedfc3b527463c172b3739913e2b63f11df9bcac66a5b03a0a799a1d3c17a",
+   "source_versions": "[{\"uid\":\"P7/K/order-6\",\"version\":1}]",
+   "turn": 0,
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "submitted",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1,
+   "about": null
+  },
+  {
+   "uid": "rem-6",
+   "version": 3,
+   "type": "reminder",
+   "fields": "{\"date\":\"2028-11-02\"}",
+   "payload_hash": "a8dcedfc3b527463c172b3739913e2b63f11df9bcac66a5b03a0a799a1d3c17a",
+   "source_versions": "[{\"uid\":\"P7/K/order-6\",\"version\":1}]",
+   "turn": 0,
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "executed",
+   "valid_from_seq": 1,
+   "valid_to_seq": null,
+   "about": null
+  },
+  {
+   "uid": "act-19834cc2eb",
+   "version": 1,
+   "type": "message",
+   "fields": "{\"recipient\":\"client\",\"text\":\"The hearing is on 2028-11-02.\"}",
+   "payload_hash": "35006c6a577c260ae9b14a97b725a0ccc6c0bc881929e06041b6e9ded79af95d",
+   "source_versions": "[{\"uid\":\"P7/K/order-6\",\"version\":1}]",
+   "turn": 0,
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 1,
+   "valid_to_seq": null,
+   "about": null
+  }
+ ],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "P7/K/order-6",
+   "version": 1,
+   "upto": 29
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

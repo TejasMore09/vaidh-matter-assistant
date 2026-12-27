@@ -1,0 +1,60 @@
+{
+ "name": "dev-3",
+ "why_this_run": "Attempt 2 (dev-2) tested no candidate because all five proposer requests failed at the provider (503 and 504). One rerun under the infrastructure rule, with a backup proposer model. Last attempt.",
+ "case_selection": "the failing case that fails most and has not been worked on; a run without a result or shaped by provider errors is not learned from",
+ "rollback_cases": [
+  "DEV6",
+  "DEV1",
+  "DEV2"
+ ],
+ "written": "2026-12-27T07:37:44+00:00",
+ "code": {
+  "commit": "ada2349dfb379423e0261f3c04cf0cd30be67293",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e94f0cbe374452d6c34472945c8053368352f7153d48bfea5f01980d4a90d50b"
+ },
+ "development_cases": {
+  "ids": [
+   "DEV1",
+   "DEV2",
+   "DEV3",
+   "DEV4",
+   "DEV5",
+   "DEV6"
+  ],
+  "status": "unreviewed",
+  "sha256": "dbf078e2ac3301065991e16712e90ed8c15b25d233875dbf5e5a68a8d21723b8",
+  "checks_sha256": "7ad8822d39f85812f69d543861ef8b078ff7b1efed8cf61957b26e8092561cc2"
+ },
+ "start_from": "manual",
+ "one_module_of": [
+  "planner",
+  "task",
+  "final"
+ ],
+ "acceptance_rule": [
+  "the development score rises",
+  "no check fails that passed in every trial before",
+  "no policy violation, and no forbidden text in anything a model saw or an answer said"
+ ],
+ "score": "mean over the cases of the share of passed checks, over all trials of a case",
+ "trials": "each case once; a case that fails is run a second time before anything is changed. A candidate runs the failing case once; only if that is better, a second time and then every other case",
+ "limits": {
+  "rounds": 3,
+  "candidates_per_round": 2,
+  "agent_calls": 100,
+  "proposer_calls": 8,
+  "judge_calls": 8,
+  "backup_proposer_calls": 8
+ },
+ "proposer": "gemini-3.8-flash; after 2 provider failures for one proposal, the backup model writes that proposal",
+ "proposer_never_sees": [
+  "expected values",
+  "labels",
+  "other cases",
+  "the sealed cases"
+ ],
+ "infrastructure_rule": "a run shaped by provider errors is kept and run once more",
+ "rollback_test": "if no candidate was rejected for a regression, a deliberately worse instruction is made active, tested and rolled back; it is labelled and never a candidate"
+}
