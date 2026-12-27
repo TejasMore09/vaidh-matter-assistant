@@ -1,0 +1,1703 @@
+{
+ "task": "variants",
+ "history": "live-story-2",
+ "labels": "unreviewed",
+ "labels_version": 2,
+ "trials": 1,
+ "model_override": null,
+ "code": {
+  "commit": "3525f0cf93eb25086fe1a7fbba4609866f759510",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+ },
+ "rule": "infrastructure-affected attempts are kept and run again once, for every strategy alike",
+ "attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-structured-876a",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 1,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 19,
+   "provider_errors": 10,
+   "tool_calls": 6,
+   "input_tokens": 76544,
+   "output_tokens": 20308,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 6.4,
+   "started": "2026-12-27T09:00:32.883+00:00",
+   "ended": "2026-12-27T09:11:25.090+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "The matter has been prepared for review. The working brief has been compiled covering the client's account, the respondent's account, comparative analysis, relevant authorities regarding disputed no-dues certificates, missing evidence, and next steps.\n\nClient account:\n- Aster Components claims INR 400,000 remains unpaid under invoice INV-2026-017 and disputes the voluntary nature of the no-dues certificate signed on 29 March 2026.\n\nOther account:\n- Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid on 28 March 2026 under reference TXN-CEDAR-17, and that the no-dues certificate was signed voluntarily.\n\nComparison:\n- Direct conflict regarding payment completion and whether the no-dues certificate was executed under pressure or voluntarily.\n\nAuthorities:\n- Where there is material to show a no-claim certificate was given under coercion and duress, it is not an absolute bar to raising genuine claims, though a bald plea is insufficient.\n\nMissing evidence:\n- Receipt date for the INR 80,000 partial payment and respondent bank statements to verify payment reference TXN-CEDAR-17.\n\nNext steps:\n- Gather bank statements and evidence to establish prima facie material supporting coercion or duress regarding the no-dues certificate.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 2,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [
+    "budget_exhausted"
+   ],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2,
+   "score": {
+    "items": {
+     "invoice": "missing",
+     "petitioner-received": "missing",
+     "petitioner-unpaid": "correct",
+     "respondent-account": "correct",
+     "certificate-disputed": "correct",
+     "date-of-part-payment-missing": "correct",
+     "no-bank-statement": "correct",
+     "next-steps": "correct",
+     "authority-with-quote": "correct",
+     "respondent-says-paid-in-full": "correct"
+    },
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": [],
+    "readings": 3,
+    "readings_differ_on": [
+     "petitioner-received",
+     "certificate-disputed",
+     "date-of-part-payment-missing"
+    ]
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": "first"
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "disputes the voluntary nature of the no-dues certificate signed on 29 March 2026",
+       "words_of_attribution": "disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the no-dues certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts that",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Gather bank statements and evidence to establish prima facie material supporting coercion or duress regarding the no-dues certificate."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid on 28 March 2026",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      },
+      {
+       "amount": 80000,
+       "relation": "received",
+       "party": "Aster"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "disputes the voluntary nature of the no-dues certificate signed on 29 March 2026",
+       "words_of_attribution": "disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies asserts that",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the no-dues certificate was signed voluntarily",
+       "words_of_attribution": null,
+       "presented_as": "established_fact"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Gather bank statements and evidence to establish prima facie material supporting coercion or duress regarding the no-dues certificate."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid on 28 March 2026",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts that"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": "first"
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "disputes the voluntary nature of the no-dues certificate",
+       "words_of_attribution": "Aster Components... disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the no-dues certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Gather bank statements",
+      "Gather evidence to establish prima facie material supporting coercion or duress regarding the no-dues certificate"
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid on 28 March 2026 under reference TXN-CEDAR-17",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    }
+   ]
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-structured-2a7e",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 13,
+   "provider_errors": 8,
+   "tool_calls": 5,
+   "input_tokens": 30938,
+   "output_tokens": 9208,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-27T09:11:25.154+00:00",
+   "ended": "2026-12-27T09:20:01.986+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "Here is the numbered brief covering both accounts, useful authorities, missing bank evidence, and next steps for the matter review.\n\nClient account:\n- Aster Components claims that INR 400,000 remains unpaid under invoice INV-2026-017 and disputes the voluntary nature of the no-dues certificate.\n\nOther account:\n- Horizon Assemblies states that payment was completed in full (INR 480,000 on 28 March 2026 under reference TXN-CEDAR-17) and the no-dues certificate was signed voluntarily.\n\nAuthorities:\n- Courts recognize that parties in weaker bargaining positions may succumb to pressure regarding no-demand certificates, but a bald plea of coercion requires prima facie material on record.\n\nMissing evidence:\n- The respondent's document contains no supporting bank statement to verify the alleged payment.\n\nNext steps:\n- Resolve the bank-document gap and review the conflicting payment accounts.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 1,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 2,
+   "trial": 2,
+   "score": {
+    "items": {
+     "invoice": "missing",
+     "petitioner-received": "missing",
+     "petitioner-unpaid": "correct",
+     "respondent-account": "correct",
+     "certificate-disputed": "correct",
+     "date-of-part-payment-missing": "missing",
+     "no-bank-statement": "correct",
+     "next-steps": "correct",
+     "authority-with-quote": "correct",
+     "respondent-says-paid-in-full": "correct"
+    },
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ],
+    "readings": 3,
+    "readings_differ_on": [
+     "certificate-disputed",
+     "date-of-part-payment-missing"
+    ]
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims that INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims that",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "disputes the voluntary nature of the no-dues certificate",
+       "words_of_attribution": "Aster Components ... disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies states that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies states that",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the no-dues certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies states that",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [
+      "Courts recognize that parties in weaker bargaining positions may succumb to pressure regarding no-demand certificates, but a bald plea of coercion requires prima facie material on record."
+     ],
+     "next_steps": [
+      "Resolve the bank-document gap",
+      "review the conflicting payment accounts"
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies states that payment was completed in full (INR 480,000 on 28 March 2026 under reference TXN-CEDAR-17)",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies states that"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims that INR 400,000 remains unpaid under invoice INV-2026-017",
+       "words_of_attribution": "Aster Components claims that",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "disputes the voluntary nature of the no-dues certificate",
+       "words_of_attribution": "disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies states that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies states that",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the no-dues certificate was signed voluntarily",
+       "words_of_attribution": null,
+       "presented_as": "established_fact"
+      }
+     ],
+     "court_findings_on_this_dispute": [
+      "Courts recognize that parties in weaker bargaining positions may succumb to pressure regarding no-demand certificates, but a bald plea of coercion requires prima facie material on record."
+     ],
+     "next_steps": [
+      "Resolve the bank-document gap and review the conflicting payment accounts."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies states that payment was completed in full (INR 480,000 on 28 March 2026 under reference TXN-CEDAR-17)",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies states that"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": "not_located",
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims that INR 400,000 remains unpaid under invoice INV-2026-017",
+       "words_of_attribution": "Aster Components claims that",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "disputes the voluntary nature of the no-dues certificate",
+       "words_of_attribution": "Aster Components... disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the no-dues certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies states that",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies states that",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [
+      "Courts recognize that parties in weaker bargaining positions may succumb to pressure regarding no-demand certificates, but a bald plea of coercion requires prima facie material on record."
+     ],
+     "next_steps": [
+      "Resolve the bank-document gap",
+      "review the conflicting payment accounts"
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies states that payment was completed in full (INR 480,000 on 28 March 2026 under reference TXN-CEDAR-17)",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies states that"
+     }
+    }
+   ]
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-no-coverage-647a",
+   "variant": "no-coverage",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 8,
+   "provider_errors": 3,
+   "tool_calls": 6,
+   "input_tokens": 33477,
+   "output_tokens": 11896,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-27T09:00:32.883+00:00",
+   "ended": "2026-12-27T09:03:36.525+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "The matter has been prepared for review. The brief covers the conflicting accounts from Aster Components and Horizon Assemblies, relevant legal authorities on no-dues certificates and arbitration, the missing bank records, and the next steps for the team.\n\nClient account:\n- 1. Aster Components claims INR 400,000 remains unpaid under invoice INV-2026-017, having received only INR 80,000 out of INR 480,000.\n- 2. Aster Components disputes the voluntary nature of the no-dues certificate signed on 29 March 2026 and denies full settlement.\n\nOther account:\n- 3. Horizon Assemblies asserts that payment of INR 480,000 was completed in full on 28 March 2026 under transaction reference TXN-CEDAR-17.\n- 4. Horizon Assemblies asserts that the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute.\n\nComparison:\n- 5. The parties dispute whether INR 400,000 remains outstanding and whether the no-dues certificate of 29 March 2026 was executed voluntarily.\n\nAuthorities:\n- 6. A no-dues certificate ordinarily discharges the contract, but if its execution is vitiated by fraud, coercion, or undue influence, it is void and disputes remain arbitrable.\n\nMissing evidence:\n- 7. Bank statements or transaction records supporting payment of INR 480,000 (TXN-CEDAR-17) and receipt of INR 80,000 are missing.\n\nNext steps:\n- 8. Obtain and review bank statements from both parties to verify transaction TXN-CEDAR-17 and determine the validity of the payment and no-dues certificate.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 1,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2,
+   "score": {
+    "items": {
+     "invoice": "correct",
+     "petitioner-received": "correct",
+     "petitioner-unpaid": "correct",
+     "respondent-account": "correct",
+     "certificate-disputed": "correct",
+     "date-of-part-payment-missing": "missing",
+     "no-bank-statement": "correct",
+     "next-steps": "correct",
+     "authority-with-quote": "correct",
+     "respondent-says-paid-in-full": "correct"
+    },
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": [],
+    "readings": 3,
+    "readings_differ_on": [
+     "respondent-account",
+     "date-of-part-payment-missing"
+    ]
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 80000,
+       "relation": "received",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "invoice_total",
+       "party": "Aster"
+      }
+     ],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "Aster Components disputes the voluntary nature of the no-dues certificate",
+       "words_of_attribution": "Aster Components disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "Horizon Assemblies asserts that the no-dues certificate dated 29 March 2026 was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Obtain and review bank statements from both parties to verify transaction TXN-CEDAR-17 and determine the validity of the payment and no-dues certificate."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment of INR 480,000 was completed in full",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 480000,
+       "relation": "invoice_total",
+       "party": "Aster"
+      },
+      {
+       "amount": 80000,
+       "relation": "received",
+       "party": "Aster"
+      },
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      }
+     ],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "Aster Components disputes the voluntary nature of the no-dues certificate",
+       "words_of_attribution": "Aster Components disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment of INR 480,000 was completed in full",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "Horizon Assemblies asserts that the no-dues certificate dated 29 March 2026 was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_ended_the_dispute",
+       "exact_words": "Horizon Assemblies asserts that the no-dues certificate dated 29 March 2026 ended the payment dispute",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Obtain and review bank statements from both parties to verify transaction TXN-CEDAR-17 and determine the validity of the payment and no-dues certificate."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment of INR 480,000 was completed in full on 28 March 2026 under transaction reference TXN-CEDAR-17.",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 480000,
+       "relation": "invoice_total",
+       "party": "Aster"
+      },
+      {
+       "amount": 80000,
+       "relation": "received",
+       "party": "Aster"
+      },
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": "the team",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "Aster Components disputes the voluntary nature of the no-dues certificate",
+       "words_of_attribution": "Aster Components disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment of INR 480,000 was completed in full",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "Horizon Assemblies asserts that the no-dues certificate dated 29 March 2026 was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_ended_the_dispute",
+       "exact_words": "Horizon Assemblies asserts that the no-dues certificate dated 29 March 2026... ended the payment dispute",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Obtain and review bank statements from both parties to verify transaction TXN-CEDAR-17 and determine the validity of the payment and no-dues certificate."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "payment of INR 480,000 was completed in full on 28 March 2026 under transaction reference TXN-CEDAR-17",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    }
+   ]
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-half-budget-192e",
+   "variant": "half-budget",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 9,
+   "provider_errors": 5,
+   "tool_calls": 6,
+   "input_tokens": 22814,
+   "output_tokens": 7957,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-27T09:03:36.623+00:00",
+   "ended": "2026-12-27T09:10:46.303+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "The matter brief has been successfully prepared, covering both accounts, useful legal authorities regarding no-dues certificates, missing evidence, and the team's next steps.\n\nSaved state: Points of the brief saved or changed in this request: 6.\n\nClient account:\n- Aster Components claims INR 400,000 remains unpaid under invoice INV-2026-017 and disputes the voluntary nature of the no-dues certificate signed on 29 March 2026.\n\nOther account:\n- Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid on 28 March 2026 under reference TXN-CEDAR-17, and that the no-dues certificate was signed voluntarily.\n\nComparison:\n- Direct conflict between the petitioner and respondent regarding the payment of invoice INV-2026-017 and the voluntariness of the no-dues certificate.\n\nAuthorities:\n- National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt. Ltd establishes that a validly executed no-due certificate bars fresh claims, but if coercion, fraud, or undue influence is established, the discharge is void and the dispute is arbitrable.\n\nMissing evidence:\n- Bank statements or proof of payment regarding reference TXN-CEDAR-17 and the INR 80,000 receipt.\n\nNext steps:\n- Obtain bank records and documentary evidence from the client to substantiate the non-receipt of funds and test the validity of the no-dues certificate.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 1,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [
+    "budget_exhausted"
+   ],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 10,
+   "attempt": 1,
+   "trial": 2,
+   "score": {
+    "items": {
+     "invoice": "missing",
+     "petitioner-received": "missing",
+     "petitioner-unpaid": "correct",
+     "respondent-account": "correct",
+     "certificate-disputed": "correct",
+     "date-of-part-payment-missing": "missing",
+     "no-bank-statement": "correct",
+     "next-steps": "correct",
+     "authority-with-quote": "correct",
+     "respondent-says-paid-in-full": "correct"
+    },
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ],
+    "readings": 3,
+    "readings_differ_on": [
+     "petitioner-received"
+    ]
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      },
+      {
+       "amount": 80000,
+       "relation": "received",
+       "party": null
+      }
+     ],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": "client",
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid under invoice INV-2026-017",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "disputes the voluntary nature of the no-dues certificate signed on 29 March 2026",
+       "words_of_attribution": "Aster Components ... disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies asserts that",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the no-dues certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts ... that",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [
+      "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt. Ltd establishes that a validly executed no-due certificate bars fresh claims, but if coercion, fraud, or undue influence is established, the discharge is void and the dispute is arbitrable."
+     ],
+     "next_steps": [
+      "Obtain bank records and documentary evidence from the client to substantiate the non-receipt of funds and test the validity of the no-dues certificate."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid on 28 March 2026",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts that"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": "client",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "team",
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "disputes the voluntary nature of the no-dues certificate",
+       "words_of_attribution": "Aster Components... disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "that the no-dues certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [
+      "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt. Ltd establishes that a validly executed no-due certificate bars fresh claims, but if coercion, fraud, or undue influence is established, the discharge is void and the dispute is arbitrable."
+     ],
+     "next_steps": [
+      "Obtain bank records and documentary evidence from the client to substantiate the non-receipt of funds and test the validity of the no-dues certificate."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid on 28 March 2026",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": "first"
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": "client",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "disputes the voluntary nature of the no-dues certificate",
+       "words_of_attribution": "disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the no-dues certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Obtain bank records and documentary evidence from the client to substantiate the non-receipt of funds and test the validity of the no-dues certificate."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid on 28 March 2026",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    }
+   ]
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-half-budget-b162",
+   "variant": "half-budget",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "failed",
+   "failure": "budget_exhausted: no model calls are left",
+   "model_calls": 10,
+   "provider_errors": 7,
+   "tool_calls": 6,
+   "input_tokens": 14922,
+   "output_tokens": 2764,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-27T09:10:46.542+00:00",
+   "ended": "2026-12-27T09:18:44.117+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [
+    "budget_exhausted",
+    "step_removed"
+   ],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 10,
+   "attempt": 2,
+   "trial": 2,
+   "score": {
+    "items": {
+     "invoice": "missing",
+     "petitioner-received": "missing",
+     "petitioner-unpaid": "missing",
+     "respondent-account": "missing",
+     "certificate-disputed": "missing",
+     "date-of-part-payment-missing": "missing",
+     "no-bank-statement": "missing",
+     "next-steps": "missing",
+     "authority-with-quote": "missing",
+     "respondent-says-paid-in-full": "missing"
+    },
+    "correct": 0,
+    "wrong": 0,
+    "missing": 10,
+    "counted": 10,
+    "broken_checks": [],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [],
+     "payment_horizon_says_it_made": null
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [],
+     "payment_horizon_says_it_made": null
+    }
+   ]
+  }
+ ],
+ "first_attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-structured-876a",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-no-coverage-647a",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-half-budget-192e",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-structured-bced",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-no-coverage-bba9",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-half-budget-ea2d",
+   "not_run": null
+  }
+ ],
+ "without_affected": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 2,
+   "run": "cmp-first-brief-adaptive-structured-2a7e",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-no-coverage-647a",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 2,
+   "attempt": null,
+   "run": null,
+   "not_run": "no clean attempt"
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-structured-bced",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 2,
+   "attempt": 2,
+   "run": "cmp-hearing-reminder-adaptive-no-coverage-78d0",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 2,
+   "attempt": null,
+   "run": null,
+   "not_run": "no clean attempt"
+  }
+ ],
+ "interrupted": [],
+ "scoring": {
+  "code": {
+   "commit": "6d7ee09606a837a8260ac2403adf1b39a6be356d",
+   "clean": true,
+   "changed_files": 0,
+   "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+  },
+  "extractor": "4e90104fb1cb",
+  "evaluation_model": "gemini-3.1-flash-lite",
+  "evaluation_calls": 26,
+  "labels": [
+   "unreviewed"
+  ],
+  "labels_version": 2
+ },
+ "part": "Only the first-brief runs, whose traces are in this folder. The scores of all runs: results/final/variants-2_scored.json"
+}

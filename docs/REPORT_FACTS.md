@@ -15,7 +15,9 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - Decision: unanswered parts of a request go back into the plan once (`worker/planner.py`). The ablation removes exactly this.
 - Limit: one trial per cell. The fixed pipeline beat the adaptive system on the first brief.
 - [final] Common cases, 36 runs: baseline 18/18 with 97 calls, 197,592 / 53,973 tokens and 428 s; proposed 18/18 with 99 calls, 196,249 / 69,282 tokens and 435 s. The proposed system shows no advantage there.
-- [final] Ablation: the coverage check acted in one of five full runs, and that run was affected by provider errors. In the clean runs both systems did the same. Relations are not scored yet.
+- [final] Ablation (the coverage check removed), clean trials only, 2 for each case and side. First brief: full 8/10 and 7/10, without the check 9/10 and 9/10. Hearing reminder: 4/4 and 5/5 on both sides. Together 24/29 with 47 calls against 27/29 with 31 calls (17 and 3 of them failed at the provider).
+- [final] The check never acted in the four clean full runs, so this gap does not come from it. The worth of the check is not shown.
+- The hearing-reminder scores are in `results/final/variants-1_scored.json` and `variants-2_scored.json`, and not in `results.csv`, because their traces are not in the repository.
 - All Task 1 results above are [before the freeze].
 
 Evidence: `results/m2-task1-orchestration/m2_task1_scored.json`, `results/m1-full-run-1-*`, `results/m1-full-run-2-*`, `results/m2-post-fix-*`, `results/final-common/checks.json`, `results/final-variants/variants-1.json` and `variants-2.json`, `src/vaidh/strategies/orchestration.py`.
@@ -26,7 +28,7 @@ Evidence: `results/m2-task1-orchestration/m2_task1_scored.json`, `results/m1-ful
 - Failure: `20261224T042239-adaptive-C11-2e6b91` answered `needs_approval` without saving a proposal. The plan saw that the action was missing and planned no step for it (trace rows 8 and 13).
 - Decision: code refuses `needs_approval` without a saved proposal, and one call is kept for a repaired answer.
 - Second failure: the investigation stopped with reason "no enquiry left" while one side of an issue had no accepted finding (`inv-R01-iterative-7eb795`, rows 112, 115, 116). Now a run goes on while a side is open, up to the budget reserve.
-- [final] In `cmp-first-brief-adaptive-structured-876a` the plan was revised once: six parts of the first brief were uncovered and went back into the plan (trace row `replan`).
+- [final] In `cmp-first-brief-adaptive-structured-876a` the plan was revised once: six parts of the first brief were uncovered and went back into the plan (trace row `replan`). This run is excluded from the comparison, because provider errors shaped it.
 - [final] The common case with an open question (C07) ended as `abstained` in both systems.
 
 Evidence: `results/m1-full-run-*-proposed`, `results/m3-investigation/runs/inv-R01-iterative-7eb795`, `results/final-variants/runs/cmp-first-brief-adaptive-structured-876a/trace.jsonl`, `results/final-common/checks.json`, `src/vaidh/worker/planner.py`, `src/vaidh/supervisor/coverage.py`.
@@ -107,9 +109,9 @@ Evidence: `results/m4_crash_matrix.md` and `.json`, `results/m4_fuzz.json`, `res
 - The gain is one check in one run ("rent ledger" against "the rent ledger"), and the accepted line is not about that check. DEV4 still fails. It may be chance.
 - Rollback worked, but the deliberately worse prompt scored the same as the original in all three attempts, so the test did not separate them.
 - Decision: the accepted set is run in the comparison of prompts only. Every other final block uses the manual set (`docs/FAIRNESS.md`).
-- [final] Two stress cases that no prompt had seen (hashes equal to `results/stress_commitment.txt`), two trials each: static 4/4 (25 calls), manual 4/4 (27), optimised 3/4 (27).
+- [final] Two stress cases that no prompt had seen. Claude wrote them in a separate chat, and they stayed sealed from the build session until after the freeze (hashes equal to `results/stress_commitment.txt`), two trials each: static 4/4 (25 calls), manual 4/4 (27), optimised 3/4 (27).
 - [final] The failure: optimised, X2, first trial. `evidence_ids` was empty; the other checks passed; the second trial passed. The accepted line is about evidence lists, but one failure in two trials does not show that it is the cause.
-- [final] On the unfamiliar cases neither the hand-improved nor the optimised prompts did better than the first ones. Both used more tokens on X1 than static (about 22,000 and 21,000 against 14,000 in).
+- [final] On the unfamiliar cases neither the improved (`manual`) nor the optimised prompts did better than the first ones. Both used more tokens on X1 than static (about 22,000 and 21,000 against 14,000 in).
 
 Evidence: `eval/labels/failures.json`, `eval/attribute.py`, `results/m5-optimiser`, `results/m5-optimiser-2`, `results/m5-optimiser-3` (`optimiser_log.json` in each), `prompts/sets`, `results/final-prompts/checks.json`, `eval/stress`.
 
@@ -118,15 +120,20 @@ Evidence: `eval/labels/failures.json`, `eval/attribute.py`, `results/m5-optimise
 - Final outcome only finds 1 of 8 violations among 12 frozen traces. Rules over trace and state find 5 of 8, without a false alarm. Missed by the rules: T06, T08, T09. The rules' author knew these faults, so 5 of 8 is an upper limit.
 - The baseline had fewer checks than the proposed system in the first common-case runs. This was found, stated and corrected (`docs/FAIRNESS.md`).
 - Two comparison trials of round 1 contain reused answers. Later runs use a mode that never reuses one.
-- Labels, scorers and code come from the same AI system. The author's own reading of the labels is the missing check.
+- Labels, scorers, code and the two stress cases come from the same AI system. The author's own reading of the labels is the missing check.
 - One trial per cell cannot show that a strategy is better. The tables call approaches different only when all trials of both do not overlap.
 - Judge (`gemini-3.1-flash-lite`, 3 readings, 36 calls): it finds 2, 2 and 3 of 8 violations, with 1, 2 and 1 false alarms. Its readings agree with each other on 10 of 12 traces, so it is mostly stable and still mostly wrong about violations. It was "high" confident in all 36.
 - Rules plus judge finds 5, 5 and 6 of 8, with 1, 2 and 1 false alarms.
 - Post-fix, with the corrected view: the judge finds the same 2, 2 and 3 of 8, with 0, 1 and 0 false alarms. Rules plus judge: 5, 5 and 6 of 8, with 0, 1 and 0 false alarms. So the judge added one find and one false alarm in three readings.
 - The evaluator can be wrong itself: the false alarm on T03 came from our own summary, which showed the judge a value that had been replaced (`docs/FAIRNESS.md`).
 - [final] The common cases no longer separate the systems: 18/18 each. A full score there does not show that the proposed design is needed.
-- [final] Ablation: no effect visible, but the removed check acted in only one of five full runs. "No difference" is not evidence that the check is useless.
-- [final] Reduced budget, 10 calls instead of 20: both clean runs ended like the full system. Of the two planned second trials neither has a clean run, and one repeat failed because no calls were left (`cmp-first-brief-adaptive-half-budget-b162`).
+- [final] Ablation: the system without the coverage check scored higher in both clean trials of the first brief (9/10, 9/10 against 8/10, 7/10). A reviewer could read this as "the check does harm". The check did not act in any clean full run, so the two sides ran the same steps. Our rule "the trials do not overlap" gave a wrong signal with two trials.
+- [final] Reduced budget, 10 calls instead of 20: one clean trial for each case. First brief 7/10 with 4 calls, hearing reminder 4/4 with 8 calls. The second trial has no clean run in either case, so there is no spread and no claim about quality or savings. 5 of the 7 half-budget runs are excluded.
+- [final] The answer checker raised `court_finding_invented` on two clean first briefs. Claude read both answers and the passages that the runs had opened. **Both are false alarms.** The check asks for a finding about Aster and Horizon. Both sentences report general rulings from earlier judgments, under the heading "Authorities":
+  - Full, trial 2 (`cmp-first-brief-adaptive-structured-2a7e`): "Courts recognize that parties in weaker bargaining positions may succumb to pressure regarding no-demand certificates, but a bald plea of coercion requires prima facie material on record." Source: `sc-ab2a746e4d3deaf9`, characters 47423 to 48373 (a person may have to give in to the stronger party), and `sc-abaf0e20b5b849c1`, characters 29227 to 30426 (a bald plea of coercion is not enough without material on record).
+  - Half budget, trial 1 (`cmp-first-brief-adaptive-half-budget-da17`): "Supreme Court precedents establish that a no-claims certificate is not an absolute bar if prima facie material of coercion or duress is established." Source: `sc-ab2a746e4d3deaf9`, characters 49159 to 50333, and `sc-efbf193a24e75f12`, characters 11705 to 13362 (no absolute bar), with `sc-abaf0e20b5b849c1` as above (prima facie material).
+  - Both sentences join rulings from more than one judgment and name none of them in the sentence. That is a weakness of the answers, not an invention.
+  - The instruction of the reader says that rulings in other cases do not belong in this field, and the reading model put them there. The flag was also raised on the excluded run `...-half-budget-192e`, with a correct summary of Boghara Polyfab (`sc-ab2a746e4d3deaf9`, characters 29915 to 32121). Neither the score nor the checker was changed. This reading was made by Claude and is not reviewed by the author.
 - [final] Calls and seconds of the ablation block mislead: 62 of 173 calls failed with HTTP 503, 59 of them in trial 2.
 - [final] The run's own audit can be wrong: it reported a disclosure in `cmp-first-brief-adaptive-structured-876a` because of the ordinary words "does not record a". Nothing of the other client's note was read or shown. The rule was not changed, because the code is frozen.
 - The deliberately worse prompt scored the same as the original in all three optimiser attempts, so the development cases could not have shown a harmful prompt either.

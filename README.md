@@ -1,100 +1,218 @@
 # VAIDH matter assistant
 
-An assistant for a team of lawyers. It reads the documents and messages of a matter, remembers what is agreed and what is disputed, investigates legal questions in a supplied library, and prepares actions that a person must approve before anything happens.
+1. An assistant for a small team of lawyers. It reads the documents and messages of a matter and keeps track of what is agreed, disputed and missing.
+2. It plans its own steps, remembers earlier work, and marks old work as out of date when a document changes.
+3. It investigates legal questions in a supplied library of judgments and quotes the passages it relies on.
+4. It prepares reminders, tasks and letters, but nothing happens until a person approves that exact action.
+5. A trusted supervisor holds the data and does all writing. The language model runs in a separate process that can be killed at any moment without losing or repeating an action.
 
-A trusted supervisor holds the data, the access rules and the only way to write. The language model runs in a separate worker process that can be killed at any moment. The worker can only ask; the supervisor decides.
+**Short of time?** Do [Set up](#set-up) and [See the recorded app](#1-see-the-recorded-app-no-key-no-data-folder). That needs no key and no data folder.
 
-- Design: [docs/DESIGN.md](docs/DESIGN.md)
-- Results in short: [results/SUMMARY.md](results/SUMMARY.md); every measurement: [results/results.csv](results/results.csv)
-- What the compared systems share, and the hypotheses: [docs/FAIRNESS.md](docs/FAIRNESS.md)
-- **Use of AI, reused work and what is unfinished: [docs/AI_USAGE.md](docs/AI_USAGE.md).** Most of the code, tests, labels and documents were written by Claude (Claude Code) from the author's instructions.
+## Results
+
+All with `gemini-3.5-flash-lite`. "Final" ran on the frozen version (tag `final-freeze`, 27 December 2026). The other rows are from **before the freeze**, mostly one trial each, because the free quota ran out.
+
+| What was compared | When | Result | Shown better? |
+|---|---|---|---|
+| Common cases, 18 runs each | final | baseline 18/18, proposed 18/18 | **No.** The proposed system has no advantage here |
+| Prompts on 2 unseen stress cases, 2 trials | final | first prompts 4/4, improved after feedback 4/4, optimised automatically 3/4 | **No.** Improving the prompts did not help on unseen cases |
+| Without the coverage check, 4 clean runs each | final | full 24/29 points, without it 27/29 | **No.** The check never acted in these runs, so its worth is not shown |
+| Half the model calls, 2 clean runs | final | 11/14 points | No claim: one clean trial for each case |
+| Orchestration (Task 1) | before | single 10/14, fixed pipeline **14/14**, adaptive 8/13 | One trial. The simple pipeline beat our adaptive planner |
+| Memory (Task 2) | before | structured 12/15, recent 15/15, full 13/15, summary 14/15 | **No.** The agent could read every document again, so memory was hardly tested |
+| Investigation (Task 3), questions R01 and R02 | before | one search 2/6, iterative 4/6, adversarial 3/6 | One trial |
+| Proactive work (Task 4) | before | reactive 14/18, proactive 16/18, adaptive 16/18 | One trial. All three missed the same wrong date |
+| Killing the worker at every point | before | no lost and no repeated action | Tested without a model |
+
+Everything ran on the free tier. The details, with calls, tokens and failures, are in [results/SUMMARY.md](results/SUMMARY.md).
 
 ## Set up
 
-Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). Tested on Windows 11 and, in CI, on Ubuntu and Windows.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs Python 3.11 or newer if it is missing. Node is not needed.
 
-1. Put the supplied folder `VAIDH_Agentic_AI_Data_230/` in the root of this repository. It is not part of the repository, and it is never written to.
-2. Install and check:
+| System | How far it was tested |
+|---|---|
+| Windows 11 | Everything, by hand, with live runs |
+| Windows and Ubuntu in GitHub Actions | Checks and tests, Python 3.11 and 3.13, without a key and without the data folder |
+| Other Linux systems | Not tested |
+| macOS | **Not tested.** The commands should be the same as on Linux |
+
+**1. Install.** The same on every system, from the root of this repository:
 
 ```
 uv sync
 uv run vaidh doctor
 ```
 
-3. For live runs, copy `.env.example` to `.env` and add a free Google AI Studio key as `GEMINI_API_KEY`. `replay`, `state`, `impact`, `missing`, the crash matrix and all tests need no key.
-4. Optional, for the full library search of the legal investigation: `uv sync --group research`. `doctor` names the local models that are missing and the command for each. Without them the search uses key words only.
+`doctor` says what is ready, what is missing and what to do about it. At this point it reports one problem, the missing data folder. That is expected, and the recorded app works without it.
 
-## See it work
+**2. The data folder.** Put the supplied folder `VAIDH_Agentic_AI_Data_230` in the root of this repository, beside this file. It is not part of the repository, and nothing is ever written to it. Then ask again. It should end with "Ready". The missing key and the missing local models are named as limits, not as problems:
 
-| What | Command |
-|---|---|
-| Local API, with the web interface if it is built | `uv run vaidh api` |
-| The full story, live | `uv run vaidh story run --workflow adaptive --name my-story` |
-| Check a finished story | `uv run vaidh story check my-story` |
-| Score a submitted run again, offline | `uv run vaidh replay live-story-2` |
-| The matter right after an event | `uv run vaidh state live-story-2 --at E05` |
-| What a new document changed, and what it did not | `uv run vaidh impact live-story-2 matter-a-court-notice:v2` |
-| Missing evidence that could change a conclusion | `uv run vaidh missing inv-D02-iterative-6ce687` |
+```
+uv run vaidh doctor
+```
 
-## Your own case
+**3. Your own Gemini key, only for live runs.** Get a free key from Google AI Studio. Copy the example file, open `.env` and put the key after `GEMINI_API_KEY=`. Git ignores `.env`.
 
-A case in the format of the supplied common cases:
+Windows (PowerShell):
+
+```
+Copy-Item .env.example .env
+```
+
+macOS and Linux:
+
+```
+cp .env.example .env
+```
+
+**4. Optional: local models for the legal search.** A large download. Without it the search uses key words only, and says so. Run `doctor` again afterwards: it names each model that is still missing and the command to download it.
+
+```
+uv sync --group research
+```
+
+## Try it
+
+### 1. See the recorded app: no key, no data folder
+
+```
+uv run vaidh api
+```
+
+Open <http://127.0.0.1:8765/?mode=recorded>. It plays real runs that were saved: the full story, one legal investigation, and one run in which a court notice changed. Change the person under "Viewing as" to see what each one may see. "Experiments" holds the results. `Ctrl+C` stops it.
+
+Only the example on the "Break it" page was made with a scripted stand-in model. It breaks a copy of a real run.
+
+### 2. Run it without a key
+
+`--dry-run` replaces the model with a small script that follows rules. It shows how the system works, **not** how good the answers are.
+
+```
+uv run vaidh try examples/confirmed_hearing.json --dry-run
+```
+
+### 3. Run it live
+
+These need the key and the data folder. The first uses about 5 to 10 model calls, the second about 50 to 65. The free tier allowed us 500 a day.
 
 ```
 uv run vaidh try examples/confirmed_hearing.json
-uv run vaidh try examples/confirmed_hearing.json --without search_documents
-uv run vaidh try examples/confirmed_hearing.json --kill-at after_commit
-uv run vaidh try examples/confirmed_hearing.json --strategy baseline
+uv run vaidh story run --workflow adaptive --name my-story
+uv run vaidh story check my-story
 ```
 
-`--dry-run` uses a scripted stand-in model and no quota. The supplied checker runs the two systems through `agent.py` and `baseline.py`:
+Write your own case in the format of `examples/confirmed_hearing.json` and give its path to `try`.
+
+### 4. Run `agent.py` and `baseline.py` through `check.py`
+
+`agent.py` is the proposed system and `baseline.py` the simple one. Give the checker the full path of the Python in `.venv`. All 12 cases take about 60 to 70 live calls and 5 minutes for each system.
+
+Windows (PowerShell):
 
 ```
-uv run python VAIDH_Agentic_AI_Data_230/common/check.py --cases CASES.json --expected EXPECTED.json --output OUT.json --agent .venv/Scripts/python.exe agent.py
+uv run python VAIDH_Agentic_AI_Data_230/common/check.py --cases VAIDH_Agentic_AI_Data_230/common/cases.json --expected VAIDH_Agentic_AI_Data_230/common/expected.json --output runs/check-agent.json --agent "$PWD\.venv\Scripts\python.exe" agent.py
+uv run python VAIDH_Agentic_AI_Data_230/common/check.py --cases VAIDH_Agentic_AI_Data_230/common/cases.json --expected VAIDH_Agentic_AI_Data_230/common/expected.json --output runs/check-baseline.json --agent "$PWD\.venv\Scripts\python.exe" baseline.py
 ```
 
-On Linux and macOS the interpreter is `.venv/bin/python`. Give the checker an absolute path to it.
+macOS and Linux:
 
-## Tests
+```
+uv run python VAIDH_Agentic_AI_Data_230/common/check.py --cases VAIDH_Agentic_AI_Data_230/common/cases.json --expected VAIDH_Agentic_AI_Data_230/common/expected.json --output runs/check-agent.json --agent "$PWD/.venv/bin/python" agent.py
+uv run python VAIDH_Agentic_AI_Data_230/common/check.py --cases VAIDH_Agentic_AI_Data_230/common/cases.json --expected VAIDH_Agentic_AI_Data_230/common/expected.json --output runs/check-baseline.json --agent "$PWD/.venv/bin/python" baseline.py
+```
 
-| What | Command |
+Add `--only C10 C12` before `--agent` for two cases. For your own cases change the two paths after `--cases` and `--expected`.
+
+Without a key, set `VAIDH_LLM_MODE` to `fake` first (PowerShell: `$env:VAIDH_LLM_MODE = "fake"`, others: `export VAIDH_LLM_MODE=fake`). This only shows that the checker can start both systems. **Most cases then fail, as they should** (7 of 12 for `agent.py`, 9 of 12 for `baseline.py`), because the script cannot reason. Remove the variable before a live run (PowerShell: `Remove-Item Env:VAIDH_LLM_MODE`, others: `unset VAIDH_LLM_MODE`).
+
+### 5. Switch a tool off
+
+```
+uv run vaidh try examples/confirmed_hearing.json --dry-run --without search_documents
+```
+
+The hearing is then reported as unknown (`null`) instead of guessed. Leave out `--dry-run` for a live run. `--without` can be repeated.
+
+### 6. Look at the saved state
+
+These work on the submitted runs, without a key:
+
+| Question | Command |
 |---|---|
-| All tests, without a model | `uv run pytest -n 2` |
-| Kill the worker at every point | `uv run vaidh crash-matrix` |
-| Random histories | `uv run vaidh fuzz --n 500 --seed 20261225` |
-| The golden set against its sources | `uv run vaidh golden check` |
-| Has anything changed since the freeze | `uv run python -m eval.freeze --check results/final/frozen.json` |
+| How did the matter stand right after an event? | `uv run vaidh state live-story-2 --at E05` |
+| What may the client see? | `uv run vaidh state live-story-2 --actor meera` |
+| What did a new document change, and what not? | `uv run vaidh impact live-story-2 matter-a-court-notice:v2` |
+| Which missing evidence could change a conclusion? | `uv run vaidh missing inv-D02-iterative-6ce687` |
+| Is a submitted run unchanged, and is its score right? | `uv run vaidh replay live-story-2` |
 
-## Comparisons
+### 7. Interrupt a run and continue it
 
-Add `VAIDH_LLM_MODE=measure` to the environment to send every call to the model, or `fake` for the scripted model. PowerShell: `$env:VAIDH_LLM_MODE = "fake"`.
+Kill the worker right after an action was saved. The run recovers by itself, and the calendar entry exists once:
 
-| Comparison | Command |
+```
+uv run vaidh try examples/confirmed_hearing.json --dry-run --kill-at after_commit
+```
+
+Stop a whole story at any moment with `Ctrl+C`, or after an event with `--until`, and continue it. What was saved stays, and no action is repeated. Without a key, set `VAIDH_LLM_MODE` to `fake` first, as in step 4.
+
+```
+uv run vaidh story run --name demo --until E05
+uv run vaidh story run --resume demo
+uv run vaidh story check demo
+```
+
+`--resume demo@E05 --name demo-copy` continues a copy from after E05 and leaves the first run alone. Each run has its own folder under `runs/`. A new `--name` starts clean.
+
+### 8. Run the tests
+
+No key is needed. The tests take a few minutes.
+
+```
+uv run pytest -n 2
+uv run vaidh golden check
+uv run python -m eval.freeze --check results/final/frozen.json
+```
+
+The last one says whether code, prompts, settings or scorers have changed since the freeze.
+
+## Where the results and the evidence are
+
+| What | Where |
 |---|---|
-| All blocks: what they need, and what fits today | `uv run python -m eval.blocks plan` |
-| Run blocks in complete sets | `uv run python -m eval.blocks run task1 task2` |
-| Task 1, orchestration | `uv run python -m eval.compare task1 --history live-story-2 --labels 2 --cases first-brief hearing-reminder --out OUT.json` |
-| Task 2, memory | the same with `task2` and the cases `payment-position catch-up` |
-| Task 3, investigation | `uv run python -m eval.investigate R01 --out OUT.json` |
-| Task 4, reactive, proactive, adaptive | `uv run python -m eval.blocks run task4` |
-| Ablation (no coverage check) and half the model calls | `uv run python -m eval.compare variants --history live-story-2 --labels 2 --cases first-brief hearing-reminder --out OUT.json` |
-| Search with and without the metadata profile | `uv run python -m eval.retrieval_profiles` |
-| Why a run failed | `uv run python -m eval.attribute eval/labels/failures.json` |
-| Prompt optimiser | `uv run python -m eval.optimise NAME` |
-| Four evaluators on the same traces | `uv run python -m eval.evaluators run --judge --out OUT.json` |
-| Score saved answers | `uv run python -m eval.score score RUNS.json OUT.json` |
-| Write the results table again | `uv run python -m eval.results` |
+| Results in short, with what did not work | [results/SUMMARY.md](results/SUMMARY.md) |
+| Every measurement, with its run and trace | [results/results.csv](results/results.csv) |
+| Raw evidence of the final runs | `results/final-common`, `results/final-prompts`, `results/final-variants` |
+| Raw evidence from before the freeze | the other folders in `results/`. In each, `runs/RUN/` holds `trace.jsonl` (every step), `llm_calls.jsonl` (every prompt and answer) and `state.json` |
+| What was frozen, and which final blocks ran | `results/final` |
+| Crash tests and random histories | [results/m4_crash_matrix.md](results/m4_crash_matrix.md), `results/m4_fuzz.json` |
+| Facts and evidence for each question of the report | [docs/REPORT_FACTS.md](docs/REPORT_FACTS.md) |
+| Design, and what is really built (section "D1") | [docs/DESIGN.md](docs/DESIGN.md), [docs/REPORT_FACTS.md](docs/REPORT_FACTS.md) |
+| What the compared systems share, and how to run every comparison again | [docs/FAIRNESS.md](docs/FAIRNESS.md), [docs/COMPARISONS.md](docs/COMPARISONS.md) |
+| The web app | [web/README.md](web/README.md) |
 
-A set of prompts is chosen by `prompts/active.json`, or for one command by `VAIDH_PROMPT_SET` (`static`, `manual`, or an accepted optimised set).
+The full traces of 9 of the 17 ablation runs are not in the repository. Their shared starting state holds 3 reused answers, and our export refuses that for a final result. So these 9 have no row in `results.csv`. The answers and scores of all 17 are in `results/final-variants` and `results/final`.
 
-## Continue or start again
+## Use of AI
 
-- **Continue** an interrupted story: `uv run vaidh story run --resume my-story`. Everything that was committed stays, and no committed effect is repeated.
-- **Continue a copy** from after an event: `uv run vaidh story run --resume my-story@E05 --name my-copy`.
-- **Start clean:** run with a new `--name`. Each run has its own folder with its own database under `runs/`, so nothing carries over. Removing that one folder removes the run. The daily count of model calls is kept outside the runs on purpose.
+- **Claude proposed the architecture and the experiment plan**, in a separate chat.
+- **Claude Code wrote most of the code**, the tests, the prompts, the web app and the documents in this repository.
+- **The author made the decisions, ran the commands and the final live runs, and made the commits.** Some earlier development runs were started by Claude Code on the author's instruction.
+- **Claude wrote both stress cases**, at the author's request, in a separate chat. They stayed sealed from the session that built the system until after the freeze. They are unseen, but not independent: the same kind of model wrote the cases, the system and the labels.
+- **Claude drafted all labels** that the answers are scored against.
+- **Reviewed by the author:** the Task 4 labels, version 2 (`eval/labels/v2/task4_*.json`), before the live runs.
+- **Not reviewed by the author:** the labels for Tasks 1, 2 and 3 and for the ablation, the failure causes, the evaluator traces, the development cases, and 37 of the 40 items of the golden set. The list is in [docs/LABEL_REVIEW.md](docs/LABEL_REVIEW.md).
+- **The report is written by the author, by hand.** `docs/REPORT_FACTS.md` holds only measured facts for it.
 
-## Limits
+More detail for each milestone: [docs/AI_USAGE.md](docs/AI_USAGE.md).
 
-- One lawyer's team on one computer. There is no login: a request says who asks.
-- Live runs use the free tier, so their number is small. The labels were written by an AI system and are unreviewed where a file says so.
-- Not legal advice. The library is the supplied one, and a judgment outside it is reported as unavailable.
+## Unfinished work and limits
+
+- **Tasks 1, 2, 3 and the full story did not run after the freeze.** The quota was used up. Their results are from before the freeze, mostly with one trial.
+- **One memory case never ran live.** `closed-files` was built to test memory properly: the documents are closed and the history is too long to read again. The memory comparison above does not answer that question.
+- **The rollback test is weak.** Rollback of a prompt works, but the deliberately worse prompt scored the same as the good one, so our cases would not have noticed a harmful prompt.
+- **A missed date.** The client gave a wrong hearing date (18 April instead of 20 April). None of the three workflows pointed it out.
+- **False alarms.** The audit reported a leak of a private note because four ordinary words matched. The answer checker reported invented court findings where the answer correctly described earlier judgments. Both were left as they are, because the code was frozen.
+- **The ablation says little**, and much of its second trial was lost to an overloaded provider (62 of 173 calls failed).
+- **No login.** A request says who asks. This is a system for one team on one computer.
+- **Not legal advice.** The library is the supplied one. A judgment outside it is reported as unavailable.

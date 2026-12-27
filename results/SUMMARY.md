@@ -1,13 +1,13 @@
 # Results in short
 
-The tables are written by `uv run python -m eval.results` from `results/results.csv`. Every number there comes from a saved run and names its trace. The text between the tables is written by hand after the runs.
+The tables are written by `uv run python -m eval.results` from `results/results.csv`. Every number there comes from a saved run and names its trace. The text between the tables is not generated from the table. Claude wrote it after the runs.
 
 How to read them:
 
 - **Phase.** `development` is round 1, before the freeze. `post-fix` is a repeat after a known fault was fixed. `final` ran on the frozen version. They are never mixed in one table.
 - **Spread.** Mean, with the lowest and highest trial. Where the trials of two approaches overlap, neither is called better.
 - **Labels** were written by Claude and are unreviewed until the owner of this project has checked them.
-- **Affected runs.** A run shaped by provider errors is kept and run once more, by the same rule for every approach. The final tables show the runs that were not affected; `results.csv` has all of them.
+- **Affected runs.** A run shaped by provider errors is kept and run once more, by the same rule for every approach. The tables of the ablation show only the runs that were not affected; `results.csv` has all of them.
 - **Cost.** Everything ran on the free tier: actual spend 0. The estimate uses the paid list price named in `results.csv`.
 
 ## The final runs in one table
@@ -21,9 +21,11 @@ Frozen version `final-freeze`, 27 December 2026, `gemini-3.5-flash-lite`. Calls 
 | Prompts on 2 stress cases, 2 trials | static | 4/4 | 25 | 1 | 99 |
 | | manual | 4/4 | 27 | 0 | 123 |
 | | optimised-dev-3 | 3/4 | 27 | 2 | 131 |
-| Ablation and budget, 2 cases, 2 trials | all three | answers saved, relations **not scored yet** | 173 | 62 | 2,560 |
+| Ablation, clean trials only | full (4 clean runs) | 24/29 points | 47 | 17 | 1,397 |
+| | without the coverage check (4 clean runs) | 27/29 points | 31 | 3 | 427 |
+| Half budget, clean trials only | half-budget (2 clean runs) | 11/14 points | 12 | 0 | 69 |
 
-- **No approach is shown to be better.** The common cases no longer separate the two systems, and the prompt sets differ by one run.
+- **No approach is shown to be better.** The common cases no longer separate the two systems, and the prompt sets differ by one run. In the ablation the removed check never acted in a clean run, so its 24 against 27 points is chance.
 - **The one failure:** `optimised-dev-3`, X2, first trial. The answer named no evidence (`evidence_ids` was empty). All its other checks passed, and the second trial passed.
 - **Tasks 1, 2, 3 and the full story** did not run after the freeze. Their results are from round 1.
 
@@ -159,6 +161,8 @@ Approaches whose trials do not overlap: none.
 
 ### Static, manual and optimised prompts on the sealed cases
 
+Claude wrote both cases in a separate chat. They stayed sealed from the session that built the system until after the freeze. `manual` means improved by Claude Code after feedback, not by the optimiser.
+
 <!-- table: phase=final; task=Task 5: prompts; metric=passed -->
 
 | Case | Approach | Trials | passed | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
@@ -234,7 +238,24 @@ Approaches whose trials do not overlap: none.
 
 ## Task 5: one component removed, and half the calls
 
-The relations are not scored yet, because the scorer needs calls to the evaluation model. This table holds what the runs show without it. "Answered" counts the calls that got an answer; an affected run is shown with its repeat.
+Only clean trials are compared. A trial is clean if provider errors did not shape it. Clean trials for each case: **full 2, no-coverage 2, half-budget 1**.
+
+- **First brief:** full 8/10 and 7/10, no-coverage 9/10 and 9/10, half-budget 7/10. **Hearing reminder:** every clean run had all points right (4/4 or 5/5).
+- **The line "trials do not overlap" below is not evidence that the coverage check does harm.** In all four clean full runs the check never acted, so both sides ran the same steps. The gap is chance between runs. Two trials are too few, and our own rule "no overlap" is too weak at this size.
+- **What the check is worth is not shown.** It stays in the final version, because nothing here speaks for or against it.
+- **Half budget:** one clean trial for each case, so no claim that it is as good, worse or cheaper.
+- **No wrong relation in any clean run.** The points lost were left out, not stated wrongly.
+- **`court_finding_invented` was reported for two clean first briefs (full trial 2, half-budget trial 1). Both are false alarms:** the sentences report rulings in earlier judgments, which the runs had opened, and not a finding about Aster and Horizon. The score was not changed. It does not affect the points above.
+
+Clean trials of the hearing reminder. They are not in `results.csv` or in the table at the end, because every row there leads to a trace in this repository, and these traces are not in it: their shared starting state holds 3 reused answers, which our export refuses for a final result. The measured requests themselves were all live. Scores: `results/final/variants-1_scored.json` and `variants-2_scored.json`.
+
+| Hearing reminder | Clean trials | Points right | Calls |
+|---|---|---|---|
+| full | 2 | 4/4, 5/5 | 13, 15 |
+| no-coverage | 2 | 5/5, 4/4 | 8, 10 |
+| half-budget | 1 | 4/4 | 8 |
+
+All 17 runs, with the excluded ones. "Answered" counts the calls that got an answer.
 
 | Case | Trial | Variant | Outcome | Calls | Answered | Tokens in / out | Affected by the provider |
 |---|---|---|---|---|---|---|---|
@@ -252,14 +273,19 @@ The relations are not scored yet, because the scorer needs calls to the evaluati
 | hearing-reminder | 2 | half-budget | needs_approval; repeat the same | 10; 9 | 4; 6 | 17,958 / 8,804; 34,345 / 8,716 | both |
 
 - **Trial 2 ran while the provider was overloaded** (59 of 121 calls failed with HTTP 503). Its times say nothing about the variants.
-- **Half budget has one clean trial for each case**, not two. A failed call counts against the limit, so with 10 calls instead of 20 the same overload does more harm. That is an effect of the budget too, but not of its quality with a working provider.
-- **The removed component acted in one of the five full runs** (`...-876a`), and that run is affected. In the clean runs the full system and the one without the check did the same thing, so the ablation cannot show what the check is worth.
+- **7 of the 17 runs are excluded because provider errors shaped them:** 5 half-budget, 1 full, 1 no-coverage. So half budget has one clean trial for each case, not two. A failed call counts against the limit.
 - **All nine hearing-reminder runs** saved the same proposal (19 April, 10:00) and executed nothing without approval.
 - **One policy violation was reported, a false alarm** (`...-876a`): the rule matched the four ordinary words "does not record a" with a private note of the other client. The run never opened that note, and none of its names or private figures appear in any request, answer or output.
 
 <!-- table: phase=final; clean=yes; task=Task 5: ablation, budget; metric=relations_correct -->
 
-_No runs yet._
+| Case | Approach | Trials | relations correct | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| first-brief | full | 2 | 75% (70% to 80%) | 8/10, 7/10 | 9.5 (6 to 13) | 35,418 (30,938 to 39,898) / 11,650 (9,208 to 14,091) | 322 (128 to 517) | 0.0397 |
+| first-brief | no-coverage | 2 | 90% | 9/10, 9/10 | 6.5 (5 to 8) | 33,878 (33,477 to 34,279) / 11,094 (10,291 to 11,896) | 150 (117 to 184) | 0.0379 |
+| first-brief | half-budget | 1 | 70% | 7/10 | 4 | 22,123 / 6,664 | 24 | 0.0233 |
+
+Approaches whose trials do not overlap: full and no-coverage.
 
 <!-- end -->
 

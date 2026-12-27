@@ -16,7 +16,7 @@
 
 ## The 32 published findings of R01 and R02, verified again
 
-The findings and their quotes are the saved ones. Only the new verifier ran, 4 calls each time. "Doubted" means doubted by hand in M3 (`eval/labels/source_check.json`, unreviewed).
+The findings and their quotes are the saved ones. Only the new verifier ran, 4 calls each time. "Doubted" means doubted by Claude in M3 (`eval/labels/source_check.json`, unreviewed).
 
 | Doubt | Number | First version: accepted unchanged | Final version: accepted unchanged | Final version: reworded | Final version: refused |
 |---|---|---|---|---|---|
@@ -35,7 +35,7 @@ Written from judgments that R01 to R03, D01 and the labelled claims do not use. 
 |---|---|---|
 | Calls | 18 | 19 |
 | Stopped because | both sides of both issues have an accepted claim | budget reserve; the second issue has no accepted claim, and the result says so |
-| Expected points found, read by hand | 3 of 4, and the fourth in part | 4 of 4 |
+| Expected points found, read by Claude | 3 of 4, and the fourth in part | 4 of 4 |
 | Verdict on the offered passage | `contradicts`; expected `partly` or `does_not_support` | `partly`, as expected |
 | Speaker of the offered passage | named correctly (the earlier judgment) | named correctly |
 | Claims that name an earlier judgment as the source | 3 of 5 | 6 of 7 |

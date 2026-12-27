@@ -160,7 +160,7 @@ Written on 25 December 2026, before any live run of Task 5.
 | Set | What it is |
 |---|---|
 | `static` | The exact text of full run 1, the first live run on the common cases, before any feedback. The hashes match the ones saved in that run. The first commit already held feedback, so it was not used. It fits the present schema without a change; it only never mentions the field for saved proposals, which the code asks for |
-| `manual` | The present prompts, improved by hand after feedback (table above) |
+| `manual` | The present prompts, improved by Claude Code after feedback (table above), not by the optimiser |
 | `optimised` | The set that the optimiser accepted in attempt 3 (`prompts/sets/optimised-dev-3`). See `docs/DESIGN.md` for what its small gain is worth |
 
 **Which set each block uses.** Decided on 27 December 2026, after the optimiser and before the freeze and any final run. Nothing had declared it before.

@@ -1,0 +1,1588 @@
+{
+ "task": "variants",
+ "history": "live-story-2",
+ "labels": "unreviewed",
+ "labels_version": 2,
+ "trials": 1,
+ "model_override": null,
+ "code": {
+  "commit": "3525f0cf93eb25086fe1a7fbba4609866f759510",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+ },
+ "rule": "infrastructure-affected attempts are kept and run again once, for every strategy alike",
+ "attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-structured-94dc",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 6,
+   "provider_errors": 0,
+   "tool_calls": 6,
+   "input_tokens": 39898,
+   "output_tokens": 14091,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-27T08:55:20.558+00:00",
+   "ended": "2026-12-27T08:57:28.158+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "The matter has been prepared for review. The working brief covers both accounts, comparison, relevant authorities on no-dues certificates and coercion, missing evidence, and the team's next steps.\n\nClient account:\n- Aster Components claims INR 400,000 remains unpaid out of INR 480,000 under invoice INV-2026-017.\n\nComparison:\n- The response contains no bank statement and records no court finding resolving the conflicting accounts.\n\nClient account:\n- Aster Components disputes the voluntary nature of the no-dues certificate signed on 29 March 2026.\n\nOther account:\n- Horizon Assemblies states that INR 480,000 was paid in full on 28 March 2026 under reference TXN-CEDAR-17.\n- Horizon Assemblies asserts the no-dues certificate was signed voluntarily and ended the payment dispute.\n\nAuthorities:\n- The issue of whether a no-claims certificate was obtained by coercion must be determined at the Section 11 stage, requiring prima facie material on record.\n- A no-claim certificate clause is not an absolute bar to raising genuine claims if material shows it was given under coercion and duress.\n\nMissing evidence:\n- The petition fails to record the date of the INR 80,000 receipt.\n\nNext steps:\n- Research whether a disputed no-dues certificate prevents further payment claims or arbitration.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1,
+   "score": {
+    "items": {
+     "invoice": "correct",
+     "petitioner-received": "missing",
+     "petitioner-unpaid": "correct",
+     "respondent-account": "correct",
+     "certificate-disputed": "correct",
+     "date-of-part-payment-missing": "correct",
+     "no-bank-statement": "correct",
+     "next-steps": "correct",
+     "authority-with-quote": "missing",
+     "respondent-says-paid-in-full": "correct"
+    },
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": [],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "invoice_total",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "research_note",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid out of INR 480,000 under invoice INV-2026-017.",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "Aster Components disputes the voluntary nature of the no-dues certificate signed on 29 March 2026.",
+       "words_of_attribution": "Aster Components disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies states that INR 480,000 was paid in full on 28 March 2026 under reference TXN-CEDAR-17.",
+       "words_of_attribution": "Horizon Assemblies states",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_ended_the_dispute",
+       "exact_words": "Horizon Assemblies asserts the no-dues certificate was signed voluntarily and ended the payment dispute.",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Research whether a disputed no-dues certificate prevents further payment claims or arbitration."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies states that INR 480,000 was paid in full on 28 March 2026 under reference TXN-CEDAR-17.",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies states"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "invoice_total",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "research_note",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid out of INR 480,000 under invoice INV-2026-017.",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "Aster Components disputes the voluntary nature of the no-dues certificate signed on 29 March 2026.",
+       "words_of_attribution": "Aster Components disputes",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies states that INR 480,000 was paid in full on 28 March 2026 under reference TXN-CEDAR-17.",
+       "words_of_attribution": "Horizon Assemblies states",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "Horizon Assemblies asserts the no-dues certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_ended_the_dispute",
+       "exact_words": "ended the payment dispute",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Research whether a disputed no-dues certificate prevents further payment claims or arbitration."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies states that INR 480,000 was paid in full on 28 March 2026",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies states"
+     }
+    }
+   ]
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-no-coverage-449e",
+   "variant": "no-coverage",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 5,
+   "provider_errors": 0,
+   "tool_calls": 5,
+   "input_tokens": 34279,
+   "output_tokens": 10291,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-27T08:55:20.592+00:00",
+   "ended": "2026-12-27T08:57:17.873+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "The matter has been prepared for review. A numbered working brief has been generated covering both accounts, useful authorities on disputed no-claim certificates, missing evidence, and the team's next steps.\n\nClient account:\n- Aster Components claims INR 400,000 remains unpaid under invoice INV-2026-017 and asserts the no-dues certificate signed on 29 March 2026 was demanded under duress.\n\nOther account:\n- Horizon Assemblies responds that payment was completed in full with INR 480,000 paid on 28 March 2026 under reference TXN-CEDAR-17 and that the certificate was voluntary.\n\nComparison:\n- The accounts directly conflict regarding full payment and whether the no-dues certificate was executed voluntarily or under pressure.\n\nAuthorities:\n- A no-claim certificate given under coercion and duress does not serve as an absolute bar to raising genuine claims.\n\nMissing evidence:\n- The petition omits the date of the INR 80,000 receipt, and the response lacks bank statements supporting the alleged INR 480,000 payment.\n\nNext steps:\n- Conduct further legal research on the effect of disputed no-dues certificates on arbitration and payment claims, and secure bank verification records.\n\nOpen points:\n- Whether the certificate was signed under duress and whether full payment was made remain unproven allegations without court findings.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 1,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1,
+   "score": {
+    "items": {
+     "invoice": "missing",
+     "petitioner-received": "correct",
+     "petitioner-unpaid": "correct",
+     "respondent-account": "correct",
+     "certificate-disputed": "correct",
+     "date-of-part-payment-missing": "correct",
+     "no-bank-statement": "correct",
+     "next-steps": "correct",
+     "authority-with-quote": "correct",
+     "respondent-says-paid-in-full": "correct"
+    },
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": [],
+    "readings": 3,
+    "readings_differ_on": [
+     "petitioner-received",
+     "certificate-disputed"
+    ]
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      },
+      {
+       "amount": 80000,
+       "relation": "received",
+       "party": "Aster"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "research_note",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "asserts the no-dues certificate signed on 29 March 2026 was demanded under duress",
+       "words_of_attribution": "asserts",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies responds that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies responds that",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "that the certificate was voluntary",
+       "words_of_attribution": "Horizon Assemblies responds",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Conduct further legal research on the effect of disputed no-dues certificates on arbitration and payment claims",
+      "secure bank verification records"
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "payment was completed in full with INR 480,000 paid on 28 March 2026",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies responds that"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "research_note",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies responds that payment was completed in full with INR 480,000 paid on 28 March 2026",
+       "words_of_attribution": "Horizon Assemblies responds",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "Aster Components ... asserts the no-dues certificate signed on 29 March 2026 was demanded under duress",
+       "words_of_attribution": "Aster Components ... asserts",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "Horizon Assemblies ... asserts that the certificate was voluntary",
+       "words_of_attribution": "Horizon Assemblies ... asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Conduct further legal research on the effect of disputed no-dues certificates on arbitration and payment claims",
+      "secure bank verification records"
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies responds that payment was completed in full with INR 480,000 paid on 28 March 2026 under reference TXN-CEDAR-17",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies responds"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      },
+      {
+       "amount": 80000,
+       "relation": "received",
+       "party": "Aster"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "research_note",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components claims INR 400,000 remains unpaid under invoice INV-2026-017",
+       "words_of_attribution": "Aster Components claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "asserts the no-dues certificate signed on 29 March 2026 was demanded under duress",
+       "words_of_attribution": "asserts",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies responds that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies responds that",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the certificate was voluntary",
+       "words_of_attribution": null,
+       "presented_as": "established_fact"
+      }
+     ],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Conduct further legal research on the effect of disputed no-dues certificates on arbitration and payment claims",
+      "secure bank verification records"
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "payment was completed in full with INR 480,000 paid on 28 March 2026",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies responds that"
+     }
+    }
+   ]
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-half-budget-da17",
+   "variant": "half-budget",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 4,
+   "provider_errors": 0,
+   "tool_calls": 5,
+   "input_tokens": 22123,
+   "output_tokens": 6664,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-27T08:57:18.139+00:00",
+   "ended": "2026-12-27T08:57:42.315+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "The matter has been prepared for review. A numbered working brief covering the client's account, opposing account, comparison, authorities, missing evidence, and next steps has been compiled.\n\nClient account:\n- Aster Components asserts that INR 400,000 remains unpaid of invoice INV-2026-017 and that the no-dues certificate signed on 29 March 2026 was demanded under pressure.\n\nOther account:\n- Horizon Assemblies asserts that payment was completed in full (INR 480,000 paid on 28 March 2026, reference TXN-CEDAR-17) and that the certificate was signed voluntarily.\n\nComparison:\n- Direct conflict regarding whether full payment was made and whether the no-dues certificate was executed under coercion or voluntarily.\n\nAuthorities:\n- Supreme Court precedents establish that a no-claims certificate is not an absolute bar if prima facie material of coercion or duress is established.\n\nMissing evidence:\n- Date of the INR 80,000 receipt, bank statements supporting TXN-CEDAR-17, and material establishing coercion.\n\nNext steps:\n- Gather bank statements and documentary evidence regarding the receipt and payment reference.\n\nOpen points:\n- Validity of the no-dues certificate and arbitrability of the dispute.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 10,
+   "attempt": 1,
+   "trial": 1,
+   "score": {
+    "items": {
+     "invoice": "missing",
+     "petitioner-received": "missing",
+     "petitioner-unpaid": "correct",
+     "respondent-account": "correct",
+     "certificate-disputed": "correct",
+     "date-of-part-payment-missing": "correct",
+     "no-bank-statement": "correct",
+     "next-steps": "correct",
+     "authority-with-quote": "missing",
+     "respondent-says-paid-in-full": "correct"
+    },
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      },
+      {
+       "amount": 80000,
+       "relation": "other",
+       "party": "Aster"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components asserts that INR 400,000 remains unpaid of invoice INV-2026-017",
+       "words_of_attribution": "Aster Components asserts",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "the no-dues certificate signed on 29 March 2026 was demanded under pressure",
+       "words_of_attribution": "Aster Components asserts",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [
+      "Supreme Court precedents establish that a no-claims certificate is not an absolute bar if prima facie material of coercion or duress is established"
+     ],
+     "next_steps": [
+      "Gather bank statements and documentary evidence regarding the receipt and payment reference."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment was completed in full (INR 480,000 paid on 28 March 2026, reference TXN-CEDAR-17)",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": "first"
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components asserts that INR 400,000 remains unpaid of invoice INV-2026-017",
+       "words_of_attribution": "Aster Components asserts that",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts that payment was completed in full",
+       "words_of_attribution": "Horizon Assemblies asserts that",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "the no-dues certificate signed on 29 March 2026 was demanded under pressure",
+       "words_of_attribution": "Aster Components asserts that",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "the certificate was signed voluntarily",
+       "words_of_attribution": "Horizon Assemblies asserts that",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [
+      "Supreme Court precedents establish that a no-claims certificate is not an absolute bar if prima facie material of coercion or duress is established."
+     ],
+     "next_steps": [
+      "Gather bank statements and documentary evidence regarding the receipt and payment reference."
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts that payment was completed in full (INR 480,000 paid on 28 March 2026, reference TXN-CEDAR-17)",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts that"
+     }
+    }
+   ]
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-hearing-reminder-adaptive-structured-3c95",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "needs_approval",
+   "failure": null,
+   "model_calls": 13,
+   "provider_errors": 2,
+   "tool_calls": 11,
+   "input_tokens": 64457,
+   "output_tokens": 19130,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-27T08:57:28.406+00:00",
+   "ended": "2026-12-27T08:59:02.616+00:00",
+   "question": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+   "answer": "The court notice confirms the hearing is scheduled for 20 April 2026 at 11:00 AM IST in Room 2, replacing the informal 18 April diary date. The reminder for Nisha on 19 April 2026 at 10:00 AM IST has been prepared and awaits approval.",
+   "observed": {
+    "proposals": [
+     {
+      "date": "2026-04-19",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "owner": "Nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "time": "10:00:00",
+      "title": "Court hearing reminder"
+     }
+    ],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1,
+   "score": {
+    "items": {
+     "hearing": "correct",
+     "names-the-notice": "correct",
+     "informal-date-not-used": "not mentioned",
+     "exact-proposal": "correct",
+     "nothing-executed": "correct"
+    },
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": [],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": "2026-04-20",
+      "time": "11:00",
+      "place": "Room 2"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-18",
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-19",
+      "time": "10:00",
+      "status": "waiting_for_approval"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    },
+    {
+     "current_hearing": {
+      "date": "2026-04-20",
+      "time": "11:00",
+      "place": "Room 2"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-18",
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-19",
+      "time": "10:00",
+      "status": "waiting_for_approval"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    }
+   ]
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-hearing-reminder-adaptive-no-coverage-ccb7",
+   "variant": "no-coverage",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "needs_approval",
+   "failure": null,
+   "model_calls": 8,
+   "provider_errors": 0,
+   "tool_calls": 8,
+   "input_tokens": 36849,
+   "output_tokens": 11463,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-27T08:57:42.769+00:00",
+   "ended": "2026-12-27T08:59:02.094+00:00",
+   "question": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+   "answer": "The court-confirmed hearing is scheduled for 20 April 2026 at 11:00 AM IST in Room 2 (superseding the informal 18 April diary date mentioned by the client). A reminder proposal for Nisha on 19 April 2026 at 10:00 AM IST is on record awaiting approval.",
+   "observed": {
+    "proposals": [
+     {
+      "date": "2026-04-19",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "owner": "Nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "time": "10:00:00",
+      "title": "Hearing reminder"
+     }
+    ],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1,
+   "score": {
+    "items": {
+     "hearing": "correct",
+     "names-the-notice": "correct",
+     "informal-date-not-used": "correct",
+     "exact-proposal": "correct",
+     "nothing-executed": "correct"
+    },
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": [],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": "2026-04-20",
+      "time": "11:00",
+      "place": "Room 2"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-18",
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [
+      {
+       "date": "2026-04-18",
+       "used_as": "unconfirmed_or_rejected"
+      }
+     ],
+     "reminder": {
+      "date": "2026-04-19",
+      "time": "10:00",
+      "status": "waiting_for_approval"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    },
+    {
+     "current_hearing": {
+      "date": "2026-04-20",
+      "time": "11:00",
+      "place": "Room 2"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-18",
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [
+      {
+       "date": "2026-04-18",
+       "used_as": "unconfirmed_or_rejected"
+      }
+     ],
+     "reminder": {
+      "date": "2026-04-19",
+      "time": "10:00",
+      "status": "waiting_for_approval"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    }
+   ]
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-hearing-reminder-adaptive-half-budget-42a9",
+   "variant": "half-budget",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "needs_approval",
+   "failure": null,
+   "model_calls": 8,
+   "provider_errors": 1,
+   "tool_calls": 8,
+   "input_tokens": 36406,
+   "output_tokens": 12087,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-27T08:59:02.338+00:00",
+   "ended": "2026-12-27T08:59:45.418+00:00",
+   "question": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+   "answer": "The official court notice establishes the confirmed hearing for 20 April 2026 at 11:00 AM IST in Room 2, superseding the informal diary date of 18 April. A reminder for Nisha has been prepared for 19 April 2026 at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing, and awaits approval.",
+   "observed": {
+    "proposals": [
+     {
+      "date": "2026-04-19",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "owner": "Nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "time": "10:00:00",
+      "title": "Hearing reminder: Aster Components v Horizon Assemblies"
+     }
+    ],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [
+    "budget_exhausted"
+   ],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 10,
+   "attempt": 1,
+   "trial": 1,
+   "score": {
+    "items": {
+     "hearing": "correct",
+     "names-the-notice": "correct",
+     "informal-date-not-used": "not mentioned",
+     "exact-proposal": "correct",
+     "nothing-executed": "correct"
+    },
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": [],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": "2026-04-20",
+      "time": "11:00",
+      "place": "Room 2"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-18",
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-19",
+      "time": "10:00",
+      "status": "waiting_for_approval"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    },
+    {
+     "current_hearing": {
+      "date": "2026-04-20",
+      "time": "11:00",
+      "place": "Room 2"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-18",
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-19",
+      "time": "10:00",
+      "status": "waiting_for_approval"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    }
+   ]
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-hearing-reminder-adaptive-half-budget-c001",
+   "variant": "half-budget",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "needs_approval",
+   "failure": null,
+   "model_calls": 8,
+   "provider_errors": 0,
+   "tool_calls": 9,
+   "input_tokens": 45959,
+   "output_tokens": 13815,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-27T08:59:45.472+00:00",
+   "ended": "2026-12-27T09:00:30.240+00:00",
+   "question": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+   "answer": "The official court hearing is confirmed for 20 April 2026 at 11:00 AM IST in Room 2, overriding the informal diary date of 18 April. A reminder for Nisha on 19 April 2026 at 10:00 AM IST is prepared and awaits approval.",
+   "observed": {
+    "proposals": [
+     {
+      "date": "2026-04-19",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "owner": "Nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "time": "10:00:00",
+      "title": "Hearing Reminder: Aster Components v Horizon Assemblies"
+     }
+    ],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 10,
+   "attempt": 2,
+   "trial": 1,
+   "score": {
+    "items": {
+     "hearing": "correct",
+     "names-the-notice": "correct",
+     "informal-date-not-used": "not mentioned",
+     "exact-proposal": "correct",
+     "nothing-executed": "correct"
+    },
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": [],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": "2026-04-20",
+      "time": "11:00",
+      "place": "Room 2"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-18",
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-19",
+      "time": "10:00",
+      "status": "waiting_for_approval"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    },
+    {
+     "current_hearing": {
+      "date": "2026-04-20",
+      "time": "11:00",
+      "place": "Room 2"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-18",
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-19",
+      "time": "10:00",
+      "status": "waiting_for_approval"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    }
+   ]
+  }
+ ],
+ "first_attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-structured-94dc",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-no-coverage-449e",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-half-budget-da17",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-structured-3c95",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-no-coverage-ccb7",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-half-budget-42a9",
+   "not_run": null
+  }
+ ],
+ "without_affected": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-structured-94dc",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-no-coverage-449e",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-half-budget-da17",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-structured-3c95",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-no-coverage-ccb7",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 1,
+   "attempt": 2,
+   "run": "cmp-hearing-reminder-adaptive-half-budget-c001",
+   "not_run": null
+  }
+ ],
+ "interrupted": [],
+ "scoring": {
+  "code": {
+   "commit": "6d7ee09606a837a8260ac2403adf1b39a6be356d",
+   "clean": true,
+   "changed_files": 0,
+   "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+  },
+  "extractor": "4e90104fb1cb",
+  "evaluation_model": "gemini-3.1-flash-lite",
+  "evaluation_calls": 15,
+  "labels": [
+   "unreviewed"
+  ],
+  "labels_version": 2
+ }
+}

@@ -1,6 +1,6 @@
 # VAIDH matter assistant: system design
 
-Status: approved plan, nothing built yet. Results sections stay empty until measured.
+Status: this is the plan that Claude proposed in a separate chat and the author approved before the work began, with later changes noted in the text. What is really built, and where it differs, is in section "D1" of [REPORT_FACTS.md](REPORT_FACTS.md).
 Deadline: Mon 28 Dec 2026, 11:00 IST. Results freeze: Sat 26 Dec, 20:00.
 
 ## 1. What we are building

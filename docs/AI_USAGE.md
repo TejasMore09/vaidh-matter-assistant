@@ -1,10 +1,19 @@
 # AI and reused-work disclosure
 
-One entry per milestone. It says what AI tools produced, what was reused, and what was checked.
+## In short
+
+- **Architecture and experiment plan:** proposed by Claude in a separate chat. The author decided what was built.
+- **Code, tests, prompts, web app and documents:** most of it was written by Claude Code, in the sessions described below.
+- **Stress cases:** Claude wrote both, at the author's request, in the separate chat. They stayed sealed from the build session until after the freeze.
+- **Labels:** drafted by Claude. The author has reviewed only the Task 4 labels, version 2. See [LABEL_REVIEW.md](LABEL_REVIEW.md).
+- **The author** made the decisions, ran the commands and the final live runs, and made all commits. Some earlier development runs were started by Claude Code on the author's instruction.
+- **The report** is written by the author, by hand. Claude prepared only the measured facts for it (`REPORT_FACTS.md`).
+
+The rest is one entry per milestone. It says what AI tools produced, what was reused, and what was checked.
 
 ## M1: trusted core and common benchmark (24 Dec 2026)
 
-**Tool.** Claude Code (Claude Opus 5.6) in one session, working from `docs/DESIGN.md` and a written milestone brief by the author.
+**Tool.** Claude Code (Claude Opus 5.6) in one session, working from `docs/DESIGN.md` and a milestone brief given by the author.
 
 **Produced by the AI**
 - All code under `src/`, both adapters, the prompt files, the database schema, the tests, the CI file and this entry.
@@ -12,7 +21,7 @@ One entry per milestone. It says what AI tools produced, what was reused, and wh
 - The choices listed under "Decisions made while building" below.
 
 **Provided by the author**
-- The approved design, the milestone order, the hard rules, and the model roles and limits.
+- The design, which Claude had proposed in a separate chat and the author approved, the milestone order, the hard rules, and the model roles and limits.
 - All commits. The AI did not run `git add`, `git commit` or `git push`.
 
 **Reused work.** Libraries only: `google-genai`, `pydantic`, `python-dotenv`, `tzdata`; for development `pytest`, `pytest-xdist`, `hypothesis`, `psutil`, `ruff`, `pyright`. No agent framework, template or copied project code.
@@ -44,7 +53,7 @@ One entry per milestone. It says what AI tools produced, what was reused, and wh
 
 ## M2: living matter, memory and the API (24 Dec 2026)
 
-**Tool.** Claude Code (Claude Opus 5.6), continuing the M1 session from a written milestone brief by the author.
+**Tool.** Claude Code (Claude Opus 5.6), continuing the M1 session from a milestone brief given by the author.
 
 **Produced by the AI**
 - The story runner and `eval/story_check.py`, the court library tools, the memory strategies, deletion, lessons, the fixed pipeline, the API with its documentation, the comparison runner `eval/compare.py`, and their tests.
@@ -87,7 +96,7 @@ One entry per milestone. It says what AI tools produced, what was reused, and wh
 
 ## M3: search and legal investigation (24 Dec 2026)
 
-**Tool.** Claude Code (Claude Opus 5.6), continuing the same session from a written milestone brief by the author.
+**Tool.** Claude Code (Claude Opus 5.6), continuing the same session from a milestone brief given by the author.
 
 **Provided by the author.** The brief, the review of the M2 results with the faults below, the Windows CI log, and all commits.
 
@@ -163,7 +172,7 @@ The author asked for them after reading the M3 report. Claude had seen the refer
 
 ## M4: proactive work, reliability, golden set and reviewer tools (25 Dec 2026)
 
-The author wrote the milestone and was away while it was built. Claude (through Claude Code) designed and wrote the code, tests, labels and documents. The author has not reviewed the labels or the golden set.
+The author gave the milestone brief and was away while it was built. Claude (through Claude Code) designed and wrote the code, tests, labels and documents. The author has not reviewed the labels or the golden set.
 
 - **Labels before runs.** Claude wrote the Task 4 labels from the source documents and froze them before the first run. The same model family wrote the labels and the code, which is a weakness until a person has read them.
 - **Random histories found a real leak**, described in `docs/DESIGN.md` section 8. They also raised one false alarm: a rule of the test itself joined equal proposals of two matters. The rule was corrected, not the system.
@@ -172,10 +181,10 @@ The author wrote the milestone and was away while it was built. Claude (through 
 
 ## M5: evaluation, self-improvement, freeze and final runs (25 to 27 Dec 2026)
 
-The author wrote the milestone and was away while it was built. Claude (through Claude Code) designed and wrote the attribution rules, the optimiser, the evaluators, the block runner, the tables and the notes for the report. The report itself is the author's own work, written by hand.
+The author gave the milestone brief and was away while most of it was built. Claude (through Claude Code) designed and wrote the attribution rules, the optimiser, the evaluators, the block runner, the tables and the notes for the report. The report itself is the author's own work, written by hand.
 
 - **Labels.** Seven failures with their causes, six development cases and twelve labelled traces were written by Claude. The author has not reviewed them. The author did review the Task 4 labels before the live runs and changed five rules; Claude wrote the changes and a test for each (`eval/labels/v2/`).
-- **Sealed cases.** Somebody else wrote two cases. Claude did not open, list or search their folder before the freeze.
+- **Stress cases.** Claude wrote both, at the author's request, in a separate chat. The session that built the system did not open, list or search their folder before the freeze. The system and its prompts had never seen them, but they are not independent, because the same kind of model wrote the cases and the system.
 - **Found while building.** The first version of the smaller budget did nothing: each request set its limit back to the full number. A test written before the live run showed it. No measured run was affected.
 - **Found while building.** The prompts of the first commit already held feedback, so they were not the first prompts. The text of full run 1 was recovered from its saved record, and its hashes match.
 - **Found in CI.** Runs 6 and 7 failed on every system. The line `runs/` in `.gitignore` was meant for the local folder and also hid the raw runs inside `results/`, so 530 files of evidence had never been committed. The tests that read them passed only on the development machine. The line now names the top folder only, and a test asks git about every file of the evidence. No test was skipped or loosened.

@@ -1,8 +1,8 @@
 {
  "name": "final-variants",
  "label": "final",
- "note": "Coverage check removed, and half the model calls, against the full system. Answers of all 17 runs; full traces of the 8 first-brief runs. The 9 hearing-reminder traces stay local: their shared starting state holds 3 reused answers, which the export refuses for a final result. Trial 2 ran during a provider overload",
- "exported_at": "2026-12-27T10:05:43+00:00",
+ "note": "Coverage check removed, and half the model calls, against the full system. Answers of all 17 runs; full traces and scores of the 8 first-brief runs. The 9 hearing-reminder traces stay local: their shared starting state holds 3 reused answers, which the export refuses for a final result. Their scores are in results/final/variants-1_scored.json and variants-2_scored.json. Trial 2 ran during a provider overload",
+ "exported_at": "2026-12-27T10:29:41+00:00",
  "runs": [
   "cmp-first-brief-adaptive-structured-94dc",
   "cmp-first-brief-adaptive-no-coverage-449e",
@@ -51,6 +51,8 @@
   "runs/cmp-first-brief-adaptive-structured-94dc/trace.jsonl": "72583efdeec6fda6b94a9029e6ec4459afc96f37b9cddbed25de0811d012a75a",
   "settings/3525f0cf93eb.toml": "8192b789d22bca8a5e53bdfbc1bbf7075e1dd774ae7b44cbca374b3ffd228e9d",
   "variants-1.json": "fd0a9358134cdf7060877e81d74a070d6d9706a0305d0d0fd57c1454756b76ee",
-  "variants-2.json": "caac87d0f2ed465b47f3428260f4b8f4a2ee5126e18d5968bcd0731a2c5819fb"
+  "variants-1_scored_first-brief.json": "060864d75e20f74ae2ee7170ae16a838952ee90b379b511b7f17feebab1261c9",
+  "variants-2.json": "caac87d0f2ed465b47f3428260f4b8f4a2ee5126e18d5968bcd0731a2c5819fb",
+  "variants-2_scored_first-brief.json": "7a87fa6afaed93a62b57c1d6f22031af07e7bbf85ded91223542b7897b2cac6e"
  }
 }
