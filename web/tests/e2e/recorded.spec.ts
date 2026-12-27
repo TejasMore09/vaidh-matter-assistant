@@ -245,7 +245,7 @@ test("the workspace says what changed since the last visit", async ({ page, cont
 test("experiments keep the phases apart and call no overlapping result better", async ({ page }) => {
   await page.goto("/experiments/");
   const common = page.getByRole("region", { name: "Common cases: baseline and proposed system" });
-  await expect(common.getByTestId("phase-final")).toContainText("Runs on Saturday");
+  await expect(common.getByTestId("phase-final")).toContainText("Not run after the freeze");
   await expect(common.getByTestId("phase-post-fix")).toContainText("One trial each");
   const first = common.getByTestId("phase-development");
   await expect(first).toContainText("neither is called better");

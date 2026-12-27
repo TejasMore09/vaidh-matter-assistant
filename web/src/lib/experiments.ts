@@ -23,11 +23,14 @@ export interface Row {
   raw?: string | null;
 }
 
+/** A paragraph, or a table that was written by hand in the summary. */
+export type Note = string | { head: string[]; rows: string[][] };
+
 export interface Section {
   key: string;
   title: string;
   metrics: string[];
-  notes: Partial<Record<Phase | "all", string[]>>;
+  notes: Partial<Record<Phase | "all", Note[]>>;
   /** Runs shaped by provider errors are left out of the tables. */
   clean: boolean;
   /** A final result is expected. */

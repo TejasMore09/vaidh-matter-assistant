@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock } from "lucide-react";
+import { CircleSlash } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useApp } from "@/lib/app";
 import {
@@ -10,6 +10,7 @@ import {
   show,
   type Comparison,
   type Line,
+  type Note,
   type Phase,
   type Results,
   type Row,
@@ -22,7 +23,7 @@ import { QualityCost } from "../quality-cost";
 
 const PHASES: { id: Phase; name: string; what: string; border: string }[] = [
   { id: "final", name: "Final", what: "on the frozen version", border: "border-l-4 border-l-primary" },
-  { id: "post-fix", name: "Post-fix", what: "repeated after a known fault was fixed", border: "border-l-4 border-dashed border-l-input" },
+  { id: "post-fix", name: "Post-fix", what: "before the freeze, repeated after a known fault was fixed", border: "border-l-4 border-dashed border-l-input" },
   { id: "development", name: "Round 1", what: "development, before the freeze", border: "border-l-4 border-dotted border-l-input" },
 ];
 
@@ -90,7 +91,7 @@ function SectionView({ id, section, rows, team }: { id: string; section: Section
   const phases = PHASES.map((phase) => ({
     ...phase,
     found: section.metrics.flatMap((metric) => compare(section, rows, phase.id, metric) ?? []),
-    // A final result that is expected and missing is said to be coming.
+    // A final result that is expected and missing is said to be missing.
     due: phase.id === "final" && section.final,
     notes: section.notes[phase.id] ?? [],
   })).filter((p) => p.found.length || p.due || p.notes.length);
@@ -98,27 +99,19 @@ function SectionView({ id, section, rows, team }: { id: string; section: Section
   return (
     <section id={id} aria-label={section.title} className="border-b-4">
       <h2 className="border-b bg-surface px-4 py-2 text-[15px] font-semibold">{section.title}</h2>
-      {section.notes.all?.map((note) => (
-        <p key={note} className="max-w-4xl px-4 py-2">
-          {note}
-        </p>
-      ))}
+      <Notes notes={section.notes.all ?? []} />
       {section.metrics.length > 0 && phases.length === 0 && <p className="px-4 py-3 text-muted-foreground">No runs yet.</p>}
       {phases.map((phase) => (
         <div key={phase.id} data-testid={`phase-${phase.id}`} className={cn("border-b", phase.border)}>
           <Heading as="h3">
             {phase.name} · {phase.what}
           </Heading>
-          {phase.notes.map((note) => (
-            <p key={note} className="max-w-4xl px-4 py-2">
-              {note}
-            </p>
-          ))}
+          <Notes notes={phase.notes} />
           {phase.found.length === 0 ? (
             <p className="px-4 py-3">
               {phase.due ? (
-                <Tag tone="muted" icon={CalendarClock}>
-                  Runs on Saturday
+                <Tag tone="muted" icon={CircleSlash}>
+                  Not run after the freeze
                 </Tag>
               ) : (
                 <span className="text-muted-foreground">No runs yet.</span>
@@ -130,6 +123,41 @@ function SectionView({ id, section, rows, team }: { id: string; section: Section
         </div>
       ))}
     </section>
+  );
+}
+
+function Notes({ notes }: { notes: Note[] }) {
+  return notes.map((note, i) =>
+    typeof note === "string" ? (
+      <p key={i} className="max-w-4xl px-4 py-2">
+        {note}
+      </p>
+    ) : (
+      <div key={i} className="overflow-x-auto py-1">
+        <table className="w-full text-left tabular-nums">
+          <thead className="border-y bg-surface text-xs text-muted-foreground">
+            <tr>
+              {note.head.map((head) => (
+                <th key={head} className="px-4 py-1.5 font-medium">
+                  {head}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {note.rows.map((cells, r) => (
+              <tr key={r} className="border-b align-top">
+                {cells.map((cell, c) => (
+                  <td key={c} className="px-4 py-1.5">
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ),
   );
 }
 

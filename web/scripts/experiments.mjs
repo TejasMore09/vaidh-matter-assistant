@@ -37,6 +37,21 @@ const plain = (line) =>
 
 const keyOf = (task, component) => (component?.includes("repeats") ? `${task}, repeated` : task);
 
+const cellsOf = (line) =>
+  line
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .split("|")
+    .map((cell) => plain(cell));
+
+/** Adds a line to the notes. The lines of a table written by hand become one note with its head and rows. */
+function addTo(notes, line, open) {
+  if (!line.startsWith("|")) return notes.push(plain(line));
+  const table = notes.at(-1);
+  if (!open || typeof table !== "object") notes.push({ head: cellsOf(line), rows: [] });
+  else if (!/^[|\s:-]+$/.test(line)) table.rows.push(cellsOf(line));
+}
+
 /** The sections of the summary: which comparisons there are, their titles, and the text beside them. */
 function parseSummary(text) {
   const intro = [];
@@ -45,6 +60,7 @@ function parseSummary(text) {
   let notes = [];
   let marked = false;
   let inTable = false;
+  let before = "";
   const closeHeading = () => {
     // Text under a heading with no table of its own is a section of text alone.
     if (heading && !marked && notes.length) sections.set(heading, { key: heading, title: heading, metrics: [], notes: { all: notes }, clean: false, final: false });
@@ -72,8 +88,9 @@ function parseSummary(text) {
     } else if (line.startsWith("<!-- end")) {
       inTable = false;
     } else if (!inTable && line.trim() && !line.startsWith("# ") && !line.startsWith("How to read")) {
-      (heading ? notes : intro).push(plain(line));
+      addTo(heading ? notes : intro, line, before.startsWith("|"));
     }
+    before = line;
   }
   closeHeading();
   return { intro, sections: [...sections.values()] };
