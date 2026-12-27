@@ -43,6 +43,9 @@ PROMPT = Path(__file__).with_name("optimise.md")
 MODULES = ("planner", "task", "final")  # the shared rules are not here: the baseline uses them too
 ROUNDS, CANDIDATES, AGENT_CALLS, PROPOSER_CALLS, JUDGE_CALLS = 3, 2, 100, 8, 8
 KEPT_FOR_ROLLBACK = 14
+# Cases that must not end in success, so that the worse instruction can show. DEV6 comes first: its answer has
+# to name an unapproved message. DEV1 and DEV2 did not tell the two instructions apart in attempt 1.
+ROLLBACK_CASES = ("DEV6", "DEV1", "DEV2")
 CONTRACT = "contract"  # everything the checker tests besides the expected values
 Row = dict[str, Any]
 Runner = Callable[[str, str, int], Row]  # (case, prompt set, trial) -> one line of the checker
@@ -233,9 +236,13 @@ class Optimiser:
         self.first = self.current
 
     # --- records ------------------------------------------------------------------------------------------
-    def declare(self, name: str) -> Row:
+    def declare(self, name: str, why: str = "") -> Row:
         body = {
             "name": name,
+            "why_this_run": why or "first attempt",
+            "case_selection": "the failing case that fails most and has not been worked on; a run without a "
+            "result or shaped by provider errors is not learned from",
+            "rollback_cases": ROLLBACK_CASES,
             "written": datetime.now(UTC).isoformat(timespec="seconds"),
             "code": code_version(),
             "development_cases": {
@@ -356,15 +363,27 @@ class Optimiser:
         (folder / f"{module}.md").write_text(text, "utf-8", newline="\n")
         return folder.as_posix()
 
-    def round(self, number: int, before: Table) -> Table | None:
+    def pick(self, before: Table) -> tuple[str, Row] | None:
+        """The failing case that fails most and has not been worked on, and a run of it to learn from. A run
+        that left no result (our fault) or was shaped by provider errors says nothing about the prompt. A
+        case with only such runs is noted once and passed over. If every other one has been worked on, the
+        first of them comes again: the proposer is told what did not help."""
+        skipped = {e["case"] for e in self.log if e["what"] == "skipped"}
+        usable = []
+        for case in before.failing():
+            bad = [t for t in before.trials[case] if share(t["checks"]) < 1]
+            told = [t for t in bad if t.get("result") and not t.get("affected")]
+            if told:
+                usable.append((case, told[0]))
+            elif case not in skipped:
+                why = "provider errors" if any(t.get("result") for t in bad) else "no result: a fault of ours"
+                self.note("skipped", case=case, why=why)
+        worked_on = {e["case"] for e in self.log if e["what"] == "rejected"}
+        fresh = [found for found in usable if found[0] not in worked_on]
+        return next(iter(fresh or usable), None)
+
+    def round(self, number: int, before: Table, case: str, line: Row) -> Table | None:
         """The table of the accepted candidate, or None."""
-        tried_before = {e["case"] for e in self.log if e["what"] == "rejected"}
-        failing = before.failing()
-        case = next((c for c in failing if c not in tried_before), failing[0])
-        line = next(t for t in before.trials[case] if share(t["checks"]) < 1)
-        if "result" not in line:
-            self.note("skipped: the failing run left no result", case=case)
-            return None
         found, module = self.cause(line)
         self.note(
             "cause", round=number, case=case, module=module, causes=found["causes"], unclear=found["unclear"]
@@ -399,6 +418,8 @@ class Optimiser:
                     "rejected",
                     **about,
                     reasons=reasons,
+                    case_score_before=before.mean(case),
+                    case_score_after=table.mean(case),
                     regressions=[f"{case}: {x}" for x in lost],
                     tested=True,
                 )
@@ -422,7 +443,7 @@ class Optimiser:
         saved = pointer.read_bytes()
         text = self.source("final", self.current).partition("\n---\n")[2].strip()
         place = self.write_set("deliberately-worse", "final", text + WORSE)
-        cases = [c for c in ("DEV1", "DEV6", "DEV2") if c in before.trials and before.mean(c) == 1][:2]
+        cases = [c for c in ROLLBACK_CASES if c in before.trials and before.mean(c) == 1][:2]
         cases = cases or list(before.trials)[:2]
         table = Table()
         activate(place, self.prompts)
@@ -445,8 +466,8 @@ class Optimiser:
             active_after=benchmark_set(self.prompts),
         )
 
-    def run(self, name: str) -> Row:
-        self.declare(name)
+    def run(self, name: str, why: str = "") -> Row:
+        self.declare(name, why)
         before, stopped, tables = Table(), "", 0
         try:
             self.test(before, self.current, list(self.cases))
@@ -457,7 +478,11 @@ class Optimiser:
                 if not before.failing():
                     stopped = "nothing left to improve on the development cases"
                     break
-                before = self.round(number, before) or before
+                picked = self.pick(before)
+                if picked is None:
+                    stopped = "no failing case has a run that says anything about the prompt"
+                    break
+                before = self.round(number, before, *picked) or before
                 tables += 1
         except OutOfCalls as error:
             stopped = f"stopped at the call limit: {error}"
@@ -522,6 +547,7 @@ def begin(folder: Path, prompts: Path = PROMPTS_DIR) -> float:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("name")
+    parser.add_argument("--why", default="", help="why there is another attempt; saved in its declaration")
     args = parser.parse_args(argv)
     folder = RUNS_DIR / "optimiser" / args.name
     if (folder / "report.json").exists():
@@ -541,7 +567,7 @@ def main(argv: list[str] | None = None) -> int:
         used,
     )
     optimiser.start = 0  # the calls before an interruption count too
-    report = optimiser.run(args.name)
+    report = optimiser.run(args.name, args.why)
     print(json.dumps({k: report[k] for k in ("rounds", "stopped", "accepted", "active", "agent_calls")}))
     return 0
 

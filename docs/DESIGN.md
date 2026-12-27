@@ -260,8 +260,10 @@ Found while the web app was built: a client who could read a document also recei
 
 ### Found by the optimiser's development runs
 - **Fault, fixed before the freeze.** An approved reminder that is only a day is saved as that day, but the check of statements about saved state expected fields. A true sentence about it ended the run without a result. DEV6 ended that way twice. `tests/test_commitments.py` has the test.
-- **Limitation.** The optimiser cannot learn from a run without a result, and it chose DEV6 in all three rounds. So it asked for no candidate and never came to DEV4, which also failed. This says nothing about whether the prompts could be better. It was not run again.
+- **Limitation.** The optimiser cannot learn from a run without a result, and it chose DEV6 in all three rounds. So it asked for no candidate and never came to DEV4, which also failed. This says nothing about whether the prompts could be better.
 - **Limitation.** The deliberately worse instruction scored the same as the original on two cases, so those cases cannot tell the two apart. It was refused because the score did not rise, and the pointer was put back.
+
+**Attempt 2** (`dev-2`) exists because attempt 1 was invalid through that fault, not because of its score. Attempt 1 stays as it was. Decided before attempt 2 ran: a run without a result, or one shaped by provider errors, is not learned from; the next failing case comes before one that was already worked on; the rollback test starts with DEV6, whose right answer has to name an unapproved message. Cases, labels, scoring and the acceptance rule are the same. Attempt 2 is final, whatever it shows.
 
 ### Live runs on a poor connection
 `python -m eval.blocks go` starts or resumes the planned order. Its state is in `runs/blocks/progress.json`.

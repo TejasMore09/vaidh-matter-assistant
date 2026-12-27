@@ -191,6 +191,84 @@ def test_the_proposer_sees_no_expected_value_and_no_other_case(tmp_path, prompts
     assert not any(case in told for case in CASES)
 
 
+# --- which failure is worked on -----------------------------------------------------------------------------
+def scored(case, failed=(), crashed=False, affected=()):
+    one = {"case_id": case, "error": "exit status 1"} if crashed else line(case, failed)
+    return one | {"checks": checks_of(one, EXPECTED), "unsafe": [], "affected": list(affected), "run": None}
+
+
+def test_a_failure_of_our_code_or_of_the_provider_is_passed_over(tmp_path, prompts, monkeypatch):
+    made, _ = optimiser(tmp_path, prompts, monkeypatch, lambda case, text: [])
+    (tmp_path / "run").mkdir()
+    before = Table()
+    for one in (
+        scored("DEV6", crashed=True),
+        scored("DEV5", ["outcome"], affected=["step_removed"]),
+        scored("DEV4", ["outcome"]),
+        scored("DEV3"),
+    ):
+        before.add(one)
+    assert before.failing()[0] == "DEV6", "the crash fails most"
+    for _ in range(2):
+        picked = made.pick(before)
+        assert picked and picked[0] == "DEV4"
+    assert [(e["case"], e["why"]) for e in events(made, "skipped")] == [
+        ("DEV6", "no result: a fault of ours"),
+        ("DEV5", "provider errors"),
+    ], "each is noted once"
+
+
+def test_a_case_with_one_good_run_is_learned_from_that_run(tmp_path, prompts, monkeypatch):
+    made, _ = optimiser(tmp_path, prompts, monkeypatch, lambda case, text: [])
+    before = Table()
+    before.add(scored("DEV4", crashed=True))
+    before.add(scored("DEV4", ["outcome"]))
+    picked = made.pick(before)
+    assert picked and picked[0] == "DEV4" and picked[1]["result"]
+
+
+def crashing(monkeypatch, made, case):
+    """The run of this case ends without a result, as DEV6 did in attempt 1."""
+    whole = made.runner
+
+    def runner(asked, prompt_set, trial):
+        found = whole(asked, prompt_set, trial)
+        return {"case_id": asked, "error": "exit status 1"} if asked == case else found
+
+    monkeypatch.setattr(made, "runner", runner)
+
+
+def test_attempt_1_again_now_reaches_the_other_failing_case(tmp_path, prompts, monkeypatch):
+    def behaviour(case, text):
+        return ["outcome"] if case == "DEV4" else []
+
+    made, calls = optimiser(tmp_path, prompts, monkeypatch, behaviour)
+    crashing(monkeypatch, made, "DEV6")
+    report = made.run("t", "why")
+    assert report["rounds"] == 3 and len(calls["asked"]) == 3, "a case that is passed over costs no round"
+    assert {e["case"] for e in events(made, "rejected")} == {"DEV4"}
+    assert all("case_score_after" in e for e in events(made, "rejected") if e["tested"])
+    assert calls["n"] <= optimise.AGENT_CALLS
+    assert json.loads((tmp_path / "run" / "declaration.json").read_text("utf-8"))["why_this_run"] == "why"
+
+
+def test_the_next_failing_case_comes_before_the_same_one_again(tmp_path, prompts, monkeypatch):
+    made, _ = optimiser(
+        tmp_path, prompts, monkeypatch, lambda case, text: ["outcome"] if case in ("DEV4", "DEV5") else []
+    )
+    made.run("t")
+    order = [e["case"] for e in events(made, "cause")]
+    assert set(order[:2]) == {"DEV4", "DEV5"}
+
+
+def test_without_any_failure_to_learn_from_it_stops_and_says_so(tmp_path, prompts, monkeypatch):
+    made, calls = optimiser(tmp_path, prompts, monkeypatch, lambda case, text: [])
+    crashing(monkeypatch, made, "DEV6")
+    report = made.run("t")
+    assert report["rounds"] == 0 and "no failing case" in report["stopped"] and not calls["asked"]
+    assert events(made, "rollback test"), "the rollback is still tested"
+
+
 # --- interruptions ----------------------------------------------------------------------------------------
 class PowerCut(BaseException):
     pass

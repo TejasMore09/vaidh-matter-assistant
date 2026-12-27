@@ -154,6 +154,19 @@ def _optimiser(trials: int) -> list[Set]:
     return [Set("optimiser", need, [["eval.optimise", "dev-1"]])]
 
 
+def _optimiser_again(trials: int) -> list[Set]:
+    why = (
+        "Attempt 1 (dev-1) was invalid because of a fault in our code, not because of its score: DEV6 "
+        "crashed twice, was chosen in every round, and no candidate was tested. Attempt 2 is final."
+    )
+    need = {AGENT: 80, JUDGE: 6, OPTIMISER: 6}
+    return [
+        Set(
+            "optimiser-2", need, [Step("optimiser dev-2", lambda _: ["eval.optimise", "dev-2", "--why", why])]
+        )
+    ]
+
+
 DATA = ROOT / "VAIDH_Agentic_AI_Data_230"
 OUT = RUNS_DIR / "final"
 HISTORY, LONG, STORY_RUN = "live-story-2", "final-long", "final-story-1"
@@ -265,6 +278,7 @@ def _evaluators(trials: int) -> list[Set]:
 BLOCKS: dict[str, Block] = {
     "task4": Block("task4", 1, _task4, cap=120),
     "optimiser": Block("optimiser", 1, _optimiser, cap=100),
+    "optimiser-2": Block("optimiser-2", 1, _optimiser_again, cap=100),
     "evaluators": Block("evaluators", 1, _evaluators),
     "task1": Block("task1", 3, _task1),
     "task2": Block("task2", 3, _task2, part=True),
@@ -277,7 +291,7 @@ BLOCKS: dict[str, Block] = {
 
 
 # The planned order. What follows the freeze starts only when the frozen files are on record and unchanged.
-BEFORE_FREEZE = ("task4", "optimiser")
+BEFORE_FREEZE = ("task4", "optimiser", "optimiser-2")
 MUST_RUN = ("common", "prompts", "variants")  # with all their trials, if need be after the next reset
 IF_QUOTA_IS_LEFT = ("task3", "task1", "task2", "story")
 STRESS = ROOT / "eval" / "stress" / "cases.json"  # opened and copied there after the freeze

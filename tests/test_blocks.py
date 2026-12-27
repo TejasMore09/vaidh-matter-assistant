@@ -246,12 +246,12 @@ def test_the_order_stops_at_the_freeze_and_goes_on_after_it(world, tmp_path, mon
     monkeypatch.setattr(blocks, "changed", lambda record: world.get("moved", []))
     world["left"] = 5000
     assert blocks.go(room=world["room"]) == 0
-    assert len(world["ran"]) == 3 * 2, "nothing final before the freeze"
+    assert len(world["ran"]) == 3 * 3, "nothing final before the freeze"
     (tmp_path / "frozen.json").write_text("{}")
     world["moved"] = ["src/x.py"]
-    assert blocks.go(room=world["room"]) == 1 and len(world["ran"]) == 3 * 2
+    assert blocks.go(room=world["room"]) == 1 and len(world["ran"]) == 3 * 3
     world["moved"] = []
-    assert blocks.go(room=world["room"]) == 1 and len(world["ran"]) == 3 * 2, "the stress cases are missing"
+    assert blocks.go(room=world["room"]) == 1 and len(world["ran"]) == 3 * 3, "the stress cases are missing"
     (tmp_path / "cases.json").write_text("[]")
     assert blocks.go(room=world["room"]) == 0 and len(world["ran"]) == 3 * len(names)
     assert blocks.go(room=world["room"]) == 0 and len(world["ran"]) == 3 * len(names)

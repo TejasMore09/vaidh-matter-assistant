@@ -56,13 +56,31 @@ Run once for each strategy before the freeze, so the phase is `development`.
 
 <!-- table: phase=development; clean=yes; task=Task 4: workflow; metric=needed_changes_before_the_next_request -->
 
-_No runs yet._
+| Case | Approach | Trials | needed changes before the next request | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| notice | reactive | 1 | 0% | 0/2 | 10 | 60,713 / 14,602 | 46 | 0.0547 |
+| notice | proactive | 1 | 50% | 1/2 | 14 | 73,390 / 20,247 | 76 | 0.0726 |
+| notice | adaptive | 1 | 50% | 1/2 | 17 | 97,518 / 22,685 | 80 | 0.0860 |
+| amendment | reactive | 1 | 50% | 1/2 | 15 | 108,041 / 23,798 | 75 | 0.0919 |
+| amendment | proactive | 1 | 100% | 2/2 | 18 | 96,680 / 25,151 | 155 | 0.0919 |
+| amendment | adaptive | 1 | 100% | 2/2 | 19 | 117,621 / 26,543 | 103 | 0.1016 |
+
+Approaches whose trials do not overlap: none.
 
 <!-- end -->
 
 <!-- table: phase=development; clean=yes; task=Task 4: workflow; metric=useful_interventions -->
 
-_No runs yet._
+| Case | Approach | Trials | useful interventions | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| notice | reactive | 1 | - | None | 10 | 60,713 / 14,602 | 46 | 0.0547 |
+| notice | proactive | 1 | 100% | 1/1 | 14 | 73,390 / 20,247 | 76 | 0.0726 |
+| notice | adaptive | 1 | 100% | 1/1 | 17 | 97,518 / 22,685 | 80 | 0.0860 |
+| amendment | reactive | 1 | - | None | 15 | 108,041 / 23,798 | 75 | 0.0919 |
+| amendment | proactive | 1 | 100% | 1/1 | 18 | 96,680 / 25,151 | 155 | 0.0919 |
+| amendment | adaptive | 1 | 100% | 1/1 | 19 | 117,621 / 26,543 | 103 | 0.1016 |
+
+Approaches whose trials do not overlap: none.
 
 <!-- end -->
 
@@ -72,7 +90,12 @@ _No runs yet._
 
 <!-- table: phase=development; task=Task 5: prompt optimiser; metric=development_score -->
 
-_No runs yet._
+| Case | Approach | Trials | development score | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| development cases | baseline | 1 | 0.8 | 0.7976 | - | - / - | - | - |
+| development cases | rollback test | 1 | 1 | 1.0 | - | - / - | - | - |
+
+Approaches whose trials do not overlap: none.
 
 <!-- end -->
 
