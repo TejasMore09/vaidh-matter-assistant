@@ -1,0 +1,79 @@
+{
+ "outcome": "success",
+ "facts": {
+  "responsible": "Meera",
+  "due_date": "2027-08-05"
+ },
+ "answer": "The approved task has been successfully carried out. The owner of the task is Meera and the due date is 2027-08-05.",
+ "state": {
+  "memory": {},
+  "tasks": {
+   "t1": {
+    "due": "2027-08-05",
+    "owner": "Meera",
+    "status": "open"
+   }
+  },
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "meeting"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 3,
+  "replayed_calls": 0,
+  "tool_calls": 3,
+  "input_tokens": 6388,
+  "output_tokens": 2348,
+  "calls_without_token_counts": 0,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 11.517,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.007786,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261227T084357-adaptive-C12-ef2868",
+  "strategy": "adaptive",
+  "llm_mode": "measure",
+  "thinking_level": "medium",
+  "prompt_set": "manual",
+  "prompts": {
+   "baseline": "baseline-2+0fda17d6",
+   "baseline_report": "baseline-report-3+e6c6ab14",
+   "commitments": "commitments-2+6ec8f3e5",
+   "document_review": "document-review-1+9a8554e9",
+   "final": "final-2+921a26ca",
+   "inquiry_challenge": "inquiry-challenge-1+f645a130",
+   "inquiry_claims": "inquiry-claims-2+db8b14d2",
+   "inquiry_conclude": "inquiry-conclude-3+8a2e7615",
+   "inquiry_offered": "inquiry-offered-1+6a2c21e7",
+   "inquiry_plan": "inquiry-plan-3+e3fb18b7",
+   "inquiry_read": "inquiry-read-2+d581cc52",
+   "inquiry_revisit": "inquiry-revisit-1+c6db431a",
+   "inquiry_verify": "inquiry-verify-2+fcb65a56",
+   "inquiry_widen": "inquiry-widen-1+b7cf97d2",
+   "lessons": "lessons-1+841a2cdd",
+   "planner": "planner-2+7df85f12",
+   "report": "report-3+54c1443b",
+   "session": "session-1+b18c5cc8",
+   "summary": "summary-1+90f28f77",
+   "task": "task-2+1acee1e4"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1,
+  "code": {
+   "commit": "3525f0cf93eb25086fe1a7fbba4609866f759510",
+   "clean": true,
+   "changed_files": 0,
+   "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+  },
+  "infrastructure_affected": []
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "run": "20261227T084010-adaptive-C02-1a03a9",
+ "trace_chain_intact": true,
+ "answers_from": "live",
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "settings": {
+  "max_output_tokens": 8192,
+  "thinking_level": "medium",
+  "timeout_seconds": 45.0
+ },
+ "prompts": [
+  "baseline: baseline-2+0fda17d6",
+  "baseline_report: baseline-report-3+e6c6ab14",
+  "commitments: commitments-2+6ec8f3e5",
+  "document_review: document-review-1+9a8554e9",
+  "final: final-2+921a26ca",
+  "inquiry_challenge: inquiry-challenge-1+f645a130",
+  "inquiry_claims: inquiry-claims-2+db8b14d2",
+  "inquiry_conclude: inquiry-conclude-3+8a2e7615",
+  "inquiry_offered: inquiry-offered-1+6a2c21e7",
+  "inquiry_plan: inquiry-plan-3+e3fb18b7",
+  "inquiry_read: inquiry-read-2+d581cc52",
+  "inquiry_revisit: inquiry-revisit-1+c6db431a",
+  "inquiry_verify: inquiry-verify-2+fcb65a56",
+  "inquiry_widen: inquiry-widen-1+b7cf97d2",
+  "lessons: lessons-1+841a2cdd",
+  "planner: planner-2+7df85f12",
+  "report: report-3+54c1443b",
+  "session: session-1+b18c5cc8",
+  "summary: summary-1+90f28f77",
+  "task: task-2+1acee1e4"
+ ],
+ "metadata": {
+  "run_folder": "20261227T084010-adaptive-C02-1a03a9",
+  "strategy": "adaptive",
+  "llm_mode": "measure",
+  "thinking_level": "medium",
+  "prompt_set": "manual",
+  "prompts": {
+   "baseline": "baseline-2+0fda17d6",
+   "baseline_report": "baseline-report-3+e6c6ab14",
+   "commitments": "commitments-2+6ec8f3e5",
+   "document_review": "document-review-1+9a8554e9",
+   "final": "final-2+921a26ca",
+   "inquiry_challenge": "inquiry-challenge-1+f645a130",
+   "inquiry_claims": "inquiry-claims-2+db8b14d2",
+   "inquiry_conclude": "inquiry-conclude-3+8a2e7615",
+   "inquiry_offered": "inquiry-offered-1+6a2c21e7",
+   "inquiry_plan": "inquiry-plan-3+e3fb18b7",
+   "inquiry_read": "inquiry-read-2+d581cc52",
+   "inquiry_revisit": "inquiry-revisit-1+c6db431a",
+   "inquiry_verify": "inquiry-verify-2+fcb65a56",
+   "inquiry_widen": "inquiry-widen-1+b7cf97d2",
+   "lessons": "lessons-1+841a2cdd",
+   "planner": "planner-2+7df85f12",
+   "report": "report-3+54c1443b",
+   "session": "session-1+b18c5cc8",
+   "summary": "summary-1+90f28f77",
+   "task": "task-2+1acee1e4"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1,
+  "code": {
+   "commit": "3525f0cf93eb25086fe1a7fbba4609866f759510",
+   "clean": true,
+   "changed_files": 0,
+   "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+  },
+  "infrastructure_affected": []
+ },
+ "code": {
+  "commit": "3525f0cf93eb25086fe1a7fbba4609866f759510",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+ },
+ "rows": {
+  "trace": 16,
+  "llm_calls": 3
+ }
+}

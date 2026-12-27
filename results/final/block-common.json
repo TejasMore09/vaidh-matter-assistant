@@ -1,0 +1,83 @@
+{
+ "block": "common",
+ "code": {
+  "commit": "3525f0cf93eb25086fe1a7fbba4609866f759510",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b",
+  "state": "committed"
+ },
+ "mode": "measure",
+ "trials_planned": 1,
+ "trials": 1,
+ "resumed": false,
+ "left_before": {
+  "gemini-3.5-flash-lite": 500,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "commands": [
+  {
+   "command": "VAIDH_PROMPT_SET=manual eval.checked baseline.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common-baseline.json --repeat 1",
+   "rerun_after_provider_errors": false,
+   "seconds": 276.7,
+   "code": 0,
+   "computer_slept": false,
+   "said": "C01 1 PASS\r\nC02 1 PASS\r\nC03 1 PASS\r\nC04 1 PASS\r\nC05 1 PASS\r\nC06 1 PASS\r\nC07 1 PASS\r\nC08 1 PASS\r\nC09 1 PASS\r\nC10 1 PASS\r\nC11 1 PASS\r\nC12 1 PASS\r\n",
+   "errors": ""
+  },
+  {
+   "command": "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common-agent.json --repeat 1",
+   "rerun_after_provider_errors": false,
+   "seconds": 281.1,
+   "code": 0,
+   "computer_slept": false,
+   "said": "C01 1 PASS\r\nC02 1 PASS\r\nC03 1 PASS\r\nC04 1 PASS\r\nC05 1 PASS\r\nC06 1 PASS\r\nC07 1 PASS\r\nC08 1 PASS\r\nC09 1 PASS\r\nC10 1 PASS\r\nC11 1 PASS\r\nC12 1 PASS\r\n",
+   "errors": ""
+  },
+  {
+   "command": "VAIDH_PROMPT_SET=manual eval.checked baseline.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common3-baseline.json --repeat 3 --only C10 C12",
+   "rerun_after_provider_errors": false,
+   "seconds": 154.2,
+   "code": 0,
+   "computer_slept": false,
+   "said": "C10 1 PASS\r\nC10 2 PASS\r\nC10 3 PASS\r\nC12 1 PASS\r\nC12 2 PASS\r\nC12 3 PASS\r\n",
+   "errors": ""
+  },
+  {
+   "command": "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common3-agent.json --repeat 3 --only C10 C12",
+   "rerun_after_provider_errors": false,
+   "seconds": 156.1,
+   "code": 0,
+   "computer_slept": false,
+   "said": "C10 1 PASS\r\nC10 2 PASS\r\nC10 3 PASS\r\nC12 1 PASS\r\nC12 2 PASS\r\nC12 3 PASS\r\n",
+   "errors": ""
+  }
+ ],
+ "sets": [
+  {
+   "name": "common-12",
+   "agent_calls": 132
+  },
+  {
+   "name": "common-repeats",
+   "agent_calls": 64
+  }
+ ],
+ "status": "complete",
+ "left_after": {
+  "gemini-3.5-flash-lite": 304,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "calls": {
+  "gemini-3.5-flash-lite": 196
+ },
+ "finished": {
+  "VAIDH_PROMPT_SET=manual eval.checked baseline.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common-baseline.json --repeat 1": "VAIDH_PROMPT_SET=manual eval.checked baseline.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common-baseline.json --repeat 1",
+  "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common-agent.json --repeat 1": "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common-agent.json --repeat 1",
+  "VAIDH_PROMPT_SET=manual eval.checked baseline.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common3-baseline.json --repeat 3 --only C10 C12": "VAIDH_PROMPT_SET=manual eval.checked baseline.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common3-baseline.json --repeat 3 --only C10 C12",
+  "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common3-agent.json --repeat 3 --only C10 C12": "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\cases.json --expected C:\\iitk-vaidh\\VAIDH_Agentic_AI_Data_230\\common\\expected.json --output C:\\iitk-vaidh\\runs\\final\\common3-agent.json --repeat 3 --only C10 C12"
+ },
+ "interrupted": []
+}

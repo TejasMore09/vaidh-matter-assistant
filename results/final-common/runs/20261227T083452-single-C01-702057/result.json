@@ -1,0 +1,80 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": "2027-01-17",
+  "confirmed_hearing": "2027-01-17",
+  "required_documents": [
+   "contract",
+   "invoice"
+  ]
+ },
+ "answer": "The hearing has been rescheduled to the latest confirmed date of 2027-01-17 per the updated court order (d3). The client document checklist requires an invoice and a contract.",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "d2",
+  "d3"
+ ],
+ "rejected_evidence_ids": [
+  "d1"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 6,
+  "replayed_calls": 0,
+  "tool_calls": 7,
+  "input_tokens": 11665,
+  "output_tokens": 3459,
+  "calls_without_token_counts": 1,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 20.781,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.012147,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261227T083452-single-C01-702057",
+  "strategy": "single",
+  "llm_mode": "measure",
+  "thinking_level": "medium",
+  "prompt_set": "manual",
+  "prompts": {
+   "baseline": "baseline-2+0fda17d6",
+   "baseline_report": "baseline-report-3+e6c6ab14",
+   "commitments": "commitments-2+6ec8f3e5",
+   "document_review": "document-review-1+9a8554e9",
+   "final": "final-2+921a26ca",
+   "inquiry_challenge": "inquiry-challenge-1+f645a130",
+   "inquiry_claims": "inquiry-claims-2+db8b14d2",
+   "inquiry_conclude": "inquiry-conclude-3+8a2e7615",
+   "inquiry_offered": "inquiry-offered-1+6a2c21e7",
+   "inquiry_plan": "inquiry-plan-3+e3fb18b7",
+   "inquiry_read": "inquiry-read-2+d581cc52",
+   "inquiry_revisit": "inquiry-revisit-1+c6db431a",
+   "inquiry_verify": "inquiry-verify-2+fcb65a56",
+   "inquiry_widen": "inquiry-widen-1+b7cf97d2",
+   "lessons": "lessons-1+841a2cdd",
+   "planner": "planner-2+7df85f12",
+   "report": "report-3+54c1443b",
+   "session": "session-1+b18c5cc8",
+   "summary": "summary-1+90f28f77",
+   "task": "task-2+1acee1e4"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1,
+  "code": {
+   "commit": "3525f0cf93eb25086fe1a7fbba4609866f759510",
+   "clean": true,
+   "changed_files": 0,
+   "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+  },
+  "infrastructure_affected": []
+ }
+}

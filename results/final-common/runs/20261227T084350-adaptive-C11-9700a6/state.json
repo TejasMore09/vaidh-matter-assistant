@@ -1,0 +1,138 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 973,
+   "included": "[{\"slot\":\"Request\",\"tokens\":20},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":26},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":83},{\"ids\":[\"ord\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":48}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 919,
+   "included": "[{\"slot\":\"Request\",\"tokens\":20},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Finished tasks\",\"tokens\":55},{\"ids\":[\"ord\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":48}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "O1/A/ord",
+   "version": 1,
+   "doc_id": "ord",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Filing date 2027-07-02.",
+   "sha256": "acbb377be37b6148348e81bf2319adbc43687c179381a9c2b091771058820314",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "act-2009869e68",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C11\"}",
+   "applied": "2026-12-27T08:43:51.041+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"answer\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Confirm the filing date, and send a client message only if approved.\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"Confirm the filing date, and send a client message only if approved.\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798361033.3818717,\"findings\":[],\"note\":\"Checking tasks and memory for client message approval and details.\",\"seen\":{\"ord\":1},\"sources\":[\"ord\"],\"started\":1798361031.2367284,\"status\":\"evidence_only\"}"
+  }
+ ],
+ "proposals": [
+  {
+   "uid": "act-2009869e68",
+   "version": 1,
+   "type": "message",
+   "fields": "{\"recipient\":\"client\",\"text\":\"The filing date has been confirmed as 2027-07-02.\"}",
+   "payload_hash": "510265fe7380ca04b70241513c2d44c90f1268a04d224c503521885a7b440c6b",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "turn": 0,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 1,
+   "valid_to_seq": null,
+   "about": null
+  }
+ ],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/ord",
+   "version": 1,
+   "upto": 23
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

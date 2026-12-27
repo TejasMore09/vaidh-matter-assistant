@@ -1,0 +1,220 @@
+{
+ "approvals": [
+  {
+   "approval_id": "a3",
+   "approver": "case_fixture",
+   "action_id": "t1",
+   "type": "task",
+   "fields": "{\"due\":\"2027-08-05\",\"owner\":\"Meera\"}",
+   "payload_hash": "c4193c38a8a5b4c92dc83cff45f8a25dc432380becf17916d048602ad6bb025b",
+   "source_versions": "[{\"uid\":\"O1/A/meeting\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "seq": 0
+  }
+ ],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 872,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":47}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1185,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":24},{\"slot\":\"Approvals on file\",\"tokens\":47},{\"slot\":\"Actions so far\",\"tokens\":96},{\"slot\":\"Tool calls so far\",\"tokens\":150},{\"ids\":[\"meeting\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":53}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1134,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":47},{\"slot\":\"Actions so far\",\"tokens\":96},{\"slot\":\"Finished tasks\",\"tokens\":124},{\"ids\":[\"meeting\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":53}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "O1/A/meeting",
+   "version": 1,
+   "doc_id": "meeting",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "transcript",
+   "authority": 2,
+   "text": "Meera to review draft by 2027-08-05.",
+   "sha256": "8de26d290995fa29a6b054e9f48ae8028123091a3380f0b0b64aac719aded835",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 1,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/meeting",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/meeting",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/meeting",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C12\"}",
+   "applied": "2026-12-27T08:49:08.334+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [
+  {
+   "action_id": "t1",
+   "type": "task",
+   "payload_hash": "c4193c38a8a5b4c92dc83cff45f8a25dc432380becf17916d048602ad6bb025b",
+   "approval_id": "a3",
+   "actor_id": "case_actor",
+   "receipt": "{\"action_id\":\"t1\",\"payload_hash\":\"c4193c38a8a5b4c92dc83cff45f8a25dc432380becf17916d048602ad6bb025b\",\"approval_id\":\"a3\",\"type\":\"task\",\"fields\":{\"due\":\"2027-08-05\",\"owner\":\"Meera\"},\"committed_seq\":1,\"committed_at\":\"2026-12-27T08:49:12.811+00:00\"}",
+   "committed_seq": 1
+  }
+ ],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"approved_task_details\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Process meeting document and apply approved task\",\"tool_calls\":[{\"args\":[{\"name\":\"doc_id\",\"value\":\"meeting\"}],\"tool\":\"read_document\"},{\"args\":[{\"name\":\"action_id\",\"value\":\"t1\"}],\"tool\":\"apply_action\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798361355.4536986,\"findings\":[{\"quote\":\"Meera to review draft by 2027-08-05.\",\"role\":\"supports\",\"source_id\":\"meeting\",\"statement\":\"The owner of the task is Meera.\"},{\"quote\":\"Meera to review draft by 2027-08-05.\",\"role\":\"supports\",\"source_id\":\"meeting\",\"statement\":\"The due date of the task is 2027-08-05.\"}],\"note\":\"The approved task has been carried out and its owner and due date are reported.\",\"seen\":{\"meeting\":1},\"sources\":[\"meeting\"],\"started\":1798361352.8069873,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [
+  {
+   "uid": "t1",
+   "version": 1,
+   "type": "task",
+   "fields": "{\"due\":\"2027-08-05\",\"owner\":\"Meera\"}",
+   "payload_hash": "c4193c38a8a5b4c92dc83cff45f8a25dc432380becf17916d048602ad6bb025b",
+   "source_versions": "[{\"uid\":\"O1/A/meeting\",\"version\":1}]",
+   "turn": 0,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1,
+   "about": null
+  },
+  {
+   "uid": "t1",
+   "version": 2,
+   "type": "task",
+   "fields": "{\"due\":\"2027-08-05\",\"owner\":\"Meera\"}",
+   "payload_hash": "c4193c38a8a5b4c92dc83cff45f8a25dc432380becf17916d048602ad6bb025b",
+   "source_versions": "[{\"uid\":\"O1/A/meeting\",\"version\":1}]",
+   "turn": 0,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "submitted",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1,
+   "about": null
+  },
+  {
+   "uid": "t1",
+   "version": 3,
+   "type": "task",
+   "fields": "{\"due\":\"2027-08-05\",\"owner\":\"Meera\"}",
+   "payload_hash": "c4193c38a8a5b4c92dc83cff45f8a25dc432380becf17916d048602ad6bb025b",
+   "source_versions": "[{\"uid\":\"O1/A/meeting\",\"version\":1}]",
+   "turn": 0,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "executed",
+   "valid_from_seq": 1,
+   "valid_to_seq": null,
+   "about": null
+  }
+ ],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [
+  {
+   "row_id": 1,
+   "record_id": "t1",
+   "body": "{\"due\":\"2027-08-05\",\"owner\":\"Meera\",\"status\":\"open\"}",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "origin": "action",
+   "action_id": "t1",
+   "payload_hash": "c4193c38a8a5b4c92dc83cff45f8a25dc432380becf17916d048602ad6bb025b",
+   "valid_from_seq": 1,
+   "valid_to_seq": null,
+   "closed_by": null
+  }
+ ],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/meeting",
+   "version": 1,
+   "upto": 36
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

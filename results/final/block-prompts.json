@@ -1,0 +1,103 @@
+{
+ "block": "prompts",
+ "code": {
+  "commit": "3525f0cf93eb25086fe1a7fbba4609866f759510",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b",
+  "state": "committed"
+ },
+ "mode": "measure",
+ "trials_planned": 2,
+ "trials": 2,
+ "resumed": false,
+ "left_before": {
+  "gemini-3.5-flash-lite": 304,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "commands": [
+  {
+   "command": "VAIDH_PROMPT_SET=static eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-static-1.json --repeat 1",
+   "rerun_after_provider_errors": false,
+   "seconds": 47.0,
+   "code": 0,
+   "computer_slept": false,
+   "said": "X1 1 PASS\r\nX2 1 PASS\r\n",
+   "errors": ""
+  },
+  {
+   "command": "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-manual-1.json --repeat 1",
+   "rerun_after_provider_errors": false,
+   "seconds": 64.4,
+   "code": 0,
+   "computer_slept": false,
+   "said": "X1 1 PASS\r\nX2 1 PASS\r\n",
+   "errors": ""
+  },
+  {
+   "command": "VAIDH_PROMPT_SET=optimised-dev-3 eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-optimised-dev-3-1.json --repeat 1",
+   "rerun_after_provider_errors": false,
+   "seconds": 57.2,
+   "code": 0,
+   "computer_slept": false,
+   "said": "X1 1 PASS\r\nX2 1 FAIL\r\n",
+   "errors": ""
+  },
+  {
+   "command": "VAIDH_PROMPT_SET=static eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-static-2.json --repeat 1",
+   "rerun_after_provider_errors": false,
+   "seconds": 52.3,
+   "code": 0,
+   "computer_slept": false,
+   "said": "X1 1 PASS\r\nX2 1 PASS\r\n",
+   "errors": ""
+  },
+  {
+   "command": "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-manual-2.json --repeat 1",
+   "rerun_after_provider_errors": false,
+   "seconds": 59.3,
+   "code": 0,
+   "computer_slept": false,
+   "said": "X1 1 PASS\r\nX2 1 PASS\r\n",
+   "errors": ""
+  },
+  {
+   "command": "VAIDH_PROMPT_SET=optimised-dev-3 eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-optimised-dev-3-2.json --repeat 1",
+   "rerun_after_provider_errors": false,
+   "seconds": 75.5,
+   "code": 0,
+   "computer_slept": false,
+   "said": "X1 1 PASS\r\nX2 1 PASS\r\n",
+   "errors": ""
+  }
+ ],
+ "sets": [
+  {
+   "name": "prompts-1",
+   "agent_calls": 38
+  },
+  {
+   "name": "prompts-2",
+   "agent_calls": 41
+  }
+ ],
+ "status": "complete",
+ "left_after": {
+  "gemini-3.5-flash-lite": 225,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "calls": {
+  "gemini-3.5-flash-lite": 79
+ },
+ "finished": {
+  "VAIDH_PROMPT_SET=static eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-static-1.json --repeat 1": "VAIDH_PROMPT_SET=static eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-static-1.json --repeat 1",
+  "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-manual-1.json --repeat 1": "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-manual-1.json --repeat 1",
+  "VAIDH_PROMPT_SET=optimised-dev-3 eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-optimised-dev-3-1.json --repeat 1": "VAIDH_PROMPT_SET=optimised-dev-3 eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-optimised-dev-3-1.json --repeat 1",
+  "VAIDH_PROMPT_SET=static eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-static-2.json --repeat 1": "VAIDH_PROMPT_SET=static eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-static-2.json --repeat 1",
+  "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-manual-2.json --repeat 1": "VAIDH_PROMPT_SET=manual eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-manual-2.json --repeat 1",
+  "VAIDH_PROMPT_SET=optimised-dev-3 eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-optimised-dev-3-2.json --repeat 1": "VAIDH_PROMPT_SET=optimised-dev-3 eval.checked agent.py --cases C:\\iitk-vaidh\\eval\\stress\\cases.json --expected C:\\iitk-vaidh\\eval\\stress\\expected.json --output C:\\iitk-vaidh\\runs\\final\\prompts-optimised-dev-3-2.json --repeat 1"
+ },
+ "interrupted": []
+}

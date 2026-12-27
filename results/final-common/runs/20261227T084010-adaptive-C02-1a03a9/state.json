@@ -1,0 +1,131 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 435,
+   "included": "[{\"slot\":\"Request\",\"tokens\":13},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":179},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 549,
+   "included": "[{\"slot\":\"Request\",\"tokens\":13},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":179},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":54},{\"ids\":[\"deadline\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":50}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 551,
+   "included": "[{\"slot\":\"Request\",\"tokens\":13},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":179},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Finished tasks\",\"tokens\":76},{\"ids\":[\"deadline\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":50}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "O1/A/deadline",
+   "version": 1,
+   "doc_id": "deadline",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Filing deadline 2027-02-04.",
+   "sha256": "9ba99991b6c6f4011c977b13fce6e6bcaa1ae7d894754a136f3c3a5f05ddc0e8",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/deadline",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/deadline",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C02\"}",
+   "applied": "2026-12-27T08:40:10.450+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "tool_failure",
+   "delivery_id": null,
+   "body": "{\"mode\":\"always\",\"tool\":\"search_documents\",\"type\":\"tool_failure\"}",
+   "applied": "2026-12-27T08:40:10.451+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"filing_deadline\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"List documents to locate filing deadline\",\"tool_calls\":[{\"args\":[],\"tool\":\"list_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798360816.7954214,\"findings\":[{\"quote\":\"Filing deadline 2027-02-04.\",\"role\":\"supports\",\"source_id\":\"deadline\",\"statement\":\"The filing deadline is 2027-02-04.\"}],\"note\":\"The filing deadline has been successfully retrieved.\",\"seen\":{\"deadline\":1},\"sources\":[\"deadline\"],\"started\":1798360813.5142534,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/deadline",
+   "version": 1,
+   "upto": 27
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

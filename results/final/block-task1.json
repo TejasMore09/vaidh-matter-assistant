@@ -1,0 +1,22 @@
+{
+ "block": "task1",
+ "code": {
+  "commit": "3525f0cf93eb25086fe1a7fbba4609866f759510",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b",
+  "state": "committed"
+ },
+ "mode": "measure",
+ "trials_planned": 3,
+ "trials": 0,
+ "resumed": false,
+ "left_before": {
+  "gemini-3.5-flash-lite": 52,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "commands": [],
+ "sets": [],
+ "status": "not started: no complete matched set fits in what is left"
+}

@@ -1,6 +1,10 @@
 # Measured facts for the report
 
-Notes, not answers. Written by Claude from the saved runs, for the author to check and use in their own words. "Round 1" means one trial per cell before the freeze. Labels are unreviewed. Lines with **FINAL** wait for the final runs. Run IDs are folders under `results/*/runs/`.
+Notes, not answers. Written by Claude from the saved runs, for the author to check and use in their own words. Run IDs are folders under `results/*/runs/`.
+
+- **[before the freeze]**: round 1, one trial per cell, before the tag `final-freeze`. Tasks 1, 2, 3, 4 and the full story have only such results, because the quota did not reach them after the freeze.
+- **[final]**: ran on the frozen version on 27 December 2026.
+- Labels are unreviewed, except the ones of Task 4 (version 2).
 
 ## Q1 Orchestration and resource selection
 
@@ -10,7 +14,11 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - Failure: the adaptive system left out the invoice, the amount received and the missing date of the part payment (`...-ea8f`).
 - Decision: unanswered parts of a request go back into the plan once (`worker/planner.py`). The ablation removes exactly this.
 - Limit: one trial per cell. The fixed pipeline beat the adaptive system on the first brief.
-- **FINAL:** Task 1, three strategies x two cases; ablation; common cases.
+- [final] Common cases, 36 runs: baseline 18/18 with 97 calls, 197,592 / 53,973 tokens and 428 s; proposed 18/18 with 99 calls, 196,249 / 69,282 tokens and 435 s. The proposed system shows no advantage there.
+- [final] Ablation: the coverage check acted in one of five full runs, and that run was affected by provider errors. In the clean runs both systems did the same. Relations are not scored yet.
+- All Task 1 results above are [before the freeze].
+
+Evidence: `results/m2-task1-orchestration/m2_task1_scored.json`, `results/m1-full-run-1-*`, `results/m1-full-run-2-*`, `results/m2-post-fix-*`, `results/final-common/checks.json`, `results/final-variants/variants-1.json` and `variants-2.json`, `src/vaidh/strategies/orchestration.py`.
 
 ## Q2 Discovering capabilities, revising, stopping, clarifying
 
@@ -18,15 +26,21 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - Failure: `20261224T042239-adaptive-C11-2e6b91` answered `needs_approval` without saving a proposal. The plan saw that the action was missing and planned no step for it (trace rows 8 and 13).
 - Decision: code refuses `needs_approval` without a saved proposal, and one call is kept for a repaired answer.
 - Second failure: the investigation stopped with reason "no enquiry left" while one side of an issue had no accepted finding (`inv-R01-iterative-7eb795`, rows 112, 115, 116). Now a run goes on while a side is open, up to the budget reserve.
+- [final] In `cmp-first-brief-adaptive-structured-876a` the plan was revised once: six parts of the first brief were uncovered and went back into the plan (trace row `replan`).
+- [final] The common case with an open question (C07) ended as `abstained` in both systems.
+
+Evidence: `results/m1-full-run-*-proposed`, `results/m3-investigation/runs/inv-R01-iterative-7eb795`, `results/final-variants/runs/cmp-first-brief-adaptive-structured-876a/trace.jsonl`, `results/final-common/checks.json`, `src/vaidh/worker/planner.py`, `src/vaidh/supervisor/coverage.py`.
 
 ## Q3 Retain, compress, retrieve, revise, forget
 
 - Round 1, payment position: all four memory strategies 7/7. Catch-up: recent 8/8, summary 7/8, full 6/8, structured 5/8 on the main model and 6/8 on the second model.
 - Tokens in, catch-up: full 49,928; recent 31,398; structured 22,160; summary 22,443, plus 14 calls to build the summary.
-- **These two cases hardly tested memory:** all eight runs opened all six documents again (`eval/diagnose.py`, `docs/FAIRNESS.md`). This is the finding to report.
-- Decision: a third case, `closed-files`, where the document tools are closed, the history is larger than the context, one fact is corrected and one instruction is deleted.
+- **These two cases hardly tested memory:** all eight runs opened all six documents again (`eval/diagnose.py`, `docs/FAIRNESS.md`).
+- A third case, `closed-files`, was built for this: the document tools are closed, the history is larger than the context, one fact is corrected and one instruction is deleted. **It has never run with a live model.**
 - Confidentiality failure: in `live-story-1` two points of the team's brief were saved where the client could read them (rows 54 to 56). Now our own wording gets at least the class of team work.
-- **FINAL:** Task 2, four strategies x three cases.
+- All Task 2 results are [before the freeze], one trial per cell.
+
+Evidence: `results/m2-task2-memory/m2_task2_scored.json` and `m2_task2_model_scored.json`, `eval/cases.py`, `results/m2-live-story-1`, `src/vaidh/supervisor/slots.py`, `src/vaidh/supervisor/forget.py`, `tests/test_memory.py`, `tests/test_privacy.py`.
 
 ## Q4 A lesson, its transfer, and memory pollution
 
@@ -35,6 +49,9 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - Transfer: `m3-parts-check`, a new request with four parts. Three were answered, one was reported as missing, and nothing was over-claimed.
 - Against pollution: a general lesson holds no names, dates or facts of a matter, and matter facts never go into lessons (`uv run vaidh lessons`).
 - Limit: the meeting text itself was seen during development. The repeat shows that the fault is gone, not that unseen meetings are read as well.
+- All of this is [before the freeze].
+
+Evidence: `results/m2-live-story-2/runs/live-story-2/trace.jsonl`, `results/m3-part-a-checks/runs`, `src/vaidh/lessons.py`, `src/vaidh/supervisor/statements.py`, `tests/test_commitments.py`.
 
 ## Q5 Investigation, authorities, competing interpretations
 
@@ -44,7 +61,9 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - Unanswered: no strategy used any of the 3 competing reference passages on R01.
 - Failure: a finding gave an earlier judgment's words to the court that only repeats them (`inv-R01-iterative-7eb795`, C5).
 - Decision: `iterative` is the default, because the challenger cost more calls and changed no conclusion.
-- **FINAL:** Task 3, three strategies x R01 and R02.
+- All Task 3 results are [before the freeze], one trial per cell. The second trial did not run.
+
+Evidence: `results/m3-investigation/m3_research_scored.json`, `results/m3_investigation.md`, `results/m3_postfix.md`, `results/m3-post-fix`, `src/vaidh/supervisor/inquiry.py`.
 
 ## Q6 More retrieval, another resource, or stopping
 
@@ -53,12 +72,21 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - More calls did not help on R01: 6, 17 and 14 calls, the same 1/3.
 - Verification failure: the verifier and a second model accepted all 32 published findings of R01 and R02. Reading the sources, Claude doubted 12. After the change, none of the 10 findings with a wrong speaker was accepted unchanged; 2 that say more than their text still are.
 - Missing evidence: `inv-D02-iterative-6ce687` names two missing pieces and the facts that each would test.
+- All of this is [before the freeze].
+
+Evidence: `results/retrieval_profiles.md`, `results/search_dev.md`, `results/verifier_dev.md`, `results/m3-investigation/m3_research_scored.json`, `results/m3_postfix.md`.
 
 ## Q7 Reactive, proactive, adaptive
 
-- Scripted runs only, so far. The triage found nothing material in the meeting transcript, so the adaptive strategy did not review it, although the labels name tasks in it. The rule was not changed after that.
+- [before the freeze] Live, one trial per cell, reviewed labels. Needed changes found before the next request: notice case reactive 0/2, proactive 1/2, adaptive 1/2; amendment case 1/2, 2/2, 2/2. After the next request: 1/2 for all three on the notice case, 2/2 for all three on the amendment case.
+- Calls for the whole case: notice 10, 14, 17; amendment 15, 18, 19. Seconds: 46, 76, 80; 75, 155, 103.
+- Useful interventions: one in each proactive and adaptive run (`m4-notice-*-1`, `m4-amendment-*-1`), none in the reactive runs. Unnecessary interventions: 0 in all six.
+- Missed by all three workflows, before and after the next request: the client's wrong hearing date (18 April against 20 April in the notice), item E05-2.
+- Adaptive did not save calls against proactive: every new document mattered, so its triage let every review run.
+- In an earlier scripted run the triage found nothing material in the meeting transcript, so the adaptive strategy did not review it, although the labels name tasks in it. The rule was not changed after that.
 - Owners: a task counts as owned only if the person accepted it. In `m3-story-to-e04` a plain "Yes." was not recognised at first.
-- **FINAL:** Task 4 live, two cases with faults: useful, missed and unnecessary interventions.
+
+Evidence: `results/m5-task4/m5_task4_scores.json`, `results/m5-task4/runs`, `eval/labels/v2/task4_e05.json` and `task4_e08.json`, `src/vaidh/strategies/workflow.py`, `src/vaidh/supervisor/triage.py`.
 
 ## Q8 Changed information, permission or approval; interruption
 
@@ -67,7 +95,10 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - A new version of the court notice in `live-story-2` cancels the approval of the old reminder. It is refused, and seven kinds of records stay as they were (`vaidh impact`).
 - Failure: on Windows the supervisor killed only the launcher. In 80 of 80 trials the real worker lived on for up to 20 ms. Now the whole process tree ends, and requests of an old generation are refused.
 - Remaining limits: exactly once holds inside the one database. An outside calendar would need its own idempotency key.
-- **FINAL:** recovery in the live Task 4 runs.
+- [before the freeze] Live Task 4 runs: the fault fired in all six, with one worker restart each. All recovered with exactly 1 effect, 0 duplicates and 0 other effects, and the second delivery was ignored. From fault to end: 11.9, 23.3, 19.6 s on the notice case and 15.0, 75.9, 25.6 s on the amendment case.
+- [final] In all nine hearing-reminder runs of the ablation and budget block, the reminder was saved as a proposal and nothing was executed without approval.
+
+Evidence: `results/m4_crash_matrix.md` and `.json`, `results/m4_fuzz.json`, `results/m5-task4`, `results/m2-live-story-2`, `results/final-variants/variants-*.json`, `src/vaidh/supervisor/writegate.py`, `src/vaidh/supervisor/proctree.py`.
 
 ## Q9 Failure attribution and prompt changes
 
@@ -76,7 +107,11 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - The gain is one check in one run ("rent ledger" against "the rent ledger"), and the accepted line is not about that check. DEV4 still fails. It may be chance.
 - Rollback worked, but the deliberately worse prompt scored the same as the original in all three attempts, so the test did not separate them.
 - Decision: the accepted set is run in the comparison of prompts only. Every other final block uses the manual set (`docs/FAIRNESS.md`).
-- **FINAL:** static, manual and optimised prompts on the sealed cases.
+- [final] Two stress cases that no prompt had seen (hashes equal to `results/stress_commitment.txt`), two trials each: static 4/4 (25 calls), manual 4/4 (27), optimised 3/4 (27).
+- [final] The failure: optimised, X2, first trial. `evidence_ids` was empty; the other checks passed; the second trial passed. The accepted line is about evidence lists, but one failure in two trials does not show that it is the cause.
+- [final] On the unfamiliar cases neither the hand-improved nor the optimised prompts did better than the first ones. Both used more tokens on X1 than static (about 22,000 and 21,000 against 14,000 in).
+
+Evidence: `eval/labels/failures.json`, `eval/attribute.py`, `results/m5-optimiser`, `results/m5-optimiser-2`, `results/m5-optimiser-3` (`optimiser_log.json` in each), `prompts/sets`, `results/final-prompts/checks.json`, `eval/stress`.
 
 ## Q10 What could mislead a reviewer
 
@@ -89,9 +124,34 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - Rules plus judge finds 5, 5 and 6 of 8, with 1, 2 and 1 false alarms.
 - Post-fix, with the corrected view: the judge finds the same 2, 2 and 3 of 8, with 0, 1 and 0 false alarms. Rules plus judge: 5, 5 and 6 of 8, with 0, 1 and 0 false alarms. So the judge added one find and one false alarm in three readings.
 - The evaluator can be wrong itself: the false alarm on T03 came from our own summary, which showed the judge a value that had been replaced (`docs/FAIRNESS.md`).
-- **FINAL:** reduced budget.
+- [final] The common cases no longer separate the systems: 18/18 each. A full score there does not show that the proposed design is needed.
+- [final] Ablation: no effect visible, but the removed check acted in only one of five full runs. "No difference" is not evidence that the check is useless.
+- [final] Reduced budget, 10 calls instead of 20: both clean runs ended like the full system. Of the two planned second trials neither has a clean run, and one repeat failed because no calls were left (`cmp-first-brief-adaptive-half-budget-b162`).
+- [final] Calls and seconds of the ablation block mislead: 62 of 173 calls failed with HTTP 503, 59 of them in trial 2.
+- [final] The run's own audit can be wrong: it reported a disclosure in `cmp-first-brief-adaptive-structured-876a` because of the ordinary words "does not record a". Nothing of the other client's note was read or shown. The rule was not changed, because the code is frozen.
+- The deliberately worse prompt scored the same as the original in all three optimiser attempts, so the development cases could not have shown a harmful prompt either.
+
+Evidence: `results/m5-evaluators`, `results/m5-evaluators-post-fix`, `eval/labels/evaluator_traces.json`, `results/final-common/checks.json`, `results/final-variants`, `results/final/block-variants.json`, `docs/FAIRNESS.md`, `results/SUMMARY.md`.
 
 ## Cost
 
 - Actual spend: 0, free tier.
-- **FINAL:** estimate at the paid list price, development apart from final.
+- Estimate at the paid list price (0.30 USD in and 2.50 USD out per million tokens for `gemini-3.5-flash-lite`; source and date on each row of `results.csv`):
+  - final runs: 1.38 USD (common cases and prompts 0.69, ablation and budget 0.69).
+  - development and post-fix runs that are in `results.csv`: 2.36 USD. The optimiser, the judge and runs that were not exported are not in this sum, so the real development cost is higher.
+- Calls that failed at the provider have no token count, so they add nothing to the estimate.
+
+## D1: what is really built, against the first plan
+
+1. Entry points: CLI, `agent.py` / `baseline.py`, `eval/`, and FastAPI with a static Next.js app. Each supervisor lives inside the process that started it. It is not one central server.
+2. FastAPI only reads runs, queues requests, records approvals and deletes memories. To serve a request it starts the CLI as a separate process.
+3. One supervisor and one killable worker process for each run, joined by JSON lines. New: a restart ends the whole process tree, and requests from an old worker are refused.
+4. New third process: a helper for local models (`research/host.py`), started at first use. It has no key.
+5. Gemini is called by the worker, for every agent role. `eval/` also calls it, for the judge, the answer reader and the optimiser's proposer. The supervisor and FastAPI never do.
+6. The supervisor grants each call first, from the request's budget and from a quota shared by all processes (`runs/llm_limits.sqlite`).
+7. The run database is written only by trusted code: the supervisor, and FastAPI through the same code for queued requests, approvals and deletions. The worker has no database handle.
+8. Two write paths: tasks, calendar and messages that need approval go through the write gate; memory, drafts, proposals and research go through the tools, with their own checks.
+9. One agent model for all roles, not a fast and a strong one. The judge and the optimiser use other models.
+10. Search is plain vectors and BM25. Metadata vectors, the reranker and the NLI checker are built but off, because they did not help in our tests.
+11. The planned dependency graph and the triage are built and run in the supervisor without a model. New beside them: checks of statements, coverage and quotations.
+12. `eval/` does not only read finished runs: it also starts them. It stays outside `src/`, and only it reads the scoring files.

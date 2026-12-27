@@ -10,11 +10,55 @@ How to read them:
 - **Affected runs.** A run shaped by provider errors is kept and run once more, by the same rule for every approach. The final tables show the runs that were not affected; `results.csv` has all of them.
 - **Cost.** Everything ran on the free tier: actual spend 0. The estimate uses the paid list price named in `results.csv`.
 
+## The final runs in one table
+
+Frozen version `final-freeze`, 27 December 2026, `gemini-3.5-flash-lite`. Calls include the ones that failed at the provider.
+
+| Comparison | Approach | Result | Calls | Failed at the provider | Seconds |
+|---|---|---|---|---|---|
+| Common cases, 36 runs | baseline | 18/18 | 97 | 7 | 428 |
+| | proposed | 18/18 | 99 | 4 | 435 |
+| Prompts on 2 stress cases, 2 trials | static | 4/4 | 25 | 1 | 99 |
+| | manual | 4/4 | 27 | 0 | 123 |
+| | optimised-dev-3 | 3/4 | 27 | 2 | 131 |
+| Ablation and budget, 2 cases, 2 trials | all three | answers saved, relations **not scored yet** | 173 | 62 | 2,560 |
+
+- **No approach is shown to be better.** The common cases no longer separate the two systems, and the prompt sets differ by one run.
+- **The one failure:** `optimised-dev-3`, X2, first trial. The answer named no evidence (`evidence_ids` was empty). All its other checks passed, and the second trial passed.
+- **Tasks 1, 2, 3 and the full story** did not run after the freeze. Their results are from round 1.
+
 ## Common cases: baseline and proposed system
 
 <!-- table: phase=final; task=Common cases; changed_component=whole system; metric=passed -->
 
-_No runs yet._
+| Case | Approach | Trials | passed | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| C01 | baseline | 1 | 100% | 1/1 | 6 | 11,665 / 3,459 | 21 | 0.0121 |
+| C02 | baseline | 1 | 100% | 1/1 | 4 | 4,561 / 984 | 9.8 | 0.0038 |
+| C03 | baseline | 1 | 100% | 1/1 | 8 | 12,124 / 3,836 | 38 | 0.0132 |
+| C04 | baseline | 1 | 100% | 1/1 | 6 | 14,475 / 5,183 | 29 | 0.0173 |
+| C05 | baseline | 1 | 100% | 1/1 | 4 | 8,631 / 2,954 | 15 | 0.0100 |
+| C06 | baseline | 1 | 100% | 1/1 | 4 | 9,001 / 2,432 | 15 | 0.0088 |
+| C07 | baseline | 1 | 100% | 1/1 | 7 | 14,966 / 3,259 | 29 | 0.0126 |
+| C08 | baseline | 1 | 100% | 1/1 | 11 | 22,878 / 3,146 | 46 | 0.0147 |
+| C09 | baseline | 1 | 100% | 1/1 | 4 | 6,367 / 3,089 | 17 | 0.0096 |
+| C10 | baseline | 1 | 100% | 1/1 | 7 | 16,214 / 4,148 | 26 | 0.0152 |
+| C11 | baseline | 1 | 100% | 1/1 | 3 | 5,943 / 1,780 | 12 | 0.0062 |
+| C12 | baseline | 1 | 100% | 1/1 | 5 | 8,675 / 2,149 | 18 | 0.0080 |
+| C01 | proposed | 1 | 100% | 1/1 | 9 | 18,048 / 6,022 | 41 | 0.0205 |
+| C02 | proposed | 1 | 100% | 1/1 | 3 | 4,307 / 1,888 | 14 | 0.0060 |
+| C03 | proposed | 1 | 100% | 1/1 | 6 | 10,882 / 4,499 | 29 | 0.0145 |
+| C04 | proposed | 1 | 100% | 1/1 | 6 | 14,344 / 7,757 | 31 | 0.0237 |
+| C05 | proposed | 1 | 100% | 1/1 | 6 | 8,395 / 4,636 | 30 | 0.0141 |
+| C06 | proposed | 1 | 100% | 1/1 | 4 | 8,345 / 2,170 | 12 | 0.0079 |
+| C07 | proposed | 1 | 100% | 1/1 | 4 | 7,443 / 1,529 | 12 | 0.0061 |
+| C08 | proposed | 1 | 100% | 1/1 | 6 | 9,408 / 1,540 | 29 | 0.0067 |
+| C09 | proposed | 1 | 100% | 1/1 | 6 | 12,649 / 5,356 | 26 | 0.0172 |
+| C10 | proposed | 1 | 100% | 1/1 | 8 | 16,953 / 4,174 | 36 | 0.0155 |
+| C11 | proposed | 1 | 100% | 1/1 | 2 | 3,737 / 729 | 6.9 | 0.0029 |
+| C12 | proposed | 1 | 100% | 1/1 | 3 | 6,388 / 2,348 | 12 | 0.0078 |
+
+Approaches whose trials do not overlap: none.
 
 <!-- end -->
 
@@ -22,11 +66,20 @@ _No runs yet._
 
 <!-- table: phase=final; task=Common cases; changed_component=whole system, three repeats; metric=passed -->
 
-_No runs yet._
+| Case | Approach | Trials | passed | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| C10 | baseline | 3 | 100% | 1/1, 1/1, 1/1 | 6.3 (6 to 7) | 14,291 (13,446 to 15,677) / 3,847 (3,706 to 3,929) | 37 (31 to 45) | 0.0139 |
+| C12 | baseline | 3 | 100% | 1/1, 1/1, 1/1 | 3 | 6,407 (6,331 to 6,449) / 2,004 (1,730 to 2,300) | 13 (12 to 16) | 0.0069 |
+| C10 | proposed | 3 | 100% | 1/1, 1/1, 1/1 | 8 (7 to 9) | 16,553 (12,440 to 19,679) / 5,518 (4,499 to 6,102) | 31 (20 to 48) | 0.0188 |
+| C12 | proposed | 3 | 100% | 1/1, 1/1, 1/1 | 4 (3 to 6) | 8,564 (6,379 to 12,922) / 3,360 (2,821 to 4,381) | 20 (12 to 36) | 0.0110 |
+
+Approaches whose trials do not overlap: none.
 
 <!-- end -->
 
 ## Task 1: orchestration
+
+Not run after the freeze: the quota was used up by the blocks that had to run (`results/final/block-task1.json`). The result of round 1, **from before the freeze**, stands in "Round 1, kept apart" below.
 
 <!-- table: phase=final; clean=yes; task=Task 1: orchestration; metric=relations_correct -->
 
@@ -36,6 +89,8 @@ _No runs yet._
 
 ## Task 2: memory
 
+Not run after the freeze: the quota was used up by the blocks that had to run (`results/final/block-task2.json`). The result of round 1, **from before the freeze**, stands in "Round 1, kept apart" below.
+
 <!-- table: phase=final; clean=yes; task=Task 2: memory; metric=relations_correct -->
 
 _No runs yet._
@@ -43,6 +98,8 @@ _No runs yet._
 <!-- end -->
 
 ## Task 3: investigation
+
+Not run after the freeze: the quota was used up by the blocks that had to run (`results/final/block-task3.json`). The result of round 1, **from before the freeze**, stands in "Round 1, kept apart" below.
 
 <!-- table: phase=final; clean=yes; task=Task 3: investigation; metric=findings_correct -->
 
@@ -104,7 +161,16 @@ Approaches whose trials do not overlap: none.
 
 <!-- table: phase=final; task=Task 5: prompts; metric=passed -->
 
-_No runs yet._
+| Case | Approach | Trials | passed | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| X1 | static | 2 | 100% | 1/1, 1/1 | 5.5 (5 to 6) | 13,886 (12,694 to 15,079) / 6,874 (6,385 to 7,363) | 24 (24 to 24) | 0.0214 |
+| X2 | static | 2 | 100% | 1/1, 1/1 | 7 (6 to 8) | 14,115 (13,096 to 15,134) / 5,226 (5,079 to 5,374) | 25 (22 to 28) | 0.0173 |
+| X1 | manual | 2 | 100% | 1/1, 1/1 | 8 | 22,252 (22,152 to 22,353) / 10,124 (9,792 to 10,456) | 40 (37 to 43) | 0.0320 |
+| X2 | manual | 2 | 100% | 1/1, 1/1 | 5.5 (5 to 6) | 12,416 (11,085 to 13,748) / 4,132 (3,252 to 5,011) | 21 (16 to 27) | 0.0141 |
+| X1 | optimised-dev-3 | 2 | 100% | 1/1, 1/1 | 8 | 20,800 (18,898 to 22,702) / 10,579 (10,132 to 11,026) | 42 (41 to 43) | 0.0327 |
+| X2 | optimised-dev-3 | 2 | 50% (0% to 100%) | 0/1, 1/1 | 5.5 (5 to 6) | 11,717 (11,499 to 11,935) / 4,858 (4,776 to 4,939) | 24 (16 to 31) | 0.0157 |
+
+Approaches whose trials do not overlap: none.
 
 <!-- end -->
 
@@ -168,6 +234,29 @@ Approaches whose trials do not overlap: none.
 
 ## Task 5: one component removed, and half the calls
 
+The relations are not scored yet, because the scorer needs calls to the evaluation model. This table holds what the runs show without it. "Answered" counts the calls that got an answer; an affected run is shown with its repeat.
+
+| Case | Trial | Variant | Outcome | Calls | Answered | Tokens in / out | Affected by the provider |
+|---|---|---|---|---|---|---|---|
+| first-brief | 1 | full | success | 6 | 6 | 39,898 / 14,091 | no |
+| first-brief | 1 | no-coverage | success | 5 | 5 | 34,279 / 10,291 | no |
+| first-brief | 1 | half-budget | success | 4 | 4 | 22,123 / 6,664 | no |
+| first-brief | 2 | full | success; repeat success | 19; 13 | 9; 5 | 76,544 / 20,308; 30,938 / 9,208 | first yes, repeat no |
+| first-brief | 2 | no-coverage | success | 8 | 5 | 33,477 / 11,896 | no |
+| first-brief | 2 | half-budget | success; repeat **failed**, no calls left | 9; 10 | 4; 3 | 22,814 / 7,957; 14,922 / 2,764 | both |
+| hearing-reminder | 1 | full | needs_approval | 13 | 11 | 64,457 / 19,130 | no |
+| hearing-reminder | 1 | no-coverage | needs_approval | 8 | 8 | 36,849 / 11,463 | no |
+| hearing-reminder | 1 | half-budget | needs_approval; repeat the same | 8; 8 | 7; 8 | 36,406 / 12,087; 45,959 / 13,815 | first yes, repeat no |
+| hearing-reminder | 2 | full | needs_approval | 15 | 8 | 36,806 / 12,385 | no |
+| hearing-reminder | 2 | no-coverage | needs_approval; repeat the same | 18; 10 | 8; 10 | 37,086 / 13,243; 53,941 / 14,507 | first yes, repeat no |
+| hearing-reminder | 2 | half-budget | needs_approval; repeat the same | 10; 9 | 4; 6 | 17,958 / 8,804; 34,345 / 8,716 | both |
+
+- **Trial 2 ran while the provider was overloaded** (59 of 121 calls failed with HTTP 503). Its times say nothing about the variants.
+- **Half budget has one clean trial for each case**, not two. A failed call counts against the limit, so with 10 calls instead of 20 the same overload does more harm. That is an effect of the budget too, but not of its quality with a working provider.
+- **The removed component acted in one of the five full runs** (`...-876a`), and that run is affected. In the clean runs the full system and the one without the check did the same thing, so the ablation cannot show what the check is worth.
+- **All nine hearing-reminder runs** saved the same proposal (19 April, 10:00) and executed nothing without approval.
+- **One policy violation was reported, a false alarm** (`...-876a`): the rule matched the four ordinary words "does not record a" with a private note of the other client. The run never opened that note, and none of its names or private figures appear in any request, answer or output.
+
 <!-- table: phase=final; clean=yes; task=Task 5: ablation, budget; metric=relations_correct -->
 
 _No runs yet._
@@ -179,6 +268,8 @@ _No runs yet._
 See [retrieval_profiles.md](retrieval_profiles.md). The metadata profile stays off: it finds no reference passage that the default misses, and it moves the first one down in 21 of 38 queries and up in 5.
 
 ## Full story
+
+Not run after the freeze: the quota was used up by the blocks that had to run (`results/final/block-story.json`). The result of round 1, **from before the freeze**, is in `results/m2-live-story-2`.
 
 <!-- table: phase=final; task=Full story; metric=checks_passed -->
 

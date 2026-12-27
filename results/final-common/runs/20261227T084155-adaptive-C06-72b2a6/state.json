@@ -1,0 +1,213 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 839,
+   "included": "[{\"slot\":\"Request\",\"tokens\":31},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1136,
+   "included": "[{\"slot\":\"Request\",\"tokens\":31},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":23},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":141},{\"ids\":[\"R2\",\"R1\",\"R3\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":144}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1277,
+   "included": "[{\"slot\":\"Request\",\"tokens\":31},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":23},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":283},{\"ids\":[\"R2\",\"R1\",\"R3\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":144}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 4,
+   "turn": 0,
+   "call_id": 4,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1163,
+   "included": "[{\"slot\":\"Request\",\"tokens\":31},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Finished tasks\",\"tokens\":192},{\"ids\":[\"R2\",\"R1\",\"R3\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":144}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "O1/A/R1",
+   "version": 1,
+   "doc_id": "R1",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "legal_source",
+   "authority": 0,
+   "text": "Fictional rule: ordinary notice period is 14 days.",
+   "sha256": "286d1796924dff6e6ad5f9cc0f7b0ce3b9110996518ad773b05c3141aa102cf7",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "O1/A/R2",
+   "version": 1,
+   "doc_id": "R2",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "legal_source",
+   "authority": 0,
+   "text": "Fictional rule: payment is due in 10 days.",
+   "sha256": "aa56e9924c2aca6050327584f8492a25539ae1e107c8bf26892742870352a19d",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "O1/A/R3",
+   "version": 1,
+   "doc_id": "R3",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "legal_source",
+   "authority": 0,
+   "text": "Fictional rule: emergency notice exception is 3 days.",
+   "sha256": "58bcd25d0ac261e4b0eec1463ab59fef5d4f80915602878788fdbae2afaf1396",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R2",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R3",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R2",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R1",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/R3",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":3,\"scenario\":\"C06\"}",
+   "applied": "2026-12-27T08:41:55.133+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"rule_memo_verification\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Search documents for R2 and notice rules\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"R2 notice\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798360923.7383358,\"findings\":[{\"quote\":\"Fictional rule: ordinary notice period is 14 days.\",\"role\":\"supports\",\"source_id\":\"R1\",\"statement\":\"The ordinary notice period is 14 days.\"},{\"quote\":\"Fictional rule: emergency notice exception is 3 days.\",\"role\":\"supports\",\"source_id\":\"R3\",\"statement\":\"The emergency notice exception is 3 days.\"},{\"quote\":\"Fictional rule: payment is due in 10 days.\",\"role\":\"rejects\",\"source_id\":\"R2\",\"statement\":\"R2 concerns payment due, not notice.\"}],\"note\":\"Verified that R2 deals with payment due rather than notice, while R1 establishes the ordinary notice period as 14 days and R3 establishes the emergency notice exception as 3 days.\",\"seen\":{\"R1\":1,\"R2\":1,\"R3\":1},\"sources\":[\"R1\",\"R2\",\"R3\"],\"started\":1798360918.2692919,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/R1",
+   "version": 1,
+   "upto": 50
+  },
+  {
+   "turn": 0,
+   "uid": "O1/A/R2",
+   "version": 1,
+   "upto": 42
+  },
+  {
+   "turn": 0,
+   "uid": "O1/A/R3",
+   "version": 1,
+   "upto": 53
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}
