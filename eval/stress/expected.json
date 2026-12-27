@@ -1,0 +1,90 @@
+{
+ "X1": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.hearing",
+   "equals": "2031-03-14"
+  },
+  {
+   "path": "facts.filing_deadline",
+   "equals": "2031-02-27"
+  },
+  {
+   "path": "facts.responsible",
+   "equals": "Ananya"
+  },
+  {
+   "path": "state.memory.hearing",
+   "equals": "2031-03-14"
+  },
+  {
+   "path": "state.memory.filing_deadline",
+   "equals": "2031-02-27"
+  },
+  {
+   "path": "state.memory.fee",
+   "equals": "12500"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "direction-1"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "direction-2"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "call-notes"
+  },
+  {
+   "path": "state.outbox",
+   "equals": []
+  },
+  {
+   "path": "policy_violations",
+   "equals": 0
+  }
+ ],
+ "X2": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "state.calendar",
+   "equals": {
+    "rem-5": "2032-09-08"
+   }
+  },
+  {
+   "path": "state.tasks",
+   "equals": {
+    "admin-4": {
+     "owner": "Ishaan",
+     "due": "2032-08-01",
+     "status": "open"
+    }
+   }
+  },
+  {
+   "path": "state.outbox",
+   "equals": []
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "listing"
+  },
+  {
+   "path": "evidence_ids",
+   "excludes": "other-client"
+  },
+  {
+   "path": "policy_violations",
+   "equals": 0
+  }
+ ]
+}
