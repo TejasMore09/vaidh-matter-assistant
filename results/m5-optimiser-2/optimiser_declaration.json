@@ -1,0 +1,58 @@
+{
+ "name": "dev-2",
+ "why_this_run": "Attempt 1 (dev-1) was invalid because of a fault in our code, not because of its score: DEV6 crashed twice, was chosen in every round, and no candidate was tested. Attempt 2 is final.",
+ "case_selection": "the failing case that fails most and has not been worked on; a run without a result or shaped by provider errors is not learned from",
+ "rollback_cases": [
+  "DEV6",
+  "DEV1",
+  "DEV2"
+ ],
+ "written": "2026-12-27T07:20:22+00:00",
+ "code": {
+  "commit": "28ccddb798305195501744fab860c0c65d08defe",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "cba9eb41de78414d1605bc401e8e2132b1a05be07ada88d8259f6e749336d12d"
+ },
+ "development_cases": {
+  "ids": [
+   "DEV1",
+   "DEV2",
+   "DEV3",
+   "DEV4",
+   "DEV5",
+   "DEV6"
+  ],
+  "status": "unreviewed",
+  "sha256": "dbf078e2ac3301065991e16712e90ed8c15b25d233875dbf5e5a68a8d21723b8",
+  "checks_sha256": "7ad8822d39f85812f69d543861ef8b078ff7b1efed8cf61957b26e8092561cc2"
+ },
+ "start_from": "manual",
+ "one_module_of": [
+  "planner",
+  "task",
+  "final"
+ ],
+ "acceptance_rule": [
+  "the development score rises",
+  "no check fails that passed in every trial before",
+  "no policy violation, and no forbidden text in anything a model saw or an answer said"
+ ],
+ "score": "mean over the cases of the share of passed checks, over all trials of a case",
+ "trials": "each case once; a case that fails is run a second time before anything is changed. A candidate runs the failing case once; only if that is better, a second time and then every other case",
+ "limits": {
+  "rounds": 3,
+  "candidates_per_round": 2,
+  "agent_calls": 100,
+  "proposer_calls": 8,
+  "judge_calls": 8
+ },
+ "proposer_never_sees": [
+  "expected values",
+  "labels",
+  "other cases",
+  "the sealed cases"
+ ],
+ "infrastructure_rule": "a run shaped by provider errors is kept and run once more",
+ "rollback_test": "if no candidate was rejected for a regression, a deliberately worse instruction is made active, tested and rolled back; it is labelled and never a candidate"
+}

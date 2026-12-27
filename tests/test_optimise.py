@@ -324,6 +324,44 @@ def test_an_interrupted_optimiser_goes_on_without_paying_twice(cut, tmp_path, pr
     assert ends["cut"] == ends["whole"]
 
 
+def test_a_backup_writes_the_candidates_when_the_proposer_fails_twice(tmp_path, prompts, monkeypatch):
+    """Attempt 2 tested nothing, because every request to the proposer failed at the provider. Only the
+    network is replaced here: limits, retries and the change of model are the real ones."""
+    from eval import ask, extract
+    from vaidh.worker import llm
+
+    main, backup = "gemini-3.8-flash", "gemini-3.1-flash-lite"
+    asked, busy = [], {1, 2}  # the first model fails for the first proposal only
+
+    class Network:
+        def send(self, model, system, user, schema, settings):
+            asked.append(model)
+            if len(asked) in busy:
+                raise llm.RequestFailed("HTTP 503 UNAVAILABLE: high demand", transient=True)
+            current = user.split("Current instruction:\n<<<\n")[1].split("\n>>>")[0]
+            two = [{"instruction": f"{current}\nRule {n} of {len(asked)}.", "why": "w"} for n in (1, 2)]
+            return llm.Reply(json.dumps(dict(zip(("first", "second"), two, strict=True))), 10, 10)
+
+    monkeypatch.setattr(llm, "Gemini", Network)
+    monkeypatch.setattr(llm, "sleep", lambda seconds: None)
+    monkeypatch.setattr(ask, "load_api_key", lambda: "stand-in")
+    monkeypatch.setenv(llm.KEY_NAME, "stand-in")
+    monkeypatch.setattr(extract, "RUNS_DIR", tmp_path)
+    monkeypatch.setattr(extract, "online", lambda: True)
+    made, _ = optimiser(tmp_path, prompts, monkeypatch, lambda case, text: ["outcome"] * (case == "DEV4"))
+    file = tmp_path / "proposer.json"
+    made.proposer = optimise.Remembered(optimise.proposer(), file)
+    report = made.run("t")
+    assert asked == [main, main, backup, main, main], "two tries, the backup, then the first model again"
+    written = [(e["candidate"], e["written_by"], e["tested"]) for e in events(made, "rejected")]
+    assert written == [(f"r{n}{c}", backup if n == 1 else main, True) for n in (1, 2, 3) for c in "ab"]
+    assert [r["status"] for r in report["proposer"]["requests"]] == ["error", "error", "ok", "ok", "ok"]
+    again = optimise.Remembered(optimise.proposer(), file)
+    assert isinstance(again.asker, ask.Backed)
+    assert (again.asker.first.sent, again.asker.backup.sent) == (4, 1), "both limits outlive an interruption"
+    assert sorted(again.writers.values()) == [backup, main, main]
+
+
 def test_the_limit_of_questions_holds_over_an_interruption(tmp_path):
     from pydantic import BaseModel
 

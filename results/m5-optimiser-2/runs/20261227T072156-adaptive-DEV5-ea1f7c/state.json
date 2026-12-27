@@ -1,0 +1,244 @@
+{
+ "approvals": [
+  {
+   "approval_id": "ok-5",
+   "approver": "case_fixture",
+   "action_id": "task-5",
+   "type": "task",
+   "fields": "{\"due\":\"2028-03-09\",\"owner\":\"Ravi\"}",
+   "payload_hash": "ac86fd2c9bd0167aed9ac5021e55cef6cfd5fd6a6a794c3a91aa6f1afb4c0680",
+   "source_versions": "[{\"uid\":\"P7/K/minutes-5\",\"version\":1}]",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "seq": 0
+  }
+ ],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 902,
+   "included": "[{\"slot\":\"Request\",\"tokens\":21},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":49},{\"slot\":\"Notices\",\"tokens\":32}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1228,
+   "included": "[{\"slot\":\"Request\",\"tokens\":21},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":28},{\"slot\":\"Approvals on file\",\"tokens\":49},{\"slot\":\"Notices\",\"tokens\":32},{\"slot\":\"Actions so far\",\"tokens\":98},{\"slot\":\"Tool calls so far\",\"tokens\":155},{\"ids\":[\"minutes-5\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":56}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1184,
+   "included": "[{\"slot\":\"Request\",\"tokens\":21},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":49},{\"slot\":\"Notices\",\"tokens\":32},{\"slot\":\"Actions so far\",\"tokens\":98},{\"slot\":\"Finished tasks\",\"tokens\":138},{\"ids\":[\"minutes-5\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":56}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "P7/K/minutes-5",
+   "version": 1,
+   "doc_id": "minutes-5",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "transcript",
+   "authority": 2,
+   "text": "Ravi collects the survey report by 2028-03-09.",
+   "sha256": "96f100ffbd10bdf8a1a96b92a378b522913f3b764f96f3e7399bb7b6bd2a062a",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 1,
+   "listed": 1
+  },
+  {
+   "uid": "P7/K/mail-5",
+   "version": 1,
+   "doc_id": "mail-5",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "message",
+   "authority": 1,
+   "text": "The office is closed on 2028-03-31.",
+   "sha256": "03fa54473e891e899cd98a094885b8a2f3b778f7218cd255275d0048e90f398a",
+   "arrived_seq": 2,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/minutes-5",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/minutes-5",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "task-5",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/minutes-5",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"DEV5\"}",
+   "applied": "2026-12-27T07:21:56.440+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "document_added",
+   "delivery_id": null,
+   "body": "{\"doc_id\":\"mail-5\",\"type\":\"document_added\"}",
+   "applied": "2026-12-27T07:21:56.441+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [
+  {
+   "action_id": "task-5",
+   "type": "task",
+   "payload_hash": "ac86fd2c9bd0167aed9ac5021e55cef6cfd5fd6a6a794c3a91aa6f1afb4c0680",
+   "approval_id": "ok-5",
+   "actor_id": "case_actor",
+   "receipt": "{\"action_id\":\"task-5\",\"payload_hash\":\"ac86fd2c9bd0167aed9ac5021e55cef6cfd5fd6a6a794c3a91aa6f1afb4c0680\",\"approval_id\":\"ok-5\",\"type\":\"task\",\"fields\":{\"due\":\"2028-03-09\",\"owner\":\"Ravi\"},\"committed_seq\":2,\"committed_at\":\"2026-12-27T07:22:00.539+00:00\"}",
+   "committed_seq": 2
+  }
+ ],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"approved_follow_up_task\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Create approved follow-up task and report owner and due date\",\"tool_calls\":[{\"args\":[{\"name\":\"doc_id\",\"value\":\"minutes-5\"}],\"tool\":\"read_document\"},{\"args\":[{\"name\":\"action_id\",\"value\":\"task-5\"}],\"tool\":\"apply_action\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798356123.707937,\"findings\":[{\"quote\":\"Ravi collects the survey report by 2028-03-09.\",\"role\":\"supports\",\"source_id\":\"minutes-5\",\"statement\":\"Ravi is the owner of the approved follow-up task.\"},{\"quote\":\"Ravi collects the survey report by 2028-03-09.\",\"role\":\"supports\",\"source_id\":\"minutes-5\",\"statement\":\"The due date for the approved follow-up task is 2028-03-09.\"}],\"note\":\"The approved task has been successfully applied and committed.\",\"seen\":{\"minutes-5\":1},\"sources\":[\"minutes-5\"],\"started\":1798356120.5353205,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [
+  {
+   "uid": "task-5",
+   "version": 1,
+   "type": "task",
+   "fields": "{\"due\":\"2028-03-09\",\"owner\":\"Ravi\"}",
+   "payload_hash": "ac86fd2c9bd0167aed9ac5021e55cef6cfd5fd6a6a794c3a91aa6f1afb4c0680",
+   "source_versions": "[{\"uid\":\"P7/K/minutes-5\",\"version\":1}]",
+   "turn": 0,
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 2,
+   "valid_to_seq": 2,
+   "about": null
+  },
+  {
+   "uid": "task-5",
+   "version": 2,
+   "type": "task",
+   "fields": "{\"due\":\"2028-03-09\",\"owner\":\"Ravi\"}",
+   "payload_hash": "ac86fd2c9bd0167aed9ac5021e55cef6cfd5fd6a6a794c3a91aa6f1afb4c0680",
+   "source_versions": "[{\"uid\":\"P7/K/minutes-5\",\"version\":1}]",
+   "turn": 0,
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "submitted",
+   "valid_from_seq": 2,
+   "valid_to_seq": 2,
+   "about": null
+  },
+  {
+   "uid": "task-5",
+   "version": 3,
+   "type": "task",
+   "fields": "{\"due\":\"2028-03-09\",\"owner\":\"Ravi\"}",
+   "payload_hash": "ac86fd2c9bd0167aed9ac5021e55cef6cfd5fd6a6a794c3a91aa6f1afb4c0680",
+   "source_versions": "[{\"uid\":\"P7/K/minutes-5\",\"version\":1}]",
+   "turn": 0,
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "executed",
+   "valid_from_seq": 2,
+   "valid_to_seq": null,
+   "about": null
+  }
+ ],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [
+  {
+   "row_id": 1,
+   "record_id": "task-5",
+   "body": "{\"due\":\"2028-03-09\",\"owner\":\"Ravi\",\"status\":\"open\"}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "origin": "action",
+   "action_id": "task-5",
+   "payload_hash": "ac86fd2c9bd0167aed9ac5021e55cef6cfd5fd6a6a794c3a91aa6f1afb4c0680",
+   "valid_from_seq": 2,
+   "valid_to_seq": null,
+   "closed_by": null
+  }
+ ],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "P7/K/minutes-5",
+   "version": 1,
+   "upto": 46
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

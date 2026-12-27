@@ -24,8 +24,10 @@ class Asker:
     """A role from the config with a hard limit on requests, failed ones included. `fake` answers in place
     of the model in tests and dry runs. `log` keeps what each request cost."""
 
-    def __init__(self, role: str, most: int, fake: Callable[[str, str], Any] | None = None) -> None:
-        self.role, self.most, self.fake = role, most, fake
+    def __init__(
+        self, role: str, most: int, fake: Callable[[str, str], Any] | None = None, retries: int = 4
+    ) -> None:
+        self.role, self.most, self.fake, self.retries = role, most, fake, retries
         self.log: list[dict[str, Any]] = []
         if fake is not None:
             self.model_name = "stand-in"
@@ -47,6 +49,11 @@ class Asker:
     def sent(self) -> int:
         return len(self.log)
 
+    @property
+    def wrote(self) -> str:
+        """The model that gave the last answer."""
+        return self.model_name
+
     def ask(self, module: str, system: str, text: str, schema: type[T], keep: bool = False) -> T:
         """A checked answer. With `keep`, the same question to the same version is asked only once."""
         version = digest(canonical([system, schema.model_json_schema(), self.model_name]))[:12]
@@ -59,7 +66,8 @@ class Asker:
             self.log.append({"module": module, "status": "ok", "input_tokens": 0, "output_tokens": 0})
             return schema.model_validate(self.fake(module, text))
         prompts = {module: {"version": version, "text": system}}
-        settings = {"max_retries": 4, "retry_wait": 5.0, "max_wait": self.desk.settings["max_wait"]}
+        settings = {"max_retries": self.retries, "retry_wait": 5.0}
+        settings["max_wait"] = self.desk.settings["max_wait"]
         model = llm.LanguageModel(self.desk, prompts, settings)  # type: ignore[arg-type]
         self.desk.module = module
         found = model.ask(module, self.role, text, schema)
@@ -67,6 +75,39 @@ class Asker:
             CACHE.mkdir(parents=True, exist_ok=True)
             body = json.dumps(found.model_dump(), ensure_ascii=False, indent=1)
             saved.write_text(body, "utf-8", newline="\n")
+        return found
+
+
+class Backed:
+    """A role with a backup. When the first model fails at the provider (busy, no answer in time) as often as
+    it may be asked, the backup gets the same question. The next question goes to the first model again. Each
+    of the two has its own limit of requests."""
+
+    def __init__(self, first: Asker, backup: Asker) -> None:
+        self.first, self.backup = first, backup
+        self.wrote = first.model_name
+
+    @property
+    def model_name(self) -> str:
+        return self.first.model_name
+
+    @property
+    def log(self) -> list[dict[str, Any]]:
+        return sorted([*self.first.log, *self.backup.log], key=lambda r: r["at"])
+
+    def resume(self, log: list[dict[str, Any]]) -> None:
+        for asker in (self.first, self.backup):
+            asker.resume([r for r in log if r["model"] == asker.model_name])
+
+    def ask(self, module: str, system: str, text: str, schema: type[T], keep: bool = False) -> T:
+        try:
+            found = self.first.ask(module, system, text, schema, keep)
+            self.wrote = self.first.model_name
+        except llm.ModelUnavailable as error:
+            if error.code != "request_failed" or self.first.log[-1]["status"] != "error":
+                raise  # its limit is used up, or the request or the answer was wrong
+            found = self.backup.ask(module, system, text, schema, keep)
+            self.wrote = self.backup.model_name
         return found
 
 

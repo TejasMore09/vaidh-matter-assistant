@@ -1,0 +1,556 @@
+{
+ "approvals": [],
+ "artifacts": [
+  {
+   "uid": "P7/K/cover_note",
+   "version": 1,
+   "artifact_id": "cover_note",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"filing_deadline\"],\"filing_deadline\":\"2028-08-29\"}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 0,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "P7/K/timeline",
+   "version": 1,
+   "artifact_id": "timeline",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"filing_deadline\"],\"filing_deadline\":\"2028-08-29\"}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 0,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "P7/K/exhibit_list",
+   "version": 1,
+   "artifact_id": "exhibit_list",
+   "kind": "saved",
+   "body": "{\"items\":[\"deed\",\"ledger\"],\"version\":2}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 0,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "P7/K/cover_note",
+   "version": 2,
+   "artifact_id": "cover_note",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"filing_deadline\"],\"filing_deadline\":\"2028-08-29\"}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "stale",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "P7/K/timeline",
+   "version": 2,
+   "artifact_id": "timeline",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"filing_deadline\"],\"filing_deadline\":\"2028-08-29\"}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "stale",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "P7/K/cover_note",
+   "version": 3,
+   "artifact_id": "cover_note",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"filing_deadline\"],\"filing_deadline\":\"2028-09-12\"}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "P7/K/timeline",
+   "version": 3,
+   "artifact_id": "timeline",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"filing_deadline\"],\"filing_deadline\":\"2028-09-12\"}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "P7/K/cover_note",
+   "version": 4,
+   "artifact_id": "cover_note",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"filing_deadline\"],\"filing_deadline\":\"2028-09-12\"}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "P7/K/timeline",
+   "version": 4,
+   "artifact_id": "timeline",
+   "kind": "saved",
+   "body": "{\"depends_on\":[\"filing_deadline\"],\"filing_deadline\":\"2028-09-12\"}",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  }
+ ],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1013,
+   "included": "[{\"slot\":\"Request\",\"tokens\":35},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Saved memory\",\"tokens\":76},{\"slot\":\"Saved artifacts\",\"tokens\":95}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1173,
+   "included": "[{\"slot\":\"Request\",\"tokens\":35},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Saved memory\",\"tokens\":76},{\"slot\":\"Saved artifacts\",\"tokens\":95},{\"slot\":\"Tool calls so far\",\"tokens\":93},{\"ids\":[\"order-3b\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":58}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1363,
+   "included": "[{\"slot\":\"Request\",\"tokens\":35},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Saved memory\",\"tokens\":76},{\"slot\":\"Saved artifacts\",\"tokens\":95},{\"slot\":\"Tool calls so far\",\"tokens\":243},{\"ids\":[\"order-3b\",\"minutes-3\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":97}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 4,
+   "turn": 0,
+   "call_id": 4,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1557,
+   "included": "[{\"slot\":\"Request\",\"tokens\":35},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Saved memory\",\"tokens\":76},{\"slot\":\"Saved artifacts\",\"tokens\":95},{\"slot\":\"Tool calls so far\",\"tokens\":438},{\"ids\":[\"order-3b\",\"minutes-3\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":97}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 5,
+   "turn": 0,
+   "call_id": 5,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1608,
+   "included": "[{\"slot\":\"Request\",\"tokens\":35},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Saved memory\",\"tokens\":76},{\"slot\":\"Saved artifacts\",\"tokens\":95},{\"slot\":\"Tool calls so far\",\"tokens\":488},{\"ids\":[\"order-3b\",\"minutes-3\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":97}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 6,
+   "turn": 0,
+   "call_id": 6,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1431,
+   "included": "[{\"slot\":\"Request\",\"tokens\":35},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Saved memory\",\"tokens\":76},{\"slot\":\"Saved artifacts\",\"tokens\":95},{\"slot\":\"Results this task builds on\",\"tokens\":125},{\"slot\":\"Tool calls so far\",\"tokens\":185},{\"ids\":[\"order-3b\",\"minutes-3\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":97}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 7,
+   "turn": 0,
+   "call_id": 7,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1342,
+   "included": "[{\"slot\":\"Request\",\"tokens\":35},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Saved memory\",\"tokens\":76},{\"slot\":\"Saved artifacts\",\"tokens\":95},{\"slot\":\"Finished tasks\",\"tokens\":243},{\"ids\":[\"order-3b\",\"minutes-3\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":97}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "P7/K/order-3b",
+   "version": 1,
+   "doc_id": "order-3b",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "The time to file is extended. New filing date: 2028-09-12.",
+   "sha256": "1a745e2965274bed554bff2224d7eeabbb8fe7f6a3004d8aeafdff8ea2ab222c",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "P7/K/minutes-3",
+   "version": 1,
+   "doc_id": "minutes-3",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "transcript",
+   "authority": 2,
+   "text": "Oona files the reply.",
+   "sha256": "4d6ca7410aa3630c52624d6bf0eda7775ac7b98d44c642b4a14439d974009fab",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/cover_note",
+   "child_version": 1,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/timeline",
+   "child_version": 1,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "memory",
+   "parent_id": "P7/K/court_fee",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "artifact",
+   "parent_id": "P7/K/cover_note",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "artifact",
+   "parent_id": "P7/K/exhibit_list",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "artifact",
+   "parent_id": "P7/K/timeline",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-3b",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-3b",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/minutes-3",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/minutes-3",
+   "parent_version": 1
+  },
+  {
+   "child_type": "memory",
+   "child_id": "P7/K/filing_deadline",
+   "child_version": 2,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-3b",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/cover_note",
+   "child_version": 2,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/timeline",
+   "child_version": 2,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/cover_note",
+   "child_version": 3,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-3b",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/cover_note",
+   "child_version": 3,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 2
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/timeline",
+   "child_version": 3,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-3b",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/timeline",
+   "child_version": 3,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 2
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 2
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "artifact",
+   "parent_id": "P7/K/cover_note",
+   "parent_version": 3
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "artifact",
+   "parent_id": "P7/K/timeline",
+   "parent_version": 3
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/cover_note",
+   "child_version": 4,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-3b",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/cover_note",
+   "child_version": 4,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 2
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/timeline",
+   "child_version": 4,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-3b",
+   "parent_version": 1
+  },
+  {
+   "child_type": "artifact",
+   "child_id": "P7/K/timeline",
+   "child_version": 4,
+   "parent_type": "memory",
+   "parent_id": "P7/K/filing_deadline",
+   "parent_version": 2
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":2,\"scenario\":\"DEV3\"}",
+   "applied": "2026-12-27T07:21:33.004+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [
+  {
+   "uid": "P7/K/filing_deadline",
+   "version": 1,
+   "key": "filing_deadline",
+   "value": "\"2028-08-29\"",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "party_claim",
+   "polarity": "supports",
+   "authority": 3,
+   "source_uid": null,
+   "source_version": null,
+   "quote": null,
+   "valid_from_seq": 0,
+   "valid_to_seq": 1
+  },
+  {
+   "uid": "P7/K/court_fee",
+   "version": 1,
+   "key": "court_fee",
+   "value": "\"3200\"",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "party_claim",
+   "polarity": "supports",
+   "authority": 3,
+   "source_uid": null,
+   "source_version": null,
+   "quote": null,
+   "valid_from_seq": 0,
+   "valid_to_seq": null
+  },
+  {
+   "uid": "P7/K/filing_deadline",
+   "version": 2,
+   "key": "filing_deadline",
+   "value": "\"2028-09-12\"",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "confirmed",
+   "polarity": "supports",
+   "authority": 4,
+   "source_uid": "P7/K/order-3b",
+   "source_version": 1,
+   "quote": "New filing date: 2028-09-12.",
+   "valid_from_seq": 1,
+   "valid_to_seq": null
+  }
+ ],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"filing_info\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Find new filing date and responsible person\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"filing date\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798356108.4819846,\"findings\":[{\"quote\":\"New filing date: 2028-09-12.\",\"role\":\"supports\",\"source_id\":\"order-3b\",\"statement\":\"The new filing date is 2028-09-12.\"},{\"quote\":\"Oona files the reply.\",\"role\":\"supports\",\"source_id\":\"minutes-3\",\"statement\":\"Oona files the reply.\"}],\"note\":\"The filing date has been updated wherever it was saved, and the new filing date is 2028-09-12 with Oona filing.\",\"seen\":{\"minutes-3\":1,\"order-3b\":1},\"sources\":[\"minutes-3\",\"order-3b\"],\"started\":1798356096.7069113,\"status\":\"done\"}"
+  },
+  {
+   "turn": 0,
+   "task_id": "t2",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"updated_filing\",\"depends_on\":[\"t1\"],\"id\":\"t2\",\"title\":\"Update filing date in memory and artifacts\",\"tool_calls\":[{\"args\":[],\"tool\":\"read_memory\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798356112.394111,\"findings\":[{\"quote\":\"New filing date: 2028-09-12.\",\"role\":\"supports\",\"source_id\":\"order-3b\",\"statement\":\"The new filing date is 2028-09-12.\"},{\"quote\":\"Oona files the reply.\",\"role\":\"supports\",\"source_id\":\"minutes-3\",\"statement\":\"Oona files the reply.\"}],\"note\":\"The filing date has been updated in memory and all saved artifacts to 2028-09-12, and Oona is confirmed as the person filing.\",\"seen\":{},\"sources\":[\"minutes-3\",\"order-3b\"],\"started\":1798356108.4848907,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "P7/K/order-3b",
+   "version": 1,
+   "upto": 58
+  },
+  {
+   "turn": 0,
+   "uid": "P7/K/minutes-3",
+   "version": 1,
+   "upto": 21
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

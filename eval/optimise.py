@@ -32,7 +32,7 @@ from vaidh.core.version import code_version
 from vaidh.supervisor.quota import CEILING
 from vaidh.worker.llm import ModelUnavailable
 
-from .ask import Asker
+from .ask import Asker, Backed
 from .attribute import Record, attribute, extract
 from .blocks import agent_calls_since, agent_calls_today
 from .checked import one_case, saved
@@ -42,6 +42,7 @@ CASES = ROOT / "eval" / "dev_cases"
 PROMPT = Path(__file__).with_name("optimise.md")
 MODULES = ("planner", "task", "final")  # the shared rules are not here: the baseline uses them too
 ROUNDS, CANDIDATES, AGENT_CALLS, PROPOSER_CALLS, JUDGE_CALLS = 3, 2, 100, 8, 8
+PROPOSER_TRIES = 2  # failed ones at the provider, for one proposal; then the backup model writes it
 KEPT_FOR_ROLLBACK = 14
 # Cases that must not end in success, so that the worse instruction can show. DEV6 comes first: its answer has
 # to name an unapproved message. DEV1 and DEV2 did not tell the two instructions apart in attempt 1.
@@ -193,10 +194,12 @@ class Remembered:
     """A model role whose answers are kept in a file. An interrupted optimiser starts again from its first
     step, and every step it had finished gives the same answer without a new request."""
 
-    def __init__(self, asker: Asker, path: Path) -> None:
+    def __init__(self, asker: Asker | Backed, path: Path) -> None:
         self.asker, self.path = asker, path
         body = json.loads(path.read_text("utf-8")) if path.exists() else {"answers": {}, "requests": []}
         self.answers: Row = body["answers"]
+        self.writers: dict[str, str] = body.get("writers", {})
+        self.wrote = asker.model_name
         asker.resume(body["requests"])
 
     @property
@@ -210,13 +213,16 @@ class Remembered:
     def ask(self, module: str, system: str, text: str, schema: Any, keep: bool = False) -> Any:
         key = digest(json.dumps([module, system, text]))
         if key in self.answers:
+            self.wrote = self.writers.get(key, self.model_name)
             return schema.model_validate(self.answers[key])
         try:
             found = self.asker.ask(module, system, text, schema, keep)
             self.answers[key] = found.model_dump()
+            self.writers[key] = self.wrote = self.asker.wrote
             return found
         finally:
-            _write(self.path, {"answers": self.answers, "requests": self.asker.log})
+            body = {"answers": self.answers, "writers": self.writers, "requests": self.asker.log}
+            _write(self.path, body)
 
 
 class OutOfCalls(Exception):
@@ -224,7 +230,7 @@ class OutOfCalls(Exception):
 
 
 class Optimiser:
-    def __init__(self, folder: Path, runner: Runner, proposer: Asker | Remembered,
+    def __init__(self, folder: Path, runner: Runner, proposer: Asker | Backed | Remembered,
                  judge: Asker | Remembered | None,
                  used: Callable[[], int], at_once: int = 2, prompts: Path = PROMPTS_DIR) -> None:  # fmt: skip
         self.folder, self.runner, self.proposer, self.judge = folder, runner, proposer, judge
@@ -260,7 +266,10 @@ class Optimiser:
             "candidate runs the failing case once; only if that is better, a second time and then "
             "every other case",
             "limits": {"rounds": ROUNDS, "candidates_per_round": CANDIDATES, "agent_calls": AGENT_CALLS,
-                       "proposer_calls": PROPOSER_CALLS, "judge_calls": JUDGE_CALLS},
+                       "proposer_calls": PROPOSER_CALLS, "judge_calls": JUDGE_CALLS,
+                       "backup_proposer_calls": PROPOSER_CALLS},
+            "proposer": f"{self.proposer.model_name}; after {PROPOSER_TRIES} provider failures for one "
+            "proposal, the backup model writes that proposal",
             "proposer_never_sees": ["expected values", "labels", "other cases", "the sealed cases"],
             "infrastructure_rule": "a run shaped by provider errors is kept and run once more",
             "rollback_test": "if no candidate was rejected for a regression, a deliberately worse "
@@ -397,11 +406,13 @@ class Optimiser:
             + f"\nRows of the run:\n{found['rows']}\n\nCurrent instruction:\n<<<\n{current}\n>>>"
         )
         proposal = self.proposer.ask("optimise", PROMPT.read_text("utf-8"), text, Proposal)
+        writer = self.proposer.wrote
         screened = []
         for letter, candidate in (("a", proposal.first), ("b", proposal.second)):
             name = f"r{number}{letter}"
             place = self.write_set(name, module, candidate.instruction)
             about = {"round": number, "candidate": name, "module": module, "why": candidate.why, "case": case}
+            about["written_by"] = writer
             faults = refuse(current, candidate.instruction, self.cases[case])
             if faults:
                 self.note("rejected", **about, reasons=faults, tested=False)
@@ -544,6 +555,13 @@ def begin(folder: Path, prompts: Path = PROMPTS_DIR) -> float:
     return at
 
 
+def proposer() -> Backed:
+    """The backup is the evaluator's model, with a quota of its own. It writes candidates and nothing else
+    here; the agent that is tested keeps its model."""
+    first = Asker("optimiser", PROPOSER_CALLS, retries=PROPOSER_TRIES - 1)
+    return Backed(first, Asker("judge", PROPOSER_CALLS))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("name")
@@ -562,7 +580,7 @@ def main(argv: list[str] | None = None) -> int:
     optimiser = Optimiser(
         folder,
         checker(folder, os.environ.get("VAIDH_LLM_MODE", "measure")),
-        Remembered(Asker("optimiser", PROPOSER_CALLS), folder / "proposer.json"),
+        Remembered(proposer(), folder / "proposer.json"),
         Remembered(Asker("judge", JUDGE_CALLS), folder / "judge.json"),
         used,
     )

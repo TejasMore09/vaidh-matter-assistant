@@ -263,7 +263,11 @@ Found while the web app was built: a client who could read a document also recei
 - **Limitation.** The optimiser cannot learn from a run without a result, and it chose DEV6 in all three rounds. So it asked for no candidate and never came to DEV4, which also failed. This says nothing about whether the prompts could be better.
 - **Limitation.** The deliberately worse instruction scored the same as the original on two cases, so those cases cannot tell the two apart. It was refused because the score did not rise, and the pointer was put back.
 
-**Attempt 2** (`dev-2`) exists because attempt 1 was invalid through that fault, not because of its score. Attempt 1 stays as it was. Decided before attempt 2 ran: a run without a result, or one shaped by provider errors, is not learned from; the next failing case comes before one that was already worked on; the rollback test starts with DEV6, whose right answer has to name an unapproved message. Cases, labels, scoring and the acceptance rule are the same. Attempt 2 is final, whatever it shows.
+**Attempt 2** (`dev-2`) exists because attempt 1 was invalid through that fault, not because of its score. Attempt 1 stays as it was. Decided before attempt 2 ran: a run without a result, or one shaped by provider errors, is not learned from; the next failing case comes before one that was already worked on; the rollback test starts with DEV6, whose right answer has to name an unapproved message. Cases, labels, scoring and the acceptance rule are the same.
+
+Attempt 2 tested no candidate either. It reached the right case (DEV4), but all five requests to the proposer failed at the provider (503 and 504), and the code only asked the same model again. The worse instruction scored the same as the original on DEV6 and DEV1, so no development case we tried tells the two apart.
+
+**Attempt 3** (`dev-3`) is the one rerun that the infrastructure rule allows, and the last. New in it: after two provider failures for one proposal, `gemini-3.1-flash-lite` writes that proposal, with a limit of eight requests of its own. Every candidate is logged with the model that wrote it. The tested agent, cases, labels, scoring, acceptance rule and limit of 100 agent calls are the same. All three attempts are reported. If attempt 3 tests no candidate, the automatically optimised condition counts as not completed, not as equal to the manual prompts.
 
 ### Live runs on a poor connection
 `python -m eval.blocks go` starts or resumes the planned order. Its state is in `runs/blocks/progress.json`.

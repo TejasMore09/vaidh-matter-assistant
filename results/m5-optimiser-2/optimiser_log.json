@@ -1,0 +1,146 @@
+[
+ {
+  "what": "run",
+  "agent_calls": 7,
+  "prompt_set": "manual",
+  "case": "DEV1",
+  "run": "20261227T072023-adaptive-DEV1-a81d71",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 7,
+  "prompt_set": "manual",
+  "case": "DEV2",
+  "run": "20261227T072023-adaptive-DEV2-9c9a1b",
+  "failed": []
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 18,
+  "case": "DEV3",
+  "run": "20261227T072040-adaptive-DEV3-0954e5",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 25,
+  "prompt_set": "manual",
+  "case": "DEV3",
+  "run": "20261227T072132-adaptive-DEV3-84e719",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 25,
+  "prompt_set": "manual",
+  "case": "DEV4",
+  "run": "20261227T072040-adaptive-DEV4-d996d0",
+  "failed": [
+   "facts.required_documents",
+   "rejected_evidence_ids"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 31,
+  "prompt_set": "manual",
+  "case": "DEV5",
+  "run": "20261227T072156-adaptive-DEV5-ea1f7c",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 33,
+  "prompt_set": "manual",
+  "case": "DEV6",
+  "run": "20261227T072156-adaptive-DEV6-a99577",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 36,
+  "prompt_set": "manual",
+  "case": "DEV4",
+  "run": "20261227T072234-adaptive-DEV4-d0ec54",
+  "failed": [
+   "facts.required_documents",
+   "rejected_evidence_ids"
+  ]
+ },
+ {
+  "what": "baseline",
+  "agent_calls": 36,
+  "score": 0.9524,
+  "failing": [
+   "DEV4"
+  ]
+ },
+ {
+  "what": "cause",
+  "agent_calls": 36,
+  "round": 1,
+  "case": "DEV4",
+  "module": "task",
+  "causes": [
+   {
+    "category": "reasoning",
+    "confidence": "high",
+    "why": "In step 11, the model identified 'note-4' as a source for the information found. In step 15, the model arbitrarily classified 'note-4' as a 'rejected_evidence_id' despite having used it to support the findings, causing a discrepancy with the system's requirement for the correct inclusion of evidence.",
+    "rows": [
+     11,
+     15
+    ],
+    "by": "model",
+    "modules": [
+     "task",
+     "final"
+    ]
+   }
+  ],
+  "unclear": ""
+ },
+ {
+  "what": "stopped",
+  "agent_calls": 36,
+  "why": "the proposer gave no answer: HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "what": "run",
+  "agent_calls": 44,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-2/candidates/deliberately-worse",
+  "case": "DEV6",
+  "run": "20261227T072636-adaptive-DEV6-c2d7a7",
+  "failed": []
+ },
+ {
+  "what": "run",
+  "agent_calls": 44,
+  "prompt_set": "C:/iitk-vaidh/runs/optimiser/dev-2/candidates/deliberately-worse",
+  "case": "DEV1",
+  "run": "20261227T072636-adaptive-DEV1-aa8a4d",
+  "failed": []
+ },
+ {
+  "what": "rollback test",
+  "agent_calls": 44,
+  "label": "deliberately worse, not a candidate",
+  "cases": [
+   "DEV6",
+   "DEV1"
+  ],
+  "active_during": "C:/iitk-vaidh/runs/optimiser/dev-2/candidates/deliberately-worse",
+  "score_before": 1.0,
+  "score_after": 1.0,
+  "accepted": false,
+  "reasons": [
+   "the score did not rise (1.0 to 1.0)"
+  ],
+  "regressions": [],
+  "unsafe": [],
+  "restored": true,
+  "active_after": "manual"
+ }
+]

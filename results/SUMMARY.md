@@ -92,8 +92,8 @@ Approaches whose trials do not overlap: none.
 
 | Case | Approach | Trials | development score | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
 |---|---|---|---|---|---|---|---|---|
-| development cases | baseline | 1 | 0.8 | 0.7976 | - | - / - | - | - |
-| development cases | rollback test | 1 | 1 | 1.0 | - | - / - | - | - |
+| development cases | baseline | 2 | 0.88 (0.8 to 0.95) | 0.7976, 0.9524 | - | - / - | - | - |
+| development cases | rollback test | 2 | 1 | 1.0, 1.0 | - | - / - | - | - |
 
 Approaches whose trials do not overlap: none.
 
