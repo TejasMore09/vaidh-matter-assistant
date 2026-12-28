@@ -1,0 +1,63 @@
+{
+ "block": "task3",
+ "code": {
+  "commit": "8dee323c61bfffdead413b2e0d0f2ced573fb87f",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b",
+  "state": "committed"
+ },
+ "mode": "measure",
+ "trials_planned": 1,
+ "trials": 1,
+ "resumed": false,
+ "left_before": {
+  "gemini-3.5-flash-lite": 213,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "commands": [
+  {
+   "command": "eval.investigate R01 --resume --out C:\\iitk-vaidh\\runs\\final\\task3-R01-1.json",
+   "rerun_after_provider_errors": false,
+   "seconds": 187.7,
+   "code": 0,
+   "computer_slept": false,
+   "said": "one_shot 1 {\"run\": \"inv-R01-one_shot-e2ab79\", \"outcome\": \"success\", \"failure\": null, \"infrastructure_affected\": [], \"model_calls\": 7, \"stop\": {\"reason\": \"one_shot\", \"note\": \"this strategy searches once\", \"rounds\": 1, \"uncovered\": {\"I1\": [\"for\"], \"I2\": [\"for\"]}}}\r\niterative 1 {\"run\": \"inv-R01-iterative-07a873\", \"outcome\": \"success\", \"failure\": null, \"infrastructure_affected\": [], \"model_calls\": 13, \"stop\": {\"reason\": \"covered\", \"note\": \"every legal issue has an accepted claim on both sides\", \"rounds\": 3, \"uncovered\": {\"I1\": [], \"I2\": []}}}\r\nadversarial 1 {\"run\": \"inv-R01-adversarial-07adab\", \"outcome\": \"success\", \"failure\": null, \"infrastructure_affected\": [], \"model_calls\": 18, \"stop\": {\"reason\": \"budget_reserve\", \"note\": \"no accepted claim yet for: {\\\"I1\\\": [\\\"for\\\"]}\", \"rounds\": 4, \"uncovered\": {\"I1\": []}}}\r\n",
+   "errors": ""
+  },
+  {
+   "command": "eval.investigate R02 --resume --out C:\\iitk-vaidh\\runs\\final\\task3-R02-1.json",
+   "rerun_after_provider_errors": false,
+   "seconds": 206.1,
+   "code": 0,
+   "computer_slept": false,
+   "said": "one_shot 1 {\"run\": \"inv-R02-one_shot-efa8eb\", \"outcome\": \"success\", \"failure\": null, \"infrastructure_affected\": [], \"model_calls\": 6, \"stop\": {\"reason\": \"one_shot\", \"note\": \"this strategy searches once\", \"rounds\": 1, \"uncovered\": {\"I1\": [\"for\"]}}}\r\niterative 1 {\"run\": \"inv-R02-iterative-423220\", \"outcome\": \"success\", \"failure\": null, \"infrastructure_affected\": [], \"model_calls\": 19, \"stop\": {\"reason\": \"budget_reserve\", \"note\": \"no accepted claim yet for: {\\\"I3\\\": [\\\"for\\\", \\\"against\\\"]}\", \"rounds\": 6, \"uncovered\": {\"I1\": [], \"I3\": [\"for\", \"against\"]}}}\r\nadversarial 1 {\"run\": \"inv-R02-adversarial-c6f167\", \"outcome\": \"success\", \"failure\": null, \"infrastructure_affected\": [], \"model_calls\": 15, \"stop\": {\"reason\": \"covered\", \"note\": \"every legal issue has an accepted claim on both sides\", \"rounds\": 2, \"uncovered\": {\"I1\": []}}}\r\n",
+   "errors": ""
+  }
+ ],
+ "sets": [
+  {
+   "name": "task3-R01-1",
+   "agent_calls": 38
+  },
+  {
+   "name": "task3-R02-1",
+   "agent_calls": 40
+  }
+ ],
+ "status": "complete",
+ "left_after": {
+  "gemini-3.5-flash-lite": 135,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "calls": {
+  "gemini-3.5-flash-lite": 78
+ },
+ "finished": {
+  "eval.investigate R01 --resume --out C:\\iitk-vaidh\\runs\\final\\task3-R01-1.json": "eval.investigate R01 --resume --out C:\\iitk-vaidh\\runs\\final\\task3-R01-1.json",
+  "eval.investigate R02 --resume --out C:\\iitk-vaidh\\runs\\final\\task3-R02-1.json": "eval.investigate R02 --resume --out C:\\iitk-vaidh\\runs\\final\\task3-R02-1.json"
+ },
+ "interrupted": []
+}

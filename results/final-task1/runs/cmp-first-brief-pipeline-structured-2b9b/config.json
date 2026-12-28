@@ -1,0 +1,43 @@
+{
+ "run": "cmp-first-brief-pipeline-structured-2b9b",
+ "trace_chain_intact": true,
+ "answers_from": "live",
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "settings": {
+  "max_output_tokens": 8192,
+  "thinking_level": "medium",
+  "timeout_seconds": 45.0
+ },
+ "prompts": [
+  "baseline: baseline-2+0fda17d6",
+  "baseline_report: baseline-report-2+eb6aedf8",
+  "final: final-2+921a26ca",
+  "lessons: lessons-1+841a2cdd",
+  "planner: planner-2w+e3445846",
+  "report: report-2+b78ccfd4",
+  "session: session-1+b18c5cc8",
+  "summary: summary-1+90f28f77",
+  "task: task-2w+8dedcece"
+ ],
+ "options": {
+  "coverage_check": true,
+  "llm_mode": "measure",
+  "memory": "structured",
+  "strategy": "pipeline",
+  "variant": "full"
+ },
+ "code": [
+  {
+   "changed_files": 0,
+   "clean": true,
+   "commit": "8dee323c61bfffdead413b2e0d0f2ced573fb87f",
+   "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+  }
+ ],
+ "rows": {
+  "trace": 31,
+  "llm_calls": 5
+ }
+}

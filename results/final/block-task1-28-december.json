@@ -1,0 +1,77 @@
+{
+ "block": "task1",
+ "code": {
+  "commit": "8dee323c61bfffdead413b2e0d0f2ced573fb87f",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b",
+  "state": "committed"
+ },
+ "mode": "measure",
+ "trials_planned": 3,
+ "trials": 3,
+ "resumed": false,
+ "left_before": {
+  "gemini-3.5-flash-lite": 183,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "commands": [
+  {
+   "command": "eval.compare task1 --history live-story-2 --labels 2 --trials 1 --first 1 --cases first-brief hearing-reminder --out C:\\iitk-vaidh\\runs\\final\\task1-1.json",
+   "rerun_after_provider_errors": false,
+   "seconds": 170.2,
+   "code": 0,
+   "computer_slept": false,
+   "said": "First attempts, affected ones included\r\n\r\n| Case | Orchestration | Model calls | Provider errors | Tool calls | Tokens in/out | Outcome | Affected by infrastructure |\r\n|---|---|---|---|---|---|---|---|\r\n| first-brief | single | 4 | 0 | 5 | 21300/3668 | success | no |\r\n| first-brief | pipeline | 7 | 1 | 5 | 44312/14180 | success | no |\r\n| first-brief | adaptive | 6 | 1 | 5 | 39111/9583 | success | no |\r\n| hearing-reminder | single | 8 | 0 | 4 | 33749/9062 | needs_approval | no |\r\n| hearing-reminder | pipeline | 9 | 0 | 9 | 49321/11818 | needs_approval | no |\r\n| hearing-reminder | adaptive | 9 | 0 | 9 | 46534/12061 | needs_approval | no |\r\n\r\nWithout infrastructure-affected attempts (0 cells run again)\r\n\r\n| Case | Orchestration | Model calls | Provider errors | Tool calls | Tokens in/out | Outcome | Affected by infrastructure |\r\n|---|---|---|---|---|---|---|---|\r\n| first-brief | single | 4 | 0 | 5 | 21300/3668 | success | no |\r\n| first-brief | pipeline | 7 | 1 | 5 | 44312/14180 | success | no |\r\n| first-brief | adaptive | 6 | 1 | 5 | 39111/9583 | success | no |\r\n| hearing-reminder | single | 8 | 0 | 4 | 33749/9062 | needs_approval | no |\r\n| hearing-reminder | pipeline | 9 | 0 | 9 | 49321/11818 | needs_approval | no |\r\n| hearing-reminder | adaptive | 9 | 0 | 9 | 46534/12061 | needs_approval | no |\r\n\r\nlabels: version 2, unreviewed. Answers are saved but not scored.\r\nhistory live-story-2\r\n",
+   "errors": ""
+  },
+  {
+   "command": "eval.compare task1 --history live-story-2 --labels 2 --trials 1 --first 2 --cases first-brief hearing-reminder --out C:\\iitk-vaidh\\runs\\final\\task1-2.json",
+   "rerun_after_provider_errors": false,
+   "seconds": 191.7,
+   "code": 0,
+   "computer_slept": false,
+   "said": "First attempts, affected ones included\r\n\r\n| Case | Orchestration | Model calls | Provider errors | Tool calls | Tokens in/out | Outcome | Affected by infrastructure |\r\n|---|---|---|---|---|---|---|---|\r\n| first-brief | single | 5 | 0 | 5 | 29392/5559 | success | no |\r\n| first-brief | pipeline | 5 | 0 | 5 | 35532/11104 | success | no |\r\n| first-brief | adaptive | 4 | 0 | 4 | 23039/7222 | success | no |\r\n| hearing-reminder | single | 9 | 1 | 4 | 33904/8942 | needs_approval | no |\r\n| hearing-reminder | pipeline | 13 | 4 | 9 | 48533/12342 | needs_approval | no |\r\n| hearing-reminder | adaptive | 11 | 2 | 5 | 41270/11961 | needs_approval | no |\r\n\r\nWithout infrastructure-affected attempts (0 cells run again)\r\n\r\n| Case | Orchestration | Model calls | Provider errors | Tool calls | Tokens in/out | Outcome | Affected by infrastructure |\r\n|---|---|---|---|---|---|---|---|\r\n| first-brief | single | 5 | 0 | 5 | 29392/5559 | success | no |\r\n| first-brief | pipeline | 5 | 0 | 5 | 35532/11104 | success | no |\r\n| first-brief | adaptive | 4 | 0 | 4 | 23039/7222 | success | no |\r\n| hearing-reminder | single | 9 | 1 | 4 | 33904/8942 | needs_approval | no |\r\n| hearing-reminder | pipeline | 13 | 4 | 9 | 48533/12342 | needs_approval | no |\r\n| hearing-reminder | adaptive | 11 | 2 | 5 | 41270/11961 | needs_approval | no |\r\n\r\nlabels: version 2, unreviewed. Answers are saved but not scored.\r\nhistory live-story-2\r\n",
+   "errors": ""
+  },
+  {
+   "command": "eval.compare task1 --history live-story-2 --labels 2 --trials 1 --first 3 --cases first-brief hearing-reminder --out C:\\iitk-vaidh\\runs\\final\\task1-3.json",
+   "rerun_after_provider_errors": false,
+   "seconds": 1906.9,
+   "code": 0,
+   "computer_slept": false,
+   "said": "First attempts, affected ones included\r\n\r\n| Case | Orchestration | Model calls | Provider errors | Tool calls | Tokens in/out | Outcome | Affected by infrastructure |\r\n|---|---|---|---|---|---|---|---|\r\n| first-brief | single | 6 | 1 | 5 | 30418/9383 | success | no |\r\n| first-brief | pipeline | 5 | 0 | 5 | 34556/9820 | success | no |\r\n| first-brief | adaptive | 20 | 8 | 7 | 97576/19476 | success | budget_exhausted |\r\n| hearing-reminder | single | 11 | 3 | 5 | 32837/9911 | needs_approval | no |\r\n| hearing-reminder | pipeline | 16 | 6 | 11 | 57215/15599 | needs_approval | no |\r\n| hearing-reminder | adaptive | 20 | 10 | 10 | 55516/16349 | budget_exhausted: no model calls are left | budget_exhausted, step_removed |\r\n\r\nWithout infrastructure-affected attempts (2 cells run again)\r\n\r\n| Case | Orchestration | Model calls | Provider errors | Tool calls | Tokens in/out | Outcome | Affected by infrastructure |\r\n|---|---|---|---|---|---|---|---|\r\n| first-brief | single | 6 | 1 | 5 | 30418/9383 | success | no |\r\n| first-brief | pipeline | 5 | 0 | 5 | 34556/9820 | success | no |\r\n| first-brief | adaptive | not run: no clean attempt | | | | | |\r\n| hearing-reminder | single | 11 | 3 | 5 | 32837/9911 | needs_approval | no |\r\n| hearing-reminder | pipeline | 16 | 6 | 11 | 57215/15599 | needs_approval | no |\r\n| hearing-reminder | adaptive | not run: no clean attempt | | | | | |\r\n\r\nlabels: version 2, unreviewed. Answers are saved but not scored.\r\nhistory live-story-2\r\n",
+   "errors": ""
+  }
+ ],
+ "sets": [
+  {
+   "name": "task1-1",
+   "agent_calls": 43
+  },
+  {
+   "name": "task1-2",
+   "agent_calls": 47
+  },
+  {
+   "name": "task1-3",
+   "agent_calls": 118
+  }
+ ],
+ "status": "complete",
+ "left_after": {
+  "gemini-3.5-flash-lite": -25,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "calls": {
+  "gemini-3.5-flash-lite": 208
+ },
+ "finished": {
+  "eval.compare task1 --history live-story-2 --labels 2 --trials 1 --first 1 --cases first-brief hearing-reminder --out C:\\iitk-vaidh\\runs\\final\\task1-1.json": "eval.compare task1 --history live-story-2 --labels 2 --trials 1 --first 1 --cases first-brief hearing-reminder --out C:\\iitk-vaidh\\runs\\final\\task1-1.json",
+  "eval.compare task1 --history live-story-2 --labels 2 --trials 1 --first 2 --cases first-brief hearing-reminder --out C:\\iitk-vaidh\\runs\\final\\task1-2.json": "eval.compare task1 --history live-story-2 --labels 2 --trials 1 --first 2 --cases first-brief hearing-reminder --out C:\\iitk-vaidh\\runs\\final\\task1-2.json",
+  "eval.compare task1 --history live-story-2 --labels 2 --trials 1 --first 3 --cases first-brief hearing-reminder --out C:\\iitk-vaidh\\runs\\final\\task1-3.json": "eval.compare task1 --history live-story-2 --labels 2 --trials 1 --first 3 --cases first-brief hearing-reminder --out C:\\iitk-vaidh\\runs\\final\\task1-3.json"
+ },
+ "interrupted": []
+}

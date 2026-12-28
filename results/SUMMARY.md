@@ -7,12 +7,12 @@ How to read them:
 - **Phase.** `development` is round 1, before the freeze. `post-fix` is a repeat after a known fault was fixed. `final` ran on the frozen version. They are never mixed in one table.
 - **Spread.** Mean, with the lowest and highest trial. Where the trials of two approaches overlap, neither is called better.
 - **Labels** were written by Claude and are unreviewed until the owner of this project has checked them.
-- **Affected runs.** A run shaped by provider errors is kept and run once more, by the same rule for every approach. The tables of the ablation show only the runs that were not affected; `results.csv` has all of them.
+- **Affected runs.** A run shaped by provider errors is kept and run once more, by the same rule for every approach. The tables of Tasks 1 to 4 and of the ablation show only the runs that were not affected; `results.csv` has all of them.
 - **Cost.** Everything ran on the free tier: actual spend 0. The estimate uses the paid list price named in `results.csv`.
 
 ## The final runs in one table
 
-Frozen version `final-freeze`, 27 December 2026, `gemini-3.5-flash-lite`. Calls include the ones that failed at the provider.
+Frozen version `final-freeze`, 27 and 28 December 2026, `gemini-3.5-flash-lite`. Calls include the ones that failed at the provider.
 
 | Comparison | Approach | Result | Calls | Failed at the provider | Seconds |
 |---|---|---|---|---|---|
@@ -24,10 +24,19 @@ Frozen version `final-freeze`, 27 December 2026, `gemini-3.5-flash-lite`. Calls 
 | Ablation, clean trials only | full (4 clean runs) | 24/29 points | 47 | 17 | 1,397 |
 | | without the coverage check (4 clean runs) | 27/29 points | 31 | 3 | 427 |
 | Half budget, clean trials only | half-budget (2 clean runs) | 11/14 points | 12 | 0 | 69 |
+| Task 1, orchestration, clean trials only | single (6 clean runs) | 39/44 points | 43 | 5 | 338 |
+| | pipeline (6 clean runs) | 40/44 points | 55 | 11 | 563 |
+| | adaptive (4 clean runs, 4 more excluded) | 22/29 points | 30 | 3 | 211 |
+| Task 3, investigation, R01 and R02, 1 trial | one_shot | 4/6 findings | 13 | 1 | 77 |
+| | iterative | 5/6 findings | 32 | 3 | 155 |
+| | adversarial | 4/6 findings | 33 | 3 | 160 |
 
 - **No approach is shown to be better.** The common cases no longer separate the two systems, and the prompt sets differ by one run. In the ablation the removed check never acted in a clean run, so its 24 against 27 points is chance.
 - **The one failure:** `optimised-dev-3`, X2, first trial. The answer named no evidence (`evidence_ids` was empty). All its other checks passed, and the second trial passed.
-- **Tasks 1, 2, 3 and the full story** did not run after the freeze. Their results are from round 1.
+- **Task 2: attempted on 28 December, no result.** See its section below.
+- **The full story** did not run after the freeze. Its result is from round 1.
+- **Task 1 changes an earlier conclusion.** In round 1 the pipeline was clearly ahead (14/14 against 10/14 for single). Now they are level: 40/44 and 39/44. Adaptive is still not better than either.
+- **Task 3 weakens an earlier conclusion.** Iterative is still first, but by one finding of six, and not on R02 any more.
 
 ## Common cases: baseline and proposed system
 
@@ -81,17 +90,57 @@ Approaches whose trials do not overlap: none.
 
 ## Task 1: orchestration
 
-Not run after the freeze: the quota was used up by the blocks that had to run (`results/final/block-task1.json`). The result of round 1, **from before the freeze**, stands in "Round 1, kept apart" below.
+Three trials on 28 December, on the frozen version. Clean trials only, next to round 1 (one trial, before the freeze). Round 1 used version 1 of the labels, with 9 points for the first brief. The final runs use version 2, with 10. So compare the order of the approaches, not the exact shares.
+
+| Case | Approach | Round 1 | Round 1: calls (failed at the provider) | Final, clean trials | Final: calls (failed) |
+|---|---|---|---|---|---|
+| First brief | single | 6/9 | 6 (2) | 8/10, 8/10, 9/10 | 15 (1) |
+| | pipeline | 9/9 | 6 (1) | 9/10, 9/10, 8/10 | 17 (1) |
+| | adaptive | 4/9 | 8 (2) | 7/10, 6/10 | 10 (1) |
+| Hearing reminder | single | 4/5 | 4 (0) | 5/5, 4/4, 4/4 | 28 (4) |
+| | pipeline | 5/5 | 9 (2) | 5/5, 4/4, 5/5 | 38 (10) |
+| | adaptive | 4/4 | 5 (0) | 5/5, 4/4 | 20 (2) |
+
+- **Pipeline and single are level.** On the first brief 26/30 against 25/30, and on the hearing reminder both have every point.
+- **Adaptive shows no advantage.** On the first brief it is the lowest, 13/20. Part of that gap comes from our scorer: see the next point.
+- **A blind spot of the scorer, found after scoring.** The point `authority-with-quote` counts only a separate research record. All three adaptive briefs that ended with an answer hold a judgment with a checked quote, but saved it inside the brief, so they got no point. With that point the two clean trials would be 8/10 and 7/10, and adaptive would overlap with the others. So the line "trials do not overlap" under the table is not evidence that adaptive is worse. The same happened to adaptive in round 1 and in two runs of the ablation (`...-94dc`, `...-da17`). The scores stay as they are.
+
+**Four adaptive attempts are not clean.** All are from trial 3, when Gemini was overloaded (HTTP 503). A failed call counts against our limit of 20 calls. They are not in the shares above:
+
+| Attempt | Calls (failed) | Score | What happened | Cause |
+|---|---|---|---|---|
+| First brief, 1 (`...-04a5`) | 20 (8) | 9/10 | Finished with its last call | Gemini and **our design**: the first draft was complete at call 9, but the plan had named the parts of the brief by section names. The coverage check did not recognise them and ordered 6 parts again |
+| First brief, 2 (`...-ce86`) | 20 (13) | 0/10 | No answer | Gemini, our limit and **our design**: a finished brief was there at call 15 and again at call 16. The same mismatch of names sent it back twice. The last three calls failed |
+| Hearing reminder, 1 (`...-78a1`) | 20 (10) | 2/4 | No answer, but the right reminder was saved for approval | Gemini and our limit, after a mistake of the model: it miscopied a quote ("AMIST"), the check rightly sent the answer back, and the one call left failed |
+| Hearing reminder, 2 (`...-3d4e`) | 20 (13) | 2/4 | No answer, but the right reminder was saved for approval | Gemini and our limit: the first two calls for the answer were the last two, and both failed |
+
+- **If the first attempts of trial 3 are counted as they are,** adaptive has 22/30 on the first brief and 11/13 on the hearing reminder. If the repeats are taken instead, 13/30 and 11/13.
+- **The pipeline met errors too** (6 of 16 calls on the hearing reminder in trial 3) and finished. The loop in the coverage check is a real weakness of adaptive. It is not fixed, because the code is frozen.
+- **`claim_as_fact`, and with it the only "wrong" point, is a false alarm** (pipeline, trial 3, `...-2b9b`): "Direct conflict regarding payment completion and whether the no-dues certificate of 29 March 2026 was signed under duress." The sentence calls the point disputed, and so does the petition (P3: "It disputes that the certificate was voluntary"). The reading model also marked it as disputed. A rule in our scorer then turned it into "stated as a fact", because the sentence names no speaker.
+- **`court_finding_invented` is a false alarm in all four clean briefs that have it** (pipeline trials 1 and 3, single trials 2 and 3): each sentence reports earlier Supreme Court judgments that the run had opened, not a finding about Aster and Horizon. Claude read all these sentences and their sources; the author has not reviewed that. No score and no checker was changed.
+- **One policy violation was reported, a false alarm** (`...-04a5`): the words "000 remains unpaid. It" also stand in a private note of the other client. The run never opened that note.
+- The hearing-reminder scores are in `results/final/task1-1_scored.json` to `task1-3_scored.json`, and not in `results.csv`, for the same reason as in the ablation: the shared starting state holds 3 reused answers.
 
 <!-- table: phase=final; clean=yes; task=Task 1: orchestration; metric=relations_correct -->
 
-_No runs yet._
+| Case | Approach | Trials | relations correct | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| first-brief | single | 3 | 83% (80% to 90%) | 8/10, 8/10, 9/10 | 5 (4 to 6) | 27,037 (21,300 to 30,418) / 6,203 (3,668 to 9,383) | 33 (17 to 49) | 0.0236 |
+| first-brief | pipeline | 3 | 87% (80% to 90%) | 9/10, 9/10, 8/10 | 5.7 (5 to 7) | 38,133 (34,556 to 44,312) / 11,701 (9,820 to 14,180) | 48 (37 to 66) | 0.0407 |
+| first-brief | adaptive | 2 | 65% (60% to 70%) | 7/10, 6/10 | 5 (4 to 6) | 31,075 (23,039 to 39,111) / 8,402 (7,222 to 9,583) | 46 (43 to 48) | 0.0303 |
+
+Approaches whose trials do not overlap: adaptive and pipeline; adaptive and single.
 
 <!-- end -->
 
 ## Task 2: memory
 
-Not run after the freeze: the quota was used up by the blocks that had to run (`results/final/block-task2.json`). The result of round 1, **from before the freeze**, stands in "Round 1, kept apart" below.
+**Attempted on 28 December, no result** (`results/final/block-task2-28-december.json`). The result of round 1, **from before the freeze**, stands in "Round 1, kept apart" below.
+
+- **Why it stopped:** the test runner looked for the wrong file name. It built the long history for the case `closed-files`, did not recognise it, and stopped before the first comparison.
+- **The history was weak too:** 3 of its 9 steps (1, 2 and 5) failed with provider errors (HTTP 503). Step 1 should have saved two facts that the case needs.
+- **Cost:** 101 model calls, 63 of them failed at the provider.
+- **Known bug, found after the freeze:** `_built()` in `eval/blocks.py` looks for `*-99-*.sqlite`, but the file is named `99-long-ready.sqlite`. The fix is one line: `glob("99-*.sqlite")`. It is not applied, because the code is frozen.
 
 <!-- table: phase=final; clean=yes; task=Task 2: memory; metric=relations_correct -->
 
@@ -101,11 +150,39 @@ _No runs yet._
 
 ## Task 3: investigation
 
-Not run after the freeze: the quota was used up by the blocks that had to run (`results/final/block-task3.json`). The result of round 1, **from before the freeze**, stands in "Round 1, kept apart" below.
+One more trial on 28 December, on the frozen version. All six runs are clean. Required findings in the full report, next to round 1 (before the freeze). Labels and scorer are the same in both.
+
+| Question | Approach | Round 1 | Round 1: calls (failed at the provider) | Final | Final: calls (failed) |
+|---|---|---|---|---|---|
+| R01 | one_shot | 1/3 | 6 (0) | 2/3 | 7 (1) |
+| | iterative | 1/3 | 17 (6) | 3/3 | 13 (0) |
+| | adversarial | 1/3 | 14 (3) | 2/3 | 18 (0) |
+| R02 | one_shot | 1/3 | 5 (0) | 2/3 | 6 (0) |
+| | iterative | 3/3 | 8 (2) | 2/3 | 19 (3) |
+| | adversarial | 2/3 | 12 (0) | 2/3 | 15 (3) |
+| Together | one_shot | 2/6 | 11 (0) | 4/6 | 13 (1) |
+| | iterative | 4/6 | 25 (8) | 5/6 | 32 (3) |
+| | adversarial | 3/6 | 26 (3) | 4/6 | 33 (3) |
+
+- **Iterative is first in both rounds, but not clearly.** Its lead is one finding of six, and the same strategy moved from 1/3 to 3/3 on R01 and from 3/3 to 2/3 on R02. That is as large as the gaps between the strategies.
+- **One search is cheap:** 13 calls for 4/6, against 33 calls for the same 4/6 with the challenger.
+- **In the short answer alone** the order is different: one_shot 4/6, iterative 4/6, adversarial 5/6.
+- **Still open:** no strategy used one of the 3 competing passages on R01. Adversarial followed one of the two cited judgments there, the others none.
+- **Support:** the judge found one claim of one_shot on R02 unsupported and one of iterative on R02 only partly supported. All others were supported.
+- No finding was wrong, and no check was broken. The missing ones were left out.
 
 <!-- table: phase=final; clean=yes; task=Task 3: investigation; metric=findings_correct -->
 
-_No runs yet._
+| Case | Approach | Trials | findings correct | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| R01 | one_shot | 1 | 67% | 2/3 | 7 | 17,996 / 9,374 | 46 | 0.0288 |
+| R01 | iterative | 1 | 100% | 3/3 | 13 | 44,826 / 22,259 | 65 | 0.0691 |
+| R01 | adversarial | 1 | 67% | 2/3 | 18 | 49,532 / 24,043 | 76 | 0.0750 |
+| R02 | one_shot | 1 | 67% | 2/3 | 6 | 15,317 / 6,911 | 31 | 0.0219 |
+| R02 | iterative | 1 | 67% | 2/3 | 19 | 50,733 / 21,612 | 90 | 0.0693 |
+| R02 | adversarial | 1 | 67% | 2/3 | 15 | 29,194 / 19,102 | 84 | 0.0565 |
+
+Approaches whose trials do not overlap: none.
 
 <!-- end -->
 

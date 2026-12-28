@@ -1,0 +1,49 @@
+{
+ "block": "task2",
+ "code": {
+  "commit": "8dee323c61bfffdead413b2e0d0f2ced573fb87f",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b",
+  "state": "committed"
+ },
+ "mode": "measure",
+ "trials_planned": 3,
+ "trials": 3,
+ "resumed": false,
+ "left_before": {
+  "gemini-3.5-flash-lite": 126,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "commands": [
+  {
+   "command": "eval.long_case --name final-long",
+   "rerun_after_provider_errors": false,
+   "seconds": 3793.3,
+   "code": 0,
+   "computer_slept": false,
+   "said": "{'run': 'final-long', 'outcomes': ['request_failed: HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'request_failed: HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'success', 'success', 'request_failed: HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'success', 'success', 'success', 'success'], 'deleted': ['bundle_instruction', 'standing_instruction'], 'usage': {'model_calls': 101, 'replayed_calls': 0, 'tool_calls': 36, 'input_tokens': 261576, 'output_tokens': 54934, 'calls_without_token_counts': 63, 'model': 'gemini-3.5-flash-lite', 'elapsed_seconds': 3792.92, 'cost': 0.0, 'cost_note': 'actual spend in USD on the free tier', 'estimated_paid_cost_usd': 0.215808, 'estimate_basis': 'list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite'}}\r\n",
+   "errors": ""
+  }
+ ],
+ "sets": [
+  {
+   "name": "task2-closed-files-1",
+   "agent_calls": 101
+  }
+ ],
+ "status": "stopped in task2-closed-files-1: final-long ended without a report",
+ "left_after": {
+  "gemini-3.5-flash-lite": 25,
+  "gemini-3.1-flash-lite": 500,
+  "gemini-3.8-flash": 20
+ },
+ "calls": {
+  "gemini-3.5-flash-lite": 101
+ },
+ "finished": {
+  "final-long": "final-long"
+ },
+ "interrupted": []
+}

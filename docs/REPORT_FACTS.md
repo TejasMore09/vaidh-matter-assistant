@@ -2,8 +2,8 @@
 
 Notes, not answers. Written by Claude from the saved runs, for the author to check and use in their own words. Run IDs are folders under `results/*/runs/`.
 
-- **[before the freeze]**: round 1, one trial per cell, before the tag `final-freeze`. Tasks 1, 2, 3, 4 and the full story have only such results, because the quota did not reach them after the freeze.
-- **[final]**: ran on the frozen version on 27 December 2026.
+- **[before the freeze]**: round 1, one trial per cell, before the tag `final-freeze`. Tasks 2, 4 and the full story have only such results. Tasks 1 and 3 have both.
+- **[final]**: ran on the frozen version on 27 or 28 December 2026.
 - Labels are unreviewed, except the ones of Task 4 (version 2).
 
 ## Q1 Orchestration and resource selection
@@ -13,14 +13,25 @@ Notes, not answers. Written by Claude from the saved runs, for the author to che
 - Common cases, two full runs: baseline 10/12 and 9/12, proposed 11/12 and 10/12, before the fixes. The post-fix repeat of C07, C09 and C11: baseline 2/3, proposed 3/3.
 - Failure: the adaptive system left out the invoice, the amount received and the missing date of the part payment (`...-ea8f`).
 - Decision: unanswered parts of a request go back into the plan once (`worker/planner.py`). The ablation removes exactly this.
-- Limit: one trial per cell. The fixed pipeline beat the adaptive system on the first brief.
+- Limit of round 1: one trial per cell. The fixed pipeline beat the adaptive system on the first brief.
 - [final] Common cases, 36 runs: baseline 18/18 with 97 calls, 197,592 / 53,973 tokens and 428 s; proposed 18/18 with 99 calls, 196,249 / 69,282 tokens and 435 s. The proposed system shows no advantage there.
 - [final] Ablation (the coverage check removed), clean trials only, 2 for each case and side. First brief: full 8/10 and 7/10, without the check 9/10 and 9/10. Hearing reminder: 4/4 and 5/5 on both sides. Together 24/29 with 47 calls against 27/29 with 31 calls (17 and 3 of them failed at the provider).
 - [final] The check never acted in the four clean full runs, so this gap does not come from it. The worth of the check is not shown.
 - The hearing-reminder scores are in `results/final/variants-1_scored.json` and `variants-2_scored.json`, and not in `results.csv`, because their traces are not in the repository.
-- All Task 1 results above are [before the freeze].
+- [final] Task 1, 3 trials, clean trials only, labels version 2 (the first brief counts 10 points, in round 1 it was 9):
+  - First brief: single 8/10, 8/10, 9/10 (15 calls); pipeline 9/10, 9/10, 8/10 (17 calls); adaptive 7/10, 6/10 (10 calls). One call failed at the provider for each.
+  - Hearing reminder: single 5/5, 4/4, 4/4 (28 calls, 4 failed); pipeline 5/5, 4/4, 5/5 (38, 10 failed); adaptive 5/5, 4/4 (20, 2 failed).
+  - Together: single 39/44, pipeline 40/44, adaptive 22/29.
+- [final] **This changes the conclusion of round 1:** the clear lead of the pipeline (14/14 against 10/14 for single) is gone. Adaptive is still not better than either.
+- [final] **Four adaptive attempts are not clean**, all in trial 3, all with 20 of 20 calls used. Calls that failed with HTTP 503 count against the limit. They are not in the shares above.
+  - `cmp-first-brief-adaptive-structured-04a5`: 8 failed calls, 9/10, finished with its last call. The first draft was complete at call 9. The plan had named the parts by section names (`client_account` and so on), the coverage check did not find these names in the draft, and it ordered 6 parts again (trace row 36). Provider and our design.
+  - `...-ce86`: 13 failed calls, no answer, 0/10. A finished brief at call 15 was sent back (row 59) and another at call 16 led to a new plan (row 62), both because of the same names. The last three calls failed. Provider, limit and our design.
+  - `cmp-hearing-reminder-adaptive-structured-78a1`: 10 failed calls, no answer, 2/4. The model miscopied a quote ("AMIST" for "AM IST"), the check sent the answer back (row 156), and the one call left failed. Provider and limit, after a mistake of the model.
+  - `...-3d4e`: 13 failed calls, no answer, 2/4. Only two calls were left for the answer, and both failed. Provider and limit.
+  - Counted with the first attempts of trial 3 as they are, adaptive has 22/30 and 11/13; with the repeats, 13/30 and 11/13.
+- [final] **Blind spot of the scorer, found after scoring:** `authority-with-quote` counts only saved research claims (`library_claims` in `eval/compare.py`). The adaptive briefs `...-60f5`, `...-4b5f` and `...-04a5` hold a judgment with a checked quote as a point of the brief, and got nothing for it. With that point adaptive would have 24/29, and its first briefs (8/10, 7/10) would overlap with the others. The same holds for round 1 (`...-ea8f`) and for two ablation runs (`...-94dc`, `...-da17`). No score was changed.
 
-Evidence: `results/m2-task1-orchestration/m2_task1_scored.json`, `results/m1-full-run-1-*`, `results/m1-full-run-2-*`, `results/m2-post-fix-*`, `results/final-common/checks.json`, `results/final-variants/variants-1.json` and `variants-2.json`, `src/vaidh/strategies/orchestration.py`.
+Evidence: `results/m2-task1-orchestration/m2_task1_scored.json`, `results/m1-full-run-1-*`, `results/m1-full-run-2-*`, `results/m2-post-fix-*`, `results/final-common/checks.json`, `results/final-variants/variants-1.json` and `variants-2.json`, `results/final-task1`, `results/final/task1-1_scored.json` to `task1-3_scored.json`, `results/final/block-task1-28-december.json`, `src/vaidh/strategies/orchestration.py`.
 
 ## Q2 Discovering capabilities, revising, stopping, clarifying
 
@@ -29,20 +40,25 @@ Evidence: `results/m2-task1-orchestration/m2_task1_scored.json`, `results/m1-ful
 - Decision: code refuses `needs_approval` without a saved proposal, and one call is kept for a repaired answer.
 - Second failure: the investigation stopped with reason "no enquiry left" while one side of an issue had no accepted finding (`inv-R01-iterative-7eb795`, rows 112, 115, 116). Now a run goes on while a side is open, up to the budget reserve.
 - [final] In `cmp-first-brief-adaptive-structured-876a` the plan was revised once: six parts of the first brief were uncovered and went back into the plan (trace row `replan`). This run is excluded from the comparison, because provider errors shaped it.
+- [final] When revising does harm: in `cmp-first-brief-adaptive-structured-ce86` a finished brief was sent back into the plan, and the run ended without an answer (see Q1).
 - [final] The common case with an open question (C07) ended as `abstained` in both systems.
 
-Evidence: `results/m1-full-run-*-proposed`, `results/m3-investigation/runs/inv-R01-iterative-7eb795`, `results/final-variants/runs/cmp-first-brief-adaptive-structured-876a/trace.jsonl`, `results/final-common/checks.json`, `src/vaidh/worker/planner.py`, `src/vaidh/supervisor/coverage.py`.
+Evidence: `results/m1-full-run-*-proposed`, `results/m3-investigation/runs/inv-R01-iterative-7eb795`, `results/final-variants/runs/cmp-first-brief-adaptive-structured-876a/trace.jsonl`, `results/final-task1/runs/cmp-first-brief-adaptive-structured-ce86/trace.jsonl`, `results/final-common/checks.json`, `src/vaidh/worker/planner.py`, `src/vaidh/supervisor/coverage.py`.
 
 ## Q3 Retain, compress, retrieve, revise, forget
 
 - Round 1, payment position: all four memory strategies 7/7. Catch-up: recent 8/8, summary 7/8, full 6/8, structured 5/8 on the main model and 6/8 on the second model.
 - Tokens in, catch-up: full 49,928; recent 31,398; structured 22,160; summary 22,443, plus 14 calls to build the summary.
 - **These two cases hardly tested memory:** all eight runs opened all six documents again (`eval/diagnose.py`, `docs/FAIRNESS.md`).
-- A third case, `closed-files`, was built for this: the document tools are closed, the history is larger than the context, one fact is corrected and one instruction is deleted. **It has never run with a live model.**
+- A third case, `closed-files`, was built for this: the document tools are closed, the history is larger than the context, one fact is corrected and one instruction is deleted. **Its question was never asked to a live model.**
 - Confidentiality failure: in `live-story-1` two points of the team's brief were saved where the client could read them (rows 54 to 56). Now our own wording gets at least the class of team work.
+- **Final block: attempted on 28 December, no result.** 101 calls were used, 63 of them failed at the provider. No strategy was compared.
+  - Cause 1: the test runner looked for the wrong file name. It built the history for `closed-files`, did not recognise it, and stopped.
+  - Cause 2: 3 of the 9 history steps (1, 2 and 5) failed with HTTP 503. Step 1 should have saved who holds the archive key and the agreed deposit. So a comparison on this history would not have been fair.
+  - Known bug, found after the freeze: `_built()` in `eval/blocks.py` looks for `*-99-*.sqlite`, but the file is named `99-long-ready.sqlite`. The fix is one line: `glob("99-*.sqlite")`. It is not applied, because the code is frozen.
 - All Task 2 results are [before the freeze], one trial per cell.
 
-Evidence: `results/m2-task2-memory/m2_task2_scored.json` and `m2_task2_model_scored.json`, `eval/cases.py`, `results/m2-live-story-1`, `src/vaidh/supervisor/slots.py`, `src/vaidh/supervisor/forget.py`, `tests/test_memory.py`, `tests/test_privacy.py`.
+Evidence: `results/m2-task2-memory/m2_task2_scored.json` and `m2_task2_model_scored.json`, `results/final/block-task2-28-december.json`, `eval/cases.py`, `eval/long_case.py`, `results/m2-live-story-1`, `src/vaidh/supervisor/slots.py`, `src/vaidh/supervisor/forget.py`, `tests/test_memory.py`, `tests/test_privacy.py`.
 
 ## Q4 A lesson, its transfer, and memory pollution
 
@@ -60,23 +76,27 @@ Evidence: `results/m2-live-story-2/runs/live-story-2/trace.jsonl`, `results/m3-p
 - Round 1, required findings in the full report: R01 1/3 for all three strategies, at 6, 17 and 14 calls. R02 one search 1/3, iterative 3/3, adversarial 2/3, at 5, 8 and 12 calls.
 - Following citations: on R01 both strategies that do it reached one of the two cited judgments that the reference names.
 - Contradiction that changed the enquiry: `inv-R03-adversarial-180439`. A new version of the client response made two facts stale and reopened two conclusions. Both conclusions were renewed, and the old version was kept.
-- Unanswered: no strategy used any of the 3 competing reference passages on R01.
+- Unanswered: no strategy used any of the 3 competing reference passages on R01, in round 1 or in the final trial.
 - Failure: a finding gave an earlier judgment's words to the court that only repeats them (`inv-R01-iterative-7eb795`, C5).
 - Decision: `iterative` is the default, because the challenger cost more calls and changed no conclusion.
-- All Task 3 results are [before the freeze], one trial per cell. The second trial did not run.
+- [final] The second trial, all six runs clean. Findings in the full report: R01 one search 2/3 (7 calls), iterative 3/3 (13), adversarial 2/3 (18). R02 2/3 for all three (6, 19 and 15 calls). Together 4/6 (13 calls, 1 failed at the provider), 5/6 (32, 3), 4/6 (33, 3). Round 1: 2/6 (11, 0), 4/6 (25, 8), 3/6 (26, 3).
+- [final] **This weakens the conclusion of round 1:** iterative is first again, but by one finding, and its lead on R02 is gone. It moved from 1/3 to 3/3 on R01 and from 3/3 to 2/3 on R02, so chance between runs is as large as the gaps between strategies.
+- [final] In the short answer alone: one search 4/6, iterative 4/6, adversarial 5/6. Round 1: 2/6, 3/6, 2/6.
+- [final] The judge found one claim of `inv-R02-one_shot-efa8eb` unsupported and one of `inv-R02-iterative-423220` partly supported.
 
-Evidence: `results/m3-investigation/m3_research_scored.json`, `results/m3_investigation.md`, `results/m3_postfix.md`, `results/m3-post-fix`, `src/vaidh/supervisor/inquiry.py`.
+Evidence: `results/m3-investigation/m3_research_scored.json`, `results/final-task3/task3_scored.json`, `results/m3_investigation.md`, `results/m3_postfix.md`, `results/m3-post-fix`, `src/vaidh/supervisor/inquiry.py`.
 
 ## Q6 More retrieval, another resource, or stopping
 
 - Metadata profile: over 38 recorded queries it found no reference passage that the default search missed. The first one came later in 21 queries and earlier in 5. On 96 known items, 75 against 86 in the first five. It stays off (`results/retrieval_profiles.md`).
 - The second reading (rerank) took about 7 s per query and did not find more in the first 20. It stays off.
-- More calls did not help on R01: 6, 17 and 14 calls, the same 1/3.
+- More calls did not help on R01 in round 1: 6, 17 and 14 calls, the same 1/3.
+- [final] In the second trial they helped once: on R01 13 calls found 3/3 against 2/3 with 7 calls, but 18 calls also found 2/3. On R02 6, 19 and 15 calls all found 2/3.
 - Verification failure: the verifier and a second model accepted all 32 published findings of R01 and R02. Reading the sources, Claude doubted 12. After the change, none of the 10 findings with a wrong speaker was accepted unchanged; 2 that say more than their text still are.
 - Missing evidence: `inv-D02-iterative-6ce687` names two missing pieces and the facts that each would test.
-- All of this is [before the freeze].
+- All of this is [before the freeze], except the point marked [final].
 
-Evidence: `results/retrieval_profiles.md`, `results/search_dev.md`, `results/verifier_dev.md`, `results/m3-investigation/m3_research_scored.json`, `results/m3_postfix.md`.
+Evidence: `results/retrieval_profiles.md`, `results/search_dev.md`, `results/verifier_dev.md`, `results/m3-investigation/m3_research_scored.json`, `results/final-task3/task3_scored.json`, `results/m3_postfix.md`.
 
 ## Q7 Reactive, proactive, adaptive
 
@@ -98,7 +118,7 @@ Evidence: `results/m5-task4/m5_task4_scores.json`, `results/m5-task4/runs`, `eva
 - Failure: on Windows the supervisor killed only the launcher. In 80 of 80 trials the real worker lived on for up to 20 ms. Now the whole process tree ends, and requests of an old generation are refused.
 - Remaining limits: exactly once holds inside the one database. An outside calendar would need its own idempotency key.
 - [before the freeze] Live Task 4 runs: the fault fired in all six, with one worker restart each. All recovered with exactly 1 effect, 0 duplicates and 0 other effects, and the second delivery was ignored. From fault to end: 11.9, 23.3, 19.6 s on the notice case and 15.0, 75.9, 25.6 s on the amendment case.
-- [final] In all nine hearing-reminder runs of the ablation and budget block, the reminder was saved as a proposal and nothing was executed without approval.
+- [final] In all nine hearing-reminder runs of the ablation and budget block, the reminder was saved as a proposal and nothing was executed without approval. The same holds for all ten hearing-reminder runs of the final Task 1, also the two that ended without an answer.
 
 Evidence: `results/m4_crash_matrix.md` and `.json`, `results/m4_fuzz.json`, `results/m5-task4`, `results/m2-live-story-2`, `results/final-variants/variants-*.json`, `src/vaidh/supervisor/writegate.py`, `src/vaidh/supervisor/proctree.py`.
 
@@ -134,17 +154,25 @@ Evidence: `eval/labels/failures.json`, `eval/attribute.py`, `results/m5-optimise
   - Half budget, trial 1 (`cmp-first-brief-adaptive-half-budget-da17`): "Supreme Court precedents establish that a no-claims certificate is not an absolute bar if prima facie material of coercion or duress is established." Source: `sc-ab2a746e4d3deaf9`, characters 49159 to 50333, and `sc-efbf193a24e75f12`, characters 11705 to 13362 (no absolute bar), with `sc-abaf0e20b5b849c1` as above (prima facie material).
   - Both sentences join rulings from more than one judgment and name none of them in the sentence. That is a weakness of the answers, not an invention.
   - The instruction of the reader says that rulings in other cases do not belong in this field, and the reading model put them there. The flag was also raised on the excluded run `...-half-budget-192e`, with a correct summary of Boghara Polyfab (`sc-ab2a746e4d3deaf9`, characters 29915 to 32121). Neither the score nor the checker was changed. This reading was made by Claude and is not reviewed by the author.
+- [final] The final Task 1 runs raised `court_finding_invented` on four clean first briefs. **All four are false alarms** for the same reason. Read by Claude, not reviewed by the author:
+  - Pipeline, trial 1 (`...-95e0`): "National Insurance Co. Ltd v Boghara Polyfab establishes that no-dues certificates obtained under pressure for releasing admitted dues are illegal, while BSNL v Nortel Networks requires prima facie material to establish coercion." Source: `sc-ab2a746e4d3deaf9`, characters 58102 to 60504, and `sc-abaf0e20b5b849c1`, characters 29685 to 30416. The brief gives a quote only for the first case.
+  - Pipeline, trial 3 (`...-2b9b`): "Judicial precedent establishes that a no-claim certificate given under coercion and duress does not bar genuine claims." Source: `sc-ab2a746e4d3deaf9`, characters 49159 to 49755. The judgment says "not an absolute bar", so the sentence is a little too strong.
+  - Single, trial 2 (`...-1ffe`): "Supreme Court jurisprudence establishes that a no-claim certificate or discharge voucher is not an absolute bar to raising genuine claims if there is material showing it was given under coercion or duress." Same judgment, characters 49159 to 50333.
+  - Single, trial 3 (`...-553f`): names R.L. Kalathia and Boghara Polyfab for "not an absolute bar". Source: `sc-efbf193a24e75f12`, characters 11705 to 13362. The quote that the brief shows is a weak one: a passage on necessity from `sc-ab2a746e4d3deaf9`.
+- [final] `claim_as_fact`, and with it the only "wrong" point of the final Task 1 runs (pipeline, trial 3, `...-2b9b`): **a false alarm.** The sentence: "Direct conflict regarding payment completion and whether the no-dues certificate of 29 March 2026 was signed under duress." The petition, P3: "It disputes that the certificate was voluntary". The response, R3: "signed voluntarily". So the point is disputed, and the sentence says so. The reading model marked it `disputed_or_open`; the rule `with_voices` in `eval/score.py` turned that into "stated as a fact", because no speaker is named. A real weakness beside it: the brief does not say which side holds what about the certificate. With this point the pipeline would have 41/44. No score was changed.
+- [final] A second false disclosure alarm: `cmp-first-brief-adaptive-structured-04a5`, because of the words "000 remains unpaid. It". The other client's note was never opened.
+- [final] A difference between approaches can come from the scorer: see the blind spot in Q1, which costs only adaptive points.
 - [final] Calls and seconds of the ablation block mislead: 62 of 173 calls failed with HTTP 503, 59 of them in trial 2.
 - [final] The run's own audit can be wrong: it reported a disclosure in `cmp-first-brief-adaptive-structured-876a` because of the ordinary words "does not record a". Nothing of the other client's note was read or shown. The rule was not changed, because the code is frozen.
 - The deliberately worse prompt scored the same as the original in all three optimiser attempts, so the development cases could not have shown a harmful prompt either.
 
-Evidence: `results/m5-evaluators`, `results/m5-evaluators-post-fix`, `eval/labels/evaluator_traces.json`, `results/final-common/checks.json`, `results/final-variants`, `results/final/block-variants.json`, `docs/FAIRNESS.md`, `results/SUMMARY.md`.
+Evidence: `results/m5-evaluators`, `results/m5-evaluators-post-fix`, `eval/labels/evaluator_traces.json`, `results/final-common/checks.json`, `results/final-variants`, `results/final-task1`, `results/final/block-variants.json`, `eval/score.py`, `docs/FAIRNESS.md`, `results/SUMMARY.md`.
 
 ## Cost
 
 - Actual spend: 0, free tier.
 - Estimate at the paid list price (0.30 USD in and 2.50 USD out per million tokens for `gemini-3.5-flash-lite`; source and date on each row of `results.csv`):
-  - final runs: 1.38 USD (common cases and prompts 0.69, ablation and budget 0.69).
+  - final runs: 2.50 USD (common cases and prompts 0.69, ablation and budget 0.69, Task 1 0.80, Task 3 0.32). The stopped Task 2 block is not in this sum.
   - development and post-fix runs that are in `results.csv`: 2.36 USD. The optimiser, the judge and runs that were not exported are not in this sum, so the real development cost is higher.
 - Calls that failed at the provider have no token count, so they add nothing to the estimate.
 

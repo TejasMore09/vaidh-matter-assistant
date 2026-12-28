@@ -10,7 +10,7 @@
 
 ## Results
 
-All with `gemini-3.5-flash-lite`. "Final" ran on the frozen version (tag `final-freeze`, 27 December 2026). The other rows are from **before the freeze**, mostly one trial each, because the free quota ran out.
+All with `gemini-3.5-flash-lite`. "Final" ran on the frozen version (tag `final-freeze`) on 27 and 28 December 2026. The other rows are from **before the freeze**, mostly one trial each, because the free quota ran out.
 
 | What was compared | When | Result | Shown better? |
 |---|---|---|---|
@@ -18,9 +18,11 @@ All with `gemini-3.5-flash-lite`. "Final" ran on the frozen version (tag `final-
 | Prompts on 2 unseen stress cases, 2 trials | final | first prompts 4/4, improved after feedback 4/4, optimised automatically 3/4 | **No.** Improving the prompts did not help on unseen cases |
 | Without the coverage check, 4 clean runs each | final | full 24/29 points, without it 27/29 | **No.** The check never acted in these runs, so its worth is not shown |
 | Half the model calls, 2 clean runs | final | 11/14 points | No claim: one clean trial for each case |
-| Orchestration (Task 1) | before | single 10/14, fixed pipeline **14/14**, adaptive 8/13 | One trial. The simple pipeline beat our adaptive planner |
+| Orchestration (Task 1), 3 trials, clean runs only | final | single 39/44, fixed pipeline 40/44, adaptive 22/29 | **No.** Our adaptive planner is not better than the simple ways. 4 more adaptive runs are not counted: see [the limits](#unfinished-work-and-limits) |
+| The same, 1 trial | before | single 10/14, fixed pipeline 14/14, adaptive 8/13 | The lead of the pipeline did not hold in the final runs |
 | Memory (Task 2) | before | structured 12/15, recent 15/15, full 13/15, summary 14/15 | **No.** The agent could read every document again, so memory was hardly tested |
-| Investigation (Task 3), questions R01 and R02 | before | one search 2/6, iterative 4/6, adversarial 3/6 | One trial |
+| Investigation (Task 3), questions R01 and R02, 1 trial | final | one search 4/6, iterative 5/6, adversarial 4/6 | **No.** The lead is one finding, and one search needs less than half the calls |
+| The same, 1 trial | before | one search 2/6, iterative 4/6, adversarial 3/6 | One trial |
 | Proactive work (Task 4) | before | reactive 14/18, proactive 16/18, adaptive 16/18 | One trial. All three missed the same wrong date |
 | Killing the worker at every point | before | no lost and no repeated action | Tested without a model |
 
@@ -182,7 +184,7 @@ The last one says whether code, prompts, settings or scorers have changed since 
 |---|---|
 | Results in short, with what did not work | [results/SUMMARY.md](results/SUMMARY.md) |
 | Every measurement, with its run and trace | [results/results.csv](results/results.csv) |
-| Raw evidence of the final runs | `results/final-common`, `results/final-prompts`, `results/final-variants` |
+| Raw evidence of the final runs | `results/final-common`, `results/final-prompts`, `results/final-variants`, `results/final-task1`, `results/final-task3` |
 | Raw evidence from before the freeze | the other folders in `results/`. In each, `runs/RUN/` holds `trace.jsonl` (every step), `llm_calls.jsonl` (every prompt and answer) and `state.json` |
 | What was frozen, and which final blocks ran | `results/final` |
 | Crash tests and random histories | [results/m4_crash_matrix.md](results/m4_crash_matrix.md), `results/m4_fuzz.json` |
@@ -191,7 +193,7 @@ The last one says whether code, prompts, settings or scorers have changed since 
 | What the compared systems share, and how to run every comparison again | [docs/FAIRNESS.md](docs/FAIRNESS.md), [docs/COMPARISONS.md](docs/COMPARISONS.md) |
 | The web app | [web/README.md](web/README.md) |
 
-The full traces of 9 of the 17 ablation runs are not in the repository. Their shared starting state holds 3 reused answers, and our export refuses that for a final result. So these 9 have no row in `results.csv`. The answers and scores of all 17 are in `results/final-variants` and `results/final`.
+The full traces of the hearing-reminder runs are not in the repository: 9 of the 17 ablation runs and 10 of the 20 final Task 1 runs. Their shared starting state holds 3 reused answers, and our export refuses that for a final result. So they have no row in `results.csv`. The answers and scores of all runs are in `results/final-variants`, `results/final-task1` and `results/final`.
 
 ## Use of AI
 
@@ -208,11 +210,15 @@ More detail for each milestone: [docs/AI_USAGE.md](docs/AI_USAGE.md).
 
 ## Unfinished work and limits
 
-- **Tasks 1, 2, 3 and the full story did not run after the freeze.** The quota was used up. Their results are from before the freeze, mostly with one trial.
-- **One memory case never ran live.** `closed-files` was built to test memory properly: the documents are closed and the history is too long to read again. The memory comparison above does not answer that question.
+- **The full story did not run after the freeze.** The quota was used up. Its result is from before the freeze.
+- **Adaptive fails first when the provider has errors.** In the third Task 1 trial all four adaptive attempts used up their 20 calls, and three gave no answer. Gemini refused 8 to 13 of the 20 calls each time, and a refused call counts against our limit. In the two first briefs our own design made it worse: the coverage check did not recognise its own names for the parts and sent a finished brief back. It is not fixed, because the code is frozen.
+- **A blind spot in our scorer.** For Task 1 it looks for a quoted judgment only in one place. The adaptive system saves it in another, so it lost that point in every brief. With it, adaptive would have 24/29. The scores were not changed.
+- **Task 2, final block: attempted on 28 December, no result.** The test runner looked for the wrong file name and stopped after 101 model calls. Also, 3 of the 9 steps that built the history failed with provider errors. The memory row above is from before the freeze.
+- **So memory was never really tested.** The case `closed-files` was built for this: the documents are closed and the history is too long to read again. Its history was built, but its question was never asked.
+- **Known bug, found after the freeze.** `_built()` in `eval/blocks.py` looks for `*-99-*.sqlite`, but the file is named `99-long-ready.sqlite`. The fix is one line: `glob("99-*.sqlite")`. It is not applied, because the code is frozen. Without the fix, `python -m eval.blocks go` builds the history again each time (about 100 calls) and stops at the same place. It is in the test runner only: the product and the other results are not affected.
 - **The rollback test is weak.** Rollback of a prompt works, but the deliberately worse prompt scored the same as the good one, so our cases would not have noticed a harmful prompt.
 - **A missed date.** The client gave a wrong hearing date (18 April instead of 20 April). None of the three workflows pointed it out.
-- **False alarms.** The audit reported a leak of a private note because four ordinary words matched. The answer checker reported invented court findings where the answer correctly described earlier judgments. Both were left as they are, because the code was frozen.
+- **False alarms.** The audit reported a leak of a private note because four ordinary words matched. The answer checker reported invented court findings where the answer described earlier judgments, and in one brief a disputed point as "stated as a fact". All were left as they are, because the code was frozen.
 - **The ablation says little**, and much of its second trial was lost to an overloaded provider (62 of 173 calls failed).
 - **No login.** A request says who asks. This is a system for one team on one computer.
 - **Not legal advice.** The library is the supplied one. A judgment outside it is reported as unavailable.

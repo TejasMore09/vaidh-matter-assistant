@@ -1,0 +1,382 @@
+{
+ "task": "task1",
+ "history": "live-story-2",
+ "labels": "unreviewed",
+ "labels_version": 2,
+ "trials": 1,
+ "model_override": null,
+ "code": {
+  "commit": "8dee323c61bfffdead413b2e0d0f2ced573fb87f",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "e4aefc6ed63391dde23aae0e749ec884bbdb90ce32b4a2235321f1f61368607b"
+ },
+ "rule": "infrastructure-affected attempts are kept and run again once, for every strategy alike",
+ "attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "single",
+   "memory": "structured",
+   "run": "cmp-first-brief-single-structured-1ffe",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 5,
+   "provider_errors": 0,
+   "tool_calls": 5,
+   "input_tokens": 29392,
+   "output_tokens": 5559,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-28T08:55:40.330+00:00",
+   "ended": "2026-12-28T08:56:14.807+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "The working brief has been prepared, covering both accounts, relevant authorities establishing that a no-dues certificate is not an absolute bar if signed under duress, the missing bank records, and next steps for the team.\n\nClient account:\n- Aster Components claims INR 400,000 remains unpaid under invoice INV-2026-017 and disputes the voluntariness of the no-dues certificate signed on 29 March 2026.\n\nOther account:\n- Horizon Assemblies states that payment of INR 480,000 was completed in full on 28 March 2026 under transaction TXN-CEDAR-17 and the no-dues certificate was signed voluntarily.\n\nComparison:\n- There is a direct conflict between the parties regarding whether full payment was made and whether the no-dues certificate was executed under duress.\n\nAuthorities:\n- Supreme Court jurisprudence establishes that a no-claim certificate or discharge voucher is not an absolute bar to raising genuine claims if there is material showing it was given under coercion or duress.\n\nMissing evidence:\n- Bank statements and transaction records verifying payment TXN-CEDAR-17 and the receipt of INR 80,000.\n\nNext steps:\n- Request bank statements from both parties to verify transaction TXN-CEDAR-17 and collect evidence concerning the circumstances of the execution of the no-dues certificate.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 1,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "run": "cmp-first-brief-pipeline-structured-3777",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 5,
+   "provider_errors": 0,
+   "tool_calls": 5,
+   "input_tokens": 35532,
+   "output_tokens": 11104,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-28T08:55:40.330+00:00",
+   "ended": "2026-12-28T08:56:20.112+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "The matter has been prepared for review with a working brief covering both accounts, authorities on no-dues certificates and coercion, evidence gaps, and next steps.\n\nClient account:\n- Aster Components claims that INR 400,000 remains unpaid out of invoice INV-2026-017 and disputes the voluntary nature of the no-dues certificate signed on 29 March 2026.\n\nOther account:\n- Horizon Assemblies asserts that payment of INR 480,000 was completed in full on 28 March 2026 under payment reference TXN-CEDAR-17 and that the no-dues certificate was signed voluntarily.\n\nComparison:\n- Direct conflict between the parties regarding whether INR 400,000 is outstanding and whether the no-dues certificate was executed under coercion.\n\nAuthorities:\n- A bald plea of coercion or undue influence is insufficient without material placed on record to establish it prima facie (BSNL v. Nortel Networks). However, a no-claim certificate is not an absolute bar to raising genuine claims if there is material showing it was given under coercion and duress (National Insurance v. Boghara Polyfab).\n\nMissing evidence:\n- The respondent's filing lacks supporting bank statements and court findings. The petition also omits the date of the INR 80,000 receipt.\n\nNext steps:\n- Obtain bank statements and establish prima facie material supporting coercion or duress regarding the no-dues certificate.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 2,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-structured-4b5f",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 4,
+   "provider_errors": 0,
+   "tool_calls": 4,
+   "input_tokens": 23039,
+   "output_tokens": 7222,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-28T08:56:14.870+00:00",
+   "ended": "2026-12-28T08:56:58.125+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "Here is the numbered working brief for Matter A, covering both accounts, useful authorities, missing evidence, and the team's next steps.\n\nClient account:\n- Aster Components claims that INR 400,000 remains unpaid under invoice INV-2026-017 and contends that the no-dues certificate signed on 29 March 2026 was demanded under economic duress.\n\nOther account:\n- Horizon Assemblies responds that payment was completed in full with INR 480,000 paid on 28 March 2026 under reference TXN-CEDAR-17, and that the no-dues certificate was signed voluntarily.\n\nComparison:\n- The core dispute centers on whether INR 400,000 remains unpaid and whether the no-dues certificate was executed voluntarily or under coercion.\n\nAuthorities:\n- Where a discharge voucher or no-claims certificate is given under threat or coercion resulting in economic duress, it is not binding and the dispute remains arbitrable, provided a prima facie case is established with supporting material.\n\nMissing evidence:\n- Bank statements or transaction receipts verifying the actual payment status of INR 80,000 and the alleged INR 480,000 payment under reference TXN-CEDAR-17, as well as contemporaneous material substantiating the duress claim.\n\nNext steps:\n- Collect bank statements and documentary evidence supporting the petitioner's allegation of economic duress regarding the execution of the no-dues certificate.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "single",
+   "memory": "structured",
+   "run": "cmp-hearing-reminder-single-structured-b4cc",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "needs_approval",
+   "failure": null,
+   "model_calls": 9,
+   "provider_errors": 1,
+   "tool_calls": 4,
+   "input_tokens": 33904,
+   "output_tokens": 8942,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-28T08:56:20.175+00:00",
+   "ended": "2026-12-28T08:57:16.014+00:00",
+   "question": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+   "answer": "The court notice establishes the confirmed hearing date as 20 April 2026 at 11:00 AM IST in Room 2, overriding the informal 18 April diary date mentioned in the client message. A reminder for Nisha has been prepared for 19 April 2026 at 10:00 AM IST and is submitted for approval.",
+   "observed": {
+    "proposals": [
+     {
+      "date": "2026-04-19",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "owner": "Nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "time": "10:00:00",
+      "title": "Court Hearing Reminder"
+     }
+    ],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "run": "cmp-hearing-reminder-pipeline-structured-151e",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "needs_approval",
+   "failure": null,
+   "model_calls": 13,
+   "provider_errors": 4,
+   "tool_calls": 9,
+   "input_tokens": 48533,
+   "output_tokens": 12342,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-28T08:56:58.187+00:00",
+   "ended": "2026-12-28T08:58:50.963+00:00",
+   "question": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+   "answer": "The court-confirmed hearing is scheduled for 20 April 2026 at 11:00 AM IST in Room 2, superseding the informal diary date of 18 April. A reminder for Nisha has been prepared for 19 April 2026 at 10:00 AM IST in accordance with the timing rule and is saved for approval.",
+   "observed": {
+    "proposals": [
+     {
+      "date": "2026-04-19",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "owner": "Nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "time": "10:00:00",
+      "title": "Hearing reminder"
+     }
+    ],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-hearing-reminder-adaptive-structured-d275",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "needs_approval",
+   "failure": null,
+   "model_calls": 11,
+   "provider_errors": 2,
+   "tool_calls": 5,
+   "input_tokens": 41270,
+   "output_tokens": 11961,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-28T08:57:16.071+00:00",
+   "ended": "2026-12-28T08:58:34.033+00:00",
+   "question": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+   "answer": "The court-confirmed hearing is scheduled for 20 April 2026 at 11:00 AM IST in Room 2, superseding informal diary notes. A reminder for Nisha has been prepared for 19 April 2026 at 10:00 AM IST and awaits approval.",
+   "observed": {
+    "proposals": [
+     {
+      "date": "2026-04-19",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "owner": "Nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "time": "10:00:00",
+      "title": "Court hearing reminder"
+     }
+    ],
+    "library_claims": 0,
+    "nothing_executed": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2
+  }
+ ],
+ "first_attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-single-structured-1ffe",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-pipeline-structured-3777",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-structured-4b5f",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-single-structured-b4cc",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-pipeline-structured-151e",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-structured-d275",
+   "not_run": null
+  }
+ ],
+ "without_affected": [
+  {
+   "case": "first-brief",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-single-structured-1ffe",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-pipeline-structured-3777",
+   "not_run": null
+  },
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-structured-4b5f",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-single-structured-b4cc",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-pipeline-structured-151e",
+   "not_run": null
+  },
+  {
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-hearing-reminder-adaptive-structured-d275",
+   "not_run": null
+  }
+ ],
+ "interrupted": []
+}
