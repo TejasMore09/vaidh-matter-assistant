@@ -177,7 +177,7 @@ Consequences: there is no strong-model routing experiment, because 20 requests/d
 5. Relevant lessons (at most 2)
 6. Short summary of recent steps
 
-As built in M2: slot 2 also holds saved work whose source has changed. Lawyer-private records are listed by ID only; opening one is a choice and makes the request's output private. Earlier work may use at most half of the budget. Every model request saves what it contained, what was left out, why, and the token estimate (table `contexts`).
+As built in M2: slot 2 also holds saved work whose source has changed. Lawyer-private records are listed by ID only; opening one is a choice and makes the request's output private. Earlier work may use at most half of the budget. An entry that is larger than the space left is dropped whole; the post-review runs showed that this can empty the history (see Q3 of [REPORT_FACTS.md](REPORT_FACTS.md)). Every model request saves what it contained, what was left out, why, and the token estimate (table `contexts`).
 
 Slot 2 is never dropped silently. If it does not fit, the omission is listed in the context and in the trace.
 

@@ -36,6 +36,7 @@ You can also build a state yourself with `uv run vaidh story run --name live-sto
 | One lesson, with and without it, on another request | `uv run python -m eval.lesson_transfer NAME` |
 | Task 4 with documents that do not matter | `uv run python -m eval.task4 run mixed --from m3-story-to-e04 --workflow adaptive` |
 | Both scorers on the saved answers | `uv run python -m eval.score2` |
+| The results of the post-review runs | [REPORT_FACTS.md](REPORT_FACTS.md), points marked [post-review], and [results/SUMMARY.md](../results/SUMMARY.md) |
 | The metrics that the first tables left out | `uv run python -m eval.metrics` |
 | Which version is this? | `uv run python -m eval.freeze --which` |
 

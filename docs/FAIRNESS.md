@@ -216,3 +216,12 @@ All results up to the freeze come from the code before these changes. The two ve
 - **The baseline was not run again on the new version.** The limit of calls allows the 12 common cases once, with the proposed system. So the new numbers do not compare the two systems.
 - **Scorer, version 2** (`eval/score2.py`) is applied to every system and shown beside version 1. It changes three things: a judgment with a checked quote counts wherever it is saved, "disputed" is not read as "stated as a fact", and a ruling of another case is not an invented finding about our parties.
 - The plan, the hypotheses and the stopping rule of the new runs are in [POST_REVIEW_PLAN.md](POST_REVIEW_PLAN.md).
+
+### What the post-review runs showed about fairness
+
+- **`closed-files` was unfair to recent and full.** Earlier work may use half of the context, 24,000 characters, and an entry that does not fit is dropped whole. The limit is the same for all four strategies, but only these two bring large entries: a request with the text of the records it read. Their two newest entries had 27,177 and 27,306 characters, so they got nothing. The rule is a choice of ours, not a property of the strategies.
+- **The extra calls of the summary are counted:** 15 to build it, besides 9 for the question.
+- **Two repeats were due in Task 4, and one was made.** `mixed` with adaptive was disturbed as well. The limit of the block left room for one repeat, and the runner did not say that it dropped the other.
+- **The lesson was judged by all calls, also the failed ones.** That favoured the side with fewer provider errors. By answered calls there is no saving.
+- **The rollback limit counted failed calls,** so two of the four runs of the worse prompt never called the model. A run without a call was counted as a failure of the prompt.
+- None of these rules was changed after the results were seen.

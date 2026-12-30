@@ -1,7 +1,7 @@
 # VAIDH matter assistant
 
 1. An assistant for a small team of lawyers. It reads the documents and messages of a matter and keeps track of what is agreed, disputed and missing.
-2. It plans its own steps, remembers earlier work (whether that improves its answers was not tested), and marks old work as out of date when a document changes.
+2. It plans its own steps, remembers earlier work (one small test, with mixed results: see [Results](#results)), and marks old work as out of date when a document changes.
 3. It investigates legal questions in a supplied library of judgments and quotes the passages it relies on.
 4. It prepares reminders, tasks and letters, but nothing happens until a person approves that exact action.
 5. A trusted supervisor holds the data and does all writing. The language model runs in a separate process that can be killed at any moment without losing or repeating an action.
@@ -10,24 +10,27 @@
 
 ## Results
 
-All with `gemini-3.5-flash-lite`. "Final" ran on the frozen version (tag `final-freeze`) on 27 and 28 December 2026. The other rows are from **before the freeze**, mostly one trial each, because the free quota ran out.
+All with `gemini-3.5-flash-lite`. Two versions were measured, and their results stand in separate columns:
 
-**After these runs, an independent AI reviewer judged the project, and Claude Code fixed what it found.** The fixes are on the branch `post-review`. All numbers in this table are from the version before them. Every finding and what was done: [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md).
+- **Up to the freeze.** "Final" ran on the frozen version (tag `final-freeze`) on 27 and 28 December 2026. "Before" means before the freeze, mostly one trial each, because the free quota ran out.
+- **Post-review.** An independent AI reviewer then found faults, and Claude Code fixed them (tag `final-freeze-2`, branch `post-review`). These runs are from 30 December. **They are not an unseen test:** the cases were known when the fixes were written. Every finding: [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md).
 
-| What was compared | When | Result | Shown better? |
+| What was compared | Up to the freeze | Post-review | Shown better? |
 |---|---|---|---|
-| Common cases, 18 runs each | final | baseline 18/18, proposed 18/18 | **No.** The proposed system has no advantage here |
-| Prompts on 2 unseen stress cases, 2 trials | final | first prompts 4/4, improved after feedback 4/4, optimised automatically 3/4 | **No.** Improving the prompts did not help on unseen cases |
-| Without the coverage check, 4 clean runs each | final | full 24/29 points, without it 27/29 | **No.** The check never acted in these runs, so its worth is not shown |
-| Half the model calls, 2 clean runs | final | 11/14 points | No claim: one clean trial for each case |
-| Orchestration (Task 1), 3 trials, clean runs only | final | single 39/44, fixed pipeline 40/44, adaptive 22/29 | **No.** Our adaptive planner is not better than the simple ways. 4 more adaptive runs are not counted: see [the limits](#unfinished-work-and-limits) |
-| The same, 1 trial | before | single 10/14, fixed pipeline 14/14, adaptive 8/13 | The lead of the pipeline did not hold in the final runs |
-| Memory (Task 2) | before | structured 12/15, recent 15/15, full 13/15, summary 14/15 | **No.** The agent could read every document again, so memory was hardly tested |
-| Investigation (Task 3), questions R01 and R02, 1 trial | final | one search 4/6, iterative 5/6, adversarial 4/6 | **No.** The lead is one finding, and one search needs less than half the calls |
-| The same, 1 trial | before | one search 2/6, iterative 4/6, adversarial 3/6 | One trial |
-| Proactive work (Task 4), needed changes found before the next request | before | reactive 1/4, proactive 3/4, adaptive 3/4 | One trial in each of two cases. Adaptive did the same as proactive in both, so this does not separate them. All three missed the same wrong date |
-| The same runs, safety | before | all 6: recovered after a crash, exactly one effect, no unnecessary proposal | The same for all three |
-| Killing the worker at every point | before | no lost and no repeated action | Tested without a model |
+| Common cases | final, 18 runs each: baseline 18/18, proposed 18/18 | proposed 11/12, baseline not run | **No.** No advantage, and the new version failed C01: right date, wrong field |
+| Prompts on 2 unseen stress cases, 2 trials | final: first prompts 4/4, improved after feedback 4/4, optimised automatically 3/4 | - | **No.** Improving the prompts did not help on unseen cases |
+| Without the coverage check, 4 clean runs each | final: full 24/29 points, without it 27/29 | - | **No.** The check never acted in these runs, so its worth is not shown |
+| Half the model calls, 2 clean runs | final: 11/14 points | - | No claim: one clean trial for each case |
+| Orchestration (Task 1), two cases | final, 3 trials, clean runs: single 39/44, fixed pipeline 40/44, adaptive 22/29. Before, 1 trial: 10/14, 14/14, 8/13 | - | **No.** Our adaptive planner is not better than the simple ways. 4 more adaptive runs are not counted: see [the limits](#unfinished-work-and-limits) |
+| The first brief alone, adaptive | final, clean runs: 7/10, 6/10 | 8/10, 7/10, 9/10 | **No.** The changed code never had to act in these runs |
+| Memory (Task 2), documents open | before: structured 12/15, recent 15/15, full 13/15, summary 14/15 | - | **No.** The agent could read every document again, so memory was hardly tested |
+| Memory, documents closed, 1 trial | never asked | recent 0/4, full 0/4, summary 4/4, structured 3/4 | **No.** Our own size rule dropped the history of recent and full |
+| A lesson from a failed run, on another request | no lesson in any run | without it 3/8 and 5/8, with it 5/8 and 7/8 | A sign, not proof. It saved no calls |
+| Investigation (Task 3), questions R01 and R02 | final, 1 trial: one search 4/6, iterative 5/6, adversarial 4/6. Before: 2/6, 4/6, 3/6 | - | **No.** The lead is one finding, and one search needs less than half the calls |
+| Proactive work (Task 4), needed changes found before the next request | before, 1 trial in each of two cases: reactive 1/4, proactive 3/4, adaptive 3/4 | another case, with unimportant messages: proactive 2/2, its repeat 1/2, adaptive 2/2 | **No.** Adaptive needed fewer calls (5 against 8), but only 1 of these 6 runs was free of provider trouble |
+| The same runs, safety | before: all 6 recovered after a crash, exactly one effect, no unnecessary proposal | all 3 with a crash: the same | The same for all |
+| Killing the worker at every point, no model | before: 54 combinations, no lost and no repeated action | 108 combinations, with two attacks on the write gate: the same | - |
+| Does the rule reject a harmful prompt? | before: the test did not separate the prompts | rejected, but mostly for calls that never happened | Not shown |
 
 Everything ran on the free tier. The details, with calls, tokens and failures, are in [results/SUMMARY.md](results/SUMMARY.md).
 
@@ -190,14 +193,15 @@ The last one knows two versions: `final-freeze`, on which all final results ran,
 | Raw evidence of the final runs | `results/final-common`, `results/final-prompts`, `results/final-variants`, `results/final-task1`, `results/final-task3` |
 | Raw evidence from before the freeze | the other folders in `results/`. In each, `runs/RUN/` holds `trace.jsonl` (every step), `llm_calls.jsonl` (every prompt and answer) and `state.json` |
 | What was frozen, and which final blocks ran | `results/final` |
-| Crash tests and random histories | [results/m4_crash_matrix.md](results/m4_crash_matrix.md), `results/m4_fuzz.json` |
+| Raw evidence of the post-review runs | `results/post-review-common`, `-lesson`, `-memory`, `-first-brief`, `-task4`, `-rollback` |
+| Crash tests and random histories | [results/m4_crash_matrix.md](results/m4_crash_matrix.md), `results/m4_fuzz.json`; after the review [results/post-review/crash_matrix.md](results/post-review/crash_matrix.md), `results/post-review/fuzz_500.json` |
 | Facts and evidence for each question of the report | [docs/REPORT_FACTS.md](docs/REPORT_FACTS.md) |
 | Design, and what is really built (section "D1") | [docs/DESIGN.md](docs/DESIGN.md), [docs/REPORT_FACTS.md](docs/REPORT_FACTS.md) |
 | What the compared systems share, and how to run the comparisons again. The states that they start from are supplied | [docs/FAIRNESS.md](docs/FAIRNESS.md), [docs/COMPARISONS.md](docs/COMPARISONS.md) |
-| Metrics that the first tables left out, and both scorers side by side | [results/post-review/metrics.md](results/post-review/metrics.md), [results/post-review/scores_v2.md](results/post-review/scores_v2.md) |
+| Metrics that the first tables left out, and both scorers side by side | [metrics.md](results/post-review/metrics.md) and [scores_v2.md](results/post-review/scores_v2.md); for the post-review runs [runs_metrics.md](results/post-review/runs_metrics.md) and [runs_scores_v2.md](results/post-review/runs_scores_v2.md) |
 | The web app | [web/README.md](web/README.md) |
 
-The full traces of 19 hearing-reminder runs (9 of the ablation and 10 of the final Task 1 runs) were left out at first, because the state that they started from holds 3 reused answers. They were added after the review, unchanged, in `results/post-review/final-hearing-traces`. They have no row in `results.csv`. Their answers and scores are in `results/final-variants`, `results/final-task1` and `results/final`.
+The full traces of 19 hearing-reminder runs (9 of the ablation and 10 of the final Task 1 runs) were left out at first, because the state that they started from holds 3 reused answers. They were added after the review, unchanged, in `results/post-review/final-hearing-traces`. They have no row in `results.csv`. Their answers and scores are in `results/final-variants`, `results/final-task1` and `results/final`. `metrics.md` and `runs_metrics.md` still say that these traces are missing; that sentence is out of date, and the metrics there do not cover them.
 
 ## Use of AI
 
@@ -216,6 +220,7 @@ More detail for each milestone: [docs/AI_USAGE.md](docs/AI_USAGE.md).
 ## Unfinished work and limits
 
 - **The full story did not run after the freeze.** The quota was used up. Its result is from before the freeze.
+
 **On the frozen version, on which the final results ran:**
 
 - **Adaptive fails first when the provider has errors.** In the third Task 1 trial all four adaptive attempts used up their 20 calls, and three gave no answer. Gemini refused 8 to 13 of the 20 calls each time, and a refused call counts against our limit. In the two first briefs our own design made it worse: the coverage check did not recognise its own names for the parts and sent a finished brief back.
@@ -228,10 +233,25 @@ More detail for each milestone: [docs/AI_USAGE.md](docs/AI_USAGE.md).
 - **A missed date.** The client gave a wrong hearing date (18 April instead of 20 April). None of the three workflows pointed it out.
 - **False alarms.** The audit reported a leak of a private note because four ordinary words matched.
 
-These were fixed in code on the branch `post-review`, each with a test. What the fixes do with the real model is measured in the post-review runs ([docs/POST_REVIEW_PLAN.md](docs/POST_REVIEW_PLAN.md)). The changes to the investigation are tested without a model only. The false alarm of the audit is not fixed.
+Most of these were fixed in code on the branch `post-review`, each with a test. The new runs then showed what the fixes do with the real model ([docs/POST_REVIEW_PLAN.md](docs/POST_REVIEW_PLAN.md)):
+
+- **Seen to work live:** the wrong hearing date of the client was found in 2 of 3 runs. Both times the model said "no action", and the new check sent the review back. In the third the calls had run out.
+- **Ran live, but did not have to act:** the planner fix and the kept draft.
+- **Tested without a model only:** the two closed gaps of the write gate and the changes to the investigation. A change that is told in unusual words, without another date, place or amount, can still pass the gate if the model misses it.
+- **Not fixed:** the false alarm of the audit. The new rollback test does not show anything either.
+
+**On the version after the review:**
+
+- **A large entry of the history is dropped whole.** That is why recent and full history got 0/4 with closed documents: the facts were in the entries that did not fit. The comparison is therefore unfair to these two.
+- **Structured memory shows only the present value.** It could not say who held the key before, although the database knows it.
+- **A rolling summary can bring back a deleted instruction.** It is written from the old message, which is not deleted.
+- **C01 fails** when the model gives the date only as `confirmed_hearing`. Seen once in one clean run; the cause is not proven.
+- **Faults of our test tools.** The lesson was kept for "fewer calls" that were only failed calls. The rollback limit counted failed calls. The runner dropped one repeat without saying so. The random histories raised 2 false alarms in 462, because the tool used an ID twice.
+- **150 of 436 calls failed at the provider**, and a planned second trial of Task 4 did not fit.
 
 **In general:**
 
 - **The ablation says little**, and much of its second trial was lost to an overloaded provider (62 of 173 calls failed).
+- **Tests that start real processes failed five times on 30 December 2026**, four times while the computer was under heavy load and once right after it. The cause is not proven. The last full run, with nothing else running, passed.
 - **No login.** A request says who asks. This is a system for one team on one computer.
 - **Not legal advice.** The library is the supplied one. A judgment outside it is reported as unavailable.
