@@ -204,7 +204,8 @@ The full traces of the hearing-reminder runs are not in the repository: 9 of the
 - **Claude drafted all labels** that the answers are scored against.
 - **Reviewed by the author:** the Task 4 labels, version 2 (`eval/labels/v2/task4_*.json`), before the live runs.
 - **Not reviewed by the author:** the labels for Tasks 1, 2 and 3 and for the ablation, the failure causes, the evaluator traces, the development cases, and 37 of the 40 items of the golden set. The list is in [docs/LABEL_REVIEW.md](docs/LABEL_REVIEW.md).
-- **The report is written by the author, by hand.** `docs/REPORT_FACTS.md` holds only measured facts for it.
+- **Claude drafted the text of the report** from the saved results. The author read it, corrected it and wrote it by hand.
+- **The diagrams of the report** were designed with Claude and drawn by the author by hand.
 
 More detail for each milestone: [docs/AI_USAGE.md](docs/AI_USAGE.md).
 

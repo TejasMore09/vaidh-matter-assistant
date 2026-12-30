@@ -7,7 +7,7 @@
 - **Stress cases:** Claude wrote both, at the author's request, in the separate chat. They stayed sealed from the build session until after the freeze.
 - **Labels:** drafted by Claude. The author has reviewed only the Task 4 labels, version 2. See [LABEL_REVIEW.md](LABEL_REVIEW.md).
 - **The author** made the decisions, ran the commands and the final live runs, and made all commits. Some earlier development runs were started by Claude Code on the author's instruction.
-- **The report** is written by the author, by hand. Claude prepared only the measured facts for it (`REPORT_FACTS.md`).
+- **The report:** Claude drafted the text from the saved results. The author read it, corrected it and wrote it by hand. The diagrams were designed with Claude and drawn by the author by hand. The measured facts behind the text are in [REPORT_FACTS.md](REPORT_FACTS.md), also written by Claude.
 
 The rest is one entry per milestone. It says what AI tools produced, what was reused, and what was checked.
 
@@ -181,7 +181,7 @@ The author gave the milestone brief and was away while it was built. Claude (thr
 
 ## M5: evaluation, self-improvement, freeze and final runs (25 to 27 Dec 2026)
 
-The author gave the milestone brief and was away while most of it was built. Claude (through Claude Code) designed and wrote the attribution rules, the optimiser, the evaluators, the block runner, the tables and the notes for the report. The report itself is the author's own work, written by hand.
+The author gave the milestone brief and was away while most of it was built. Claude (through Claude Code) designed and wrote the attribution rules, the optimiser, the evaluators, the block runner, the tables and the notes for the report. Claude also drafted the text of the report from the saved results. The author read it, corrected it and wrote it by hand. The diagrams were designed with Claude and drawn by the author by hand.
 
 - **Labels.** Seven failures with their causes, six development cases and twelve labelled traces were written by Claude. The author has not reviewed them. The author did review the Task 4 labels before the live runs and changed five rules; Claude wrote the changes and a test for each (`eval/labels/v2/`).
 - **Stress cases.** Claude wrote both, at the author's request, in a separate chat. The session that built the system did not open, list or search their folder before the freeze. The system and its prompts had never seen them, but they are not independent, because the same kind of model wrote the cases and the system.

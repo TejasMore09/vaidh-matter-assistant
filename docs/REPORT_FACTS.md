@@ -1,6 +1,6 @@
 # Measured facts for the report
 
-Notes, not answers. Written by Claude from the saved runs, for the author to check and use in their own words. Run IDs are folders under `results/*/runs/`.
+Notes, not answers. Written by Claude from the saved runs. Claude also drafted the text of the report from the saved results; the author read it, corrected it and wrote it by hand (see [AI_USAGE.md](AI_USAGE.md)). Run IDs are folders under `results/*/runs/`.
 
 - **[before the freeze]**: round 1, one trial per cell, before the tag `final-freeze`. Tasks 2, 4 and the full story have only such results. Tasks 1 and 3 have both.
 - **[final]**: ran on the frozen version on 27 or 28 December 2026.
