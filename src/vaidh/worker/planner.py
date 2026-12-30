@@ -7,6 +7,7 @@ checking every published value against its quote, and keeping one model call for
 
 from __future__ import annotations
 
+import re
 import threading
 import time
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
@@ -33,6 +34,7 @@ from .schemas import (
 from .toolbox import Done, Toolbox
 
 MAX_TASKS = 6
+UNCOVERED = "uncovered_part"  # what a task delivers that was added for a part the draft left open
 MAX_STEPS = 4  # model calls one task may use
 EAGER_READS = 6  # records read straight after a search or list, which costs no model call
 FINAL_RESERVE = 1  # model calls always kept for the final answer
@@ -172,6 +174,7 @@ class AdaptiveAgent:
             status = "done" if saved.pop("status") == "done" else "pending"
             task = Task(PlanTask.model_validate(saved), status, result if status == "done" else None)
             self.tasks[task.plan.id] = task
+        self.extended = any(t.plan.deliverable == UNCOVERED for t in self.tasks.values())
         known = {source for task in self.tasks.values() for source in task.sources}
         if self.tools.has("read_document"):
             for doc_id in sorted(known):
@@ -469,10 +472,11 @@ class AdaptiveAgent:
         self._note_omissions(prompt, None)
         answer = self._write(prompt)
         while True:
-            if self.client.has_notices:
-                return answer, False  # written before the newest information was read
-            if self._extend(answer):
-                return answer, False  # parts of the request are still open, and there are calls to do them
+            if self.client.has_notices or self._extend(answer):
+                # Written before the newest information was read, or parts of the request are still open and
+                # there are calls to do them. The supervisor keeps the draft in case the next one never comes.
+                self.client.request("draft", result=answer.model_dump())
+                return answer, False
             save_reviews(self.client, answer.reviews)
             if isinstance(answer, Report):
                 for action_id in answer.apply_actions:
@@ -491,9 +495,10 @@ class AdaptiveAgent:
         """Put the parts that the draft leaves uncovered back into the plan, once."""
         if self.extended or not self.start["settings"]["coverage_check"] or not isinstance(answer, Report):
             return False
-        named = {part.part for part in answer.parts}
         left = [(part.part, part.note) for part in answer.parts if part.status == "not_covered"]
-        left += [(part, "the draft does not mention it") for part in self.parts if not _named(part, named)]
+        left += [
+            (part, "the draft does not mention it") for part in open_parts(self.start, self.parts, answer)
+        ]
         room = self.client.budget.get("model_calls_left", 0) - 1 - FINAL_RESERVE - SPARE
         if not left or room < 1:
             return False
@@ -503,7 +508,7 @@ class AdaptiveAgent:
             task = PlanTask(
                 id=self._new_id(),
                 title=f"Find what the request still needs for: {part}. Open so far: {note}",
-                deliverable="uncovered_part",
+                deliverable=UNCOVERED,
                 depends_on=[],
                 tool_calls=[],
             )
@@ -518,10 +523,42 @@ class AdaptiveAgent:
         return self.llm.ask("final", "strong", prompt, Answer)
 
 
-def _named(part: str, named: set[str]) -> bool:
-    """A planned part counts as mentioned if a reported part contains it or lies within it."""
-    words = " ".join(part.lower().split())
-    return any(words in other or other in words for n in named if (other := " ".join(n.lower().split())))
+def open_parts(start: dict[str, Any], planned: list[str], draft: Report) -> list[str]:
+    """Planned parts that the draft leaves out. The plan and the draft may name one part differently: the
+    draft uses the words of the request, and the plan sometimes the name of a section of the brief."""
+    goal, named = start["goal"], [_plain(p.part) for p in draft.parts]
+    reported = [span for p in draft.parts if (span := _place(p.part, goal))]
+    filled = {_plain(i.section) for i in draft.items} | {_plain(d) for d in draft.deliverables}
+    sections = {_plain(s) for s in start.get("sections", [])}
+    asked = {_stem(w) for w in _plain(goal).split()}
+    left = []
+    for part in planned:
+        words = _plain(part)
+        if not words or words in filled or any(words in n or n in words for n in named if n):
+            continue
+        if span := _place(part, goal):
+            covered = sum(max(0, min(b, span[1]) - max(a, span[0])) for a, b in reported)
+            if covered * 2 < span[1] - span[0]:
+                left.append(part)
+        elif words in sections and all(_stem(w) in asked for w in words.split()):
+            left.append(part)  # an empty section that the request asks for
+        # Any other wording is the planner's own. The supervisor compares the draft with the request itself.
+    return left
+
+
+def _place(part: str, goal: str) -> tuple[int, int] | None:
+    """Where these words stand in the request. Case, spaces and punctuation between them do not matter."""
+    words = re.findall(r"\w+", part)
+    found = re.search(r"\W+".join(map(re.escape, words)), goal, re.IGNORECASE) if words else None
+    return found.span() if found else None
+
+
+def _plain(text: str) -> str:
+    return " ".join(re.sub(r"[^\w]|_", " ", text.lower()).split())
+
+
+def _stem(word: str) -> str:
+    return word.removesuffix("s")
 
 
 def check_plan(tasks: list[PlanTask], tools: set[str]) -> tuple[list[PlanTask], list[str]]:

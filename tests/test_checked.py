@@ -58,3 +58,16 @@ def test_a_run_that_failed_by_itself_is_not_made_again(world, monkeypatch, tmp_p
     monkeypatch.setattr(checked, "_was_offline", lambda began: False)
     checked.main([*world["args"], "--only", "X1"])
     assert world["runs"] == 2 and not json.loads((tmp_path / "out.json").read_text())[0]["passed"]
+
+
+def test_a_run_that_somebody_stopped_is_no_failure_of_the_system(world, tmp_path):
+    """Closing the window killed the agent. The rollback check then took this for the fault of a prompt."""
+    parts = tmp_path / "out.parts"
+    parts.mkdir()
+    error = "Command '['python', 'agent.py']' returned non-zero exit status {}."
+    line = {"case_id": "X1", "trial": 1, "passed": False}
+    (parts / "X1-1.json").write_text(json.dumps([{**line, "error": error.format(143)}]))
+    (parts / "X1-2.json").write_text(json.dumps([{**line, "error": error.format(1)}]))
+    checked.main([*world["args"], "--only", "X1"])
+    assert world["runs"] == 1 and (parts / "X1-1.stopped-1.json").exists()
+    assert [x["passed"] for x in json.loads((tmp_path / "out.json").read_text())] == [True, False]

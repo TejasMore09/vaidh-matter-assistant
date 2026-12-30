@@ -18,6 +18,7 @@ from typing import Any
 from vaidh.core.db import Store
 from vaidh.core.graph import Node, document, link, turn_node
 from vaidh.core.scope import Scope
+from vaidh.lessons import fitting
 from vaidh.tools.actions import pending_proposals
 from vaidh.tools.base import ToolContext
 
@@ -26,7 +27,6 @@ from .workspace import source_name
 
 STRATEGIES = ("structured", "recent", "full", "summary")
 RECENT_TURNS = 2
-MAX_LESSONS = 2
 PRIVATE = "lawyer_private"
 
 
@@ -172,11 +172,26 @@ def _private(ctx: ToolContext) -> list[dict[str, Any]]:
 
 
 def lessons(store: Store, goal: str) -> list[dict[str, Any]]:
-    """At most two active lessons, those whose trigger words fit the request best."""
-    words = set(goal.lower().split())
+    """The active lessons whose trigger words fit the request. The trace says which were shown and why."""
     rows = store.all("SELECT * FROM lessons WHERE status = 'active' ORDER BY lesson_id")
-    rows.sort(key=lambda r: -len(words & set(r["trigger"].lower().split())))
-    return [{"id": f"lesson-{r['lesson_id']}", "text": r["text"]} for r in rows[:MAX_LESSONS]]
+    if not rows:
+        return []
+    chosen = fitting(rows, goal)
+    told = [
+        {"lesson": f"lesson-{r['lesson_id']}", "source_run": r["source_run"], "matched": words}
+        for r, words in chosen
+    ]
+    seen = "SELECT 1 FROM trace WHERE kind = 'lesson' AND turn = ?"
+    if not store.one(seen, store.turn):  # a request that goes on after a restart uses them once
+        for row, _ in chosen:
+            store.db.execute("UPDATE lessons SET uses = uses + 1 WHERE lesson_id = ?", (row["lesson_id"],))
+        store.trace(
+            "lesson",
+            "selected",
+            output={"shown": told, "not_fitting": len(rows) - len(chosen)},
+            status="shown" if chosen else "none_fits",
+        )
+    return [{"id": f"lesson-{r['lesson_id']}", "text": r["text"]} for r, _ in chosen]
 
 
 # --- earlier requests ----------------------------------------------------------------------------

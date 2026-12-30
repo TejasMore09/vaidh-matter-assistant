@@ -16,7 +16,7 @@ from vaidh.core.text import locate
 from vaidh.tools.actions import action_date, pending_proposals
 from vaidh.tools.base import ToolContext
 
-from . import statements
+from . import questions, statements
 
 NO_PROPOSAL = (
     "The outcome is needs_approval, but no proposal is waiting for approval. Save one now (see `proposals`), "
@@ -49,7 +49,7 @@ def problems(ctx: ToolContext, raw: dict[str, Any]) -> list[str]:
         ]
         if pending_proposals(ctx, turn):
             found.append(STILL_WAITING)
-    return found
+    return found + questions.problems(ctx.scope, raw)
 
 
 def settle(ctx: ToolContext, raw: dict[str, Any], released: bool = True) -> dict[str, Any]:
@@ -86,7 +86,7 @@ def settle(ctx: ToolContext, raw: dict[str, Any], released: bool = True) -> dict
         "answer": text,
         "evidence_ids": [i for i in evidence if i not in rejected],
         "rejected_evidence_ids": rejected,
-        "clarification_questions": _ids(raw, "clarification_questions"),
+        "clarification_questions": questions.kept(_ids(raw, "clarification_questions")),
         "failure": failure,
     }
 

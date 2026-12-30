@@ -1,0 +1,32 @@
+{
+ "seed": 3012,
+ "histories": 200,
+ "steps_each": 30,
+ "steps": 6000,
+ "steps_by_kind": {
+  "apply": 578,
+  "approve": 470,
+  "approve_both": 235,
+  "between_sources": 208,
+  "carry_out": 361,
+  "cleared_by_model": 246,
+  "document": 580,
+  "forget": 101,
+  "kill": 238,
+  "no_tool": 123,
+  "old_worker": 209,
+  "person": 361,
+  "prepare": 398,
+  "read": 352,
+  "remember": 247,
+  "reopen": 132,
+  "request": 222,
+  "review": 353,
+  "timeout": 257,
+  "window": 329
+ },
+ "crashes_that_hit": 61,
+ "approved_effects": 91,
+ "failed": 0,
+ "seconds": 18.5
+}

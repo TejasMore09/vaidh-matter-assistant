@@ -73,7 +73,7 @@ def _lessons(args: argparse.Namespace) -> int:
         found: Any = extract_lessons(args.run, _options(args), args.requests)
     elif args.action_name == "try":
         run, _, event_id = args.at.partition("@")
-        found = try_lesson(args.number, run, event_id, args.story, _options(args))
+        found = try_lesson(args.number, run, event_id, args.story, _options(args), args.trials)
     else:
         found = lessons.load()
     print(json.dumps(found, ensure_ascii=False, indent=1))
@@ -265,6 +265,7 @@ def _parser() -> argparse.ArgumentParser:
     trial.add_argument("number", type=int, help="position in the list, from 0")
     trial.add_argument("at", metavar="RUN@EVENT", help="saved state where the other request waits")
     trial.add_argument("--story", type=Path, default=STORY_DIR)
+    trial.add_argument("--trials", type=int, default=1, help="with and without the lesson, each this often")
     for part in (extract, trial):
         _model_arguments(part)
     parts.add_parser("list")

@@ -415,3 +415,107 @@ def test_a_conclusion_that_rests_on_both_sides_is_not_settled(tmp_path, library)
         living.close()
     (conclusion,) = result["investigation"]["conclusions"]
     assert conclusion["claims"] == ["C1", "C2"] and conclusion["strength"] == "arguable"
+
+
+# --- post-review: claims that say more than their quote, and what a challenge changes --------------------
+@pytest.mark.parametrize(
+    ("statement", "quote", "doubt"),
+    [
+        ("In A v B the Court held that a forced release is void.",
+         "If the signer alleges a threat and is able to establish it, the release is void.", "leaves out"),
+        ("In A v B the Court held that a release is void if a threat is proved.",
+         "If the signer alleges a threat and is able to establish it, the release is void.", ""),
+        ("In A v B the Court held that a late reply can never help the tenant.",
+         "A late reply is by itself no ground for dismissal.", "'never'"),
+        ("In A v B the Court held that a late reply is no ground by itself.",
+         "A late reply is by itself no ground for dismissal, even if it was avoidable.", ""),
+    ],
+)  # fmt: skip
+def test_a_claim_that_may_say_more_than_its_quote_raises_a_doubt(statement, quote, doubt):
+    found = verify.overreach(statement, quote, quote)
+    assert (doubt in found) if doubt else not found
+
+
+def test_the_doubt_only_asks_for_a_second_reading_which_decides(tmp_path, library):
+    def bold(request):
+        reply = base.claims(request)
+        for draft in reply["claims"]:
+            draft["statement"] = draft["statement"].replace("does not end", "can never end")
+        return reply
+
+    for second, status in (("supported", "supported"), ("unsupported", "rejected")):
+
+        def read_twice(request, second=second):
+            seen = "does not use this word" in request["user"]
+            return base.verdicts(request, second if seen else "supported")
+
+        scripted = model(claims=bold, verify=read_twice)
+        living = open_matter(tmp_path / second, library, scripted, "one_shot")
+        try:
+            ask(living)
+            rows = living.store.all(
+                "SELECT status FROM research WHERE type = 'finding' AND valid_to_seq IS NULL "
+                "AND body LIKE '%can never end%'"
+            )
+        finally:
+            living.close()
+        assert [r["status"] for r in rows] == [status]
+        assert "'never'" in scripted.prompts("inquiry_verify")[1], "the second reading is told the doubt"
+
+
+def test_a_verified_claim_against_the_conclusion_reopens_it_even_if_the_model_says_upheld(tmp_path, library):
+    """The case of our final run: the challenger led to a verified claim that points the other way,
+    the conclusion did not name it, and the challenge was called upheld."""
+
+    def one_side_first(request):
+        reply = base.claims(request)
+        if "ordinary pressure" not in request["user"]:
+            reply["claims"] = [c for c in reply["claims"] if c["side"] == "for"]
+        return reply
+
+    def stubborn(request):
+        reply = base.conclude(request)
+        reply["conclusions"][0]["claims"] = ["C1"]
+        return reply
+
+    def pointed(request):
+        reply = base.challenge(request)
+        reply["challenges"][0]["query"] = "a signer cannot reopen a receipt with full knowledge"
+        return reply
+
+    scripted = model(claims=one_side_first, conclude=stubborn, read=read_in_two_steps, challenge=pointed)
+    living = open_matter(tmp_path / "run", library, scripted, "adversarial")
+    try:
+        result = ask(living)
+        challenge = living.store.one(
+            "SELECT * FROM research WHERE type = 'challenge' AND valid_to_seq IS NULL"
+        )
+    finally:
+        living.close()
+    (conclusion,) = result["investigation"]["conclusions"]
+    told = scripted.prompts("inquiry_conclude")
+    assert any("does not mention C2, verified and pointing the other way" in t for t in told), (
+        "sent back once"
+    )
+    assert conclusion["contrary"] == ["C2"], "and then added by code"
+    assert challenge["status"] == "reopened" and '"said":"upheld"' in challenge["body"]
+
+
+def test_a_challenge_that_finds_nothing_stays_upheld(tmp_path, library):
+    scripted = model()
+    living = open_matter(tmp_path / "run", library, scripted, "adversarial")
+    try:
+        ask(living)
+        found = living.store.all("SELECT * FROM research WHERE type = 'challenge' AND valid_to_seq IS NULL")
+    finally:
+        living.close()
+    assert [r["status"] for r in found] == ["upheld"]
+
+
+def read_in_two_steps(request):
+    """Both judgments are shown in the first round. The one for the other side is quoted only when the
+    challenger's search gives it again."""
+    reply = base.read(request)
+    if "ordinary pressure" not in request["user"]:
+        reply["evidence"] = [e for e in reply["evidence"] if e["side"] == "for"]
+    return reply

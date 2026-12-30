@@ -3,15 +3,19 @@
 from __future__ import annotations
 
 import json
+import shutil
+import sqlite3
+from contextlib import closing
 
 import pytest
 from conftest import ScriptedModel, call, plan, step, task
 from stories import options, report
 
-from eval import cases, compare, diagnose, extract, long_case, score
+from eval import blocks, cases, compare, diagnose, extract, long_case, score
 from vaidh import evidence
 from vaidh.core.config import load_config
 from vaidh.core.version import source_hash
+from vaidh.supervisor.gateway import PROVIDER_ERROR
 from vaidh.supervisor.living import Living
 
 ANSWERS_FILE, FIELDS_FILE = score.known_files(2)
@@ -94,6 +98,46 @@ def history(tmp_path_factory):
     built = long_case.build(folder, options(model=model))
     assert built["deleted"] == ["bundles"] and set(built["outcomes"]) == {"success"}
     return folder
+
+
+def test_the_runner_finds_the_real_file_of_the_history_and_refuses_one_with_a_failed_step(
+    history, tmp_path, monkeypatch
+):
+    """The runner looked for another file name than the builder writes, so it built this history on every
+    start, and it would have taken one whose steps had failed."""
+    monkeypatch.setattr(blocks, "RUNS_DIR", history.parent)
+    step = blocks.Step("x", lambda n: [], lambda n: history.name if n == 1 else "none", blocks.LONG_CASE.done)
+    assert step.finished() == history.name
+    copy = tmp_path / "broken"
+    shutil.copytree(history, copy)
+    with closing(sqlite3.connect(copy / "snapshots" / f"{long_case.LAST}.sqlite")) as db:
+        db.execute("UPDATE turns SET result = json_set(result, '$.failure', 'request_failed') WHERE turn = 3")
+        db.commit()
+    assert not blocks.LONG_CASE.done(copy) and not blocks.LONG_CASE.done(tmp_path / "absent")
+
+
+def test_a_history_stops_at_a_failed_step_and_goes_on_from_the_last_good_one(tmp_path):
+    down, asked = [True], []
+
+    def model(request):
+        if request["module"] == "report":
+            asked.append(request["user"])
+            if len(asked) >= 3 and down:
+                return PROVIDER_ERROR
+        return works(request)
+
+    plans = [plan(task("t1", call("read_document", doc_id=s["arrive"][0]))) for s in long_case.STEPS]
+    works = ScriptedModel(planner=plans, task=[step()], report=[report()])
+    config = load_config()
+    quick = config.workspace.model_copy(update={"retry_wait": 0.01, "max_retries": 0})
+    config = config.model_copy(update={"workspace": quick})
+    first = long_case.build(tmp_path / "h", options(model=model, config=config))
+    assert first["failed_step"] == 3
+    assert not long_case.usable(tmp_path / "h") and len(first["outcomes"]) == 3
+    down.clear()
+    second = long_case.build(tmp_path / "h", options(model=model))
+    assert (second["went_on_from_step"], second["failed_step"]) == (2, None)
+    assert long_case.usable(tmp_path / "h") and len(second["outcomes"]) == len(long_case.STEPS)
 
 
 def shown(monkeypatch, history, memory: str) -> tuple[Living, str]:

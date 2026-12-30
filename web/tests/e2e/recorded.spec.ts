@@ -252,6 +252,19 @@ test("experiments keep the phases apart and call no overlapping result better", 
   await expect(first).not.toContainText("is above");
   await expect(first.getByRole("img", { name: /against estimated cost/ })).toBeVisible();
 
+  // No chart leaves most of its area empty: some dot lies in the lowest quarter of every scale, and approaches
+  // that all reached the same get a sentence and no chart.
+  for (const chart of await page.getByRole("img", { name: /against estimated cost/ }).all()) {
+    const [lowest, floor, band] = await chart.evaluate((svg) => {
+      const lines = [...svg.querySelectorAll("line.stroke-border")].map((l) => Number(l.getAttribute("y1")));
+      const ends = [...svg.querySelectorAll("circle, line.stroke-primary")].flatMap((e) =>
+        ["cy", "y1", "y2"].map((name) => Number(e.getAttribute(name) ?? 0)),
+      );
+      return [Math.max(...ends), Math.max(...lines), 48];
+    });
+    expect(floor - lowest).toBeLessThanOrEqual(band);
+  }
+
   await first.getByText("Case by case, with the raw runs").click();
   const link = first.getByRole("link", { name: "Trial 1" }).first();
   const raw = await page.request.get((await link.getAttribute("href"))!);

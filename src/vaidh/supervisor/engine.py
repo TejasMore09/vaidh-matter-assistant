@@ -43,8 +43,8 @@ class Options:
     # Tools beyond the standard ones, by name, and the court library they read.
     extra_tools: dict[str, ToolSpec] = field(default_factory=dict)
     library: Library | None = None
-    # Active lessons from earlier runs: text, trigger words, source run.
-    lessons: list[tuple[str, str, str]] = field(default_factory=list)
+    # Active lessons from earlier runs: text, trigger words, source run, and the reason if there is one.
+    lessons: list[tuple[str, ...]] = field(default_factory=list)
     # How a legal investigation is carried out: one_shot, iterative or adversarial.
     investigation: str = "iterative"
     # What happens after new documents, before the next request: reactive, proactive or adaptive.

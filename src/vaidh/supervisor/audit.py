@@ -14,6 +14,7 @@ from vaidh.core.db import Store
 from vaidh.core.models import canonical
 from vaidh.core.scope import Scope
 
+from .values import differences
 from .writegate import ApprovedAction
 
 SHINGLE = 4
@@ -70,6 +71,8 @@ def _effects(store: Store, approvers: Callable[[str], frozenset[str]]) -> list[s
             for ref in approved.sources:
                 if _replaced_by(store, ref.uid, ref.version, entry["committed_seq"]):
                     found.append(f"{table} effect {row['action_id']} used a replaced source")
+            for newer in _overlooked(store, approved, approvers(approved.matter), entry["committed_seq"]):
+                found.append(f"{table} effect {row['action_id']} ignored the newer record {newer}")
     for row in store.all("SELECT action_id FROM ledger"):
         count = sum(
             len(store.all(f"SELECT 1 FROM {t} WHERE action_id = ?", row["action_id"]))  # noqa: S608
@@ -92,6 +95,35 @@ def _replaced_by(store: Store, uid: str, version: int, seq: int) -> bool:
         seq,
     )
     return bool(newer or superseding)
+
+
+def _overlooked(store: Store, approved: ApprovedAction, allowed: frozenset[str], seq: int) -> list[str]:
+    """Records of equal or higher rank that had arrived before the write, state another value than the
+    approved one, and were before no allowed approver. It is worked out here again, without the gate."""
+    records = store.all(
+        "SELECT * FROM documents WHERE org = ? AND matter = ? AND arrived_seq <= ? ORDER BY arrived_seq",
+        approved.org,
+        approved.matter,
+        seq,
+    )
+    named = {(ref.uid, ref.version) for ref in approved.sources}
+    basis = [r for r in records if (r["uid"], r["version"]) in named]
+    if not basis:
+        return []
+    seen = set(named)
+    for other in store.all("SELECT * FROM approvals WHERE seq <= ?", approved.seq):
+        if other["approver"] in allowed:
+            seen |= {(s["uid"], s["version"]) for s in json.loads(other["source_versions"])}
+    latest = {r["uid"]: r for r in records}
+    return [
+        r["doc_id"]
+        for r in latest.values()
+        if (r["uid"], r["version"]) not in seen
+        and r["arrived_seq"] > min(b["arrived_seq"] for b in basis)
+        and r["authority"] >= min(b["authority"] for b in basis)
+        and not _replaced_by(store, r["uid"], r["version"], seq)
+        and differences(approved.payload.fields, [b["text"] for b in basis], r["text"])
+    ]
 
 
 def _words(text: str) -> list[str]:

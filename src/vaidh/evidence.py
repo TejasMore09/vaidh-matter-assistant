@@ -20,7 +20,9 @@ from vaidh.supervisor.infrastructure import provenance
 from vaidh.supervisor.process import load_api_key
 
 RESULTS_DIR = ROOT / "results"
-LABELS = ("development", "post-fix", "final", "dry-run")
+# `final-added-later`: final runs whose traces were left out at first, because a state that they started from
+# holds reused answers. The manifest names them.
+LABELS = ("development", "post-fix", "final", "final-added-later", "post-review", "dry-run")
 
 SECRETS = {
     "Google API key": re.compile(r"AIza[0-9A-Za-z_-]{30,}|\bAQ\.[0-9A-Za-z_-]{30,}"),
@@ -179,6 +181,7 @@ def export(
         "note": note,
         "exported_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "runs": list(folders),
+        "runs_with_reused_answers_in_their_history": _not_live(files),
         "passed": sum(1 for row in index if row["passed"]) if index else None,
         "checked": len(index) or None,
         "files": {n: hashlib.sha256(t.encode("utf-8")).hexdigest() for n, t in sorted(files.items())},

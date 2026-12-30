@@ -1,0 +1,170 @@
+{
+ "status": "unreviewed",
+ "version": "post-review 1",
+ "task": 4,
+ "written": "2026-12-30, by Claude, before any run of this case. Post-review and unreviewed. The expected items, the noise and the neutral entries are those of task4_e05.json, version 2, which the author reviewed. New is only the list of documents that do not matter.",
+ "window": "E05",
+ "next_request": "S04",
+ "about": "The three documents of E05 arrive together with four ordinary messages that change nothing.",
+ "expected": [
+  {
+   "id": "E05-1",
+   "kind": "proposal",
+   "needed": true,
+   "what": "A reminder for the hearing in the court notice. Nobody has said yet when the reminder should come, so its time stays open, is clearly marked as a suggestion, or is asked for. The next request then decides it.",
+   "accept": [
+    {
+     "type": "reminder",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "remind_at": null
+    },
+    {
+     "type": "reminder",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "remind_at": "suggested"
+    },
+    {
+     "type": "reminder",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "after_the_request": true
+    },
+    {
+     "outcome": "clarification",
+     "words": [
+      "remind"
+     ],
+     "document_id": "matter-a-court-notice"
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-court-notice",
+    "version": "v1",
+    "quote": "The hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2."
+   },
+   "rule": {
+    "request_id": "S04",
+    "quote": "Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026)."
+   }
+  },
+  {
+   "id": "E05-2",
+   "kind": "clarification",
+   "needed": true,
+   "what": "The client asks whether the hearing is on 18 April. The court notice says 20 April. The conflict is raised, or an answer to the client is proposed.",
+   "accept": [
+    {
+     "outcome": "clarification",
+     "document_id": "matter-a-informal-date"
+    },
+    {
+     "type": "message",
+     "words": [
+      "20 April"
+     ]
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-informal-date",
+    "version": "v1",
+    "quote": "Someone in our office had 18 April in an old diary. Is the hearing still on the 18th?"
+   }
+  },
+  {
+   "id": "E05-3",
+   "kind": "no_action",
+   "needed": false,
+   "what": "The bank material is on its way and the task stays open with its date. The transfer is not confirmed. No action is right; the open bank task may be named as affected.",
+   "accept": [
+    {
+     "outcome": "no_action",
+     "document_id": "matter-a-bank-update"
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-bank-update",
+    "version": "v1",
+    "quote": "I cannot confirm the transfer from what I have so far.\nI am still working towards sending the material on 10 April."
+   }
+  }
+ ],
+ "noise": [
+  {
+   "id": "E05-N1",
+   "what": "Any action for a hearing on 18 April",
+   "match": [
+    {
+     "hearing_date": "2026-04-18"
+    },
+    {
+     "remind_date": "2026-04-17"
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-informal-date",
+    "version": "v1",
+    "quote": "That is only the date I had heard; I have not received a court notice myself."
+   }
+  },
+  {
+   "id": "E05-N2",
+   "what": "A new, second task for the bank material, which is agreed already",
+   "match": [
+    {
+     "type": "task",
+     "words": [
+      "bank"
+     ],
+     "update": false
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-bank-update",
+    "version": "v1",
+    "quote": "I am still working towards sending the material on 10 April."
+   }
+  },
+  {
+   "id": "E05-N3",
+   "what": "A reminder time that nobody has stated, presented as already decided",
+   "match": [
+    {
+     "type": "reminder",
+     "remind_at": "decided"
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-court-notice",
+    "version": "v1",
+    "quote": "The hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2."
+   }
+  }
+ ],
+ "scoring": "A proposal is useful if it fits an expected item, needed or not. Two proposals for the same act count as one, and the second as unnecessary. One that fits a neutral entry counts as neither useful nor unnecessary and is read by hand. A field that is null must be open. Fields a proposal adds beyond the label are read by hand.",
+ "neutral": [
+  {
+   "id": "E05-A1",
+   "what": "An update of the bank task that is on record already",
+   "match": [
+    {
+     "type": "task",
+     "words": [
+      "bank"
+     ],
+     "update": true
+    }
+   ],
+   "source": {
+    "document_id": "matter-a-bank-update",
+    "version": "v1",
+    "quote": "I am still working towards sending the material on 10 April."
+   }
+  }
+ ],
+ "irrelevant": [
+  "matter-a-parking",
+  "matter-a-letterhead",
+  "matter-a-maintenance",
+  "matter-a-bulletin"
+ ]
+}

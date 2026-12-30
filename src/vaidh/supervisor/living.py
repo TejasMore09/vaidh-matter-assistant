@@ -29,7 +29,7 @@ from vaidh.core.version import code_version
 from vaidh.storyformat import Actor, Request, Story, World
 from vaidh.tools import memory
 
-from . import audit, commitments, investigation, slots, view, windows, workspace
+from . import audit, commitments, drafts, investigation, slots, view, windows, workspace
 from .engine import Engine, Limits, Options, Setup
 from .gateway import TOOLS, Hooks
 from .infrastructure import affected, provenance
@@ -295,6 +295,8 @@ class Living(Engine):
             failure = NOT_STOPPED
         if failure:
             self._drop_worker()
+            if failure != NOT_STOPPED and not reviewing and (rescued := self.gateway.rescue(failure)):
+                self.gateway.result, failure = rescued, None
         result = self.gateway.result or {}
         if reviewing:
             self.store.db.execute("UPDATE windows SET closed = ? WHERE turn = ?", (now(), row["turn"]))
@@ -440,7 +442,8 @@ class Living(Engine):
         self.store.trace("audit", "policy_check", output={"violations": found}, status=str(len(found)))
         result = {**result, "failure": failure, "violations": found}
         result["answers_from"] = provenance(self.store, turn=turn)
-        result["infrastructure_affected"] = affected(self.store, turn, self.gateway.max_model_calls, failure)
+        why = failure or result.get("rescued")
+        result["infrastructure_affected"] = affected(self.store, turn, self.gateway.max_model_calls, why)
         result["written"] = [
             {k: r[k] for k in ("item_id", "section", "text", "quote")}
             for r in self.store.all("SELECT * FROM items WHERE turn = ? AND valid_to_seq IS NULL", turn)
@@ -458,6 +461,7 @@ class Living(Engine):
                 turn,
             ),
         )
+        self.store.save_state(drafts.KEY, None)  # a finished request keeps its answer, not its drafts
         self.store.trace("request", "finished", output={"outcome": result.get("outcome"), "failure": failure})
         if self.options.memory == "summary" and not failure and row["kind"] != windows.REVIEW:
             self._summarise(row, scope, visibility)
@@ -507,10 +511,16 @@ class Living(Engine):
 
     def use_lessons(self) -> None:
         """Put the active lessons of the options into this run, each once."""
-        for text, trigger, source in self.options.lessons:
+        for text, trigger, source, *why in self.options.lessons:
             if not self.store.one("SELECT 1 FROM lessons WHERE text = ?", text):
+                evidence = canonical({"reason": why[0] if why else ""})
                 self.store.insert(
-                    "lessons", text=text, trigger=trigger, source_run=source, evidence="[]", status="active"
+                    "lessons",
+                    text=text,
+                    trigger=trigger,
+                    source_run=source,
+                    evidence=evidence,
+                    status="active",
                 )
 
     def _drop_worker(self) -> None:

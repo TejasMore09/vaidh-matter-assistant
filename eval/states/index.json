@@ -1,0 +1,37 @@
+{
+ "live-story-2-E01-event.sqlite.gz": {
+  "run": "live-story-2",
+  "file": "01-E01-event.sqlite",
+  "sha256": "019ee75202d420f360f8cba04c1b461aadd43d85856f74ec7c0f15282b0c0cd9"
+ },
+ "live-story-2-E05-event.sqlite.gz": {
+  "run": "live-story-2",
+  "file": "08-E05-event.sqlite",
+  "sha256": "f714a3f937a15247c4240bca9bff18d0344ed3bf11a7f7199deea4c640502566"
+ },
+ "live-story-2-E06-event.sqlite.gz": {
+  "run": "live-story-2",
+  "file": "09-E06-event.sqlite",
+  "sha256": "25af7f90aea4b8c5cf9e4ec0465b3bccdef1d01b0134e9aa94ae52bc769c7c19"
+ },
+ "live-story-2-E14-served.sqlite.gz": {
+  "run": "live-story-2",
+  "file": "24-E14-served.sqlite",
+  "sha256": "5f96f05b98999b1c2cda31dda4fad487b603b04c13ea542b44d8944255cf88d8"
+ },
+ "m3-story-to-e04-E04-served.sqlite.gz": {
+  "run": "m3-story-to-e04",
+  "file": "07-E04-served.sqlite",
+  "sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91"
+ },
+ "m4-base-e06-E06-served.sqlite.gz": {
+  "run": "m4-base-e06",
+  "file": "03-E06-served.sqlite",
+  "sha256": "3c55c8d8562dbbb661b0777f3a8d3074f43b49c7bd7a6c08d6bce5091a33cf72"
+ },
+ "cmp-first-brief-adaptive-structured-ce86-state.sqlite.gz": {
+  "run": "cmp-first-brief-adaptive-structured-ce86",
+  "file": "state.sqlite",
+  "sha256": "e9e90156fff34d63d43be913815f012e3113d34c404bb01ebd1f980302317e9f"
+ }
+}

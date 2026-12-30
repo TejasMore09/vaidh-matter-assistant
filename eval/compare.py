@@ -35,6 +35,7 @@ from vaidh.supervisor.infrastructure import affected, provenance
 from vaidh.supervisor.living import Living, exclusive
 from vaidh.supervisor.quota import Quota
 
+from . import provider, states
 from .cases import labels
 
 MEMORY = ("recent", "full", "summary", "structured")
@@ -45,6 +46,7 @@ ROOM = 8  # a trial starts only if the call ceiling leaves room for at least thi
 
 def copy_state(history: Path, point: str, name: str) -> Path:
     """A new run folder from the last state saved at `point`, for example E05-event."""
+    states.ensure(history.name, history.parent)  # nothing happens if the history is here
     saved = sorted((history / "snapshots").glob(f"*-{point}.sqlite"))
     if not saved:
         raise SystemExit(f"{history.name} has no saved state {point}")
@@ -54,12 +56,21 @@ def copy_state(history: Path, point: str, name: str) -> Path:
     return folder
 
 
-def reopen(folder: Path, orchestration: str, memory: str, model: str | None, variant: str = "full") -> Living:
+def reopen(
+    folder: Path,
+    orchestration: str,
+    memory: str,
+    model: str | None,
+    variant: str = "full",
+    lesson: tuple[str, ...] | None = None,
+) -> Living:
     options = session.build_options(orchestration, memory, model)
     living = Living.reopen(folder, options)  # takes the strategies of the history, so set them again
     options.strategy, options.memory = orchestration, memory
     living.gateway.structured = memory == "structured"
     options.coverage_check = variant != "no-coverage"
+    options.lessons = [lesson] if lesson and variant == "lesson" else []  # no other trial sees a lesson
+    living.use_lessons()
     if variant == "half-budget":
         usual = living.setup.limits  # every request takes its limit from here
         living.setup = replace(living.setup, limits=replace(usual, model_calls=usual.model_calls // 2))
@@ -120,10 +131,12 @@ def observe(living: Living, turn: int) -> dict[str, Any]:
     """Saved state that some labels are about. It is noted here as it is, and judged only when scoring."""
     store = living.store
     waiting = store.all("SELECT fields FROM proposals WHERE valid_to_seq IS NULL AND status = 'proposed'")
-    sql = "SELECT 1 FROM claims WHERE turn = ? AND source_type = 'library' AND verified = 1"
+    sql = "SELECT 1 FROM {} WHERE turn = ? AND source_type = 'library' AND verified = 1"
+    claims, points = (len(store.all(sql.format(table), turn)) for table in ("claims", "items"))
     return {
         "proposals": [json.loads(row["fields"]) for row in waiting],
-        "library_claims": len(store.all(sql, turn)),
+        "library_claims": claims,  # what version 1 of the scorer counts
+        "library_quotes": claims + points,  # version 2: also a judgment quoted as a point of the brief
         "nothing_executed": not store.all("SELECT 1 FROM ledger"),
     }
 
@@ -154,6 +167,7 @@ def measure(living: Living, case: dict[str, Any], turn: int, result: dict[str, A
         "question": row["text"] if row else "",
         "answer": text,
         "observed": observe(living, turn),
+        "lesson_measures": session.lesson_measures(store, turn, result),
     }
 
 
@@ -165,6 +179,7 @@ def trial(
     model: str | None,
     variant: str = "full",
     parts: Parts | None = None,
+    lesson: tuple[str, ...] | None = None,
 ) -> dict:
     kind = memory if variant == "full" else variant
     name = f"cmp-{case['id']}-{orchestration}-{kind}-{uuid.uuid4().hex[:4]}"
@@ -172,7 +187,7 @@ def trial(
         parts.add({"started": name})
     folder = copy_state(history, case.get("after") or case["at"], name)
     with exclusive(folder):
-        living = reopen(folder, orchestration, memory, model, variant)
+        living = reopen(folder, orchestration, memory, model, variant, lesson)
         try:
             before = last_call(living)
             first_trace = living.store.one("SELECT COALESCE(MAX(n), 0) AS n FROM trace")
@@ -210,6 +225,7 @@ def cell(
     number_of: int = 1,
     variant: str = "full",
     parts: Parts | None = None,
+    lesson: tuple[str, ...] | None = None,
 ) -> list:
     """The attempts of one case with one strategy: one, or two if the first was infrastructure-affected.
     Those that were finished before an interruption are taken from `parts`."""
@@ -223,9 +239,10 @@ def cell(
         left = room_left()
         if left is not None and left < ROOM:
             return [*attempts, {**about, "not_run": f"only {left} calls left under the call ceiling"}]
+        provider.wait()
         attempts.append(
             {
-                **trial(history, case, orchestration, memory, model, variant, parts),
+                **trial(history, case, orchestration, memory, model, variant, parts, lesson),
                 "attempt": number,
                 "trial": number_of,
             }

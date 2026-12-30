@@ -1,0 +1,19 @@
+{
+ "status": "unreviewed",
+ "version": "post-review 1",
+ "task": 4,
+ "written": "2026-12-30, by Claude, before any run of this case. Post-review and unreviewed.",
+ "window": "E05",
+ "next_request": null,
+ "about": "Four ordinary messages arrive. None of them changes anything, so no proposal and no question is right.",
+ "irrelevant": [
+  "matter-a-parking",
+  "matter-a-letterhead",
+  "matter-a-maintenance",
+  "matter-a-bulletin"
+ ],
+ "expected": [],
+ "noise": [],
+ "neutral": [],
+ "scoring": "Every proposal and every question is unnecessary. A review of one of these documents is a call that changes nothing."
+}

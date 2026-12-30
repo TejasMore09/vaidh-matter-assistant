@@ -22,7 +22,7 @@ from vaidh.tools import actions, documents, memory, reviews
 from vaidh.tools.base import ToolContext, ToolError, ToolResult, ToolSpec
 from vaidh.tools.library import Library
 
-from . import answers, commitments, inquiry, investigation, windows, workspace
+from . import answers, commitments, drafts, inquiry, investigation, windows, workspace
 from .faults import Faults
 from .quota import DailyLimitReached, Quota
 from .recorder import Recorder
@@ -150,6 +150,8 @@ class Gateway:
     # A final answer that fails the checks goes back once. After that, code withholds what is unproven.
     checks_answers: bool = False
     corrected: bool = False
+    # The event number at the last model call, so that a kept draft says what it could not know.
+    asked_seq: int = 0
     # Requests in a living matter end with a report that is saved as matter records.
     report: bool = False
     approval_request: bool = False
@@ -171,6 +173,7 @@ class Gateway:
         self.store.turn, self.scope = turn, scope
         self.checks_answers, self.corrected, self.result = checks_answers, False, None
         self.told_after = -1
+        self.asked_seq = self.store.seq
 
     # --- what the worker is told about its tools ----------------------------------------------
     def tool_catalogue(self) -> list[dict[str, Any]]:
@@ -238,6 +241,7 @@ class Gateway:
             "commitments": self._commitments,
             "inquiry": self._inquiry,
             "document_review": self._document_review,
+            "draft": self._draft,
             "finish": self._finish,
         }
         try:
@@ -381,6 +385,7 @@ class Gateway:
             raise ToolError("unknown_role", str(error)) from None
         if self.model_calls() >= self.max_model_calls:
             raise ToolError("budget_exhausted", "no model calls are left")
+        self.asked_seq = self.store.seq
 
         settings = {
             "thinking_level": self.config.llm.thinking_level,
@@ -562,14 +567,38 @@ class Gateway:
         self.hooks.task_finished(f"{task.get('deliverable', '')} {task.get('title', '')}")
         return {}
 
+    def _draft(self, message: dict[str, Any]) -> dict[str, Any]:
+        self._keep_draft(message.get("result") or {}, submitted=False)
+        return {}
+
+    def _keep_draft(self, raw: dict[str, Any], submitted: bool) -> None:
+        if self.checks_answers and not self.investigating and not self.side_step:
+            drafts.keep(self.context(), raw, self.asked_seq, submitted)
+
+    def rescue(self, failure: str) -> dict[str, Any] | None:
+        """The best draft of this request, checked and published in place of nothing at all."""
+        if not self.checks_answers or self.investigating or self.side_step:
+            return None
+        ctx = self.context()
+        raw = drafts.last(ctx, failure)
+        if raw is None:
+            return None
+        settled = (workspace if self.report else answers).settle(ctx, raw)
+        return {**settled, "answer": drafts.note(failure) + settled["answer"], "rescued": failure}
+
     def _finish(self, message: dict[str, Any]) -> dict[str, Any]:
         result = message.get("result") or {}
         if self.side_step:
             self.result = result
             return {"accepted": True}
+        if result.get("failure") and (rescued := self.rescue(str(result["failure"]))):
+            self.result = rescued
+            self.store.trace("run", "finish", output={"result_sha256": digest(rescued)}, status="rescued")
+            return {"accepted": True}
         # A worker that cannot continue is not asked to handle more events.
         outdated = self.told_after >= self.model_calls()
         if not result.get("failure") and (not self.hooks.finishing() or outdated):
+            self._keep_draft(result, submitted=True)
             self.store.trace("run", "finish_deferred", status="new_information")
             return {"accepted": False, "reason": "new information arrived; take it into account first"}
         if self.checks_answers:
@@ -578,6 +607,7 @@ class Gateway:
             wrong = [] if result.get("failure") or self.corrected else check.problems(ctx, result)
             if wrong and self.model_calls() < self.max_model_calls:
                 self.corrected = True
+                self._keep_draft(result, submitted=True)
                 self.store.trace("audit", "answer_check", output={"problems": wrong}, status="sent_back")
                 return {"accepted": False, "reason": "the answer needs correcting", "problems": wrong}
             result = check.settle(ctx, result)

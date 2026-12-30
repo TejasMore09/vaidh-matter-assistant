@@ -310,6 +310,18 @@ def test_an_informal_message_raises_a_question_and_moves_no_hearing(play):
     assert len(asked_again) == 1, "a review goes back once"
 
 
+def test_a_wrong_hearing_date_in_a_message_is_never_passed_over(play):
+    """The model says "no action", as it did in all live runs. The sender still believes the wrong date."""
+    passed_over = {"outcome": "no_action", "reason": "a message cannot move a hearing", "actions": []}
+    model = Scripted(larch_chat=[passed_over])
+    script = [FIRST, arrive(2, "larch-notice"), arrive(3, "larch-chat", after="previous_event_applied")]
+    _, run = play(script, model=model)
+    review = reviews(run)["larch-chat"]
+    assert "another day (22/8)" in " ".join(json.loads(review["corrected"]))
+    assert review["outcome"] == "clarification" and "22/8" in review["question"]
+    assert [p["fields"]["hearing_at"] for p in waiting(run)] == ["2030-08-20T11:00:00+05:30"]
+
+
 def test_unknown_owners_and_dates_stay_unknown(play):
     """The model names an owner and a reminder time that nothing states."""
     guess = {"owner": "Tomasz", "owner_quote": "", "remind_at": "2030-08-19T08:00:00+05:30"}
@@ -396,3 +408,20 @@ def test_the_window_stops_at_its_own_limit_of_calls(play):
     assert report["status"] == "completed", "the run goes on without the second review"
     row = run.store.one("SELECT * FROM turns WHERE kind = 'document_review'")
     assert row["status"] == "failed" or "larch-meeting" in row["result"], "and says so"
+
+
+@pytest.mark.parametrize(
+    ("hearing", "remind"),
+    [
+        ("2030-10-01T11:00:00+05:30", "2030-09-30T10:00:00+05:30"),
+        ("2031-01-01T11:00:00+05:30", "2030-12-31T10:00:00+05:30"),
+        ("2032-03-01T11:00:00+05:30", "2032-02-29T10:00:00+05:30"),
+    ],
+)
+def test_the_rule_of_a_reminder_holds_across_the_end_of_a_month(hearing, remind):
+    from vaidh.supervisor.windows import _distance
+
+    waiting_now = {"hearing_at": "2030-08-20T11:00:00+05:30", "remind_at": "2030-08-19T10:00:00+05:30"}
+    assert _distance({"hearing_at": hearing, "remind_at": remind}) == _distance(waiting_now)
+    too_early = remind[:8] + "28" + remind[10:]
+    assert _distance({"hearing_at": hearing, "remind_at": too_early}) != _distance(waiting_now)

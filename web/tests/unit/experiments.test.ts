@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compare, percent, show, spread, type Row, type Section } from "@/lib/experiments";
+import { axisFloor, compare, percent, show, spread, type Row, type Section } from "@/lib/experiments";
 
 const section: Section = { key: "T", title: "T", metrics: ["right"], notes: {}, clean: true, final: true };
 
@@ -59,5 +59,15 @@ describe("experiments", () => {
     expect(found.leftOut).toEqual(["c2"]);
     expect(found.lines.map((l) => l.counts)).toEqual([["4/4"], ["2/4"]]);
     expect(compare(section, [row("a", 1, 4)], "final", "right")).toBeNull();
+  });
+});
+
+describe("the scale of the chart", () => {
+  it("starts at the quarter below the lowest share", () => {
+    expect(axisFloor([1, 0.83])).toBe(0.75);
+    expect(axisFloor([1, 0.75])).toBe(0.5);
+    expect(axisFloor([0.6, 0.3])).toBe(0.25);
+    expect(axisFloor([1, 0])).toBe(0);
+    expect(axisFloor([1, 1])).toBe(0.75);
   });
 });

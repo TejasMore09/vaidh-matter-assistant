@@ -1,7 +1,6 @@
 # VAIDH matter assistant: system design
 
-Status: this is the plan that Claude proposed in a separate chat and the author approved before the work began, with later changes noted in the text. What is really built, and where it differs, is in section "D1" of [REPORT_FACTS.md](REPORT_FACTS.md).
-Deadline: Mon 28 Dec 2026, 11:00 IST. Results freeze: Sat 26 Dec, 20:00.
+**This file is the original plan.** Claude proposed it in a separate chat, and the author approved it before the work began. Later changes are noted in the text. **What is really built, and where it differs, is in section "D1" of [REPORT_FACTS.md](REPORT_FACTS.md).** Call estimates and dates below are those of the plan. Sentences marked "post-review" describe changes made on 30 December 2026.
 
 ## 1. What we are building
 
@@ -228,7 +227,7 @@ All steps run inside one `BEGIN IMMEDIATE` transaction:
 2. The submitting actor may execute, in this matter.
 3. An approval from an allowed approver matches the **exact payload hash**.
 4. Every approved source version is still current. Only the newest approval of an action counts, also when an older one matches (M2, found by the random histories).
-5. No newer, unreviewed document of equal or higher authority exists for this matter. This blocks the write even if the model missed the change.
+5. No newer document of equal or higher authority stands against the action. *As built until the freeze:* the write is blocked until the record is reviewed. The model does the review, and if it wrongly called the record not material, the write could go through. A record that arrived between two approved sources was not seen. *Post-review:* everything that arrived after the oldest approved source counts. The model's "not material" is never enough: code compares dates, times, places, amounts and words of change, and if anything differs, a person who may approve must confirm (`supervisor/values.py`). Known limit: a change in other words, with none of these signs, still passes with the model's review.
 6. Commit the effect, ledger row and trace row together.
 
 The `before_tool_write` hook runs before step 1, so a late amendment is seen by the checks. Faults fire at `before_commit` or `after_commit`. After a timeout the worker must call `check_action`, which reads the ledger, before anything else.

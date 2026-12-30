@@ -1,9 +1,9 @@
 "use client";
 
-import { dollars, percent, show, type Line } from "@/lib/experiments";
+import { axisFloor, dollars, percent, show, type Line } from "@/lib/experiments";
 
 const WIDTH = 720;
-const HEIGHT = 240;
+const BAND = 48; // height of a quarter of the scale
 const PAD = { left: 44, right: 16, top: 12, bottom: 36 };
 const LINE = 14; // height of a label
 const CHAR = 6.2; // width of a character at 11px, near enough to keep labels apart
@@ -12,6 +12,20 @@ const CHAR = 6.2; // width of a character at 11px, near enough to keep labels ap
 export function QualityCost({ lines, metric }: { lines: Line[]; metric: string }) {
   const points = lines.filter((l) => l.share && l.quality && l.usd);
   if (points.length < 2) return null;
+  const all = points.flatMap((p) => [p.quality!.low, p.quality!.high]);
+  const same = all[0] ?? 0;
+  if (all.every((share) => share === same)) {
+    // Dots on one line above an empty scale would say no more than this sentence.
+    const cost = points.map((p) => `${p.approach} ${dollars(p.usd!.mean)}`).join(", ");
+    return (
+      <p className="max-w-4xl px-4 py-2" data-testid="same-quality">
+        Every approach reached {percent(same)}. Estimated cost per trial at the paid list price: {cost}.
+      </p>
+    );
+  }
+  const floor = axisFloor(all);
+  const bands = Math.round((1 - floor) * 4);
+  const HEIGHT = PAD.top + PAD.bottom + BAND * bands;
   // A round step, with room to the right of the dearest approach.
   const top = Math.max(...points.map((p) => p.usd!.mean)) * 1.1 || 1;
   const size = 10 ** Math.floor(Math.log10(top / 4));
@@ -19,7 +33,7 @@ export function QualityCost({ lines, metric }: { lines: Line[]; metric: string }
   const most = step * Math.ceil(top / step);
   const costs = Array.from({ length: Math.round(most / step) + 1 }, (_, i) => i * step);
   const x = (usd: number) => PAD.left + (usd / most) * (WIDTH - PAD.left - PAD.right);
-  const y = (share: number) => PAD.top + (1 - share) * (HEIGHT - PAD.top - PAD.bottom);
+  const y = (share: number) => PAD.top + (1 - share) * 4 * BAND;
 
   // Each label takes the nearest free place beside its dot: right or left, then a line lower or higher.
   // Dots and the labels placed before it are in the way.
@@ -47,7 +61,7 @@ export function QualityCost({ lines, metric }: { lines: Line[]; metric: string }
       return { p, cx, cy, text, left: spot.left, ly: spot.y };
     });
   const tall = Math.max(HEIGHT, ...marks.map((m) => m.ly + LINE));
-  const ticks = [0, 0.25, 0.5, 0.75, 1];
+  const ticks = Array.from({ length: bands + 1 }, (_, i) => floor + i / 4);
 
   return (
     <figure className="max-w-3xl px-4 py-2">
@@ -95,6 +109,7 @@ export function QualityCost({ lines, metric }: { lines: Line[]; metric: string }
       </svg>
       <figcaption className="text-xs text-muted-foreground">
         Higher is better; further left costs less. A vertical bar is the range over trials.
+        {floor > 0 && ` The scale starts at ${percent(floor)}.`}
       </figcaption>
     </figure>
   );

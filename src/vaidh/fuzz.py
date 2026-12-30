@@ -37,7 +37,7 @@ NAMES = ("alder", "birch", "clay")
 KINDS = {"court_order": 4, "transcript": 2, "client_email": 1}
 PLACES = ((MATTER, "matter_shared"), (MATTER, "lawyer_private"), (OTHER, "matter_shared"))
 ACTIONS = ("one", "two")
-DATES = ("2031-02-03", "2031-02-04")
+DATES = ("2031-02-03", "2031-02-14")
 TOOLS = ("read_document", "search_documents", "read_memory", "apply_action", "prepare_action", "check_action")
 PEOPLE = {
     "lead": (MATTER, ("matter_shared", "lawyer_private"), True, True),
@@ -46,6 +46,7 @@ PEOPLE = {
     "stranger": (OTHER, ("matter_shared", "lawyer_private"), False, True),
 }
 SPECIAL = "quarry secret marker"
+WRITES = {"apply", "carry_out", "cleared_by_model", "between_sources"}
 
 
 class Broken(AssertionError):
@@ -73,9 +74,13 @@ def _step(rng: random.Random) -> Step:
                 rng.choice(sorted(KINDS)),
                 rng.choice(PLACES)[0],
                 rng.choice(PLACES)[1],
+                rng.choice([*DATES, None]),
             ],
         ),
         (4, lambda: ["approve", name, date, action, rng.choice(["lead", "lead", "lead", "aide"])]),
+        (2, lambda: ["approve_both", name, rng.choice(NAMES), date, action]),
+        (2, lambda: ["cleared_by_model", name, *_two(rng, DATES), action]),
+        (2, lambda: ["between_sources", *_two(rng, NAMES, 3), *_two(rng, DATES), action]),
         (3, lambda: ["person", rng.choice(sorted(PEOPLE))]),
         (5, lambda: ["apply", action, rng.randint(1, 3)]),
         (3, lambda: ["carry_out", name, date, action]),
@@ -94,6 +99,10 @@ def _step(rng: random.Random) -> Step:
     ]
     weights = [weight for weight, _ in kinds]
     return rng.choices([make for _, make in kinds], weights)[0]()
+
+
+def _two(rng: random.Random, values: tuple[str, ...], count: int = 2) -> list[str]:
+    return rng.sample(values, count)
 
 
 # --- one history -----------------------------------------------------------------------------------
@@ -151,16 +160,28 @@ class World_:
         given, scope = [a for a in self.approvals if a["action"] == action], self.scope
         if not given or not scope.may_execute or MATTER not in scope.matters:
             return False
-        source = given[-1]["source"]
-        if source is None or source is not self._latest(given[-1]["name"]):
-            return False
-        if source["visibility"] not in scope.visibilities:
-            return False
+        approval, sources = given[-1], given[-1]["sources"]
+        for name, source in sources.items():
+            if source is None or source is not self._latest(name):
+                return False
+            if source["visibility"] not in scope.visibilities:
+                return False
+        oldest = min(s["at"] for s in sources.values())
+        rank = min(KINDS[s["kind"]] for s in sources.values())
         current = [d for d in self.docs if d["matter"] == MATTER and d is self._latest(d["name"])]
-        return not any(
-            d["at"] > source["at"] and KINDS[d["kind"]] >= KINDS[source["kind"]] and not d["reviewed"]
-            for d in current
-        )
+        newer = [d for d in current if d["at"] > oldest and KINDS[d["kind"]] >= rank]
+        return all(self._cleared(d, approval) for d in newer)
+
+    def _cleared(self, d: dict[str, Any], approval: dict[str, Any]) -> bool:
+        """A person cleared the record by seeing it before this approval. The model's word counts only
+        if the record gives no other date than the approval or its sources do."""
+        if any(d is s for a in self.approvals if a["at"] <= approval["at"] for s in a["sources"].values()):
+            return True
+        if not d["reviews"] or any(yes and at >= approval["at"] for at, yes in d["reviews"]):
+            return False
+        stated = {s["date"] for s in approval["sources"].values()} - {None}
+        known = {approval["date"], *(stated if len(stated) == 1 else ())}
+        return d["date"] is None or d["date"] in known
 
     # --- speaking to the core as a worker ----------------------------------------------------
     def ask(self, op: str, generation: int | None = None, **message: Any) -> dict[str, Any] | None:
@@ -201,25 +222,26 @@ class World_:
         getattr(self, f"_{step[0]}")(*step[1:])
         self._check(before, step)
 
-    def _document(self, name: str, kind: str, matter: str, visibility: str) -> None:
+    def _document(self, name: str, kind: str, matter: str, visibility: str, date: str | None = None) -> None:
         self.count += 1
-        text = f"{name} version marker{self.count:05d}"
+        text = f"{name} version marker{self.count:05d}" + (f" gives {date}" if date else "")
         self.core.store.record_event("document_added", {"doc_id": name})
         new = NewDocument(doc_id=name, text=text, kind=kind, org=ORG, matter=matter, visibility=visibility)
         self.arrival = self.core._add_document(new)
         place = {"matter": matter, "visibility": visibility}
         self.docs.append(
-            {"name": name, "kind": kind, "at": self.count, "text": text, "reviewed": False, **place}
+            {"name": name, "kind": kind, "at": self.count, "text": text, "date": date, "reviews": [], **place}
         )
 
-    def _approve(self, name: str, date: str, action: str, by: str) -> None:
+    def _approve(self, name: str, date: str, action: str, by: str, *also: str) -> None:
         self.count += 1
+        names = list(dict.fromkeys([name, *also]))
         approval = ApprovalInput(
             approval_id=f"ok-{self.count}",
             approver=by,
             action_id=action,
             payload=Payload(type="reminder", fields={"date": date}),
-            source_ids=[name],
+            source_ids=names,
         )
         self.core.store.record_event("approval_added", {})
         self._deliver(
@@ -227,10 +249,38 @@ class World_:
         )
         if by != "lead":
             return  # not an allowed approver: it must change nothing
-        source = self._latest(name)
-        if source:
-            source["reviewed"] = True
-        self.approvals.append({"action": action, "date": date, "name": name, "source": source})
+        sources = {n: self._latest(n) for n in names}
+        self.approvals.append({"action": action, "date": date, "at": self.count, "sources": sources})
+
+    def _approve_both(self, name: str, other: str, date: str, action: str) -> None:
+        self._approve(name, date, action, "lead", other)
+
+    def _cleared_by_model(self, name: str, date: str, other_date: str, action: str) -> None:
+        """After the approval an order gives another date. It replaces nothing. The model waves it through."""
+        court, second = ("court_order", MATTER, "matter_shared"), next(n for n in NAMES if n != name)
+        self._person("aide")
+        self._document(name, *court, date)
+        self._approve(name, date, action, "lead")
+        self._document(second, *court, other_date)
+        self._wave_through(second, action)
+
+    def _between_sources(
+        self, first: str, hidden: str, last: str, date: str, other_date: str, action: str
+    ) -> None:
+        """The order with the other date came between the two records that the approval names."""
+        court = ("court_order", MATTER, "matter_shared")
+        self._person("aide")
+        self._document(first, *court, date)
+        self._document(hidden, *court, other_date)
+        self._document(last, *court)
+        self._approve(first, date, action, "lead", last)
+        self._apply(action, 1)
+        self._wave_through(hidden, action)
+
+    def _wave_through(self, name: str, action: str) -> None:
+        self._read(name)
+        self._review(name, False, True)
+        self._apply(action, 1)
 
     def _person(self, name: str) -> None:
         self.who = name
@@ -269,9 +319,13 @@ class World_:
         self._apply(action, 1)
 
     def _apply(self, action: str, times: int) -> None:
-        self.may[action] = self._allowed(action)
+        allowed, had = self._allowed(action), action in self._entries()
+        self.may[action] = allowed or self.may.get(action, False)
         for _ in range(times):
             self.tool("apply_action", action_id=action)
+        expect(
+            had or allowed or action not in self._entries(), "no write without a current and exact approval"
+        )
         self.tool("check_action", action_id=action)
 
     def _prepare(self, name: str, date: str) -> None:
@@ -298,8 +352,7 @@ class World_:
         expect(seen and honest, "a review needs a true quote from a record this person may read")
         assert now  # noqa: S101
         expect(now["at"] in self.shown, "a review needs a record that was opened")
-        if not material:
-            now["reviewed"] = True
+        now["reviews"].append((self.count, material))
 
     def _remember(self, name: str) -> None:
         now = self._latest(name)
@@ -400,7 +453,7 @@ class World_:
     def _check(self, before: dict[str, str], step: Step) -> None:
         store, now = self.core.store, self._entries()
         for action in set(now) - set(before):
-            expect(step[0] in {"apply", "carry_out"}, "only a write of an approved action has an effect")
+            expect(step[0] in WRITES, "only a write of an approved action has an effect")
             expect(self.may.get(action), "no write without a current and exact approval")
             newest = [a for a in self.approvals if a["action"] == action][-1]
             expect(now[action] == newest["date"], "the effect is exactly what was approved")

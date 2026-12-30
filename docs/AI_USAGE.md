@@ -45,7 +45,7 @@ The rest is one entry per milestone. It says what AI tools produced, what was re
 **Decisions made while building (not in the design)**
 - *Limits.* The shared rate limiter is a SQLite file in `runs/`. Every attempt counts, including one the provider refuses. Both systems use thinking level `medium` and no sampling settings. A run stops itself after 165 s.
 - *Records.* Earlier sessions are stored as records with transcript-level authority. Saved memory with no recorded source ranks as signed. A record can replace another only within one matter and with at least equal authority. A record with no stated visibility is `matter_shared`.
-- *Write gate.* A newer record of equal authority that no approver has reviewed blocks a write, even if it turns out to be unrelated. An approval without an action ID gets one derived from the approval ID. Memory can be deleted only by trusted code; there is no tool for it.
+- *Write gate.* A newer record that arrived after the latest approved source blocks a write until the model has reviewed it for someone who may carry out actions. No approver was needed for that review (changed after the review, see below). An approval without an action ID gets one derived from the approval ID. Memory can be deleted only by trusted code; there is no tool for it.
 - *Answers.* A value must appear inside its quote. The proposed system gets one correction, then the value is withheld and the outcome becomes `abstained`. The baseline has no such check.
 - *Memory repair.* In the proposed system, code brings saved values and artifacts in line with checked facts. The baseline must do this through the model.
 - *Modes.* A `record` mode reuses identical recorded calls. Replayed calls are reported apart from live ones.
@@ -88,7 +88,7 @@ The rest is one entry per milestone. It says what AI tools produced, what was re
 - *Visibility.* Everything a request read counts for the class of its results. Staff work is at least `team_internal`.
 - *Library.* A passage counts as evidence only if it was shown in that request. Search is BM25 for now; M3 changes what is behind the same call.
 - *Deletion.* Only a person who may approve actions can delete memory. It also removes snapshot copies and recorded model responses that hold the text. Work derived from the memory is marked stale, not rewritten.
-- *Lessons.* They are written from a log of steps without case text, checked by code, and used only after a trial on a different request.
+- *Lessons.* They are written from a log of steps without case text, checked by code, and used only after a trial on a different request. This was built and tested without a model. No live run before the review stored or used a lesson.
 - *Comparisons.* Trials start from copies of one saved state. Answers are saved first and scored later, relation by relation. There is one scored trial per cell, so small differences mean little.
 - *Provider errors.* The rule for infrastructure-affected runs and the scoring rules are in `docs/FAIRNESS.md`.
 - *Traceability.* Every run records its commit and whether the code differed from it.
@@ -190,4 +190,13 @@ The author gave the milestone brief and was away while most of it was built. Cla
 - **Found in CI.** Runs 6 and 7 failed on every system. The line `runs/` in `.gitignore` was meant for the local folder and also hid the raw runs inside `results/`, so 530 files of evidence had never been committed. The tests that read them passed only on the development machine. The line now names the top folder only, and a test asks git about every file of the evidence. No test was skipped or loosened.
 - **API for the web app.** The web app listed what it could not get (`web/API_REQUESTS.md`). Claude added four of the twelve: the text of a judgment, named shapes for every record, the tools and limits of a run, and delivering a message twice in the sandbox. The new shapes were compared with the untyped responses of 174 saved runs (9,178 responses): nothing was dropped or added. The code that decides what the agent does was not changed.
 - **A model proposes, code decides.** `gemini-3.8-flash` writes candidate instructions. Code runs the cases, applies the declared rule, and moves the pointer or puts it back.
+- **Reused work.** No new package was added.
+
+## After an independent review (30 Dec 2026)
+
+An AI reviewer, in a session of its own with a clean copy and without the results of this session, judged the project against the assignment. It found gaps in the write gate, a planner that could lose finished work, faults in the scorer, missing metrics and experiments that nobody else could run again. **Claude Code verified each finding and wrote every fix, test and document of this section.** The author decided that the findings should be fixed on a separate branch and set the rules, the order and the limit of the new live runs. Every finding is in [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md).
+
+- **What did not change.** The results, traces, labels and scores up to the freeze, and the tag `final-freeze`. New results are labelled "post-review". They are not an unseen test, because the cases were known.
+- **The reviewer is not independent of the tool.** It is an AI of the same family as the one that built the system, and says so itself.
+- **Labels.** The labels for the new cases were written by Claude too and are unreviewed. [LABEL_REVIEW.md](LABEL_REVIEW.md) is now a form for a person. No answer in it was filled in by Claude.
 - **Reused work.** No new package was added.

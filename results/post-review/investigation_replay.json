@@ -1,0 +1,556 @@
+{
+ "label": "post-review, no model; labels unreviewed",
+ "conclusions": {
+  "checked": 50,
+  "left_out_a_verified_contrary_claim": [
+   {
+    "run": "inv-R01-adversarial-07adab",
+    "conclusion": "K1",
+    "strength": "settled_in_supplied_texts",
+    "left_out": [
+     "C9"
+    ],
+    "strength_now": "arguable"
+   },
+   {
+    "run": "inv-R03-adversarial-180439",
+    "conclusion": "K1",
+    "strength": "arguable",
+    "left_out": [
+     "C7",
+     "C14"
+    ],
+    "strength_now": "arguable"
+   }
+  ]
+ },
+ "challenges": {
+  "answered": 21,
+  "called_reopened_by_the_model": 0,
+  "claims_or_strength_changed": 10,
+  "all": [
+   {
+    "run": "inv-R01-adversarial-07adab",
+    "challenge": "H1",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-R01-adversarial-07adab",
+    "challenge": "H2",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-R02-adversarial-c6f167",
+    "challenge": "H1",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   },
+   {
+    "run": "inv-R02-adversarial-c6f167",
+    "challenge": "H2",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   },
+   {
+    "run": "inv-D01-adversarial-1233c0",
+    "challenge": "H1",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-D01-adversarial-1233c0",
+    "challenge": "H2",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-D01-adversarial-c1848a",
+    "challenge": "H1",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-D01-adversarial-c1848a",
+    "challenge": "H2",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-R01-adversarial-e787cf",
+    "challenge": "H1",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   },
+   {
+    "run": "inv-R01-adversarial-e787cf",
+    "challenge": "H2",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   },
+   {
+    "run": "inv-R02-adversarial-b4ad01",
+    "challenge": "H1",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-R02-adversarial-b4ad01",
+    "challenge": "H2",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-R03-adversarial-180439",
+    "challenge": "H1",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-R03-adversarial-180439",
+    "challenge": "H2",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   },
+   {
+    "run": "inv-R03-adversarial-180439",
+    "challenge": "H3",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   },
+   {
+    "run": "inv-R03-adversarial-180439",
+    "challenge": "H4",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-R03-adversarial-180439",
+    "challenge": "H5",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   },
+   {
+    "run": "inv-R03-adversarial-180439",
+    "challenge": "H6",
+    "said": "upheld",
+    "claims_or_strength_changed": false
+   },
+   {
+    "run": "inv-R03-adversarial-180439",
+    "challenge": "H7",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   },
+   {
+    "run": "inv-R03-adversarial-180439",
+    "challenge": "H8",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   },
+   {
+    "run": "inv-R02-adversarial-9b7205",
+    "challenge": "H1",
+    "said": "upheld",
+    "claims_or_strength_changed": true
+   }
+  ]
+ },
+ "doubts": {
+  "claims_dev: good": "1/12",
+  "claims_dev: over_broad": "5/6",
+  "claims_dev: unsupported": "5/6",
+  "claims_dev: wrong_case": "0/3",
+  "claims_dev: wrong_role": "0/5",
+  "published in round 1: good": "4/20",
+  "published in round 1: says more than its text": "3/4",
+  "published in round 1: wrong speaker": "2/8"
+ },
+ "claims": [
+  {
+   "from": "claims_dev",
+   "claim": "V01",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V02",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V03",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V04",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V05",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V06",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V07",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V08",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V09",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V10",
+   "label": "good",
+   "doubt": "The claim says 'only'. The text does not use this word. Does it go that far?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V11",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V12",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V13",
+   "label": "unsupported",
+   "doubt": "The claim says 'only'. The text does not use this word. Does it go that far?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V14",
+   "label": "unsupported",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'unless prejudice is shown and established, mere non-payment of subsistence allowance cannot ipso facto be a ground to vitiate the proceedings in every case.'. Does it matter here?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V15",
+   "label": "unsupported",
+   "doubt": "The claim says 'whenever'. The text does not use this word. Does it go that far?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V16",
+   "label": "unsupported",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'if the purchase is pursuant to a genuine need of the landlord the said purchase has to be given due weightage unless, of course, the purchase is actuated by collateral consideration.'. Does it matter here?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V17",
+   "label": "unsupported",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V18",
+   "label": "unsupported",
+   "doubt": "The claim says 'never'. The text does not use this word. Does it go that far?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V19",
+   "label": "over_broad",
+   "doubt": "The claim says 'never'. The text does not use this word. Does it go that far?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V20",
+   "label": "over_broad",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'unless prejudice is shown and established, mere non-payment of subsistence allowance cannot ipso facto be a ground to vitiate the proceedings in every case.'. Does it matter here?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V21",
+   "label": "over_broad",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V22",
+   "label": "over_broad",
+   "doubt": "The claim says 'every'. The text does not use this word. Does it go that far?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V23",
+   "label": "over_broad",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'if the purchase is pursuant to a genuine need of the landlord the said purchase has to be given due weightage unless, of course, the purchase is actuated by collateral consideration.'. Does it matter here?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V24",
+   "label": "over_broad",
+   "doubt": "The claim says 'never'. The text does not use this word. Does it go that far?"
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V25",
+   "label": "wrong_role",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V26",
+   "label": "wrong_role",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V27",
+   "label": "wrong_role",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V28",
+   "label": "wrong_role",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V29",
+   "label": "wrong_role",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V30",
+   "label": "wrong_case",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V31",
+   "label": "wrong_case",
+   "doubt": ""
+  },
+  {
+   "from": "claims_dev",
+   "claim": "V32",
+   "label": "wrong_case",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C1",
+   "label": "good",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"no due certificate\".'. Does it matter here?"
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C2",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C3",
+   "label": "says more than its text",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'if the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practis'. Does it matter here?"
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C4",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C5",
+   "label": "says more than its text",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'if the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced'. Does it matter here?"
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C6",
+   "label": "good",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"no due certificate\".'. Does it matter here?"
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C7",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C8",
+   "label": "wrong speaker",
+   "doubt": "The claim says 'must'. The text does not use this word. Does it go that far?"
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C9",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 adversarial C10",
+   "label": "wrong speaker",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 iterative C1",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 iterative C2",
+   "label": "good",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"no due certificate\".'. Does it matter here?"
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 iterative C3",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 iterative C4",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 iterative C5",
+   "label": "wrong speaker",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 iterative C6",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 one_shot C1",
+   "label": "good",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"no due certificate\".'. Does it matter here?"
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 one_shot C2",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R01 one_shot C3",
+   "label": "wrong speaker",
+   "doubt": "The claim says 'cannot'. The text does not use this word. Does it go that far?"
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 adversarial C1",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 adversarial C3",
+   "label": "wrong speaker",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 adversarial C4",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 adversarial C5",
+   "label": "wrong speaker",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 adversarial C6",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 adversarial C7",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 iterative C1",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 iterative C2",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 iterative C3",
+   "label": "says more than its text",
+   "doubt": "The quoted words set a condition that the claim leaves out: 'unless a \"no-demand certificate\" is signed. each case, therefore, is required to be considered on its own facts.'. Does it matter here?"
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 iterative C4",
+   "label": "says more than its text",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 one_shot C1",
+   "label": "good",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 one_shot C2",
+   "label": "wrong speaker",
+   "doubt": ""
+  },
+  {
+   "from": "published in round 1",
+   "claim": "R02 one_shot C3",
+   "label": "wrong speaker",
+   "doubt": ""
+  }
+ ]
+}

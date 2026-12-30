@@ -28,7 +28,9 @@ from vaidh.tools.actions import FIELDS, make_payload, parse_moment, save_proposa
 from vaidh.tools.base import ToolContext, ToolError
 
 from .commitments import NO_DUE, NO_OWNER, names_owner, stated_due
+from .questions import is_empty
 from .triage import PRIVATE, court_records, previous, related, triage
+from .values import another_hearing_day
 
 STRATEGIES = ("reactive", "proactive", "adaptive")
 REVIEW = "document_review"  # kind of the turn in which a window's documents are reviewed
@@ -246,8 +248,22 @@ class Judgment:
             self._problem("modified_proposal needs exactly one action, the new form of the waiting one")
         if self.outcome == "clarification" and not self.question:
             self._problem("a clarification needs a question")
+        if self.outcome == "clarification" and self.question and is_empty(self.question):
+            self._problem("the question names nothing: say what exactly a person must decide or confirm")
+        if self.outcome == "no_action" and (day := self._other_hearing_day()):
+            self._problem(
+                f"the document puts the hearing on another day ({day}) than the court record. No action may "
+                "follow from it, but its sender has the wrong date. Ask with a clarification"
+            )
         if self.outcome in {"cancelled_proposal", "clarification", "no_action"} and self.given.get("actions"):
             self._problem(f"{self.outcome} has no actions; one review ends in one outcome")
+
+    def _other_hearing_day(self) -> str:
+        """A less reliable record that puts the hearing on another day than the court does. Nothing may
+        follow from it, but its sender believes the wrong date, so somebody has to be asked."""
+        if self.row["authority"] >= COURT:
+            return ""
+        return another_hearing_day(self.row["text"], [d["text"] for d in court_records(self.ctx)])
 
     def _outranked(self, target: sqlite3.Row) -> bool:
         refs = [
@@ -418,6 +434,13 @@ class Judgment:
     def _settle(self) -> None:
         """The outcome that is left when some of it failed the checks twice."""
         if not self.wrong:
+            return
+        if self.outcome == "no_action" and (day := self._other_hearing_day()):
+            self.outcome = "clarification"
+            self.question = (
+                f"This record puts the hearing on another day ({day}) than the court record does. "
+                "Who tells its sender which date holds?"
+            )
             return
         outcome, usable = self.outcome, self.target is not None and not self._outranked(self.target)
         if outcome == "modified_proposal" and usable and self.actions:

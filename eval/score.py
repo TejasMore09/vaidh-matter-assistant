@@ -17,6 +17,7 @@ import io
 import json
 import random
 import re
+import subprocess
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -331,7 +332,11 @@ def majority(scores: list[dict[str, Any]]) -> dict[str, Any]:
 
 # --- whole result files -----------------------------------------------------------------------------
 def score_file(path: Path, out: Path) -> dict[str, Any]:
-    if changed := uncommitted(FROZEN):
+    try:
+        changed = uncommitted(FROZEN)
+    except (OSError, subprocess.SubprocessError):
+        changed = []  # a copy without git history, such as a downloaded archive; `code` below says so
+    if changed:
         raise SystemExit(f"not scored: commit the labels and the scorer first. Changed: {', '.join(changed)}")
     from eval.extract import Extractor, version
 
@@ -361,7 +366,9 @@ def score_file(path: Path, out: Path) -> dict[str, Any]:
 
 
 def table(report: dict[str, Any], view: str) -> str:
-    column = {"task2": "memory", "variants": "variant"}.get(report["task"], "orchestration")
+    column = {"task2": "memory", "variants": "variant", "lesson": "variant"}.get(
+        report["task"], "orchestration"
+    )
     lines = [
         f"| Case | {column.capitalize()} | Correct | Wrong | Missing | Checks broken | Agent calls "
         "| Provider errors | Tokens in/out | Affected by infrastructure |",
@@ -388,7 +395,9 @@ def table(report: dict[str, Any], view: str) -> str:
 
 def trials_table(report: dict[str, Any]) -> str:
     """One line for each cell with every trial, so that the spread can be seen."""
-    column = {"task2": "memory", "variants": "variant"}.get(report["task"], "orchestration")
+    column = {"task2": "memory", "variants": "variant", "lesson": "variant"}.get(
+        report["task"], "orchestration"
+    )
     lines = [f"| Case | {column.capitalize()} | Correct by trial | Wrong by trial | Unaffected trials |"]
     lines.append("|---|---|---|---|---|")
     cells: dict[tuple[str, str], list[dict[str, Any]]] = {}

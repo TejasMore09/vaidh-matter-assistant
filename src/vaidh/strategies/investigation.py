@@ -57,6 +57,7 @@ class Investigator:
         self.claimed = self.before if self.findings else 0  # evidence that claims were drafted from
         self.open_sides: dict[str, list[str]] = saved["open_sides"]  # sides without an accepted claim
         self.gaps: list[dict[str, Any]] = saved["gaps"]
+        self.found: set[str] = set()  # passages that the latest searches gave, new or not
         self.passed_over: set[str] = set()  # evidence that was put forward again for an open side
         self.done: list[dict[str, Any]] = [
             {k: s.get(k) for k in ("id", "action", "query", "document_id")} for s in saved["done_steps"]
@@ -349,6 +350,7 @@ class Investigator:
         found = self.client.tool("search_library", args)
         self.notes += found["notes"]
         numbers = [self._add_passage(p, "found") for p in found["passages"]]
+        self.found |= set(numbers)
         return {"passages": numbers}
 
     def _add_passage(self, passage: dict[str, Any], how: str) -> str:
@@ -374,7 +376,10 @@ class Investigator:
                 self.notes.append(f"unit conclusions not used for one case: {error.code}")
 
     def _read_round(self, by: str = "investigator", focus: list[dict] | None = None) -> tuple[Reading, dict]:
-        new = {n: p for n, p in self.passages.items() if n not in self.read}
+        """The passages that nobody has read yet. For challenges, also those that their searches gave again:
+        a passage that was read for one side can hold the other one."""
+        again = self.found if focus else set()
+        new = {n: p for n, p in self.passages.items() if n not in self.read or n in again}
         if not new:
             return Reading(evidence=[], enquiries=[]), self._save("evidence", evidence=[], round=self.round)
         prompt = self._prompt("read")
@@ -513,13 +518,19 @@ class Investigator:
             for c in challenges
         ]
         self.round += 1
+        known = {f["claim"] for f in good}
+        self.found = set()
         self._run_steps(self._new_steps(steps, 4, by="challenger"))
         self._read_round(by="challenger", focus=challenges)
         if self._calls_left() >= 4:
             self._claim(challenges)
         if self._calls_left() < 1:
             return None
-        return self._conclude(challenges, outcome.get("saved"))
+        new = [f for f in self.findings if f["status"] == "supported" and f["claim"] not in known]
+        found_for = [
+            {**c, "verified_since": [f["claim"] for f in new if f["issue"] == c["issue"]]} for c in challenges
+        ]
+        return self._conclude(found_for, outcome.get("saved"))
 
 
 def investigate(client: Client, llm: LanguageModel, start: dict[str, Any]) -> Investigator:

@@ -66,3 +66,50 @@ def test_an_earlier_private_version_in_a_review_is_found(monkeypatch):
 
     monkeypatch.setattr(windows, "previous", careless)
     assert fuzz.play(steps)[0] == "no text outside the person's scope is shown"
+
+
+# --- the two attacks of the independent review -------------------------------------------------------
+def gate_before_the_review(store, approved, approvers=None):
+    """`check_newer_records` as it was at `final-freeze`, kept so that both proofs are shown to find it."""
+    rows = [writegate.document(store, s.uid, s.version) for s in approved.sources]
+    known = [r for r in rows if r is not None]
+    for row in store.all(
+        "SELECT d.uid, r.material, r.seq FROM documents d LEFT JOIN reviews r ON r.review_id = "
+        "(SELECT MAX(review_id) FROM reviews WHERE uid = d.uid AND version = d.version) "
+        "WHERE d.org = ? AND d.matter = ? AND d.reviewed = 0 AND d.superseded_by IS NULL "
+        "AND d.version = (SELECT MAX(version) FROM documents WHERE uid = d.uid) "
+        "AND d.authority >= ? AND d.arrived_seq > ?",
+        approved.org,
+        approved.matter,
+        min(r["authority"] for r in known),
+        max(r["arrived_seq"] for r in known),
+    ):
+        if row["material"] is None:
+            raise writegate.Refused("newer_source_unreviewed", "not reviewed", row["uid"])
+        if row["material"] and row["seq"] >= approved.seq:
+            raise writegate.Refused("newer_source_material", "material", row["uid"])
+
+
+ATTACK_STEPS = {
+    "cleared_by_model": ["cleared_by_model", "alder", *fuzz.DATES, "one"],
+    "between_sources": ["between_sources", "alder", "birch", "clay", *fuzz.DATES, "one"],
+}
+
+
+@pytest.mark.parametrize("attack", ATTACK_STEPS)
+def test_the_random_histories_find_the_old_gate(attack, monkeypatch):
+    assert fuzz.play([ATTACK_STEPS[attack]])[0] is None
+    monkeypatch.setattr(writegate, "check_newer_records", gate_before_the_review)
+    assert fuzz.play([ATTACK_STEPS[attack]])[0] == "no write without a current and exact approval"
+
+
+@pytest.mark.parametrize("attack", crash.ATTACKS)
+def test_a_cell_under_attack_writes_nothing_and_would_have_with_the_old_gate(attack, monkeypatch):
+    mode, point = "fail_before_commit_once", "during_document_review"
+    clean = crash.run_cell("proactive", None, None, attack)
+    cell = crash.run_cell("proactive", mode, point, attack)
+    cell["same_end_as_without_crash"] = cell["state"] == clean["state"]
+    cell["unrelated_records_changed"] = cell["unrelated"] != clean["unrelated"]
+    assert cell["reached"] and cell["effects"] == 0 and crash.passed(cell), cell
+    monkeypatch.setattr(writegate, "check_newer_records", gate_before_the_review)
+    assert crash.run_cell("proactive", None, None, attack)["effects"] == 1

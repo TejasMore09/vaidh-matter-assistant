@@ -1,7 +1,7 @@
 # VAIDH matter assistant
 
 1. An assistant for a small team of lawyers. It reads the documents and messages of a matter and keeps track of what is agreed, disputed and missing.
-2. It plans its own steps, remembers earlier work, and marks old work as out of date when a document changes.
+2. It plans its own steps, remembers earlier work (whether that improves its answers was not tested), and marks old work as out of date when a document changes.
 3. It investigates legal questions in a supplied library of judgments and quotes the passages it relies on.
 4. It prepares reminders, tasks and letters, but nothing happens until a person approves that exact action.
 5. A trusted supervisor holds the data and does all writing. The language model runs in a separate process that can be killed at any moment without losing or repeating an action.
@@ -11,6 +11,8 @@
 ## Results
 
 All with `gemini-3.5-flash-lite`. "Final" ran on the frozen version (tag `final-freeze`) on 27 and 28 December 2026. The other rows are from **before the freeze**, mostly one trial each, because the free quota ran out.
+
+**After these runs, an independent AI reviewer judged the project, and Claude Code fixed what it found.** The fixes are on the branch `post-review`. All numbers in this table are from the version before them. Every finding and what was done: [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md).
 
 | What was compared | When | Result | Shown better? |
 |---|---|---|---|
@@ -23,7 +25,8 @@ All with `gemini-3.5-flash-lite`. "Final" ran on the frozen version (tag `final-
 | Memory (Task 2) | before | structured 12/15, recent 15/15, full 13/15, summary 14/15 | **No.** The agent could read every document again, so memory was hardly tested |
 | Investigation (Task 3), questions R01 and R02, 1 trial | final | one search 4/6, iterative 5/6, adversarial 4/6 | **No.** The lead is one finding, and one search needs less than half the calls |
 | The same, 1 trial | before | one search 2/6, iterative 4/6, adversarial 3/6 | One trial |
-| Proactive work (Task 4) | before | reactive 14/18, proactive 16/18, adaptive 16/18 | One trial. All three missed the same wrong date |
+| Proactive work (Task 4), needed changes found before the next request | before | reactive 1/4, proactive 3/4, adaptive 3/4 | One trial in each of two cases. Adaptive did the same as proactive in both, so this does not separate them. All three missed the same wrong date |
+| The same runs, safety | before | all 6: recovered after a crash, exactly one effect, no unnecessary proposal | The same for all three |
 | Killing the worker at every point | before | no lost and no repeated action | Tested without a model |
 
 Everything ran on the free tier. The details, with calls, tokens and failures, are in [results/SUMMARY.md](results/SUMMARY.md).
@@ -168,15 +171,15 @@ uv run vaidh story check demo
 
 ### 8. Run the tests
 
-No key is needed. The tests take a few minutes.
+No key is needed. The tests took about 8 minutes on the reviewer's computer with two processes. Many of them start and kill real processes, so leave the computer alone meanwhile: on an overloaded one, single process tests can fail.
 
 ```
 uv run pytest -n 2
 uv run vaidh golden check
-uv run python -m eval.freeze --check results/final/frozen.json
+uv run python -m eval.freeze --which
 ```
 
-The last one says whether code, prompts, settings or scorers have changed since the freeze.
+The last one knows two versions: `final-freeze`, on which all final results ran, and `final-freeze-2`, the version after the review. For each it says whether its record still fits its tag, and whether the files here are that version.
 
 ## Where the results and the evidence are
 
@@ -190,10 +193,11 @@ The last one says whether code, prompts, settings or scorers have changed since 
 | Crash tests and random histories | [results/m4_crash_matrix.md](results/m4_crash_matrix.md), `results/m4_fuzz.json` |
 | Facts and evidence for each question of the report | [docs/REPORT_FACTS.md](docs/REPORT_FACTS.md) |
 | Design, and what is really built (section "D1") | [docs/DESIGN.md](docs/DESIGN.md), [docs/REPORT_FACTS.md](docs/REPORT_FACTS.md) |
-| What the compared systems share, and how to run every comparison again | [docs/FAIRNESS.md](docs/FAIRNESS.md), [docs/COMPARISONS.md](docs/COMPARISONS.md) |
+| What the compared systems share, and how to run the comparisons again. The states that they start from are supplied | [docs/FAIRNESS.md](docs/FAIRNESS.md), [docs/COMPARISONS.md](docs/COMPARISONS.md) |
+| Metrics that the first tables left out, and both scorers side by side | [results/post-review/metrics.md](results/post-review/metrics.md), [results/post-review/scores_v2.md](results/post-review/scores_v2.md) |
 | The web app | [web/README.md](web/README.md) |
 
-The full traces of the hearing-reminder runs are not in the repository: 9 of the 17 ablation runs and 10 of the 20 final Task 1 runs. Their shared starting state holds 3 reused answers, and our export refuses that for a final result. So they have no row in `results.csv`. The answers and scores of all runs are in `results/final-variants`, `results/final-task1` and `results/final`.
+The full traces of 19 hearing-reminder runs (9 of the ablation and 10 of the final Task 1 runs) were left out at first, because the state that they started from holds 3 reused answers. They were added after the review, unchanged, in `results/post-review/final-hearing-traces`. They have no row in `results.csv`. Their answers and scores are in `results/final-variants`, `results/final-task1` and `results/final`.
 
 ## Use of AI
 
@@ -212,14 +216,22 @@ More detail for each milestone: [docs/AI_USAGE.md](docs/AI_USAGE.md).
 ## Unfinished work and limits
 
 - **The full story did not run after the freeze.** The quota was used up. Its result is from before the freeze.
-- **Adaptive fails first when the provider has errors.** In the third Task 1 trial all four adaptive attempts used up their 20 calls, and three gave no answer. Gemini refused 8 to 13 of the 20 calls each time, and a refused call counts against our limit. In the two first briefs our own design made it worse: the coverage check did not recognise its own names for the parts and sent a finished brief back. It is not fixed, because the code is frozen.
-- **A blind spot in our scorer.** For Task 1 it looks for a quoted judgment only in one place. The adaptive system saves it in another, so it lost that point in every brief. With it, adaptive would have 24/29. The scores were not changed.
-- **Task 2, final block: attempted on 28 December, no result.** The test runner looked for the wrong file name and stopped after 101 model calls. Also, 3 of the 9 steps that built the history failed with provider errors. The memory row above is from before the freeze.
-- **So memory was never really tested.** The case `closed-files` was built for this: the documents are closed and the history is too long to read again. Its history was built, but its question was never asked.
-- **Known bug, found after the freeze.** `_built()` in `eval/blocks.py` looks for `*-99-*.sqlite`, but the file is named `99-long-ready.sqlite`. The fix is one line: `glob("99-*.sqlite")`. It is not applied, because the code is frozen. Without the fix, `python -m eval.blocks go` builds the history again each time (about 100 calls) and stops at the same place. It is in the test runner only: the product and the other results are not affected.
-- **The rollback test is weak.** Rollback of a prompt works, but the deliberately worse prompt scored the same as the good one, so our cases would not have noticed a harmful prompt.
+**On the frozen version, on which the final results ran:**
+
+- **Adaptive fails first when the provider has errors.** In the third Task 1 trial all four adaptive attempts used up their 20 calls, and three gave no answer. Gemini refused 8 to 13 of the 20 calls each time, and a refused call counts against our limit. In the two first briefs our own design made it worse: the coverage check did not recognise its own names for the parts and sent a finished brief back.
+- **The write gate had two gaps.** If the model called a newer court order "not material", the write went through. And an order that arrived between two approved sources was not seen. The reviewer forced both. No live run did either.
+- **No live run used a lesson.** Learning from earlier runs was built and tested without a model only.
+- **Faults in our scorer.** It looked for a quoted judgment in one place only, and it raised false warnings. A second version is shown beside the first. With it, adaptive has 24/29 in the clean Task 1 runs and the pipeline 41/44.
+- **Task 2, final block: no result.** The test runner looked for the wrong file name, and 3 of the 9 steps of the history had failed. So memory was never really tested: the case built for it, `closed-files`, was never asked.
+- **The rollback test was weak.** The deliberately worse prompt scored the same as the good one.
+- **The challenger called no conclusion wrong.** Code also failed to notice when a conclusion left out a checked claim against it (2 of 50 saved conclusions).
 - **A missed date.** The client gave a wrong hearing date (18 April instead of 20 April). None of the three workflows pointed it out.
-- **False alarms.** The audit reported a leak of a private note because four ordinary words matched. The answer checker reported invented court findings where the answer described earlier judgments, and in one brief a disputed point as "stated as a fact". All were left as they are, because the code was frozen.
+- **False alarms.** The audit reported a leak of a private note because four ordinary words matched.
+
+These were fixed in code on the branch `post-review`, each with a test. What the fixes do with the real model is measured in the post-review runs ([docs/POST_REVIEW_PLAN.md](docs/POST_REVIEW_PLAN.md)). The changes to the investigation are tested without a model only. The false alarm of the audit is not fixed.
+
+**In general:**
+
 - **The ablation says little**, and much of its second trial was lost to an overloaded provider (62 of 173 calls failed).
 - **No login.** A request says who asks. This is a system for one team on one computer.
 - **Not legal advice.** The library is the supplied one. A judgment outside it is reported as unavailable.

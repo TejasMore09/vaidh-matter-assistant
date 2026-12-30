@@ -23,6 +23,7 @@ import { QualityCost } from "../quality-cost";
 
 const PHASES: { id: Phase; name: string; what: string; border: string }[] = [
   { id: "final", name: "Final", what: "on the frozen version", border: "border-l-4 border-l-primary" },
+  { id: "post-review", name: "Post-review", what: "a later version, changed after a review; its cases had been seen before", border: "border-l-4 border-double border-l-input" },
   { id: "post-fix", name: "Post-fix", what: "before the freeze, repeated after a known fault was fixed", border: "border-l-4 border-dashed border-l-input" },
   { id: "development", name: "Round 1", what: "development, before the freeze", border: "border-l-4 border-dotted border-l-input" },
 ];

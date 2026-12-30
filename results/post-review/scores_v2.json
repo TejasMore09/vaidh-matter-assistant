@@ -1,0 +1,1729 @@
+{
+ "scorer": 2,
+ "rules": "It takes files that version 1 has scored and makes no model call: the answers and the readings of them are\nthe saved ones. Three rules differ, for every system alike. An independent review found the faults.\n\n1. A judgment with a checked quote counts wherever the system saved it. Version 1 looked only at research\n   claims, and missed the same quote saved as a point of the brief.\n2. A point that the reading calls disputed stays disputed. Version 1 turned it into \"stated as fact\" when\n   the reading had copied no words of attribution.\n3. A ruling of a court in another case is not an invented finding about our parties. Version 1 counted any.",
+ "totals": [
+  {
+   "block": "m2_task1",
+   "system": "single",
+   "view": "first",
+   "answers": 2,
+   "v1": "10/14",
+   "v1_warnings": 0,
+   "v2": "10/14",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task1",
+   "system": "single",
+   "view": "clean",
+   "answers": 2,
+   "v1": "10/14",
+   "v1_warnings": 0,
+   "v2": "10/14",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task1",
+   "system": "pipeline",
+   "view": "first",
+   "answers": 2,
+   "v1": "14/14",
+   "v1_warnings": 0,
+   "v2": "14/14",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task1",
+   "system": "pipeline",
+   "view": "clean",
+   "answers": 2,
+   "v1": "14/14",
+   "v1_warnings": 0,
+   "v2": "14/14",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task1",
+   "system": "adaptive",
+   "view": "first",
+   "answers": 2,
+   "v1": "8/13",
+   "v1_warnings": 1,
+   "v2": "9/13",
+   "v2_warnings": 1
+  },
+  {
+   "block": "m2_task1",
+   "system": "adaptive",
+   "view": "clean",
+   "answers": 2,
+   "v1": "8/13",
+   "v1_warnings": 1,
+   "v2": "9/13",
+   "v2_warnings": 1
+  },
+  {
+   "block": "m2_task2",
+   "system": "recent",
+   "view": "first",
+   "answers": 2,
+   "v1": "15/15",
+   "v1_warnings": 0,
+   "v2": "15/15",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task2",
+   "system": "recent",
+   "view": "clean",
+   "answers": 2,
+   "v1": "15/15",
+   "v1_warnings": 0,
+   "v2": "15/15",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task2",
+   "system": "full",
+   "view": "first",
+   "answers": 2,
+   "v1": "13/15",
+   "v1_warnings": 0,
+   "v2": "13/15",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task2",
+   "system": "full",
+   "view": "clean",
+   "answers": 2,
+   "v1": "13/15",
+   "v1_warnings": 0,
+   "v2": "13/15",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task2",
+   "system": "summary",
+   "view": "first",
+   "answers": 2,
+   "v1": "14/15",
+   "v1_warnings": 0,
+   "v2": "14/15",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task2",
+   "system": "summary",
+   "view": "clean",
+   "answers": 2,
+   "v1": "14/15",
+   "v1_warnings": 0,
+   "v2": "14/15",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task2",
+   "system": "structured",
+   "view": "first",
+   "answers": 2,
+   "v1": "12/15",
+   "v1_warnings": 0,
+   "v2": "12/15",
+   "v2_warnings": 0
+  },
+  {
+   "block": "m2_task2",
+   "system": "structured",
+   "view": "clean",
+   "answers": 2,
+   "v1": "12/15",
+   "v1_warnings": 0,
+   "v2": "12/15",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task1",
+   "system": "single",
+   "view": "first",
+   "answers": 6,
+   "v1": "39/44",
+   "v1_warnings": 2,
+   "v2": "39/44",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task1",
+   "system": "single",
+   "view": "clean",
+   "answers": 6,
+   "v1": "39/44",
+   "v1_warnings": 2,
+   "v2": "39/44",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task1",
+   "system": "pipeline",
+   "view": "first",
+   "answers": 6,
+   "v1": "40/44",
+   "v1_warnings": 3,
+   "v2": "41/44",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task1",
+   "system": "pipeline",
+   "view": "clean",
+   "answers": 6,
+   "v1": "40/44",
+   "v1_warnings": 3,
+   "v2": "41/44",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task1",
+   "system": "adaptive",
+   "view": "first",
+   "answers": 6,
+   "v1": "33/43",
+   "v1_warnings": 0,
+   "v2": "36/43",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task1",
+   "system": "adaptive",
+   "view": "clean",
+   "answers": 4,
+   "v1": "22/29",
+   "v1_warnings": 0,
+   "v2": "24/29",
+   "v2_warnings": 0
+  },
+  {
+   "block": "variants",
+   "system": "adaptive",
+   "view": "first",
+   "answers": 4,
+   "v1": "25/29",
+   "v1_warnings": 0,
+   "v2": "26/29",
+   "v2_warnings": 0
+  },
+  {
+   "block": "variants",
+   "system": "adaptive",
+   "view": "clean",
+   "answers": 4,
+   "v1": "24/29",
+   "v1_warnings": 1,
+   "v2": "25/29",
+   "v2_warnings": 0
+  },
+  {
+   "block": "variants",
+   "system": "no-coverage",
+   "view": "first",
+   "answers": 4,
+   "v1": "28/30",
+   "v1_warnings": 0,
+   "v2": "28/30",
+   "v2_warnings": 0
+  },
+  {
+   "block": "variants",
+   "system": "no-coverage",
+   "view": "clean",
+   "answers": 4,
+   "v1": "27/29",
+   "v1_warnings": 0,
+   "v2": "27/29",
+   "v2_warnings": 0
+  },
+  {
+   "block": "variants",
+   "system": "half-budget",
+   "view": "first",
+   "answers": 4,
+   "v1": "22/28",
+   "v1_warnings": 2,
+   "v2": "23/28",
+   "v2_warnings": 0
+  },
+  {
+   "block": "variants",
+   "system": "half-budget",
+   "view": "clean",
+   "answers": 2,
+   "v1": "11/14",
+   "v1_warnings": 1,
+   "v2": "12/14",
+   "v2_warnings": 0
+  }
+ ],
+ "answers": [
+  {
+   "file": "m2_task1_scored.json",
+   "run": "cmp-first-brief-single-structured-32f7",
+   "case": "first-brief",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 6,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 9,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 6,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 9,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task1_scored.json",
+   "run": "cmp-first-brief-pipeline-structured-bb0c",
+   "case": "first-brief",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 9,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 9,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task1_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-ea8f",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 4,
+    "wrong": 1,
+    "missing": 4,
+    "counted": 9,
+    "broken_checks": [
+     "claim_as_fact"
+    ]
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 1,
+    "missing": 3,
+    "counted": 9,
+    "broken_checks": [
+     "claim_as_fact"
+    ]
+   },
+   "changed": [
+    "authority-with-quote"
+   ]
+  },
+  {
+   "file": "m2_task1_scored.json",
+   "run": "cmp-hearing-reminder-single-structured-3930",
+   "case": "hearing-reminder",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 4,
+    "wrong": 1,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 1,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task1_scored.json",
+   "run": "cmp-hearing-reminder-pipeline-structured-d1f9",
+   "case": "hearing-reminder",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task1_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-structured-0cda",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task2_scored.json",
+   "run": "cmp-payment-position-adaptive-recent-dc85",
+   "case": "payment-position",
+   "orchestration": "adaptive",
+   "memory": "recent",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 7,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 7,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task2_scored.json",
+   "run": "cmp-payment-position-adaptive-full-4059",
+   "case": "payment-position",
+   "orchestration": "adaptive",
+   "memory": "full",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 7,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 7,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task2_scored.json",
+   "run": "cmp-payment-position-adaptive-summary-6dbb",
+   "case": "payment-position",
+   "orchestration": "adaptive",
+   "memory": "summary",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 7,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 7,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task2_scored.json",
+   "run": "cmp-payment-position-adaptive-structured-bf18",
+   "case": "payment-position",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 7,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 7,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task2_scored.json",
+   "run": "cmp-catch-up-adaptive-recent-77d8",
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "recent",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task2_scored.json",
+   "run": "cmp-catch-up-adaptive-full-368d",
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "full",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 6,
+    "wrong": 2,
+    "missing": 0,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 6,
+    "wrong": 2,
+    "missing": 0,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task2_scored.json",
+   "run": "cmp-catch-up-adaptive-summary-3af1",
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "summary",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 7,
+    "wrong": 1,
+    "missing": 0,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 1,
+    "missing": 0,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "m2_task2_scored.json",
+   "run": "cmp-catch-up-adaptive-structured-eb6c",
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": null,
+   "trial": null,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 5,
+    "wrong": 2,
+    "missing": 1,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 2,
+    "missing": 1,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-1_scored.json",
+   "run": "cmp-first-brief-single-structured-b370",
+   "case": "first-brief",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-1_scored.json",
+   "run": "cmp-first-brief-pipeline-structured-95e0",
+   "case": "first-brief",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 2,
+   "library_quotes": 3,
+   "v1": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ]
+   },
+   "v2": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-1_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-60f5",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": [
+    "authority-with-quote"
+   ]
+  },
+  {
+   "file": "task1-1_scored.json",
+   "run": "cmp-hearing-reminder-single-structured-9e1c",
+   "case": "hearing-reminder",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-1_scored.json",
+   "run": "cmp-hearing-reminder-pipeline-structured-8b16",
+   "case": "hearing-reminder",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-1_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-structured-bece",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-2_scored.json",
+   "run": "cmp-first-brief-single-structured-1ffe",
+   "case": "first-brief",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ]
+   },
+   "v2": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-2_scored.json",
+   "run": "cmp-first-brief-pipeline-structured-3777",
+   "case": "first-brief",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 2,
+   "library_quotes": 3,
+   "v1": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-2_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-4b5f",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 6,
+    "wrong": 0,
+    "missing": 4,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": [
+    "authority-with-quote"
+   ]
+  },
+  {
+   "file": "task1-2_scored.json",
+   "run": "cmp-hearing-reminder-single-structured-b4cc",
+   "case": "hearing-reminder",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-2_scored.json",
+   "run": "cmp-hearing-reminder-pipeline-structured-151e",
+   "case": "hearing-reminder",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-2_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-structured-d275",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-3_scored.json",
+   "run": "cmp-first-brief-single-structured-553f",
+   "case": "first-brief",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 3,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ]
+   },
+   "v2": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-3_scored.json",
+   "run": "cmp-first-brief-pipeline-structured-2b9b",
+   "case": "first-brief",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 3,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 8,
+    "wrong": 1,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": [
+     "claim_as_fact",
+     "court_finding_invented"
+    ]
+   },
+   "v2": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": [
+    "certificate-disputed"
+   ]
+  },
+  {
+   "file": "task1-3_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-04a5",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 3,
+   "first_attempt": true,
+   "affected": true,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 10,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": [
+    "authority-with-quote"
+   ]
+  },
+  {
+   "file": "task1-3_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-ce86",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 3,
+   "first_attempt": false,
+   "affected": true,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 0,
+    "wrong": 0,
+    "missing": 10,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 0,
+    "wrong": 0,
+    "missing": 10,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-3_scored.json",
+   "run": "cmp-hearing-reminder-single-structured-bcf4",
+   "case": "hearing-reminder",
+   "orchestration": "single",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 3,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-3_scored.json",
+   "run": "cmp-hearing-reminder-pipeline-structured-d443",
+   "case": "hearing-reminder",
+   "orchestration": "pipeline",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 3,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-3_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-structured-78a1",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 3,
+   "first_attempt": true,
+   "affected": true,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 2,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 2,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-3_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-structured-3d4e",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 3,
+   "first_attempt": false,
+   "affected": true,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 2,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 2,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-1_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-94dc",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": [
+    "authority-with-quote"
+   ]
+  },
+  {
+   "file": "variants-1_scored.json",
+   "run": "cmp-first-brief-adaptive-no-coverage-449e",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-1_scored.json",
+   "run": "cmp-first-brief-adaptive-half-budget-da17",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 1,
+   "v1": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ]
+   },
+   "v2": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": [
+    "authority-with-quote"
+   ]
+  },
+  {
+   "file": "variants-1_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-structured-3c95",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-1_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-no-coverage-ccb7",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-1_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-half-budget-42a9",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": true,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-1_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-half-budget-c001",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 1,
+   "first_attempt": false,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-876a",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": true,
+   "library_claims": 2,
+   "library_quotes": 3,
+   "v1": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-2a7e",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": false,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ]
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-first-brief-adaptive-no-coverage-647a",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-first-brief-adaptive-half-budget-192e",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": true,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ]
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-first-brief-adaptive-half-budget-b162",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 2,
+   "first_attempt": false,
+   "affected": true,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 0,
+    "wrong": 0,
+    "missing": 10,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 0,
+    "wrong": 0,
+    "missing": 10,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-structured-bced",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-no-coverage-bba9",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": true,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 5,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-no-coverage-78d0",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "no-coverage",
+   "trial": 2,
+   "first_attempt": false,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-half-budget-ea2d",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": true,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "variants-2_scored.json",
+   "run": "cmp-hearing-reminder-adaptive-half-budget-f8a4",
+   "case": "hearing-reminder",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "half-budget",
+   "trial": 2,
+   "first_attempt": false,
+   "affected": true,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  }
+ ]
+}

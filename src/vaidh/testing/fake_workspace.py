@@ -15,6 +15,12 @@ from vaidh.core.catalogue import dates_in
 
 from .fake_model import _section, call, sections
 
+LESSON = {
+    "text": "Name every part of the request in its own words before starting, and check each one at the end.",
+    "trigger": "short answer copy date task reminder",
+    "reason": "Parts were not named, the work was sent back, and it did not finish.",
+}
+
 
 def respond(request: dict[str, Any]) -> str:
     parts = sections(request["user"])
@@ -27,6 +33,8 @@ def respond(request: dict[str, Any]) -> str:
         return json.dumps(_commitments(parts))
     if module == "document_review":
         return json.dumps(_document_review(parts))
+    if module == "lessons":
+        return json.dumps({"lessons": [LESSON]})
     if module == "summary":
         body = " ".join(parts.values())
         return json.dumps({"summary": body[-1500:]})

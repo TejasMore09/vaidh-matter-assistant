@@ -1,0 +1,8 @@
+{
+ "frozen": "2026-12-30",
+ "why": "post-review case, before any run of it",
+ "files": {
+  "task4_quiet.json": "85facd05889079a8b2760a4f56e38a5ddb8aa25af0e6f77ec8d3044c2a72a7de",
+  "task4_mixed.json": "bcbf47acfeca20831c15173dd141555d21474973649b7571ec62fdada7bcb0df"
+ }
+}

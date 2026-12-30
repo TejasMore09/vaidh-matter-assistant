@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 
 import pytest
 from conftest import needs_data
 
 from eval import task4
+from vaidh.core.config import ROOT
 
 LABEL = {
     "expected": [
@@ -86,11 +90,14 @@ def test_the_cases_keep_the_documents_and_requests_of_the_story():
     whole = task4.load_story(task4.STORY)
     for name, case in task4.CASES.items():
         cut = task4.case_story(name)
-        assert cut.documents == whole.documents and cut.requests == whole.requests
-        assert cut.events[: case["keep"]] == whole.events[: case["keep"]]
+        assert cut.requests == whole.requests
+        assert whole.documents.items() <= cut.documents.items()
+        if not case.get("noise"):
+            assert cut.documents == whole.documents
+            assert cut.events[: case["keep"]] == whole.events[: case["keep"]]
         assert [w.event_id for w in cut.windows] == [case["window"]]
         kinds = [e.type for e in cut.events[case["keep"] - 2 :]]
-        assert name == "meeting" or {"tool_fault", "worker_restart"} <= set(kinds)
+        assert name in {"meeting", "quiet"} or {"tool_fault", "worker_restart"} <= set(kinds)
 
 
 @needs_data
@@ -213,3 +220,38 @@ def test_version_1_of_the_labels_is_kept_as_it_was():
     frozen = json.loads((first / "task4_frozen.json").read_text("utf-8"))["files"]
     for name, digest in frozen.items():
         assert task4.hashlib.sha256((first / name).read_bytes()).hexdigest() == digest
+
+
+# --- post-review: documents that do not matter --------------------------------------------------
+@needs_data
+def test_the_matched_pair_differs_from_notice_only_by_the_added_messages():
+    notice, mixed, quiet = (task4.case_story(n) for n in ("notice", "mixed", "quiet"))
+    plain = task4.label_file("E05", "task4_quiet.json")["irrelevant"]
+
+    def arrived(story):
+        return [d.document_id for e in story.events if e.event_id == "E05" for d in e.documents]
+
+    assert [d for d in arrived(mixed) if d not in plain] == arrived(notice)
+    assert sorted(set(arrived(mixed)) - set(arrived(notice))) == sorted(plain) == sorted(arrived(quiet))
+    assert mixed.events[5:] == notice.events[5:] and mixed.events[:4] == notice.events[:4]
+    old, new = task4.label_file("E05"), task4.label_file("E05", "task4_mixed.json")
+    assert all(old[k] == new[k] for k in ("expected", "noise", "neutral")), "what matters is as reviewed"
+    assert new["status"] == "unreviewed", "the added list was not reviewed by the author"
+
+
+@needs_data
+def test_adaptive_skips_what_does_not_matter_and_proactive_does_not(tmp_path):
+    """The real triage on the supplied starting state, with the scripted model."""
+    env = {**os.environ, "VAIDH_LLM_MODE": "fake", "VAIDH_RUNS": str(tmp_path), "PYTHONIOENCODING": "utf-8"}
+    found = {}
+    for workflow in ("proactive", "adaptive"):
+        command = [sys.executable, "-m", "eval.task4", "run", "mixed", "--from", "m3-story-to-e04"]
+        subprocess.run([*command, "--workflow", workflow], cwd=ROOT, env=env, check=True, capture_output=True)
+        found[workflow] = task4.score(tmp_path / f"m4-mixed-{workflow}-1")
+    windows = {name: line["window"] for name, line in found.items()}
+    assert windows["proactive"]["irrelevant_documents_reviewed"] == "4/4"
+    assert windows["adaptive"]["irrelevant_documents_reviewed"] == "0/4"
+    calls = {name: line["cost"]["window"]["calls"] for name, line in found.items()}
+    assert calls == {"proactive": 7, "adaptive": 3}
+    assert windows["adaptive"]["recall_before_the_next_request"] == "2/2", "and nothing that matters is lost"
+    assert all(line["recovery"]["recovered"] for line in found.values())

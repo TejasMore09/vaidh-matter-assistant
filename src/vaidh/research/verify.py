@@ -42,6 +42,20 @@ _TEXT = (
     r"|\bnotice|\bcertificate|\bcode\b|\bstatut|\bprovi|\bdeed|\bconstitution|\bcircular|\bdocument"
 )
 
+# A condition in the quoted words, and any wording in the claim that could carry one.
+_IF = (
+    r"(?<!even )(?<!as )\bif\b|\bunless\b|\bprovided that\b|\bsubject to\b|\bonly (?:when|where)\b"
+    r"|\bso long as\b"
+)
+_ANY_CONDITION = (
+    _IF + r"|\bwhere\b|\bwhen\b|\bwho\b|\bonce\b|\bwithout\b|\bexcept\b|\bprovided\b|\bin case\b|\bdepend"
+    r"|\babsence of\b|\bestablish|\bprove[sdn]?\b|\bshow[sn]?\b"
+)
+_ABSOLUTE = (
+    r"\b(?:never|always|every|all|any|must|cannot|only|whatever|whenever|regardless|automatically|absolutely"
+    r"|necessarily|inherently|completely)\b"
+)
+
 
 @dataclass(frozen=True)
 class Nli:
@@ -99,6 +113,21 @@ def speaker_problem(statement: str, speaker: str, source: str) -> str:
         return "the words are those of the court or authority below, and the claim does not say so"
     if speaker == "statute_or_document" and (has(_COURT_SAYS) or not has(_TEXT)):
         return "the words are quoted from a statute or a document, and the claim does not say so"
+    return ""
+
+
+def overreach(statement: str, quote: str, near: str) -> str:
+    """Why a claim may say more than its quote, or an empty string. Only a doubt: it is never enough to
+    refuse a claim. The claim is read once more with this doubt named, and that reading decides."""
+    said, words, around = search_form(statement), search_form(quote), search_form(near)
+    condition = re.search(_IF, words)
+    if condition and not re.search(_ANY_CONDITION, said):
+        clause = words[condition.start() : condition.start() + 200]
+        return f"The quoted words set a condition that the claim leaves out: {clause!r}. Does it matter here?"
+    known = set(re.findall(r"\w+", around))
+    added = sorted({w for w in re.findall(_ABSOLUTE, said) if w not in known})
+    if added:
+        return f"The claim says {', '.join(added)!r}. The text does not use this word. Does it go that far?"
     return ""
 
 

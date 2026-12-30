@@ -1,7 +1,7 @@
 // Adds up the measured rows the way results/SUMMARY.md says: a mean with the lowest and highest trial,
 // and no approach called better where trials overlap.
 
-export type Phase = "final" | "post-fix" | "development";
+export type Phase = "final" | "post-review" | "post-fix" | "development";
 
 export interface Row {
   section: string;
@@ -185,3 +185,7 @@ export function show(found: Spread | null, format: (value: number) => string = f
   const range = found.high > found.low ? ` (${format(found.low)} to ${format(found.high)})` : "";
   return format(found.mean) + range;
 }
+
+/** Where the scale of a chart of shares starts: the quarter below the lowest one, so that no empty part of
+ * the scale is drawn. */
+export const axisFloor = (shares: number[]) => Math.min(0.75, Math.max(0, Math.ceil(Math.min(...shares) * 4 - 1e-9) - 1) / 4);

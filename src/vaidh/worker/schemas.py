@@ -197,6 +197,7 @@ class Summary(BaseModel):
 class Lesson(BaseModel):
     text: str = Field(description="one general working rule")
     trigger: str = Field(description="three to eight words a request has when the rule applies")
+    reason: str = Field(description="what in the log this follows from, in general words")
 
 
 class Lessons(BaseModel):

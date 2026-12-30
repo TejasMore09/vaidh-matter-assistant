@@ -24,10 +24,15 @@ from typing import Any
 
 from vaidh.core.config import ROOT, RUNS_DIR
 from vaidh.core.db import TEMPORAL
-from vaidh.storyformat import Story, StoryEvent, load_story
+from vaidh.core.models import NewDocument
+from vaidh.storyformat import DocumentKey, Story, StoryEvent, document_key, load_story
+
+from . import states
 
 STORY = ROOT / "VAIDH_Agentic_AI_Data_230" / "story"
 LABELS = Path(__file__).parent / "labels" / "v2"  # version 1 is one folder up
+POST_REVIEW = Path(__file__).parent / "labels" / "post_review"
+NOISE = Path(__file__).with_name("noise_documents.json")
 STRATEGIES = ("reactive", "proactive", "adaptive")
 Row = dict[str, Any]
 
@@ -62,6 +67,24 @@ CASES: dict[str, dict[str, Any]] = {
         "action": "hearing-reminder-02",
     },
 }
+# Post-review: a matched pair for the choice that adaptive makes. Both start where `notice` starts, and four
+# ordinary messages arrive that change nothing: alone, or together with the documents of `notice`.
+CASES["quiet"] = {
+    "what": "only messages that change nothing arrive; the trial ends when the window closes",
+    "start_after": "E04",
+    "keep": 5,
+    "window": "E05",
+    "next": None,
+    "write": None,
+    "noise": "alone",
+    "labels": "task4_quiet.json",
+}
+CASES["mixed"] = {
+    **CASES["notice"],
+    "what": "as notice, with four messages between the documents that change nothing",
+    "noise": "added",
+    "labels": "task4_mixed.json",
+}
 
 
 # --- running ---------------------------------------------------------------------------------------
@@ -69,6 +92,8 @@ def case_story(name: str) -> Story:
     """The story cut to this case. The approved request is delivered twice at the end."""
     case, story = CASES[name], load_story(STORY)
     events = story.events[: case["keep"]]
+    if noise := case.get("noise"):
+        story, events = _with_noise(story, events, case["window"], noise == "added")
     if fault := case.get("fault"):
         write = {"intent_id": "hearing_reminder", "source_version": case["version"]}
         events.append(
@@ -89,6 +114,25 @@ def case_story(name: str) -> Story:
     return story.model_copy(update={"events": events, "windows": windows})
 
 
+def _with_noise(
+    story: Story, events: list[StoryEvent], at: str, keep: bool
+) -> tuple[Story, list[StoryEvent]]:
+    """The messages of noise_documents.json arrive with this event, each after one that was there already."""
+    given = json.loads(NOISE.read_text("utf-8"))["documents"]
+    place = {"org": "O1", "matter": "A", "visibility": "matter_shared", "label": "v1"}
+    extra = [NewDocument(**place, **d) for d in given]
+    keys = [DocumentKey.model_validate({"document_id": d.doc_id, "version": d.label}) for d in extra]
+    changed = []
+    for event in events:
+        if event.event_id == at:
+            old = event.documents if keep else []
+            mixed = [k for pair in zip(keys, [*old, *[None] * len(keys)], strict=False) for k in pair if k]
+            event = event.model_copy(update={"documents": mixed})
+        changed.append(event)
+    known = {**story.documents, **{document_key(d.doc_id, d.label): d for d in extra}}
+    return story.model_copy(update={"documents": known}), changed
+
+
 def _event(id_: str, trigger: Row, type_: str, **fields: Any) -> StoryEvent:
     return StoryEvent.model_validate(
         {"event_id": id_, "sequence": 100 + int(id_[1:]), "trigger": trigger, "type": type_, **fields}
@@ -97,6 +141,7 @@ def _event(id_: str, trigger: Row, type_: str, **fields: Any) -> StoryEvent:
 
 def saved_after(run: str, event: str) -> Path:
     """The newest state saved after `event` had been applied and its requests were served."""
+    states.ensure(run)
     found = sorted((RUNS_DIR / run / "snapshots").glob(f"*-{event}-served.sqlite"))
     if not found:
         raise SystemExit(f"{run} has no state saved after {event} was handled")
@@ -152,11 +197,12 @@ def rows(db: sqlite3.Connection, sql: str, *params: Any) -> list[Row]:
     return [dict(r) for r in db.execute(sql, params)]
 
 
-def label_file(window: str) -> Row:
-    """The frozen labels of a window. A label file that was changed after the freeze is refused."""
-    name = f"task4_{window.lower()}.json"
-    body = (LABELS / name).read_bytes()
-    frozen = json.loads((LABELS / "task4_frozen.json").read_text("utf-8"))["files"]
+def label_file(window: str, own: str | None = None) -> Row:
+    """The frozen labels of a window, or the own ones of a post-review case. A label file that was changed
+    after its freeze is refused."""
+    folder, name = (POST_REVIEW, own) if own else (LABELS, f"task4_{window.lower()}.json")
+    body = (folder / name).read_bytes()
+    frozen = json.loads((folder / "task4_frozen.json").read_text("utf-8"))["files"]
     if hashlib.sha256(body).hexdigest() != frozen[name]:
         raise SystemExit(f"{name} is not the frozen file")
     return json.loads(body)
@@ -473,7 +519,7 @@ def preserved(folder: Path, db: sqlite3.Connection, first: Path, window: str) ->
 def score(folder: Path) -> Row:
     trial = json.loads((folder / "trial.json").read_text("utf-8"))
     case = CASES[trial["case"]]
-    label = label_file(case["window"])
+    label = label_file(case["window"], case.get("labels"))
     run, _, shot = trial["started_from"].partition("/")
     first = RUNS_DIR / run / "snapshots" / shot
     same = hashlib.sha256(first.read_bytes()).hexdigest() == trial["start_sha256"]
@@ -494,6 +540,9 @@ def score(folder: Path) -> Row:
         report = json.loads((folder / "story.json").read_text("utf-8"))
         reviewed = rows(db, "SELECT uid, version, outcome, corrected FROM document_reviews")
         useful, needless = at_window["useful"], at_window["unnecessary"]
+        plain = label.get("irrelevant", [])
+        looked_at = [d for d in plain if any(r["uid"].endswith(f"/{d}") for r in reviewed)]
+        extra = {"irrelevant_documents_reviewed": _ratio(len(looked_at), len(plain))} if plain else {}
         return {
             **trial,
             "labels": f"version {label['version']}, {label['status']}",
@@ -503,6 +552,7 @@ def score(folder: Path) -> Row:
             "reason": report["reason"],
             "window": {
                 **_pick(window, "decision", "reason"),
+                **extra,
                 "reviewed": [
                     {
                         "document": r["uid"].rsplit("/", 1)[-1],

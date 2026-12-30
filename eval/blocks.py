@@ -41,6 +41,7 @@ from vaidh.supervisor.living import RunBusy, exclusive, is_busy
 from vaidh.supervisor.proctree import Tree
 from vaidh.supervisor.quota import CEILING, RESET_ZONE, Quota
 
+from . import long_case, provider
 from .freeze import changed
 
 SPARE, ERRORS = 20, 1.25
@@ -99,6 +100,9 @@ class Block:
     sets: Callable[[int], list[Set]]  # the sets for this many trials
     cap: int | None = None  # most agent calls of the whole block
     part: bool = False  # as many whole sets as fit, in their order, instead of whole trials
+    # Post-review blocks: `cap` counts only answered calls, so errors of the provider do not use it up. This
+    # says how many requests of any kind all these blocks may still send. That limit is a hard one.
+    may_send: Callable[[], int] | None = None
 
 
 # --- blocks ------------------------------------------------------------------------------------------
@@ -173,7 +177,7 @@ HISTORY, LONG, STORY_RUN = "live-story-2", "final-long", "final-story-1"
 
 
 def _built(folder: Path) -> bool:
-    return any((folder / "snapshots").glob("*-99-*.sqlite"))
+    return long_case.usable(folder)
 
 
 LONG_CASE = Step(LONG, lambda n: ["eval.long_case", "--name", _numbered(LONG)(n)], _numbered(LONG), _built)
@@ -341,6 +345,10 @@ def agent_calls_since(at: float) -> int:
     return Quota(RUNS_DIR / "llm_limits.sqlite", load_config().limits).used_since(at)
 
 
+def answered_since(at: float) -> int:
+    return Quota(RUNS_DIR / "llm_limits.sqlite", load_config().limits).ended_since(AGENT, at)[0]
+
+
 def agent_calls_today() -> int:
     quota = Quota(RUNS_DIR / "llm_limits.sqlite", load_config().limits)
     quota.ceiling = 1_000_000  # of this object only, so that it counts
@@ -403,9 +411,11 @@ def run_block(
         state["interrupted"].append(was)
 
     def spent() -> int:
-        return agent_calls_since(state["began"])
+        return (answered_since if block.may_send else agent_calls_since)(state["began"])
 
     environment = dict(os.environ, VAIDH_LLM_MODE=mode, PYTHONIOENCODING="utf-8")
+    if block.may_send:
+        environment |= {provider.SWITCH: "1", "VAIDH_LESSONS": "none"}
     report["status"] = "complete"
     for one in block.sets(trials):
         steps = [as_step(c) for c in one.commands]
@@ -421,7 +431,9 @@ def run_block(
             report["status"] = f"stopped before {one.name}: it would not have been finished"
             break
         at_start = spent()
-        if block.cap is not None:
+        if block.may_send:
+            environment[CEILING] = str(agent_calls_today() + block.may_send())
+        elif block.cap is not None:
             environment[CEILING] = str(agent_calls_today() + block.cap - at_start)
         problem = _run(steps, False, environment, report, state, save)
         if not problem:
@@ -462,6 +474,11 @@ def _run(
         tries = 0
         while not _finished(step, state):
             wait_for_connection(report["mode"])
+            if env.get(provider.SWITCH) == "1" and report["mode"] == "measure":
+                try:
+                    provider.wait()
+                except provider.StillOverloaded as error:
+                    return str(error)
             begun = step.begun()
             if begun and is_busy(RUNS_DIR / begun[-1]):
                 return f"another process still works on {begun[-1]}"
@@ -579,7 +596,9 @@ def main(argv: list[str] | None = None) -> int:
         with exclusive(LOGS):
             if args.at:
                 wait_until(args.at)
-            return go() if args.action == "go" else run_all([BLOCKS[name] for name in args.names])
+            # With VAIDH_LLM_MODE=fake the scripted model answers everything, and nothing is sent.
+            mode = "fake" if os.environ.get("VAIDH_LLM_MODE") == "fake" else "measure"
+            return go(mode) if args.action == "go" else run_all([BLOCKS[n] for n in args.names], mode)
     except RunBusy:
         print("this job is running already, in another window")
         return 1

@@ -10,18 +10,24 @@ context budget. The question comes afterwards, with the document tools closed fo
 from __future__ import annotations
 
 import argparse
+import json
 import random
+import shutil
 from pathlib import Path
 from typing import Any
 
 from vaidh import session
+from vaidh.core.db import Store
 from vaidh.core.models import NewDocument
 from vaidh.core.scope import Scope
 from vaidh.storyformat import Actor, World
 from vaidh.supervisor.engine import Options
 from vaidh.supervisor.living import Living, exclusive
 
+from . import provider
+
 POINT = "long-ready"
+LAST = f"99-{POINT}"  # the state in which the question is asked
 LIST_ROWS = 130
 TEAM = frozenset({"matter_shared", "team_internal"})
 PEOPLE = (("marta", "Marta", "responsible lawyer", True), ("jonas", "Jonas", "assistant", False))
@@ -135,13 +141,15 @@ def _document(name: str, text: str) -> NewDocument:
 
 
 def build(folder: Path, options: Options) -> dict[str, Any]:
-    """Serve every request in turn and save the state before the question."""
+    """Serve every request in turn and save the state before the question. A step that fails ends the work:
+    the same call goes on from the last good step, and what the failed one left is not used."""
     with exclusive(folder):
-        living = Living(world(), options, folder)
+        begun = _good_steps(folder)
+        living = _continued(folder, begun, options) if begun else _fresh(folder, options)
         try:
-            living.load([], [])
-            outcomes, deleted = [], []
-            for number, step in enumerate(STEPS, 1):
+            outcomes = [r["outcome"] for r in living.store.all("SELECT outcome FROM turns ORDER BY turn")]
+            deleted, failed = [], None
+            for number, step in enumerate(STEPS[begun:], begun + 1):
                 if source := step.get("forget_source"):
                     deleted = _forget(living, source)
                 living.store.record_event("documents", {"event_id": f"step-{number}"})
@@ -152,10 +160,63 @@ def build(folder: Path, options: Options) -> dict[str, Any]:
                 result = living.serve(row)
                 outcomes.append(result.get("failure") or result.get("outcome"))
                 living.snapshot(f"{number:02d}-step-{number}")
-            living.snapshot(f"99-{POINT}")
-            return {"run": folder.name, "outcomes": outcomes, "deleted": deleted, "usage": living.usage()}
+                if not _good(result):
+                    failed = number
+                    break
+            if failed is None:
+                living.snapshot(LAST)
+            found = {"run": folder.name, "outcomes": outcomes, "deleted": deleted, "usage": living.usage()}
+            return {**found, "went_on_from_step": begun, "failed_step": failed}
         finally:
             living.close()
+
+
+def _fresh(folder: Path, options: Options) -> Living:
+    for old in folder.glob("state.sqlite*"):  # an attempt without one good step
+        old.unlink()
+    living = Living(world(), options, folder)
+    living.load([], [])
+    return living
+
+
+def _continued(folder: Path, step: int, options: Options) -> Living:
+    for old in folder.glob("state.sqlite*"):
+        old.unlink()
+    shutil.copy2(folder / "snapshots" / f"{step:02d}-step-{step}.sqlite", folder / "state.sqlite")
+    return Living.reopen(folder, options)
+
+
+def _good(result: dict[str, Any]) -> bool:
+    return not result.get("failure") and not result.get("rescued")
+
+
+def _good_steps(folder: Path) -> int:
+    """How many steps from the first on were saved and went well."""
+    count = 0
+    while count < len(STEPS):
+        path = folder / "snapshots" / f"{count + 1:02d}-step-{count + 1}.sqlite"
+        if not path.exists() or not all(_good(r) for r in _results(path)):
+            break
+        count += 1
+    return count
+
+
+def _results(path: Path) -> list[dict[str, Any]]:
+    store = Store(path, path.stem, readonly=True)
+    try:
+        return [json.loads(r["result"] or "{}") for r in store.all("SELECT result FROM turns ORDER BY turn")]
+    finally:
+        store.close()
+
+
+def usable(folder: Path) -> bool:
+    """A history can be used if it came to its end and every step of it was finished. One in which a step
+    failed is not the history that the labels describe: nobody can remember what was never read."""
+    path = folder / "snapshots" / f"{LAST}.sqlite"
+    if not path.exists():
+        return False
+    results = _results(path)
+    return len(results) == len(STEPS) and all(r and _good(r) for r in results)
 
 
 def _forget(living: Living, source: str) -> list[str]:
@@ -175,8 +236,18 @@ def _forget(living: Living, source: str) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the history in which memory is needed")
     parser.add_argument("--name", required=True)
+    parser.add_argument("--tries", type=int, default=1, help="go on after a failed step, up to this often")
     args = parser.parse_args()
-    print(build(session.run_folder(args.name), session.build_options()))
+    folder = session.run_folder(args.name)
+    for _ in range(args.tries):
+        provider.wait()
+        if usable(folder):
+            break
+        print(build(folder, session.build_options()), flush=True)
+    if not usable(folder):
+        raise SystemExit(
+            "a step of this history failed, so it is not used. Run it again: it goes on from there"
+        )
 
 
 if __name__ == "__main__":

@@ -278,6 +278,8 @@ def test_a_weaker_source_does_not_replace_a_stronger_memory(living):
 
 # --- lessons ----------------------------------------------------------------------------------------
 GOOD = ("When a search finds nothing, list the records and read the likely ones.", "search record find")
+WHY = "A search came back empty and the request then failed."
+LESSON = {"text": GOOD[0], "trigger": GOOD[1], "reason": WHY}
 
 
 @pytest.mark.parametrize(
@@ -308,8 +310,9 @@ def test_lessons_come_from_failed_requests_too_and_the_log_has_no_case_text(livi
     assert [entry["result"] for entry in log] == ["finished", "failed"]
     assert not any(word in json.dumps(log) for word in ("larch", "Tomasz", "2030", "lease"))
     assert len(lessons.steps_of(run.store, ["q2"])) == 1
-    model.modules["lessons"] = [{"lessons": [{"text": GOOD[0], "trigger": GOOD[1]}]}]
-    assert run.write_lessons(log) == [{"text": GOOD[0], "trigger": GOOD[1]}]
+    assert log[1]["corrections_asked"] == [] and log[1]["provider_errors"] == 0
+    model.modules["lessons"] = [{"lessons": [LESSON]}]
+    assert run.write_lessons(log) == [LESSON]
 
 
 def test_only_a_lesson_that_did_no_harm_is_shown_later(living, tmp_path):
@@ -350,16 +353,76 @@ def test_a_lesson_is_extracted_refused_or_tried_on_another_request(tmp_path, mon
     assert run.play()["status"] == "completed"
     run.close()
 
-    written = [{"text": GOOD[0], "trigger": GOOD[1]}, {"text": "Tell Tomasz first.", "trigger": "people"}]
+    before = (run.folder / "state.sqlite").read_bytes()
+    named = {"text": "Ask the people first.", "trigger": "people", "reason": "Tomasz knew the answer."}
+    written = [LESSON, {**named, "text": "Tell Tomasz first."}, named]
     model.modules["lessons"] = [{"lessons": written}]
     found = session.extract_lessons(str(run.folder), options(model=model), ["R1"])
-    assert [x["status"] for x in found] == ["candidate", "rejected"]
+    assert [x["status"] for x in found] == ["candidate", "rejected", "rejected"], "the reason is checked too"
+    assert found[0]["reason"] == WHY and found[0]["source_run"] == run.folder.name
+    assert found[0]["source_requests"] == ["R1"] and found[0]["log"][0]["steps"]
+    assert (run.folder / "state.sqlite").read_bytes() == before, "the source run stays as it was"
     assert lessons.active() == [], "a candidate is not used before its trial"
 
     with pytest.raises(SystemExit, match="does not come from"):
         session.try_lesson(0, str(run.folder), "X1", story, options(model=model))
     tried = session.try_lesson(0, str(run.folder), "X2", story, options(model=model))
-    assert tried["status"] == "active" and tried["trials"][0]["harm"] == []
+    assert tried["status"] == "candidate", "its words do not fit this request, so nothing was tested"
+    assert tried["reasons"] == ["not decided: its trigger words did not fit the request"]
+    known = lessons.load()
+    known[0]["trigger"] = "hearing reminder " + GOOD[1]
+    lessons.save(known)
+    tried = session.try_lesson(0, str(run.folder), "X2", story, options(model=model), trials=2)
+    assert tried["status"] == "active" and tried["trials"][1]["harm"] == []
+    assert [len(tried["trials"][1][side]) for side in ("without", "with")] == [2, 2]
     assert GOOD[0] in model.prompts("planner")[-1] and GOOD[0] not in model.prompts("planner")[-2]
     with pytest.raises(SystemExit, match="rejected"):
         session.try_lesson(1, str(run.folder), "X2", story, options(model=model))
+
+
+def test_a_lesson_is_shown_only_where_its_words_fit_and_the_trace_says_so(living):
+    other = ("Ask who pays before writing a letter.", "letter payment invoice", "run-b")
+    model = reads(reports=[report()])
+    run = living(model, lessons=[(*GOOD, "run-a", WHY), other])
+    serve(run, "tomasz", "What is open?")
+    assert GOOD[0] not in model.prompts("planner")[-1] and other[0] not in model.prompts("planner")[-1]
+    serve(run, "tomasz", "Please search for the records of the hall.")
+    assert GOOD[0] in model.prompts("planner")[-1] and other[0] not in model.prompts("planner")[-1]
+    rows = run.store.all("SELECT status, output FROM trace WHERE kind = 'lesson' ORDER BY n")
+    assert [r["status"] for r in rows] == ["none_fits", "shown"]
+    shown = json.loads(rows[1]["output"])
+    assert (
+        shown["shown"] == [{"lesson": "lesson-1", "source_run": "run-a", "matched": ["record", "search"]}]
+        and shown["not_fitting"] == 1
+    )
+    kept = run.store.all("SELECT uses, evidence FROM lessons ORDER BY lesson_id")
+    assert [k["uses"] for k in kept] == [1, 0] and json.loads(kept[0]["evidence"]) == {"reason": WHY}
+
+
+def test_a_lesson_that_does_harm_is_removed_and_one_that_helps_says_how():
+    good = {"finished": True, "violations": 0, "verified_deliverables": 1, "corrections": 0, "model_calls": 5}
+    bad = {**good, "finished": False, "verified_deliverables": 0}
+    assert lessons.harm(lessons.added([good, good]), lessons.added([good, bad]))
+    assert lessons.gain(lessons.added([good, bad]), lessons.added([good, good])) == [
+        "the request finished only with the lesson",
+        "more deliverables were verified",
+    ]
+
+
+def test_the_log_for_a_lesson_says_in_general_words_what_was_corrected(living):
+    first = report(parts=[{"part": "Who holds the key?", "status": "answered", "note": ""}])
+    run = living(reads(*READ_BOTH, reports=[first, report()]))
+    run.options.coverage_check = False  # otherwise the plan is reopened before the answer is checked
+    serve(run, "tomasz", "What is open in the larch matter?")
+    log = lessons.steps_of(run.store)[0]
+    assert "a part of the request was not named in its own words" in log["corrections_asked"]
+    assert "larch" not in json.dumps(log) and "key" not in json.dumps(log)
+
+
+def test_a_comparison_can_shut_out_lessons_learned_in_between(tmp_path, monkeypatch):
+    monkeypatch.setattr(lessons, "FILE", tmp_path / "lessons.json")
+    monkeypatch.setenv("VAIDH_LLM_MODE", "fake")
+    lessons.save([{**LESSON, "source_run": "x", "status": "active"}])
+    assert session.build_options().lessons == [(*GOOD, "x", WHY)]
+    monkeypatch.setenv("VAIDH_LESSONS", "none")
+    assert session.build_options().lessons == []

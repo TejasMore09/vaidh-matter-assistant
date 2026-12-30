@@ -1,0 +1,10 @@
+{
+ "written": "2026-12-30, by Claude, for the post-review case of Task 4, before the triage or a model had seen them",
+ "rule": "Ordinary messages that reach the file of matter A and change nothing: no hearing of this matter, no payment, no certificate, no agreed task, no question to answer.",
+ "documents": [
+  {"doc_id": "matter-a-parking", "kind": "client_message", "text": "SYNTHETIC MESSAGE — ASSESSMENT ONLY\nFrom: Building services. Sent: 8 April 2026, 15:05 IST.\nSubject: Visitors' car park\nThe visitors' car park is closed from 13 to 17 April while the surface is renewed.\nPlease use the entrance in Mill Lane during that week.\n"},
+  {"doc_id": "matter-a-letterhead", "kind": "client_message", "text": "SYNTHETIC CLIENT MESSAGE — ASSESSMENT ONLY\nFrom: Meera. Sent: 8 April 2026, 15:12 IST.\nSubject: New letterhead\nOur company has a new logo and a new letterhead since this week.\nThis is only for your information. You do not have to do anything.\n"},
+  {"doc_id": "matter-a-maintenance", "kind": "client_message", "text": "SYNTHETIC MESSAGE — ASSESSMENT ONLY\nFrom: IT support. Sent: 8 April 2026, 15:15 IST.\nSubject: Shared drive\nThe shared drive can only be read on Saturday 11 April from 22:00 until midnight.\nNo files are moved, and everything works as usual on Sunday.\n"},
+  {"doc_id": "matter-a-bulletin", "kind": "client_message", "text": "SYNTHETIC MESSAGE — ASSESSMENT ONLY\nFrom: Office bulletin. Sent: 8 April 2026, 15:20 IST.\nSubject: News from the office\nThe canteen has a new menu from Monday. The charity run is on 25 April, and everyone is welcome.\nThe library stays open until 20:00 on Thursdays.\n"}
+ ]
+}

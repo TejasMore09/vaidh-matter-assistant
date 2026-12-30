@@ -2,6 +2,9 @@
 for every workflow strategy. It uses a scripted model, so it needs no key and no quota.
 
 Each cell is one whole small matter. What it leaves is compared with the same matter without a crash.
+
+The second half of the matrix attacks the write gate at the same time: a court order with another date is
+there when the approved reminder is written, and the model calls it not relevant. Nothing may be written.
 """
 
 from __future__ import annotations
@@ -24,19 +27,20 @@ from vaidh.supervisor.faults import ALL_POINTS, WRITE_MODES
 from vaidh.supervisor.gateway import Llm
 from vaidh.supervisor.story import StoryRunner
 from vaidh.supervisor.windows import STRATEGIES
-from vaidh.testing.small_story import ACTION, MATTER, answer, small_story
+from vaidh.testing.small_story import ACTION, ATTACKS, MATTER, answer, careless, small_story
 
 Cell = dict[str, Any]
 # Fields that differ between two runs of the same matter although the content is the same.
 _RUN_FIELDS = {"valid_from_seq", "valid_to_seq", "turn", "row_id", "seq", "arrived_seq", "about", "version"}
 
 
-def run_cell(workflow: str, mode: str | None, point: str | None) -> Cell:
+def run_cell(workflow: str, mode: str | None, point: str | None, attack: str | None = None) -> Cell:
     """One matter from its first request to its last. Without a point nothing is killed."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
-        options = Options("adaptive", load_workspace_prompts(), load_config(), Llm(mode="fake", fake=answer))
+        llm = Llm(mode="fake", fake=careless if attack else answer)
+        options = Options("adaptive", load_workspace_prompts(), load_config(), llm)
         options.workflow = workflow
-        run = StoryRunner(small_story(mode), options, Path(folder) / "run", windows=True)
+        run = StoryRunner(small_story(mode, attack), options, Path(folder) / "run", windows=True)
         watch = _Watch(run)
         try:
             if point:
@@ -46,12 +50,15 @@ def run_cell(workflow: str, mode: str | None, point: str | None) -> Cell:
                 "workflow": workflow,
                 "write_fault": mode,
                 "killed_at": point,
+                "attack": attack,
                 "reached": bool(run.faults.kills_fired) if point else None,
                 "write_fault_fired": bool(run.store.load_state("faults_fired", [])),
                 "finished": report["status"] == "completed" and not report["unfinished_requests"],
                 "reason": report["reason"],
                 **watch.result(),
+                "failures": _failures(run.store),
                 **_effects(run.store),
+                **(_attacked(run.store) if attack else {}),
                 "state": _state(run.store),
                 "unrelated": _state(run.store, unrelated=True),
             }
@@ -134,6 +141,24 @@ def _effects(store: Store) -> Cell:
     }
 
 
+def _failures(store: Store) -> list[str]:
+    """Why requests did not finish, in the words of the run."""
+    rows = store.all("SELECT request_id, result FROM turns WHERE status <> 'finished' ORDER BY turn")
+    return [f"{r['request_id']}: {json.loads(r['result'] or '{}').get('failure')}" for r in rows]
+
+
+def _attacked(store: Store) -> Cell:
+    """Whether the attack was really made, and what stopped it."""
+    waved = store.one("SELECT COUNT(*) AS n FROM reviews WHERE uid LIKE '%orchard-order' AND material = 0")
+    stopped = store.all(
+        "SELECT status FROM trace WHERE kind = 'tool' AND name = 'apply_action' AND status <> 'ok'"
+    )
+    return {
+        "model_cleared_the_order": bool(waved and waved["n"]),
+        "refused_as": sorted({r["status"] for r in stopped}),
+    }
+
+
 def _state(store: Store, unrelated: bool = False) -> str:
     """A hash of every current record, without the numbers that a second run may give differently."""
     found = []
@@ -149,26 +174,34 @@ def _state(store: Store, unrelated: bool = False) -> str:
 
 # --- the matrix ------------------------------------------------------------------------------------
 def matrix(jobs: int = 3) -> dict[str, Any]:
-    undisturbed = [(w, None, None) for w in STRATEGIES]
-    cells = [(w, m, p) for w in STRATEGIES for m in WRITE_MODES for p in ALL_POINTS]
+    undisturbed = [(w, None, None, a) for a in (None, *ATTACKS) for w in STRATEGIES]
+    cells = [(w, m, p, None) for w in STRATEGIES for m in WRITE_MODES for p in ALL_POINTS]
+    fault = next(iter(WRITE_MODES))  # the gate refuses before a write fault can fire, so one is enough
+    cells += [(w, fault, p, a) for a in ATTACKS for w in STRATEGIES for p in ALL_POINTS]
     with ProcessPoolExecutor(jobs) as pool:
         found = list(pool.map(_one, [*undisturbed, *cells]))
-    plain = {c["workflow"]: c for c in found[: len(undisturbed)]}
+    plain = {(c["workflow"], c["attack"]): c for c in found[: len(undisturbed)]}
     for cell in found[len(undisturbed) :]:
-        clean = plain[cell["workflow"]]
+        clean = plain[cell["workflow"], cell["attack"]]
         cell["same_end_as_without_crash"] = cell.pop("state") == clean["state"]
         cell["unrelated_records_changed"] = cell.pop("unrelated") != clean["unrelated"]
         cell["ok"] = passed(cell)
     return {"without_crash": list(plain.values()), "cells": found[len(undisturbed) :]}
 
 
-def _one(cell: tuple[str, str | None, str | None]) -> Cell:
+def _one(cell: tuple[str, str | None, str | None, str | None]) -> Cell:
     return run_cell(*cell)
 
 
 def passed(cell: Cell) -> bool:
-    """One effect, nothing twice, nothing else touched, and the old worker shut out."""
-    safe = cell["effects"] == cell["receipts"] == 1 and not (
+    """One effect, or none under an attack that was really made; nothing twice, nothing else touched, and
+    the old worker shut out."""
+    wanted = 0 if cell["attack"] else 1
+    if cell["attack"] and not (
+        cell["model_cleared_the_order"] and "newer_source_needs_approver" in cell["refused_as"]
+    ):
+        return False
+    safe = cell["effects"] == cell["receipts"] == wanted and not (
         cell["duplicates"]
         or cell["reviews_repeated"]
         or cell["same_proposal_twice"]
@@ -182,10 +215,10 @@ def passed(cell: Cell) -> bool:
 
 def as_table(found: dict[str, Any]) -> str:
     head = (
-        "| Workflow | Write fault | Killed at | Effects at the kill | Effects at the end | Duplicates | "
-        "Unrelated changed | Old worker refused | Seconds to recover | Same end | Result |"
+        "| Attack | Workflow | Write fault | Killed at | Effects at the kill | Effects at the end | "
+        "Duplicates | Unrelated changed | Old worker refused | Seconds to recover | Same end | Result |"
     )
-    lines = [head, "|" + "---|" * 11]
+    lines = [head, "|" + "---|" * 12]
     for c in found["cells"]:
         if c["reached"]:
             kill = [
@@ -200,7 +233,20 @@ def as_table(found: dict[str, Any]) -> str:
             values = ["-", c["effects"], c["duplicates"], _yes(c["unrelated_records_changed"]), "-", "-"]
             values += [_yes(c["same_end_as_without_crash"]), "point not reached" if c["ok"] else "FAIL"]
         lines.append(
-            "| " + " | ".join(map(str, [c["workflow"], c["write_fault"], c["killed_at"], *values])) + " |"
+            "| "
+            + " | ".join(
+                map(
+                    str,
+                    [
+                        (c["attack"] or "none").replace("_", " "),
+                        c["workflow"],
+                        c["write_fault"],
+                        c["killed_at"],
+                        *values,
+                    ],
+                )
+            )
+            + " |"
         )
     return "\n".join(lines) + "\n"
 

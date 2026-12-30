@@ -113,6 +113,26 @@ class Quota:
         finally:
             db.close()
 
+    def ended_since(self, model: str, at: float) -> tuple[int, int]:
+        """How many requests since a moment got an answer, and how many an error of the provider."""
+        db = self._open()
+        try:
+            query = "SELECT COALESCE(SUM(ok), 0), COUNT(*) FROM outcomes WHERE model = ? AND at >= ?"
+            answered, ended = db.execute(query, (model, at)).fetchone()
+            return int(answered), int(ended - answered)
+        finally:
+            db.close()
+
+    def last_ended_well(self, model: str, within: float) -> bool:
+        """Whether the newest request of the last `within` seconds was answered, or there was none."""
+        db = self._open()
+        try:
+            query = "SELECT ok FROM outcomes WHERE model = ? AND at > ? ORDER BY at DESC, rowid DESC LIMIT 1"
+            row = db.execute(query, (model, self.clock() - within)).fetchone()
+            return row is None or bool(row[0])
+        finally:
+            db.close()
+
     def paused(self, model: str) -> float:
         """Seconds until a new request may be sent, or 0 when provider errors do not cluster."""
         db = self._open()

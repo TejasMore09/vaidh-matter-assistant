@@ -6,6 +6,7 @@ Checks and effect share one BEGIN IMMEDIATE transaction, so nothing can change i
 from __future__ import annotations
 
 import json
+import sqlite3
 
 from vaidh.core.db import Store, now
 from vaidh.core.graph import document, is_current
@@ -13,6 +14,7 @@ from vaidh.core.models import ActionType, Payload, Receipt, SourceRef, canonical
 from vaidh.core.scope import Scope, strictest
 
 from .faults import Faults
+from .values import differences
 
 EFFECT_TABLE: dict[ActionType, str] = {"reminder": "calendar", "task": "tasks", "message": "outbox"}
 
@@ -91,8 +93,9 @@ def execute(
         # 4. Every source version the approver saw is still the current one.
         check_sources_current(store, approved.sources)
 
-        # 5. Nothing newer of equal or higher authority is unreviewed, or was reviewed as material.
-        check_newer_records(store, approved)
+        # 5. Nothing newer of equal or higher authority is unreviewed, was reviewed as material, or states
+        # another value than the approved one without an approver having seen it.
+        check_newer_records(store, approved, approvers)
 
         # 6. Effect, ledger row and trace row commit together.
         receipt = Receipt(
@@ -151,35 +154,73 @@ def check_sources_current(store: Store, sources: list[SourceRef]) -> None:
             raise Refused("source_changed", "an approved source has been replaced since the approval")
 
 
-def check_newer_records(store: Store, approved: ApprovedAction) -> None:
-    """A newer record of equal or higher authority blocks the write until a review finds it not
-    material. One found material blocks every approval that was given before the review."""
-    rows = [document(store, ref.uid, ref.version) for ref in approved.sources]
-    known = [row for row in rows if row is not None]
-    newer = store.all(
-        "SELECT d.uid, d.doc_id, r.material, r.seq FROM documents d LEFT JOIN reviews r ON r.review_id = "
-        "(SELECT MAX(review_id) FROM reviews WHERE uid = d.uid AND version = d.version) "
-        "WHERE d.org = ? AND d.matter = ? AND d.reviewed = 0 AND d.superseded_by IS NULL "
-        "AND d.version = (SELECT MAX(version) FROM documents WHERE uid = d.uid) "
-        "AND d.authority >= ? AND d.arrived_seq > ? ORDER BY d.arrived_seq",
-        approved.org,
-        approved.matter,
-        min(row["authority"] for row in known),
-        max(row["arrived_seq"] for row in known),
-    )
-    for row in newer:
-        if row["material"] is None:
+def check_newer_records(store: Store, approved: ApprovedAction, approvers: frozenset[str]) -> None:
+    """A newer record of equal or higher authority blocks the write until it is cleared. An allowed
+    approver clears it by naming it in this approval or an earlier one. A review by the model clears it
+    only together with `differences`, which compares the values. So the model alone never can."""
+    for row in newer_records(store, approved):
+        if _approver_saw(store, approved, approvers, row):
+            continue
+        reviews = store.all(
+            "SELECT material, seq FROM reviews WHERE uid = ? AND version = ?", row["uid"], row["version"]
+        )
+        if not reviews:
             raise Refused(
                 "newer_source_unreviewed",
                 "a newer record of equal or higher authority arrived and has not been reviewed",
                 row["uid"],
             )
-        if row["material"] and row["seq"] >= approved.seq:
+        if any(r["material"] and r["seq"] >= approved.seq for r in reviews):
             raise Refused(
                 "newer_source_material",
                 "a newer record was reviewed as material after this approval, so a new approval is needed",
                 row["uid"],
             )
+        if differs(store, approved, row):
+            raise Refused(
+                "newer_source_needs_approver",
+                "a newer record states something that this approval does not cover. A review cannot clear "
+                "it: an approver has to confirm, on a proposal that names that record among its sources",
+                row["uid"],
+            )
+
+
+def newer_records(store: Store, approved: ApprovedAction) -> list[sqlite3.Row]:
+    """Current records of the matter that arrived after the oldest source version this approval rests on,
+    and that no weaker source could outrank. One between two approved sources is among them."""
+    rows = [document(store, ref.uid, ref.version) for ref in approved.sources]
+    known = [row for row in rows if row is not None]
+    if not known:
+        return []  # `check_sources_current` refuses an approval whose sources do not exist
+    newer = store.all(
+        "SELECT * FROM documents d WHERE d.org = ? AND d.matter = ? AND d.superseded_by IS NULL "
+        "AND d.version = (SELECT MAX(version) FROM documents WHERE uid = d.uid) "
+        "AND d.authority >= ? AND d.arrived_seq > ? ORDER BY d.arrived_seq",
+        approved.org,
+        approved.matter,
+        min(row["authority"] for row in known),
+        min(row["arrived_seq"] for row in known),
+    )
+    named = {(ref.uid, ref.version) for ref in approved.sources}
+    return [row for row in newer if (row["uid"], row["version"]) not in named]
+
+
+def differs(store: Store, approved: ApprovedAction, row: sqlite3.Row) -> list[str]:
+    rows = [document(store, ref.uid, ref.version) for ref in approved.sources]
+    return differences(approved.payload.fields, [r["text"] for r in rows if r is not None], row["text"])
+
+
+def _approver_saw(
+    store: Store, approved: ApprovedAction, approvers: frozenset[str], row: sqlite3.Row
+) -> bool:
+    """Whether an allowed approver had this version before them when, or before, they approved this action.
+    A later approval of something else says nothing about this one."""
+    for other in store.all("SELECT * FROM approvals WHERE seq <= ?", approved.seq):
+        if other["approver"] in approvers and (other["org"], other["matter"]) == (row["org"], row["matter"]):
+            refs = {(s["uid"], s["version"]) for s in json.loads(other["source_versions"])}
+            if (row["uid"], row["version"]) in refs:
+                return True
+    return False
 
 
 def _check_owner(actor: Scope, approvals: list[ApprovedAction]) -> None:

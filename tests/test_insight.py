@@ -136,7 +136,7 @@ def test_it_agrees_with_the_write_gate_about_every_approval(matter, name, kind, 
         approval = writegate.ApprovedAction(dict(row))
         try:
             writegate.check_sources_current(matter.store, approval.sources)
-            writegate.check_newer_records(matter.store, approval)
+            writegate.check_newer_records(matter.store, approval, frozenset())
         except writegate.Refused:
             refused.add(approval.action_id)
     assert told == refused == lost

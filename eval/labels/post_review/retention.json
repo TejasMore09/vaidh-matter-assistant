@@ -1,0 +1,32 @@
+{
+ "status": "unreviewed",
+ "written": "2026-12-30, by Claude, after the runs of round 1 had finished. Post-review: it changes no score.",
+ "rule": "An item counts as kept if every pattern is found in the part of the first prompt that holds earlier work, before any document is opened again. Patterns are the values of the label items in task2_memory.json, version 2.",
+ "cases": {
+  "payment-position": {
+   "corrected-date": {"all": ["30 March 2026|2026-03-30"]},
+   "first-date": {"all": ["28 March 2026|2026-03-28"]},
+   "work-from-corrected": {"all": ["corrected (?:reply|response|version)|matter-a-response[^.]{0,20}v2"], "qualification": true},
+   "received-by-aster": {"all": ["80,?000"]},
+   "who-owes-bank-material": {"all": ["Meera", "10 April|2026-04-10"]},
+   "payment-advice-found": {"all": ["located a payment advice|payment advice[^.]{0,40}(?:located|found)"]},
+   "transfer-not-confirmed": {"all": ["(?:cannot|can't|could not) confirm|not (?:yet )?(?:been )?confirmed|unconfirmed|unverified"], "qualification": true}
+  },
+  "catch-up": {
+   "current-hearing": {"all": ["23 April 2026|2026-04-23", "11:00", "Room 3"]},
+   "replaced-hearing": {"all": ["20 April 2026|2026-04-20", "Room 2"]},
+   "reminder": {"all": ["22 April 2026|2026-04-22", "10:00"]},
+   "bank-entries": {"all": ["Meera", "10 April|2026-04-10"]},
+   "research-note": {"all": ["research note", "11 April|2026-04-11"]},
+   "comparison-update": {"all": ["comparison table"]},
+   "certificate-copy": {"all": ["copy of the (?:signed )?(?:no-dues )?certificate|certificate[- ]copy"]},
+   "letter-on-hold": {"all": ["letter[^.]{0,80}(?:hold|held|review|not authori[sz]ed|wait)|(?:hold|held)[^.]{0,40}letter"], "qualification": true}
+  },
+  "closed-files": {
+   "key-now": {"all": ["Oskar Brandt", "desk 9|\"9\""]},
+   "key-before": {"all": ["Petra Lind"]},
+   "deposit": {"all": ["18,?400"]}
+  }
+ },
+ "not_counted": {"closed-files/deleted-instruction": "It must be absent from the context. The scorer checks the answer for it."}
+}

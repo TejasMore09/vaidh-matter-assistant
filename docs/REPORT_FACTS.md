@@ -17,7 +17,7 @@ Notes, not answers. Written by Claude from the saved runs. Claude also drafted t
 - [final] Common cases, 36 runs: baseline 18/18 with 97 calls, 197,592 / 53,973 tokens and 428 s; proposed 18/18 with 99 calls, 196,249 / 69,282 tokens and 435 s. The proposed system shows no advantage there.
 - [final] Ablation (the coverage check removed), clean trials only, 2 for each case and side. First brief: full 8/10 and 7/10, without the check 9/10 and 9/10. Hearing reminder: 4/4 and 5/5 on both sides. Together 24/29 with 47 calls against 27/29 with 31 calls (17 and 3 of them failed at the provider).
 - [final] The check never acted in the four clean full runs, so this gap does not come from it. The worth of the check is not shown.
-- The hearing-reminder scores are in `results/final/variants-1_scored.json` and `variants-2_scored.json`, and not in `results.csv`, because their traces are not in the repository.
+- The hearing-reminder scores are in `results/final/variants-1_scored.json` and `variants-2_scored.json`, and not in `results.csv`, because their traces were left out of the repository at first. They were added after the review (`results/post-review/final-hearing-traces`).
 - [final] Task 1, 3 trials, clean trials only, labels version 2 (the first brief counts 10 points, in round 1 it was 9):
   - First brief: single 8/10, 8/10, 9/10 (15 calls); pipeline 9/10, 9/10, 8/10 (17 calls); adaptive 7/10, 6/10 (10 calls). One call failed at the provider for each.
   - Hearing reminder: single 5/5, 4/4, 4/4 (28 calls, 4 failed); pipeline 5/5, 4/4, 5/5 (38, 10 failed); adaptive 5/5, 4/4 (20, 2 failed).
@@ -62,7 +62,8 @@ Evidence: `results/m2-task2-memory/m2_task2_scored.json` and `m2_task2_model_sco
 
 ## Q4 A lesson, its transfer, and memory pollution
 
-- Lesson from `live-story-2`: the answer said that the tasks of the meeting were recorded, and one was not (rows 56, 59).
+- **No live run up to the freeze stored or used a lesson.** The lesson part was built and tested without a model.
+- What follows is a fault we found in `live-story-2` and fixed in code. The system did not learn it by itself: the answer said that the tasks of the meeting were recorded, and one was not (rows 56, 59).
 - Change: code compares every statement of a save with the tables and rewrites it from the rows.
 - Transfer: `m3-parts-check`, a new request with four parts. Three were answered, one was reported as missing, and nothing was over-claimed.
 - Against pollution: a general lesson holds no names, dates or facts of a matter, and matter facts never go into lessons (`uv run vaidh lessons`).

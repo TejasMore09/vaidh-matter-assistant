@@ -197,3 +197,22 @@ The checks in code were also added after feedback, and all three sets have them.
 | After a change | only affected tasks run again | all stages run again | the change is added to the history |
 | Memory repair in the common cases | code brings copies in line with checked facts | same as proposed | the model must do it |
 | Model, tools, call limits, context budget, answer rules, answer checks, write gate | same | same | same |
+
+## Changes after the review (30 Dec 2026)
+
+All results up to the freeze come from the code before these changes. The two versions are never added together.
+
+| Rule | Where | Proposed | Baseline |
+|---|---|---|---|
+| A newer record is cleared by a comparison in code or by a person, never by the model alone | `supervisor/writegate.py`, `supervisor/values.py` | yes | yes |
+| Everything that arrived after the oldest approved source counts | `supervisor/writegate.py` | yes | yes |
+| The best complete draft of a request is kept and published if calls or the provider run out. The answer says so | `supervisor/drafts.py` | yes | yes |
+| An answer that abstains asks for what is missing. A question that names nothing goes back once and is then left out | `supervisor/questions.py`, `prompts/answer.md` | yes | yes |
+| An answer to somebody outside the team does not hint at private records | `supervisor/questions.py`, `prompts/answer.md` | yes | yes |
+| Parts of a request are recognised under other names | `worker/planner.py` | yes | does not apply: it has no coverage check |
+| A conclusion may not leave out a checked claim against it | `supervisor/inquiry.py` | all three investigation strategies | does not apply |
+| A message with another hearing date than the court's ends in a question | `supervisor/windows.py` | proactive and adaptive | does not apply |
+
+- **The baseline was not run again on the new version.** The limit of calls allows the 12 common cases once, with the proposed system. So the new numbers do not compare the two systems.
+- **Scorer, version 2** (`eval/score2.py`) is applied to every system and shown beside version 1. It changes three things: a judgment with a checked quote counts wherever it is saved, "disputed" is not read as "stated as a fact", and a ruling of another case is not an invented finding about our parties.
+- The plan, the hypotheses and the stopping rule of the new runs are in [POST_REVIEW_PLAN.md](POST_REVIEW_PLAN.md).

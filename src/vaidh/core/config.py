@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import tomllib
 from pathlib import Path
 from typing import Literal
@@ -10,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "config" / "default.toml"
-RUNS_DIR = ROOT / "runs"
+RUNS_DIR = Path(os.environ.get("VAIDH_RUNS") or ROOT / "runs").resolve()  # another place for dry runs
 
 LlmMode = Literal["live", "measure", "record", "replay", "fake"]
 SENDS = frozenset({"live", "measure", "record"})  # modes that need a key and count against the quota

@@ -542,6 +542,9 @@ def _verdicts(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[s
         body.pop("look_at", None)
         if voice["problem"] and said and (verdict in {"supported", "partly"} or voice["original_source"]):
             decision = _correct_speaker(body, voice, said or {}, decision, last)
+        doubt = ""
+        if decision == "supported" and not last and (doubt := _overreach(ctx, inquiry, body)):
+            body["look_at"], decision = doubt, "look_again"
         check = {
             "statement": body["statement"],
             "context": "wide" if last else "near",
@@ -551,6 +554,7 @@ def _verdicts(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dict[s
             "speaker": voice["speaker"],
             "original_source": voice["original_source"],
             "speaker_problem": voice["problem"],
+            **({"overreach": doubt} if doubt else {}),
             "decision": decision,
         }
         body["checks"] = [*body["checks"], check]
@@ -598,6 +602,14 @@ def _voice(
         # Without quotation marks this is only a doubt. The second reading settles it.
         problem = f"the paragraph reports an earlier ruling just before them: {told[0]['said_as'][-200:]}"
     return {"speaker": speaker, "original_source": source, "problem": problem}
+
+
+def _overreach(ctx: ToolContext, inquiry: int, body: dict[str, Any]) -> str:
+    """A doubt whether the claim says more than its quotes. A condition counts only if every quote has one."""
+    sources = contexts(ctx, inquiry, body["evidence"], NEAR)
+    near = " ".join(s["surrounding_text"] for s in sources)
+    doubts = [verify.overreach(str(body["statement"]), s["quote"], near) for s in sources]
+    return doubts[0] if doubts and all(doubts) else ""
 
 
 def _correct_speaker(
@@ -686,6 +698,11 @@ def conclusion_problems(ctx: ToolContext, inquiry: int, message: dict[str, Any])
             problems.append(f"{name} is called settled, but it has contrary claims or one judgment only")
         if c.get("issue") not in rows:
             problems.append(f"{name} belongs to no saved issue")
+        if left_out := opposing(ctx, inquiry, _dicts(message, "conclusions"), c):
+            problems.append(
+                f"{name} does not mention {', '.join(left_out)}, verified and pointing the other way on the "
+                "same issue. Name it in `contrary` and say what it limits, or change the conclusion"
+            )
     covered = {c.get("issue") for c in _dicts(message, "conclusions")}
     answered = {a.get("challenge") for a in _dicts(message, "challenge_answers")}
     for item, row in rows.items():
@@ -694,6 +711,34 @@ def conclusion_problems(ctx: ToolContext, inquiry: int, message: dict[str, Any])
         if row["type"] == "challenge" and row["status"] == "open" and item not in answered:
             problems.append(f"challenge {item} is not answered")
     return problems + unknown_cases(ctx, inquiry, str(message.get("answer") or ""))
+
+
+def opposing(
+    ctx: ToolContext, inquiry: int, conclusions: list[dict[str, Any]], conclusion: dict[str, Any]
+) -> list[str]:
+    """Verified claims on the issue of a one-sided conclusion that point the other way and that no conclusion
+    on this issue mentions."""
+    known = {f["claim"]: f for f in findings(ctx, inquiry) if f["status"] == "supported"}
+    sides = {known[c]["side"] for c in conclusion.get("claims") or [] if c in known} - {"background"}
+    against = {"against", "qualifies"} if sides == {"for"} else {"for"} if sides == {"against"} else set()
+    issue = conclusion.get("issue")
+    named = {
+        x
+        for c in conclusions
+        if c.get("issue") == issue
+        for x in [*(c.get("claims") or []), *(c.get("contrary") or [])]
+    }
+    return [c for c, f in known.items() if f["issue"] == issue and f["side"] in against and c not in named]
+
+
+def _weight(ctx: ToolContext, inquiry: int, issue: Any) -> list[tuple[Any, ...]]:
+    """What the conclusions on an issue amount to, without their wording."""
+    found = [body_of(r) for r in current(ctx, inquiry, "conclusion")]
+    return [
+        (b.get("strength"), sorted(b.get("contrary") or []), sorted(b.get("claims") or []))
+        for b in found
+        if b.get("issue") == issue
+    ]
 
 
 def _settled(ctx: ToolContext, inquiry: int, conclusion: dict[str, Any]) -> bool:
@@ -736,6 +781,7 @@ def _conclusions(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dic
     good = {f["claim"] for f in findings(ctx, inquiry) if f["status"] == "supported"}
     facts = {r["item"] for r in current(ctx, inquiry, "fact") if r["status"] == "active"}
     issues = {r["item"] for r in current(ctx, inquiry, "issue")}
+    earlier = {issue: _weight(ctx, inquiry, issue) for issue in issues}
     for c in _dicts(message, "conclusions"):
         if c.get("issue") not in issues:
             continue
@@ -743,6 +789,8 @@ def _conclusions(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dic
         body["claims"] = [x for x in c.get("claims") or [] if x in good]
         body["contrary"] = [x for x in c.get("contrary") or [] if x in good and x not in body["claims"]]
         body["facts"] = [x for x in c.get("facts") or [] if x in facts]
+        # The model was told once. What it still leaves out is added here, and it counts against "settled".
+        body["contrary"] += opposing(ctx, inquiry, _dicts(message, "conclusions"), c)
         if not body["claims"]:
             body["strength"] = "open"
         elif c.get("strength") == SETTLED and not _settled(ctx, inquiry, body):
@@ -765,8 +813,13 @@ def _conclusions(ctx: ToolContext, inquiry: int, message: dict[str, Any]) -> dic
     for answer in _dicts(message, "challenge_answers"):
         row = _get(ctx, inquiry, str(answer.get("challenge")))
         if row and row["type"] == "challenge" and row["status"] == "open":
-            body = {**body_of(row), "answer": answer.get("why")}
-            save(ctx, inquiry, "challenge", row["item"], body, str(answer.get("result")), _links(ctx, row))
+            body = {**body_of(row), "answer": answer.get("why"), "said": answer.get("result")}
+            target = _get(ctx, inquiry, str(body.get("target")))
+            issue = body_of(target).get("issue") if target else None
+            result = str(answer.get("result"))
+            if earlier.get(issue) and earlier[issue] != _weight(ctx, inquiry, issue):
+                result = "reopened"  # the conclusion changed, whatever the model calls it
+            save(ctx, inquiry, "challenge", row["item"], body, result, _links(ctx, row))
     for gap in _dicts(message, "gaps"):
         _save_gap(ctx, inquiry, gap)
     return {"problems": [], "conclusions": shown(ctx, inquiry, "conclusion")}

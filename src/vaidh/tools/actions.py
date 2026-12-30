@@ -74,7 +74,7 @@ def approval_status(ctx: ToolContext, approval: ApprovedAction) -> tuple[str, st
     """What the write gate would say about this approval now."""
     try:
         writegate.check_sources_current(ctx.store, approval.sources)
-        writegate.check_newer_records(ctx.store, approval)
+        writegate.check_newer_records(ctx.store, approval, ctx.approvers)
     except Refused as refused:
         return "needs_approval", refused.detail
     return "approved", "a current approval covers exactly this action"

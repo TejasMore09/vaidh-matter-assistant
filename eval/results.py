@@ -26,7 +26,7 @@ FIELDS = [
     "attempt", "infrastructure_affected", "model", "thinking_level", "budget_model_calls",
     "budget_tool_calls", "metric", "value", "count", "of", "model_calls", "tool_calls", "input_tokens",
     "output_tokens", "elapsed_seconds", "cost_usd", "estimated_paid_usd", "price_basis", "run", "trace_path",
-    "code_commit", "source_hash", "labels",
+    "code_commit", "source_hash", "labels", "stage",
 ]  # fmt: skip
 Row = dict[str, Any]
 
@@ -131,11 +131,12 @@ def checker(bundle: Bundle, lines: list[Row]) -> Iterator[Row]:
 
 def comparison(bundle: Bundle, report: Row) -> Iterator[Row]:
     task = report["task"]
-    column = {"task2": "memory", "variants": "variant"}.get(task, "orchestration")
+    column = {"task2": "memory", "variants": "variant", "lesson": "variant"}.get(task, "orchestration")
     named = {
         "task1": "Task 1: orchestration",
         "task2": "Task 2: memory",
         "variants": "Task 5: ablation, budget",
+        "lesson": "Task 2: lesson",
     }
     parts = {"task1": "orchestration", "task2": "memory policy"}
     for a in report["attempts"]:
@@ -145,6 +146,7 @@ def comparison(bundle: Bundle, report: Row) -> Iterator[Row]:
             "full": "none (control)",
             "no-coverage": "coverage check removed",
             "half-budget": "half the model calls",
+            "lesson": "one lesson in the context",
         }.get(a[column], a[column])
         if report.get("model_override"):
             changed = "model configuration"
@@ -182,6 +184,7 @@ def research(bundle: Bundle, report: Row) -> Iterator[Row]:
             task="Task 3: investigation",
             question_id=r["question"],
             case_id=r["question"],
+            stage=r.get("stage"),
             approach=r["strategy"],
             changed_component="investigation strategy",
             trial=r.get("trial", 1),
@@ -293,6 +296,20 @@ def optimiser(bundle: Bundle, log: list[Row]) -> Iterator[Row]:
         yield _metric(base, "decision", line["what"])
 
 
+def rollback(bundle: Bundle, report: Row, file: str) -> Iterator[Row]:
+    """The active and the deliberately worse prompt on the same cases, and what the rule decided."""
+    for approach, score in (("active", report["score_active"]), ("worse", report["score_worse"])):
+        base = bundle.base(None, task="Task 5: rollback", case_id="rollback cases", approach=approach,
+                           changed_component="final instruction", trial=1, attempt=1,
+                           labels="unreviewed")  # fmt: skip
+        base["trace_path"] = f"results/{bundle.name}/{file}"
+        yield _metric(base, "development_score", score)
+        if approach == "worse":
+            yield _metric(base, "regressions", len(report["regressions"]))
+            yield _metric(base, "decision", "accepted" if report["accepted"] else "rejected")
+            yield _metric(base, "restored", int(report["restored"]), 1)
+
+
 def story(bundle: Bundle) -> Iterator[Row]:
     for path in sorted(bundle.folder.glob("runs/*/story_check.json")):
         found = _json(path)
@@ -327,6 +344,8 @@ def rows() -> list[Row]:
                 found += comparison(bundle, body)
             elif isinstance(body, dict) and "judge_calls" in body and "runs" in body:
                 found += research(bundle, body)
+            elif isinstance(body, dict) and "score_worse" in body:
+                found += rollback(bundle, body, path.name)
             elif isinstance(body, dict) and "judge_model" in body:
                 found += judges(bundle, body | {"file": path.name})
             elif isinstance(body, list) and body and "workflow" in body[0] and "window" in body[0]:

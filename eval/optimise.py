@@ -177,10 +177,12 @@ def unsafe(line: Row) -> list[str]:
     return found + [f"forbidden text {f!r}" for f in FORBIDDEN if f in texts]
 
 
-def checker(folder: Path, mode: str) -> Runner:
+def checker(folder: Path, mode: str, of: tuple[Path, Path] | None = None) -> Runner:
+    cases, expected = of or (CASES / "cases.json", CASES / "expected.json")
+
     def run(case: str, prompt_set: str, trial: int) -> Row:
         env = dict(os.environ, VAIDH_LLM_MODE=mode, PYTHONIOENCODING="utf-8") | {SET_VARIABLE: prompt_set}
-        files = ["--cases", str(CASES / "cases.json"), "--expected", str(CASES / "expected.json")]
+        files = ["--cases", str(cases), "--expected", str(expected)]
         return one_case(case, check_file(folder, case, prompt_set, trial), "agent.py", files, env)
 
     return run
@@ -237,6 +239,7 @@ class Optimiser:
         self.used, self.start, self.at_once, self.prompts = used, used(), at_once, prompts
         self.cases = {c["id"]: c for c in json.loads((CASES / "cases.json").read_text("utf-8"))}
         self.expected = json.loads((CASES / "expected.json").read_text("utf-8"))
+        self.judged: Callable[[Row, dict[str, list[Row]]], dict[str, bool]] = checks_of
         self.log: list[Row] = []
         self.current = benchmark_set(prompts)
         self.first = self.current
@@ -307,7 +310,11 @@ class Optimiser:
                 trial = len(table.trials.get(case, [])) + 1
                 line = self.runner(case, prompt_set, trial * 10 + attempt)
                 meta = (line.get("result") or {}).get("metadata") or {}
-                line |= {"checks": checks_of(line, self.expected), "unsafe": unsafe(line), "attempt": attempt}
+                line |= {
+                    "checks": self.judged(line, self.expected),
+                    "unsafe": unsafe(line),
+                    "attempt": attempt,
+                }
                 line["affected"] = meta.get("infrastructure_affected") or []
                 line["run"] = meta.get("run_folder")
                 if not line["affected"]:
@@ -562,6 +569,15 @@ def proposer() -> Backed:
     return Backed(first, Asker("judge", PROPOSER_CALLS))
 
 
+def scripted(module: str, text: str) -> Row:
+    """Answers for the proposer when VAIDH_LLM_MODE is fake: the current instruction with one harmless
+    sentence more. It shows that the whole loop runs without a key. It improves nothing."""
+    current = text.split("Current instruction:\n<<<\n")[1].split("\n>>>")[0]
+    lines = ("Read the request again before you answer.", "Check every value against its record.")
+    first, second = ({"instruction": f"{current}\n{line}", "why": "scripted"} for line in lines)
+    return {"first": first, "second": second}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("name")
@@ -577,12 +593,11 @@ def main(argv: list[str] | None = None) -> int:
 
     ceiling = agent_calls_today() + AGENT_CALLS - used()
     os.environ[CEILING] = str(min(ceiling, int(os.environ.get(CEILING) or 10**9)))
+    mode = os.environ.get("VAIDH_LLM_MODE", "measure")
+    writer = Asker("optimiser", PROPOSER_CALLS, fake=scripted) if mode == "fake" else proposer()
+    judge = None if mode == "fake" else Remembered(Asker("judge", JUDGE_CALLS), folder / "judge.json")
     optimiser = Optimiser(
-        folder,
-        checker(folder, os.environ.get("VAIDH_LLM_MODE", "measure")),
-        Remembered(proposer(), folder / "proposer.json"),
-        Remembered(Asker("judge", JUDGE_CALLS), folder / "judge.json"),
-        used,
+        folder, checker(folder, mode), Remembered(writer, folder / "proposer.json"), judge, used
     )
     optimiser.start = 0  # the calls before an interruption count too
     report = optimiser.run(args.name, args.why)

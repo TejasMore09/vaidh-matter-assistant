@@ -6,10 +6,11 @@ import atexit
 import json
 import os
 import shutil
+import sqlite3
 import time
 import uuid
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, get_args
@@ -17,6 +18,7 @@ from typing import Any, get_args
 from vaidh import lessons
 from vaidh.core.config import ROOT, RUNS_DIR, SENDS, Config, LlmMode, load_config
 from vaidh.core.connection import online
+from vaidh.core.db import Store
 from vaidh.core.graph import document
 from vaidh.core.models import ApprovalInput, Payload
 from vaidh.core.prompts import load_workspace_prompts
@@ -64,7 +66,8 @@ def build_options(
             raise SystemExit(f"{KEY_NAME} is not set. Add it to .env, or set VAIDH_LLM_MODE=fake.")
     options = Options(strategy, load_workspace_prompts(), config, llm, api_key, memory=memory, model=model)
     options.workflow = workflow
-    options.lessons = lessons.active()
+    # A comparison sets this to `none`, so that a lesson learned in between changes no other result.
+    options.lessons = [] if os.environ.get("VAIDH_LESSONS") == "none" else lessons.active()
     if DATA_DIR.exists():
         add_library(options)
     return options
@@ -199,37 +202,50 @@ def forget_memory(living: Living, actor_id: str, key: str) -> dict[str, Any]:
 
 
 def extract_lessons(run: str, options: Options, requests: list[str] | None = None) -> list[dict[str, Any]]:
-    """Ask for lessons from a run, refuse those with case details, and keep the rest as candidates."""
-    folder = run_folder(run)
+    """Ask for lessons from a run, refuse those with case details, and keep the rest as candidates. The
+    model is asked in a copy, so the run itself stays as it was."""
+    source = run_folder(run)
+    folder = source.with_name(f"{source.name}-lessons-{uuid.uuid4().hex[:4]}")
+    folder.mkdir(parents=True)
+    old = (source / "state.sqlite").resolve().as_uri()
+    with (
+        closing(sqlite3.connect(f"{old}?mode=ro", uri=True)) as before,
+        closing(sqlite3.connect(folder / "state.sqlite")) as copy,
+    ):
+        before.backup(copy)
     with exclusive(folder):
         living = Living.reopen(folder, options)
         try:
-            written = living.write_lessons(lessons.steps_of(living.store, requests))
+            log = lessons.steps_of(living.store, requests)
+            if not log:
+                raise SystemExit("this run has no finished request to learn from")
+            written = living.write_lessons(log)
             tried = [r["request_id"] for r in living.store.all("SELECT request_id FROM turns")]
             known, found = lessons.load(), []
             for item in written:
-                text, trigger = str(item.get("text", "")).strip(), str(item.get("trigger", "")).strip()
-                refused = lessons.problems(text, trigger, living.store)
+                text, trigger, reason = (str(item.get(n, "")).strip() for n in ("text", "trigger", "reason"))
+                refused = lessons.problems(text, trigger, living.store, reason)
                 if any(x["text"] == text for x in known):
                     refused.append("it is already known")
                 status = "rejected" if refused else "candidate"
-                line = {"text": text, "trigger": trigger, "source_run": folder.name, "status": status}
-                found.append({**line, "source_requests": requests or tried, "reasons": refused, "trials": []})
+                line = {"text": text, "trigger": trigger, "reason": reason, "source_run": source.name}
+                line |= {"status": status, "source_requests": requests or tried, "log": log}
+                found.append({**line, "asked_in": folder.name, "reasons": refused, "trials": []})
             lessons.save([*known, *found])
             return found
         finally:
             living.close()
 
 
-def try_lesson(number: int, run: str, event_id: str, story_dir: Path, options: Options) -> dict[str, Any]:
-    """Serve one other request twice from the same saved state, without and with the lesson."""
-    known = lessons.load()
-    lesson = known[number]
-    if lesson["status"] == "rejected":
-        raise SystemExit("this lesson was rejected")
-    story, results, requests = load_story(story_dir), [], []
-    for given in ([], [(lesson["text"], lesson["trigger"], lesson["source_run"])]):
-        options.lessons = given
+def try_lesson(
+    number: int, run: str, event_id: str, story_dir: Path, options: Options, trials: int = 1
+) -> dict[str, Any]:
+    """Serve one other request from the same saved state, without and with the lesson, this many times."""
+    lesson = open_lesson(number)
+    story, requests = load_story(story_dir), []
+    sides: tuple[list[dict[str, Any]], list[dict[str, Any]]] = ([], [])
+    for side in [0, 1] * trials:
+        options.lessons = [lessons.given(lesson)] if side else []
         folder = branch(run_folder(run), event_id)
         with exclusive(folder):
             runner = StoryRunner(story, options, folder)
@@ -241,15 +257,50 @@ def try_lesson(number: int, run: str, event_id: str, story_dir: Path, options: O
                     raise SystemExit("a lesson is tried on a request it does not come from")
                 runner.use_lessons()  # a copied run has only the lessons it started with
                 result = runner.serve(first)
-                calls = runner.store.one("SELECT COUNT(*) AS n FROM llm_calls WHERE turn = ?", first["turn"])
-                results.append(lessons.measure(result, calls["n"] if calls else 0))
-                requests.append({"run": folder.name, "request": first["request_id"]})
+                sides[side].append(lesson_measures(runner.store, first["turn"], result))
+                requests.append({"run": folder.name, "request": first["request_id"], "with": bool(side)})
             finally:
                 runner.close()
-    worse = lessons.harm(*results)
-    lesson["trials"].append({"runs": requests, "without": results[0], "with": results[1], "harm": worse})
-    lesson["status"] = "rejected" if worse else "active"
-    lesson["reasons"] = worse
+    return decide_lesson(number, *sides, requests)
+
+
+def open_lesson(number: int) -> dict[str, Any]:
+    known = lessons.load()
+    if not 0 <= number < len(known):
+        raise SystemExit(f"there is no lesson {number}")
+    if known[number]["status"] == "rejected":
+        raise SystemExit("this lesson was rejected")
+    return known[number]
+
+
+def lesson_measures(store: Store, turn: int, result: dict[str, Any]) -> dict[str, Any]:
+    def count(sql: str) -> int:
+        row = store.one(f"SELECT COUNT(*) AS n FROM {sql}", turn)  # noqa: S608
+        return row["n"] if row else 0
+
+    calls = count("llm_calls WHERE turn = ?")
+    sent_back = count("trace WHERE turn = ? AND kind = 'audit' AND name = 'answer_check'")
+    shown = count("trace WHERE turn = ? AND kind = 'lesson' AND status = 'shown'")
+    return {**lessons.measure(result, calls, sent_back), "lesson_shown": bool(shown)}
+
+
+def decide_lesson(
+    number: int, without: list[dict[str, Any]], given: list[dict[str, Any]], runs: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """The rule, the same for every lesson: it is kept if its trials did no harm, and removed otherwise. A
+    lesson that no trial showed to the model was not tested, so nothing is decided."""
+    known = lessons.load()
+    lesson, before, after = known[number], lessons.added(without), lessons.added(given)
+    worse, better = lessons.harm(before, after), lessons.gain(before, after)
+    tested = all(g["lesson_shown"] for g in given)
+    lesson["trials"].append(
+        {"runs": runs, "without": without, "with": given, "shown": tested, "harm": worse, "gain": better}
+    )
+    if tested:
+        lesson["status"] = "rejected" if worse else "active"
+        lesson["reasons"] = worse or better or ["it did no harm, and no gain was measured"]
+    else:
+        lesson["reasons"] = ["not decided: its trigger words did not fit the request"]
     lessons.save(known)
     return lesson
 

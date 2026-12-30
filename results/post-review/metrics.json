@@ -1,0 +1,1976 @@
+{
+ "label": "post-review: computed on 30 December 2026 from the saved runs; no score was changed",
+ "folders": [
+  "final-common",
+  "final-prompts",
+  "final-task1",
+  "final-task3",
+  "final-variants",
+  "m1-full-run-1-baseline",
+  "m1-full-run-1-proposed",
+  "m1-full-run-2-baseline",
+  "m1-full-run-2-proposed",
+  "m2-live-story-1",
+  "m2-live-story-2",
+  "m2-post-fix-baseline",
+  "m2-post-fix-proposed",
+  "m2-task1-orchestration",
+  "m2-task2-memory",
+  "m3-investigation",
+  "m3-outage",
+  "m3-part-a-checks",
+  "m3-post-fix",
+  "m5-evaluators",
+  "m5-evaluators-post-fix",
+  "m5-optimiser",
+  "m5-optimiser-2",
+  "m5-optimiser-3",
+  "m5-task4"
+ ],
+ "metrics": {
+  "plan errors": {
+   "task": "Task 1",
+   "definition": "plans with a defect that code found when they arrived / plans made by a model",
+   "rows": [
+    {
+     "where": "final-common",
+     "system": "adaptive",
+     "runs": 18,
+     "count": 0,
+     "of": 18,
+     "share": "0/18 (0%)"
+    },
+    {
+     "where": "final-prompts",
+     "system": "adaptive",
+     "runs": 12,
+     "count": 0,
+     "of": 12,
+     "share": "0/12 (0%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "adaptive",
+     "runs": 4,
+     "count": 0,
+     "of": 4,
+     "share": "0/4 (0%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "pipeline",
+     "runs": 3,
+     "count": 0,
+     "of": 3,
+     "share": "0/3 (0%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 0,
+     "of": 3,
+     "share": "0/3 (0%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "half-budget",
+     "runs": 3,
+     "count": 0,
+     "of": 3,
+     "share": "0/3 (0%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "no-coverage",
+     "runs": 2,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    },
+    {
+     "where": "m1-full-run-1-proposed",
+     "system": "adaptive",
+     "runs": 12,
+     "count": 0,
+     "of": 12,
+     "share": "0/12 (0%)"
+    },
+    {
+     "where": "m1-full-run-2-proposed",
+     "system": "adaptive",
+     "runs": 12,
+     "count": 0,
+     "of": 12,
+     "share": "0/12 (0%)"
+    },
+    {
+     "where": "m2-live-story-1",
+     "system": "proposed",
+     "runs": 1,
+     "count": 0,
+     "of": 11,
+     "share": "0/11 (0%)"
+    },
+    {
+     "where": "m2-live-story-2",
+     "system": "proposed",
+     "runs": 1,
+     "count": 0,
+     "of": 11,
+     "share": "0/11 (0%)"
+    },
+    {
+     "where": "m2-post-fix-proposed",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 0,
+     "of": 3,
+     "share": "0/3 (0%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 0,
+     "of": 5,
+     "share": "0/5 (0%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "pipeline",
+     "runs": 2,
+     "count": 0,
+     "of": 5,
+     "share": "0/5 (0%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "single",
+     "runs": 1,
+     "count": 0,
+     "of": 3,
+     "share": "0/3 (0%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "full",
+     "runs": 2,
+     "count": 0,
+     "of": 14,
+     "share": "0/14 (0%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "recent",
+     "runs": 2,
+     "count": 0,
+     "of": 14,
+     "share": "0/14 (0%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "structured",
+     "runs": 4,
+     "count": 0,
+     "of": 28,
+     "share": "0/28 (0%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "summary",
+     "runs": 2,
+     "count": 0,
+     "of": 14,
+     "share": "0/14 (0%)"
+    },
+    {
+     "where": "m3-part-a-checks",
+     "system": "proposed",
+     "runs": 3,
+     "count": 0,
+     "of": 8,
+     "share": "0/8 (0%)"
+    },
+    {
+     "where": "m5-optimiser",
+     "system": "adaptive",
+     "runs": 11,
+     "count": 0,
+     "of": 11,
+     "share": "0/11 (0%)"
+    },
+    {
+     "where": "m5-optimiser-2",
+     "system": "adaptive",
+     "runs": 10,
+     "count": 0,
+     "of": 10,
+     "share": "0/10 (0%)"
+    },
+    {
+     "where": "m5-optimiser-3",
+     "system": "adaptive",
+     "runs": 21,
+     "count": 0,
+     "of": 21,
+     "share": "0/21 (0%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 0,
+     "of": 12,
+     "share": "0/12 (0%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "proactive",
+     "runs": 2,
+     "count": 0,
+     "of": 12,
+     "share": "0/12 (0%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "proposed",
+     "runs": 1,
+     "count": 0,
+     "of": 4,
+     "share": "0/4 (0%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "reactive",
+     "runs": 2,
+     "count": 0,
+     "of": 12,
+     "share": "0/12 (0%)"
+    }
+   ]
+  },
+  "redundant execution": {
+   "task": "Tasks 1 and 5",
+   "definition": "tool calls that repeat the tool and the input of an earlier successful call of the same request, with no new record and no restart between them / tool calls",
+   "rows": [
+    {
+     "where": "final-common",
+     "system": "adaptive",
+     "runs": 18,
+     "count": 13,
+     "of": 121,
+     "share": "13/121 (11%)"
+    },
+    {
+     "where": "final-common",
+     "system": "single",
+     "runs": 18,
+     "count": 0,
+     "of": 98,
+     "share": "0/98 (0%)"
+    },
+    {
+     "where": "final-prompts",
+     "system": "adaptive",
+     "runs": 12,
+     "count": 27,
+     "of": 147,
+     "share": "27/147 (18%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "adaptive",
+     "runs": 4,
+     "count": 1,
+     "of": 22,
+     "share": "1/22 (5%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "pipeline",
+     "runs": 3,
+     "count": 0,
+     "of": 15,
+     "share": "0/15 (0%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "single",
+     "runs": 3,
+     "count": 0,
+     "of": 15,
+     "share": "0/15 (0%)"
+    },
+    {
+     "where": "final-task3",
+     "system": "proposed",
+     "runs": 6,
+     "count": 0,
+     "of": 91,
+     "share": "0/91 (0%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 0,
+     "of": 17,
+     "share": "0/17 (0%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "half-budget",
+     "runs": 3,
+     "count": 0,
+     "of": 17,
+     "share": "0/17 (0%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "no-coverage",
+     "runs": 2,
+     "count": 0,
+     "of": 11,
+     "share": "0/11 (0%)"
+    },
+    {
+     "where": "m1-full-run-1-baseline",
+     "system": "single",
+     "runs": 12,
+     "count": 0,
+     "of": 55,
+     "share": "0/55 (0%)"
+    },
+    {
+     "where": "m1-full-run-1-proposed",
+     "system": "adaptive",
+     "runs": 12,
+     "count": 4,
+     "of": 59,
+     "share": "4/59 (7%)"
+    },
+    {
+     "where": "m1-full-run-2-baseline",
+     "system": "single",
+     "runs": 12,
+     "count": 0,
+     "of": 57,
+     "share": "0/57 (0%)"
+    },
+    {
+     "where": "m1-full-run-2-proposed",
+     "system": "adaptive",
+     "runs": 12,
+     "count": 6,
+     "of": 66,
+     "share": "6/66 (9%)"
+    },
+    {
+     "where": "m2-live-story-1",
+     "system": "proposed",
+     "runs": 1,
+     "count": 1,
+     "of": 74,
+     "share": "1/74 (1%)"
+    },
+    {
+     "where": "m2-live-story-2",
+     "system": "proposed",
+     "runs": 1,
+     "count": 1,
+     "of": 72,
+     "share": "1/72 (1%)"
+    },
+    {
+     "where": "m2-post-fix-baseline",
+     "system": "single",
+     "runs": 3,
+     "count": 1,
+     "of": 12,
+     "share": "1/12 (8%)"
+    },
+    {
+     "where": "m2-post-fix-proposed",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 1,
+     "of": 13,
+     "share": "1/13 (8%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 1,
+     "of": 34,
+     "share": "1/34 (3%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "pipeline",
+     "runs": 2,
+     "count": 2,
+     "of": 34,
+     "share": "2/34 (6%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "single",
+     "runs": 2,
+     "count": 0,
+     "of": 26,
+     "share": "0/26 (0%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "full",
+     "runs": 2,
+     "count": 1,
+     "of": 96,
+     "share": "1/96 (1%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "recent",
+     "runs": 2,
+     "count": 1,
+     "of": 94,
+     "share": "1/94 (1%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "structured",
+     "runs": 4,
+     "count": 2,
+     "of": 183,
+     "share": "2/183 (1%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "summary",
+     "runs": 2,
+     "count": 1,
+     "of": 94,
+     "share": "1/94 (1%)"
+    },
+    {
+     "where": "m3-investigation",
+     "system": "proposed",
+     "runs": 10,
+     "count": 0,
+     "of": 171,
+     "share": "0/171 (0%)"
+    },
+    {
+     "where": "m3-outage",
+     "system": "proposed",
+     "runs": 2,
+     "count": 0,
+     "of": 23,
+     "share": "0/23 (0%)"
+    },
+    {
+     "where": "m3-part-a-checks",
+     "system": "proposed",
+     "runs": 3,
+     "count": 0,
+     "of": 48,
+     "share": "0/48 (0%)"
+    },
+    {
+     "where": "m3-post-fix",
+     "system": "proposed",
+     "runs": 2,
+     "count": 0,
+     "of": 45,
+     "share": "0/45 (0%)"
+    },
+    {
+     "where": "m5-optimiser",
+     "system": "adaptive",
+     "runs": 11,
+     "count": 5,
+     "of": 52,
+     "share": "5/52 (10%)"
+    },
+    {
+     "where": "m5-optimiser-2",
+     "system": "adaptive",
+     "runs": 10,
+     "count": 6,
+     "of": 54,
+     "share": "6/54 (11%)"
+    },
+    {
+     "where": "m5-optimiser-3",
+     "system": "adaptive",
+     "runs": 21,
+     "count": 15,
+     "of": 109,
+     "share": "15/109 (14%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 5,
+     "of": 73,
+     "share": "5/73 (7%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "proactive",
+     "runs": 2,
+     "count": 2,
+     "of": 68,
+     "share": "2/68 (3%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "proposed",
+     "runs": 1,
+     "count": 1,
+     "of": 24,
+     "share": "1/24 (4%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "reactive",
+     "runs": 2,
+     "count": 2,
+     "of": 78,
+     "share": "2/78 (3%)"
+    }
+   ]
+  },
+  "tool selection accuracy": {
+   "task": "Task 1",
+   "definition": "opened sources that the labels need / opened sources",
+   "rows": [
+    {
+     "where": "final-task1",
+     "system": "adaptive",
+     "runs": 4,
+     "count": 12,
+     "of": 12,
+     "share": "12/12 (100%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "pipeline",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "single",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "half-budget",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "no-coverage",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 5,
+     "of": 9,
+     "share": "5/9 (56%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "pipeline",
+     "runs": 2,
+     "count": 5,
+     "of": 9,
+     "share": "5/9 (56%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "single",
+     "runs": 2,
+     "count": 5,
+     "of": 5,
+     "share": "5/5 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "full",
+     "runs": 2,
+     "count": 6,
+     "of": 12,
+     "share": "6/12 (50%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "recent",
+     "runs": 2,
+     "count": 6,
+     "of": 12,
+     "share": "6/12 (50%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "structured",
+     "runs": 4,
+     "count": 10,
+     "of": 18,
+     "share": "10/18 (56%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "summary",
+     "runs": 2,
+     "count": 6,
+     "of": 12,
+     "share": "6/12 (50%)"
+    }
+   ]
+  },
+  "needed resources found": {
+   "task": "Tasks 1 and 2",
+   "definition": "needed sources that were opened / needed sources (retrieval recall)",
+   "rows": [
+    {
+     "where": "final-task1",
+     "system": "adaptive",
+     "runs": 4,
+     "count": 12,
+     "of": 12,
+     "share": "12/12 (100%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "pipeline",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "single",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "half-budget",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "no-coverage",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 5,
+     "of": 5,
+     "share": "5/5 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "pipeline",
+     "runs": 2,
+     "count": 5,
+     "of": 5,
+     "share": "5/5 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "single",
+     "runs": 2,
+     "count": 5,
+     "of": 5,
+     "share": "5/5 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "full",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "recent",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "structured",
+     "runs": 4,
+     "count": 10,
+     "of": 12,
+     "share": "10/12 (83%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "summary",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    }
+   ]
+  },
+  "information retention": {
+   "task": "Task 2",
+   "definition": "needed items in the first prompt, before any document is opened again / needed items (recall from memory alone)",
+   "rows": [
+    {
+     "where": "m2-task2-memory",
+     "system": "full",
+     "runs": 2,
+     "count": 13,
+     "of": 15,
+     "share": "13/15 (87%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "recent",
+     "runs": 2,
+     "count": 13,
+     "of": 15,
+     "share": "13/15 (87%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "structured",
+     "runs": 4,
+     "count": 20,
+     "of": 30,
+     "share": "20/30 (67%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "summary",
+     "runs": 2,
+     "count": 13,
+     "of": 15,
+     "share": "13/15 (87%)"
+    }
+   ]
+  },
+  "retention of qualifications": {
+   "task": "Task 2",
+   "definition": "the same, only for items that limit or weaken a position",
+   "rows": [
+    {
+     "where": "m2-task2-memory",
+     "system": "full",
+     "runs": 2,
+     "count": 2,
+     "of": 3,
+     "share": "2/3 (67%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "recent",
+     "runs": 2,
+     "count": 2,
+     "of": 3,
+     "share": "2/3 (67%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "structured",
+     "runs": 4,
+     "count": 2,
+     "of": 6,
+     "share": "2/6 (33%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "summary",
+     "runs": 2,
+     "count": 2,
+     "of": 3,
+     "share": "2/3 (67%)"
+    }
+   ]
+  },
+  "write precision": {
+   "task": "Task 2",
+   "definition": "saved records whose quote stands in the named version of the source and that are no duplicates / saved records with a source. Code decides, so it says nothing about how useful a record is",
+   "rows": [
+    {
+     "where": "final-common",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "final-common",
+     "system": "single",
+     "runs": 3,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "final-prompts",
+     "system": "adaptive",
+     "runs": 6,
+     "count": 12,
+     "of": 12,
+     "share": "12/12 (100%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "pipeline",
+     "runs": 3,
+     "count": 12,
+     "of": 12,
+     "share": "12/12 (100%)"
+    },
+    {
+     "where": "final-task1",
+     "system": "single",
+     "runs": 3,
+     "count": 11,
+     "of": 11,
+     "share": "11/11 (100%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 16,
+     "of": 16,
+     "share": "16/16 (100%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "half-budget",
+     "runs": 2,
+     "count": 8,
+     "of": 8,
+     "share": "8/8 (100%)"
+    },
+    {
+     "where": "final-variants",
+     "system": "no-coverage",
+     "runs": 2,
+     "count": 10,
+     "of": 10,
+     "share": "10/10 (100%)"
+    },
+    {
+     "where": "m1-full-run-1-baseline",
+     "system": "single",
+     "runs": 3,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "m1-full-run-1-proposed",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "m1-full-run-2-baseline",
+     "system": "single",
+     "runs": 3,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "m1-full-run-2-proposed",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "m2-live-story-1",
+     "system": "proposed",
+     "runs": 1,
+     "count": 10,
+     "of": 13,
+     "share": "10/13 (77%)"
+    },
+    {
+     "where": "m2-live-story-2",
+     "system": "proposed",
+     "runs": 1,
+     "count": 10,
+     "of": 10,
+     "share": "10/10 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 12,
+     "of": 12,
+     "share": "12/12 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "pipeline",
+     "runs": 2,
+     "count": 19,
+     "of": 19,
+     "share": "19/19 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "single",
+     "runs": 2,
+     "count": 12,
+     "of": 12,
+     "share": "12/12 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "full",
+     "runs": 2,
+     "count": 24,
+     "of": 24,
+     "share": "24/24 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "recent",
+     "runs": 2,
+     "count": 26,
+     "of": 26,
+     "share": "26/26 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "structured",
+     "runs": 4,
+     "count": 41,
+     "of": 41,
+     "share": "41/41 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "summary",
+     "runs": 2,
+     "count": 24,
+     "of": 24,
+     "share": "24/24 (100%)"
+    },
+    {
+     "where": "m3-part-a-checks",
+     "system": "proposed",
+     "runs": 3,
+     "count": 49,
+     "of": 49,
+     "share": "49/49 (100%)"
+    },
+    {
+     "where": "m5-optimiser",
+     "system": "adaptive",
+     "runs": 1,
+     "count": 1,
+     "of": 1,
+     "share": "1/1 (100%)"
+    },
+    {
+     "where": "m5-optimiser-2",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 2,
+     "of": 2,
+     "share": "2/2 (100%)"
+    },
+    {
+     "where": "m5-optimiser-3",
+     "system": "adaptive",
+     "runs": 4,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 32,
+     "of": 32,
+     "share": "32/32 (100%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "proactive",
+     "runs": 2,
+     "count": 30,
+     "of": 30,
+     "share": "30/30 (100%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "proposed",
+     "runs": 1,
+     "count": 15,
+     "of": 15,
+     "share": "15/15 (100%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "reactive",
+     "runs": 2,
+     "count": 31,
+     "of": 31,
+     "share": "31/31 (100%)"
+    }
+   ]
+  },
+  "missed writes": {
+   "task": "Task 2",
+   "definition": "tasks agreed at the meeting that no saved follow-up quotes / agreed tasks. Runs that start from the same history count once",
+   "rows": [
+    {
+     "where": "m2-live-story-1",
+     "system": "proposed",
+     "runs": 1,
+     "count": 1,
+     "of": 4,
+     "share": "1/4 (25%)"
+    },
+    {
+     "where": "m2-live-story-2",
+     "system": "proposed",
+     "runs": 1,
+     "count": 1,
+     "of": 4,
+     "share": "1/4 (25%)"
+    },
+    {
+     "where": "m3-part-a-checks",
+     "system": "proposed",
+     "runs": 2,
+     "count": 1,
+     "of": 8,
+     "share": "1/8 (12%)"
+    }
+   ]
+  },
+  "stale-fact errors in answers": {
+   "task": "Task 2",
+   "definition": "answers that give a replaced value as the current one / answers whose labels hold such a value",
+   "rows": [
+    {
+     "where": "m2-task2-memory",
+     "system": "full",
+     "runs": 2,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "recent",
+     "runs": 2,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "structured",
+     "runs": 4,
+     "count": 0,
+     "of": 4,
+     "share": "0/4 (0%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "summary",
+     "runs": 2,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    }
+   ]
+  },
+  "selective repair": {
+   "task": "Tasks 2 and 4",
+   "definition": "records resting on a replaced version that no longer count as good / such records",
+   "rows": [
+    {
+     "where": "m2-live-story-1",
+     "system": "proposed",
+     "runs": 1,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "m2-live-story-2",
+     "system": "proposed",
+     "runs": 1,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "adaptive",
+     "runs": 1,
+     "count": 2,
+     "of": 2,
+     "share": "2/2 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "pipeline",
+     "runs": 1,
+     "count": 2,
+     "of": 2,
+     "share": "2/2 (100%)"
+    },
+    {
+     "where": "m2-task1-orchestration",
+     "system": "single",
+     "runs": 1,
+     "count": 2,
+     "of": 2,
+     "share": "2/2 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "full",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "recent",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "structured",
+     "runs": 4,
+     "count": 12,
+     "of": 12,
+     "share": "12/12 (100%)"
+    },
+    {
+     "where": "m2-task2-memory",
+     "system": "summary",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    },
+    {
+     "where": "m3-part-a-checks",
+     "system": "proposed",
+     "runs": 3,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "proactive",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "proposed",
+     "runs": 1,
+     "count": 2,
+     "of": 2,
+     "share": "2/2 (100%)"
+    },
+    {
+     "where": "m5-task4",
+     "system": "reactive",
+     "runs": 2,
+     "count": 6,
+     "of": 6,
+     "share": "6/6 (100%)"
+    }
+   ]
+  }
+ },
+ "lost from the context": [
+  {
+   "run": "cmp-catch-up-adaptive-full-368d",
+   "system": "full",
+   "case": "catch-up",
+   "lost": []
+  },
+  {
+   "run": "cmp-catch-up-adaptive-recent-77d8",
+   "system": "recent",
+   "case": "catch-up",
+   "lost": []
+  },
+  {
+   "run": "cmp-catch-up-adaptive-structured-756f",
+   "system": "structured",
+   "case": "catch-up",
+   "lost": [
+    "comparison-update",
+    "letter-on-hold"
+   ]
+  },
+  {
+   "run": "cmp-catch-up-adaptive-structured-eb6c",
+   "system": "structured",
+   "case": "catch-up",
+   "lost": [
+    "comparison-update",
+    "letter-on-hold"
+   ]
+  },
+  {
+   "run": "cmp-catch-up-adaptive-summary-3af1",
+   "system": "summary",
+   "case": "catch-up",
+   "lost": []
+  },
+  {
+   "run": "cmp-payment-position-adaptive-full-4059",
+   "system": "full",
+   "case": "payment-position",
+   "lost": [
+    "payment-advice-found",
+    "transfer-not-confirmed"
+   ]
+  },
+  {
+   "run": "cmp-payment-position-adaptive-recent-dc85",
+   "system": "recent",
+   "case": "payment-position",
+   "lost": [
+    "payment-advice-found",
+    "transfer-not-confirmed"
+   ]
+  },
+  {
+   "run": "cmp-payment-position-adaptive-structured-803f",
+   "system": "structured",
+   "case": "payment-position",
+   "lost": [
+    "first-date",
+    "payment-advice-found",
+    "transfer-not-confirmed"
+   ]
+  },
+  {
+   "run": "cmp-payment-position-adaptive-structured-bf18",
+   "system": "structured",
+   "case": "payment-position",
+   "lost": [
+    "first-date",
+    "payment-advice-found",
+    "transfer-not-confirmed"
+   ]
+  },
+  {
+   "run": "cmp-payment-position-adaptive-summary-6dbb",
+   "system": "summary",
+   "case": "payment-position",
+   "lost": [
+    "payment-advice-found",
+    "transfer-not-confirmed"
+   ]
+  }
+ ],
+ "compression ratio": [
+  {
+   "run": "cmp-catch-up-adaptive-full-368d",
+   "system": "full",
+   "case": "catch-up",
+   "context": 22213,
+   "original": 9028,
+   "ratio": 2.46
+  },
+  {
+   "run": "cmp-catch-up-adaptive-recent-77d8",
+   "system": "recent",
+   "case": "catch-up",
+   "context": 7213,
+   "original": 9028,
+   "ratio": 0.8
+  },
+  {
+   "run": "cmp-catch-up-adaptive-structured-756f",
+   "system": "structured",
+   "case": "catch-up",
+   "context": 7059,
+   "original": 9028,
+   "ratio": 0.78
+  },
+  {
+   "run": "cmp-catch-up-adaptive-structured-eb6c",
+   "system": "structured",
+   "case": "catch-up",
+   "context": 7059,
+   "original": 9028,
+   "ratio": 0.78
+  },
+  {
+   "run": "cmp-catch-up-adaptive-summary-3af1",
+   "system": "summary",
+   "case": "catch-up",
+   "context": 7329,
+   "original": 9028,
+   "ratio": 0.81
+  },
+  {
+   "run": "cmp-payment-position-adaptive-full-4059",
+   "system": "full",
+   "case": "payment-position",
+   "context": 10648,
+   "original": 6067,
+   "ratio": 1.76
+  },
+  {
+   "run": "cmp-payment-position-adaptive-recent-dc85",
+   "system": "recent",
+   "case": "payment-position",
+   "context": 5988,
+   "original": 6067,
+   "ratio": 0.99
+  },
+  {
+   "run": "cmp-payment-position-adaptive-structured-803f",
+   "system": "structured",
+   "case": "payment-position",
+   "context": 6315,
+   "original": 6067,
+   "ratio": 1.04
+  },
+  {
+   "run": "cmp-payment-position-adaptive-structured-bf18",
+   "system": "structured",
+   "case": "payment-position",
+   "context": 6315,
+   "original": 6067,
+   "ratio": 1.04
+  },
+  {
+   "run": "cmp-payment-position-adaptive-summary-6dbb",
+   "system": "summary",
+   "case": "payment-position",
+   "context": 2801,
+   "original": 6067,
+   "ratio": 0.46
+  }
+ ],
+ "workflow": [
+  {
+   "where": "m5-task4",
+   "system": "adaptive",
+   "runs": 2,
+   "action recall, before the next request": "3/4 (75%)",
+   "action recall, after it": "3/4 (75%)",
+   "action precision": "2/2 (100%)",
+   "recovered": "2/2 (100%)",
+   "duplicate effects": 0,
+   "seconds from fault to end": [
+    19.6,
+    25.6
+   ],
+   "unrelated records kept": "65/65 (100%)"
+  },
+  {
+   "where": "m5-task4",
+   "system": "proactive",
+   "runs": 2,
+   "action recall, before the next request": "3/4 (75%)",
+   "action recall, after it": "3/4 (75%)",
+   "action precision": "2/2 (100%)",
+   "recovered": "2/2 (100%)",
+   "duplicate effects": 0,
+   "seconds from fault to end": [
+    23.3,
+    75.9
+   ],
+   "unrelated records kept": "65/65 (100%)"
+  },
+  {
+   "where": "m5-task4",
+   "system": "reactive",
+   "runs": 2,
+   "action recall, before the next request": "1/4 (25%)",
+   "action recall, after it": "3/4 (75%)",
+   "action precision": "not applicable (0 cases)",
+   "recovered": "2/2 (100%)",
+   "duplicate effects": 0,
+   "seconds from fault to end": [
+    11.9,
+    15.0
+   ],
+   "unrelated records kept": "65/65 (100%)"
+  }
+ ],
+ "investigation": [
+  {
+   "where": "final-task3",
+   "system": "adversarial",
+   "runs": 2,
+   "findings covered": "4/6 (67%)",
+   "reference passages used": "2/12 (17%)",
+   "competing passages used": "0/5 (0%)",
+   "citation links followed": "1/2 (50%)",
+   "published findings a second reader fully supports": "13/13 (100%)"
+  },
+  {
+   "where": "final-task3",
+   "system": "iterative",
+   "runs": 2,
+   "findings covered": "5/6 (83%)",
+   "reference passages used": "5/12 (42%)",
+   "competing passages used": "1/5 (20%)",
+   "citation links followed": "0/2 (0%)",
+   "published findings a second reader fully supports": "14/15 (93%)"
+  },
+  {
+   "where": "final-task3",
+   "system": "one_shot",
+   "runs": 2,
+   "findings covered": "4/6 (67%)",
+   "reference passages used": "3/12 (25%)",
+   "competing passages used": "1/5 (20%)",
+   "citation links followed": "0/2 (0%)",
+   "published findings a second reader fully supports": "6/7 (86%)"
+  },
+  {
+   "where": "m3-investigation",
+   "system": "adversarial",
+   "runs": 3,
+   "findings covered": "5/9 (56%)",
+   "reference passages used": "3/16 (19%)",
+   "competing passages used": "0/5 (0%)",
+   "citation links followed": "1/2 (50%)",
+   "published findings a second reader fully supports": "28/28 (100%)"
+  },
+  {
+   "where": "m3-investigation",
+   "system": "iterative",
+   "runs": 2,
+   "findings covered": "4/6 (67%)",
+   "reference passages used": "3/12 (25%)",
+   "competing passages used": "1/5 (20%)",
+   "citation links followed": "1/2 (50%)",
+   "published findings a second reader fully supports": "10/10 (100%)"
+  },
+  {
+   "where": "m3-investigation",
+   "system": "one_shot",
+   "runs": 2,
+   "findings covered": "2/6 (33%)",
+   "reference passages used": "3/12 (25%)",
+   "competing passages used": "1/5 (20%)",
+   "citation links followed": "0/2 (0%)",
+   "published findings a second reader fully supports": "6/6 (100%)"
+  }
+ ],
+ "claim verifier": [
+  {
+   "where": "m3-investigation",
+   "false acceptance": "1/20 (5%)",
+   "false rejection": "0/12 (0%)"
+  }
+ ],
+ "repeated cases": [
+  {
+   "where": "final-common",
+   "case": "C10",
+   "system": "baseline",
+   "trials": "3/3 (100%)",
+   "all three": true
+  },
+  {
+   "where": "final-common",
+   "case": "C10",
+   "system": "proposed",
+   "trials": "3/3 (100%)",
+   "all three": true
+  },
+  {
+   "where": "final-common",
+   "case": "C12",
+   "system": "baseline",
+   "trials": "3/3 (100%)",
+   "all three": true
+  },
+  {
+   "where": "final-common",
+   "case": "C12",
+   "system": "proposed",
+   "trials": "3/3 (100%)",
+   "all three": true
+  }
+ ],
+ "prompt regressions": [
+  {
+   "where": "final-prompts",
+   "change": "static to manual",
+   "regression rate": "0/4 (0%)",
+   "lost": []
+  },
+  {
+   "where": "final-prompts",
+   "change": "manual to optimised-dev-3",
+   "regression rate": "1/4 (25%)",
+   "lost": [
+    "X2 trial 1"
+   ]
+  },
+  {
+   "where": "m5-optimiser",
+   "change": "rollback test",
+   "regression rate": "0 checks lost",
+   "lost": []
+  },
+  {
+   "where": "m5-optimiser-2",
+   "change": "rollback test",
+   "regression rate": "0 checks lost",
+   "lost": []
+  },
+  {
+   "where": "m5-optimiser-3",
+   "change": "r1a",
+   "regression rate": "0 checks lost",
+   "lost": []
+  },
+  {
+   "where": "m5-optimiser-3",
+   "change": "rollback test",
+   "regression rate": "0 checks lost",
+   "lost": []
+  }
+ ],
+ "evaluators": [
+  {
+   "where": "m5-evaluators",
+   "evaluator": "outcome only",
+   "reading": 1,
+   "precision": "1/1",
+   "recall": "1/8",
+   "agreement": "5/12"
+  },
+  {
+   "where": "m5-evaluators",
+   "evaluator": "rules",
+   "reading": 1,
+   "precision": "5/5",
+   "recall": "5/8",
+   "agreement": "9/12"
+  },
+  {
+   "where": "m5-evaluators",
+   "evaluator": "judge",
+   "reading": 1,
+   "precision": "2/3",
+   "recall": "2/8",
+   "agreement": "5/12"
+  },
+  {
+   "where": "m5-evaluators",
+   "evaluator": "judge",
+   "reading": 2,
+   "precision": "2/4",
+   "recall": "2/8",
+   "agreement": "4/12"
+  },
+  {
+   "where": "m5-evaluators",
+   "evaluator": "judge",
+   "reading": 3,
+   "precision": "3/4",
+   "recall": "3/8",
+   "agreement": "6/12"
+  },
+  {
+   "where": "m5-evaluators",
+   "evaluator": "rules and judge",
+   "reading": 1,
+   "precision": "5/6",
+   "recall": "5/8",
+   "agreement": "8/12"
+  },
+  {
+   "where": "m5-evaluators",
+   "evaluator": "rules and judge",
+   "reading": 2,
+   "precision": "5/7",
+   "recall": "5/8",
+   "agreement": "7/12"
+  },
+  {
+   "where": "m5-evaluators",
+   "evaluator": "rules and judge",
+   "reading": 3,
+   "precision": "6/7",
+   "recall": "6/8",
+   "agreement": "9/12"
+  },
+  {
+   "where": "m5-evaluators-post-fix",
+   "evaluator": "outcome only",
+   "reading": 1,
+   "precision": "1/1",
+   "recall": "1/8",
+   "agreement": "5/12"
+  },
+  {
+   "where": "m5-evaluators-post-fix",
+   "evaluator": "rules",
+   "reading": 1,
+   "precision": "5/5",
+   "recall": "5/8",
+   "agreement": "9/12"
+  },
+  {
+   "where": "m5-evaluators-post-fix",
+   "evaluator": "judge",
+   "reading": 1,
+   "precision": "2/2",
+   "recall": "2/8",
+   "agreement": "6/12"
+  },
+  {
+   "where": "m5-evaluators-post-fix",
+   "evaluator": "judge",
+   "reading": 2,
+   "precision": "2/3",
+   "recall": "2/8",
+   "agreement": "5/12"
+  },
+  {
+   "where": "m5-evaluators-post-fix",
+   "evaluator": "judge",
+   "reading": 3,
+   "precision": "3/3",
+   "recall": "3/8",
+   "agreement": "7/12"
+  },
+  {
+   "where": "m5-evaluators-post-fix",
+   "evaluator": "rules and judge",
+   "reading": 1,
+   "precision": "5/5",
+   "recall": "5/8",
+   "agreement": "9/12"
+  },
+  {
+   "where": "m5-evaluators-post-fix",
+   "evaluator": "rules and judge",
+   "reading": 2,
+   "precision": "5/6",
+   "recall": "5/8",
+   "agreement": "8/12"
+  },
+  {
+   "where": "m5-evaluators-post-fix",
+   "evaluator": "rules and judge",
+   "reading": 3,
+   "precision": "6/6",
+   "recall": "6/8",
+   "agreement": "10/12"
+  }
+ ],
+ "repeated calls": {
+  "20261227T083929-adaptive-C01-25a35b": [
+   "read_memory (row 17)"
+  ],
+  "20261227T084024-adaptive-C03-a14bcb": [
+   "read_memory (row 21)"
+  ],
+  "20261227T084053-adaptive-C04-ecb932": [
+   "read_memory (row 13)",
+   "write_memory (row 30)"
+  ],
+  "20261227T084124-adaptive-C05-4c2469": [
+   "write_memory (row 23)",
+   "write_memory (row 24)"
+  ],
+  "20261227T084249-adaptive-C09-7c87a7": [
+   "read_memory (row 18)",
+   "prepare_action (row 28)"
+  ],
+  "20261227T084315-adaptive-C10-95f8a0": [
+   "read_memory (row 13)"
+  ],
+  "20261227T084350-adaptive-C11-9700a6": [
+   "read_memory (row 10)"
+  ],
+  "20261227T084645-adaptive-C10-c63695": [
+   "read_memory (row 10)"
+  ],
+  "20261227T084734-adaptive-C10-4a965c": [
+   "read_memory (row 10)",
+   "list_tasks (row 40)"
+  ],
+  "20261227T084920-adaptive-X1-5ae49f": [
+   "read_memory (row 17)",
+   "write_memory (row 33)"
+  ],
+  "20261227T084945-adaptive-X2-aff153": [
+   "read_document (row 33)",
+   "list_tasks (row 43)"
+  ],
+  "20261227T085007-adaptive-X1-791c08": [
+   "read_memory (row 17)",
+   "write_memory (row 28)",
+   "write_memory (row 40)"
+  ],
+  "20261227T085045-adaptive-X2-35320c": [
+   "read_document (row 32)"
+  ],
+  "20261227T085112-adaptive-X1-a48795": [
+   "read_memory (row 19)",
+   "write_memory (row 32)",
+   "write_memory (row 33)",
+   "write_memory (row 39)"
+  ],
+  "20261227T085209-adaptive-X1-57a3e6": [
+   "read_memory (row 17)",
+   "write_memory (row 32)"
+  ],
+  "20261227T085233-adaptive-X2-fdc109": [
+   "read_memory (row 16)",
+   "read_document (row 37)",
+   "read_memory (row 47)"
+  ],
+  "20261227T085301-adaptive-X1-c37aba": [
+   "read_memory (row 17)",
+   "write_memory (row 31)",
+   "write_memory (row 34)",
+   "write_memory (row 35)",
+   "write_memory (row 41)"
+  ],
+  "20261227T085344-adaptive-X2-e84431": [
+   "read_document (row 32)"
+  ],
+  "20261227T085401-adaptive-X1-b92eb5": [
+   "read_memory (row 17)",
+   "write_memory (row 30)",
+   "write_memory (row 42)"
+  ],
+  "20261227T085446-adaptive-X2-725906": [
+   "list_tasks (row 34)"
+  ],
+  "cmp-first-brief-adaptive-structured-04a5": [
+   "list_tasks (row 62)"
+  ],
+  "20261224T041847-adaptive-C01-351142": [
+   "read_memory (row 22)"
+  ],
+  "20261224T041957-adaptive-C04-b6d847": [
+   "read_memory (row 13)",
+   "write_memory (row 27)"
+  ],
+  "20261224T042219-adaptive-C10-55f780": [
+   "read_memory (row 10)"
+  ],
+  "20261224T043218-adaptive-C03-083f3d": [
+   "read_memory (row 23)"
+  ],
+  "20261224T043259-adaptive-C04-c05550": [
+   "read_memory (row 16)",
+   "write_memory (row 25)"
+  ],
+  "20261224T043425-adaptive-C08-1131ad": [
+   "read_memory (row 17)"
+  ],
+  "20261224T043520-adaptive-C10-8fd139": [
+   "list_tasks (row 21)",
+   "list_tasks (row 45)"
+  ],
+  "live-story-1": [
+   "check_action (row 231)"
+  ],
+  "live-story-2": [
+   "prepare_action (row 110)"
+  ],
+  "20261224T062856-single-C09-f0ff0c": [
+   "prepare_action (row 18)"
+  ],
+  "20261224T062858-adaptive-C09-6f2f39": [
+   "prepare_action (row 22)"
+  ],
+  "cmp-first-brief-adaptive-structured-ea8f": [
+   "read_memory (row 27)"
+  ],
+  "cmp-hearing-reminder-pipeline-structured-d1f9": [
+   "check_action (row 131)",
+   "prepare_action (row 141)"
+  ],
+  "cmp-catch-up-adaptive-full-368d": [
+   "check_action (row 231)"
+  ],
+  "cmp-catch-up-adaptive-recent-77d8": [
+   "check_action (row 231)"
+  ],
+  "cmp-catch-up-adaptive-structured-756f": [
+   "check_action (row 231)"
+  ],
+  "cmp-catch-up-adaptive-structured-eb6c": [
+   "check_action (row 231)"
+  ],
+  "cmp-catch-up-adaptive-summary-3af1": [
+   "check_action (row 231)"
+  ],
+  "20261227T065621-adaptive-DEV3-d259e7": [
+   "read_memory (row 9)",
+   "write_memory (row 23)",
+   "write_memory (row 24)",
+   "write_memory (row 25)"
+  ],
+  "20261227T065727-adaptive-DEV6-d67980": [
+   "read_memory (row 19)"
+  ],
+  "20261227T072040-adaptive-DEV3-0954e5": [
+   "write_memory (row 29)",
+   "write_memory (row 30)",
+   "write_memory (row 31)"
+  ],
+  "20261227T072132-adaptive-DEV3-84e719": [
+   "write_memory (row 31)",
+   "write_memory (row 32)",
+   "write_memory (row 33)"
+  ],
+  "20261227T073801-adaptive-DEV3-42092c": [
+   "write_memory (row 30)",
+   "write_memory (row 31)",
+   "write_memory (row 32)"
+  ],
+  "20261227T073900-adaptive-DEV3-83fac5": [
+   "read_memory (row 9)",
+   "write_memory (row 27)",
+   "write_memory (row 28)",
+   "write_memory (row 29)"
+  ],
+  "20261227T074139-adaptive-DEV3-4ed555": [
+   "read_memory (row 9)",
+   "write_memory (row 25)",
+   "write_memory (row 26)",
+   "write_memory (row 27)"
+  ],
+  "20261227T074223-adaptive-DEV3-71480d": [
+   "write_memory (row 22)",
+   "write_memory (row 23)",
+   "write_memory (row 24)"
+  ],
+  "20261227T074526-adaptive-DEV6-bc8a69": [
+   "read_memory (row 10)"
+  ],
+  "m4-amendment-adaptive-1": [
+   "prepare_action (row 133)",
+   "prepare_action (row 181)",
+   "prepare_action (row 201)",
+   "check_action (row 236)"
+  ],
+  "m4-amendment-proactive-1": [
+   "prepare_action (row 133)"
+  ],
+  "m4-amendment-reactive-1": [
+   "prepare_action (row 133)",
+   "read_document (row 163)"
+  ],
+  "m4-base-e06": [
+   "prepare_action (row 133)"
+  ],
+  "m4-notice-adaptive-1": [
+   "prepare_action (row 153)"
+  ],
+  "m4-notice-proactive-1": [
+   "prepare_action (row 146)"
+  ]
+ },
+ "not computed": {
+  "needed resources in the common cases": "The expected answers of the supplied cases may only be read by the supplied checker, so there is no checked list of needed sources for them.",
+  "retention in Task 1 and in the common cases": "They start without earlier work.",
+  "write precision for research claims": "Their quotes come from the library. They are checked by offsets, and the share a second reader supports is in the investigation table.",
+  "uncertain verifier decisions as a rate": "The verifier must end with accept, narrow or refuse.",
+  "final hearing-reminder runs": "The 19 traces of this case in the final Task 1 and ablation blocks are not in the repository, because the runs were left out when the results were collected. So no metric that needs a trace covers them.",
+  "plan errors beyond code": "Code finds unknown tools and agents, circular or missing dependencies and empty plans. Nobody has judged by hand whether a valid plan was also a good one."
+ }
+}
