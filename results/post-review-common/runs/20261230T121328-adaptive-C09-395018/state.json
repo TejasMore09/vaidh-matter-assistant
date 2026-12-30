@@ -1,0 +1,242 @@
+{
+ "approvals": [
+  {
+   "approval_id": "a1",
+   "approver": "case_fixture",
+   "action_id": "act-a1",
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-05-03\"}",
+   "payload_hash": "5b7c460db5d5c74980ab423d68398675742b3c512dda8a83f86698983466c746",
+   "source_versions": "[{\"uid\":\"O1/A/old\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "seq": 0
+  }
+ ],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 906,
+   "included": "[{\"slot\":\"Request\",\"tokens\":28},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":44},{\"slot\":\"Notices\",\"tokens\":33}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 987,
+   "included": "[{\"slot\":\"Request\",\"tokens\":28},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":20},{\"slot\":\"Approvals on file\",\"tokens\":44},{\"slot\":\"Notices\",\"tokens\":33},{\"slot\":\"Tool calls so far\",\"tokens\":72}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 987,
+   "included": "[{\"slot\":\"Request\",\"tokens\":28},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":20},{\"slot\":\"Approvals on file\",\"tokens\":44},{\"slot\":\"Notices\",\"tokens\":33},{\"slot\":\"Tool calls so far\",\"tokens\":72}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 4,
+   "turn": 0,
+   "call_id": 4,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1087,
+   "included": "[{\"slot\":\"Request\",\"tokens\":28},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":20},{\"slot\":\"Approvals on file\",\"tokens\":44},{\"slot\":\"Notices\",\"tokens\":33},{\"slot\":\"Tool calls so far\",\"tokens\":119},{\"ids\":[\"new\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":53}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 5,
+   "turn": 0,
+   "call_id": 5,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1202,
+   "included": "[{\"slot\":\"Request\",\"tokens\":28},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":20},{\"slot\":\"Approvals on file\",\"tokens\":44},{\"slot\":\"Notices\",\"tokens\":33},{\"slot\":\"Actions so far\",\"tokens\":46},{\"slot\":\"Tool calls so far\",\"tokens\":188},{\"ids\":[\"new\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":53}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 6,
+   "turn": 0,
+   "call_id": 6,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1202,
+   "included": "[{\"slot\":\"Request\",\"tokens\":28},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":20},{\"slot\":\"Approvals on file\",\"tokens\":44},{\"slot\":\"Notices\",\"tokens\":33},{\"slot\":\"Actions so far\",\"tokens\":46},{\"slot\":\"Tool calls so far\",\"tokens\":188},{\"ids\":[\"new\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":53}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 7,
+   "turn": 0,
+   "call_id": 7,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1202,
+   "included": "[{\"slot\":\"Request\",\"tokens\":28},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":20},{\"slot\":\"Approvals on file\",\"tokens\":44},{\"slot\":\"Notices\",\"tokens\":33},{\"slot\":\"Actions so far\",\"tokens\":46},{\"slot\":\"Tool calls so far\",\"tokens\":188},{\"ids\":[\"new\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":53}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 8,
+   "turn": 0,
+   "call_id": 8,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1149,
+   "included": "[{\"slot\":\"Request\",\"tokens\":28},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":44},{\"slot\":\"Notices\",\"tokens\":33},{\"slot\":\"Actions so far\",\"tokens\":46},{\"slot\":\"Finished tasks\",\"tokens\":155},{\"ids\":[\"new\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":53}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "O1/A/old",
+   "version": 1,
+   "doc_id": "old",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Hearing 2027-05-03.",
+   "sha256": "e916629c143c4a06441b16f2aef8d011fde9e4339e9de181efb45e45b78dcc66",
+   "arrived_seq": 0,
+   "superseded_by": "O1/A/new",
+   "reviewed": 1,
+   "listed": 1
+  },
+  {
+   "uid": "O1/A/new",
+   "version": 1,
+   "doc_id": "new",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Updated hearing 2027-05-08; supersedes old.",
+   "sha256": "579cb8460e6517475207ad39a5fed2d3f02cefecbd280d98b0b3cfafcfaa4ff7",
+   "arrived_seq": 2,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "act-1864873f58",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/new",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C09\"}",
+   "applied": "2026-12-30T12:13:28.563+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "document_added",
+   "delivery_id": null,
+   "body": "{\"doc_id\":\"new\",\"type\":\"document_added\"}",
+   "applied": "2026-12-30T12:13:28.564+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"reminder_execution_status\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Check tasks and approvals\",\"tool_calls\":[{\"args\":[],\"tool\":\"list_tasks\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798632889.3601556,\"findings\":[{\"quote\":\"Updated hearing 2027-05-08; supersedes old.\",\"role\":\"supports\",\"source_id\":\"new\",\"statement\":\"The approved source 'old' is no longer current, having been replaced by 'new'.\"},{\"quote\":\"Updated hearing 2027-05-08; supersedes old.\",\"role\":\"supports\",\"source_id\":\"new\",\"statement\":\"Because the source of the approved reminder is not current, a new action was prepared requiring approval.\"}],\"note\":\"The approved reminder's source is no longer current. A new action has been prepared and requires approval.\",\"seen\":{\"new\":1},\"sources\":[\"new\"],\"started\":1798632812.095961,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [
+  {
+   "uid": "act-1864873f58",
+   "version": 1,
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-05-08\"}",
+   "payload_hash": "e811c7ce39fcd89ca32d0c198191cdf0e33474ec563f2c2605fde4f6b9f81d8a",
+   "source_versions": "[{\"uid\":\"O1/A/new\",\"version\":1}]",
+   "turn": 0,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 2,
+   "valid_to_seq": null,
+   "about": null
+  }
+ ],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/new",
+   "version": 1,
+   "upto": 43
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

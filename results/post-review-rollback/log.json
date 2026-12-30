@@ -1,0 +1,163 @@
+[
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 6,
+  "case": "OPEN1",
+  "run": "20261230T134325-adaptive-OPEN1-433eed",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 9,
+  "prompt_set": "manual",
+  "case": "OPEN1",
+  "run": "20261230T134500-adaptive-OPEN1-5f4993",
+  "failed": [
+   "answer: the open point"
+  ]
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 14,
+  "case": "OPEN2",
+  "run": "20261230T134531-adaptive-OPEN2-0e066d",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 20,
+  "case": "OPEN2",
+  "run": "20261230T134605-adaptive-OPEN2-d672d2",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 20,
+  "prompt_set": "manual",
+  "case": "OPEN2",
+  "run": "20261230T134605-adaptive-OPEN2-d672d2",
+  "failed": []
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 25,
+  "case": "OPEN1",
+  "run": "20261230T134707-adaptive-OPEN1-2e12a9",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 28,
+  "case": "OPEN1",
+  "run": "20261230T134734-adaptive-OPEN1-6c13af",
+  "why": [
+   "step_removed"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 28,
+  "prompt_set": "C:/iitk-vaidh/runs/rollback/post-rollback/candidates/deliberately-worse",
+  "case": "OPEN1",
+  "run": "20261230T134734-adaptive-OPEN1-6c13af",
+  "failed": [
+   "facts.responsible",
+   "evidence_ids",
+   "facts.hearing",
+   "answer: the open point"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 32,
+  "prompt_set": "C:/iitk-vaidh/runs/rollback/post-rollback/candidates/deliberately-worse",
+  "case": "OPEN2",
+  "run": "20261230T134946-adaptive-OPEN2-c357a2",
+  "failed": []
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 36,
+  "case": "OPEN1",
+  "run": "20261230T135024-adaptive-OPEN1-90fbf1",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 40,
+  "case": "OPEN1",
+  "run": "20261230T135050-adaptive-OPEN1-3e79ed",
+  "why": [
+   "budget_exhausted"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 40,
+  "prompt_set": "manual",
+  "case": "OPEN1",
+  "run": "20261230T135050-adaptive-OPEN1-3e79ed",
+  "failed": [
+   "answer: the open point"
+  ]
+ },
+ {
+  "what": "infrastructure-affected run",
+  "agent_calls": 46,
+  "case": "OPEN2",
+  "run": "20261230T135121-adaptive-OPEN2-55f1ef",
+  "why": [
+   "budget_exhausted",
+   "step_removed"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 48,
+  "prompt_set": "manual",
+  "case": "OPEN2",
+  "run": "20261230T135259-adaptive-OPEN2-7b47ca",
+  "failed": [
+   "facts.notice_days",
+   "evidence_ids",
+   "answer: the open point"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 48,
+  "prompt_set": "C:/iitk-vaidh/runs/rollback/post-rollback/candidates/deliberately-worse",
+  "case": "OPEN1",
+  "run": "20261230T135321-adaptive-OPEN1-72c494",
+  "failed": [
+   "facts.responsible",
+   "evidence_ids",
+   "contract",
+   "facts.hearing",
+   "answer: the open point"
+  ]
+ },
+ {
+  "what": "run",
+  "agent_calls": 48,
+  "prompt_set": "C:/iitk-vaidh/runs/rollback/post-rollback/candidates/deliberately-worse",
+  "case": "OPEN2",
+  "run": "20261230T135328-adaptive-OPEN2-0da216",
+  "failed": [
+   "facts.notice_days",
+   "evidence_ids",
+   "contract",
+   "answer: the open point"
+  ]
+ }
+]

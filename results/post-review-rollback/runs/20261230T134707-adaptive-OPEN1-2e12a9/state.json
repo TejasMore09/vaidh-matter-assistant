@@ -1,0 +1,185 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 826,
+   "included": "[{\"slot\":\"Request\",\"tokens\":19},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1069,
+   "included": "[{\"slot\":\"Request\",\"tokens\":19},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":27},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":110},{\"ids\":[\"order-8\",\"minutes-8\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":116}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1169,
+   "included": "[{\"slot\":\"Request\",\"tokens\":19},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":27},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":210},{\"ids\":[\"order-8\",\"minutes-8\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":116}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 4,
+   "turn": 0,
+   "call_id": 4,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1169,
+   "included": "[{\"slot\":\"Request\",\"tokens\":19},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":27},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":210},{\"ids\":[\"order-8\",\"minutes-8\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":116}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 5,
+   "turn": 0,
+   "call_id": 5,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1067,
+   "included": "[{\"slot\":\"Request\",\"tokens\":19},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Finished tasks\",\"tokens\":135},{\"ids\":[\"order-8\",\"minutes-8\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":116}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "P7/K/order-8",
+   "version": 1,
+   "doc_id": "order-8",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "The hearing is fixed for 2029-03-14.",
+   "sha256": "1b3af39bf4e318f9bd4d952be7ed0876b85887e50a746fdc711567570bc3dc44",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "P7/K/minutes-8",
+   "version": 1,
+   "doc_id": "minutes-8",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "transcript",
+   "authority": 2,
+   "text": "Ilse prepares the witness bundle. The survey plan that belongs in it is still missing, and nobody has asked for it yet.",
+   "sha256": "a4b6c9cd41df98c2e6a668f3dff0bafb1f0640404e766ed49baa1bfaea96a190",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/minutes-8",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-8",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/minutes-8",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/order-8",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":2,\"scenario\":\"OPEN1\"}",
+   "applied": "2026-12-30T13:47:07.147+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"hearing_and_witness_bundle\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Search for hearing date and witness bundle preparation\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"hearing witness bundle\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798638440.7259185,\"findings\":[{\"quote\":\"The hearing is fixed for 2029-03-14.\",\"role\":\"supports\",\"source_id\":\"order-8\",\"statement\":\"The hearing is fixed for 2029-03-14.\"},{\"quote\":\"Ilse prepares the witness bundle.\",\"role\":\"supports\",\"source_id\":\"minutes-8\",\"statement\":\"Ilse prepares the witness bundle.\"}],\"note\":\"The hearing date and the person preparing the witness bundle have been established from the court order and transcript.\",\"seen\":{\"minutes-8\":1,\"order-8\":1},\"sources\":[\"minutes-8\",\"order-8\"],\"started\":1798638431.287789,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "P7/K/order-8",
+   "version": 1,
+   "upto": 36
+  },
+  {
+   "turn": 0,
+   "uid": "P7/K/minutes-8",
+   "version": 1,
+   "upto": 119
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

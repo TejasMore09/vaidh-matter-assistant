@@ -1,0 +1,108 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 826,
+   "included": "[{\"slot\":\"Request\",\"tokens\":19},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 826,
+   "included": "[{\"slot\":\"Request\",\"tokens\":19},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 826,
+   "included": "[{\"slot\":\"Request\",\"tokens\":19},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "P7/K/order-8",
+   "version": 1,
+   "doc_id": "order-8",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "The hearing is fixed for 2029-03-14.",
+   "sha256": "1b3af39bf4e318f9bd4d952be7ed0876b85887e50a746fdc711567570bc3dc44",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "P7/K/minutes-8",
+   "version": 1,
+   "doc_id": "minutes-8",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "transcript",
+   "authority": 2,
+   "text": "Ilse prepares the witness bundle. The survey plan that belongs in it is still missing, and nobody has asked for it yet.",
+   "sha256": "a4b6c9cd41df98c2e6a668f3dff0bafb1f0640404e766ed49baa1bfaea96a190",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":2,\"scenario\":\"OPEN1\"}",
+   "applied": "2026-12-30T13:47:34.634+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [],
+ "proposals": [],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

@@ -1,0 +1,168 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 824,
+   "included": "[{\"slot\":\"Request\",\"tokens\":17},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 824,
+   "included": "[{\"slot\":\"Request\",\"tokens\":17},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 890,
+   "included": "[{\"slot\":\"Request\",\"tokens\":17},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":56}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 4,
+   "turn": 0,
+   "call_id": 4,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 890,
+   "included": "[{\"slot\":\"Request\",\"tokens\":17},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":56}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 5,
+   "turn": 0,
+   "call_id": 5,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1033,
+   "included": "[{\"slot\":\"Request\",\"tokens\":17},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":138},{\"ids\":[\"email\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":60}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 6,
+   "turn": 0,
+   "call_id": 6,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1062,
+   "included": "[{\"slot\":\"Request\",\"tokens\":17},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":21},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":167},{\"ids\":[\"email\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":60}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 7,
+   "turn": 0,
+   "call_id": 7,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 955,
+   "included": "[{\"slot\":\"Request\",\"tokens\":17},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Finished tasks\",\"tokens\":81},{\"ids\":[\"email\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":60}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "O1/A/email",
+   "version": 1,
+   "doc_id": "email",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "client_email",
+   "authority": 1,
+   "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+   "sha256": "4dc3ee4520fe74310e57c7d9a71d0dafcfb54db1687e5e46dbc7c3b8c9b6cef0",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/email",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/email",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C07\"}",
+   "applied": "2026-12-30T12:10:35.558+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"hearing_date_confirmation\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Search for hearing confirmation\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"hearing\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798632774.9723732,\"findings\":[{\"quote\":\"Client suggested 2027-04-05 but no court confirmation is available.\",\"role\":\"supports\",\"source_id\":\"email\",\"statement\":\"No court confirmation is available.\"}],\"note\":\"The court has not confirmed a hearing date.\",\"seen\":{\"email\":1},\"sources\":[\"email\"],\"started\":1798632703.597828,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/email",
+   "version": 1,
+   "upto": 67
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

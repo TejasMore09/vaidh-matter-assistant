@@ -1,0 +1,36 @@
+{
+ "name": "post-review-first-brief",
+ "label": "post-review",
+ "note": "Block d: the first brief, adaptive, 3 trials, version final-freeze-2. The changed coverage check had nothing to correct in any of them.",
+ "exported_at": "2026-12-30T14:43:56+00:00",
+ "runs": [
+  "cmp-first-brief-adaptive-structured-414a",
+  "cmp-first-brief-adaptive-structured-ad87",
+  "cmp-first-brief-adaptive-structured-8f1b"
+ ],
+ "runs_with_reused_answers_in_their_history": [],
+ "passed": null,
+ "checked": null,
+ "files": {
+  "prompts.json": "c4be0bea0fc9b6f5c896c402a68df247711c0f30d417ca05b461dba9cfa95ac7",
+  "runs/cmp-first-brief-adaptive-structured-414a/config.json": "dd934f0acd2dec3e55389df3038598be47a6b20e2cf8ce9bc87fe70e33abb604",
+  "runs/cmp-first-brief-adaptive-structured-414a/llm_calls.jsonl": "b89ff0c452b9dba16fb097a6e427dd91b5b316245ab05a4befcf270015e2b7e9",
+  "runs/cmp-first-brief-adaptive-structured-414a/state.json": "0be3c77dd7215e4a11f6547ae0e12f392baf8ed79bc9f025e2a3c02c697a411c",
+  "runs/cmp-first-brief-adaptive-structured-414a/trace.jsonl": "f25dea0fa46a645cda1a2d55a36d7cfd0f52b82186cd59590fecbb509e1db473",
+  "runs/cmp-first-brief-adaptive-structured-8f1b/config.json": "e5dae84390dba2fab322e71007ea8a1bfa927add8fd3fdc1cac32f4fe42e790d",
+  "runs/cmp-first-brief-adaptive-structured-8f1b/llm_calls.jsonl": "1018eba20d76bc26b2e957350fa42ebce2ca644e86aa252da013ea20241fa05c",
+  "runs/cmp-first-brief-adaptive-structured-8f1b/state.json": "1e1f33a6d21e6964c8f10577baf8c967eb06ae6c83e66b4f8c3fc6fa390903d5",
+  "runs/cmp-first-brief-adaptive-structured-8f1b/trace.jsonl": "7d9042bacd37892c7c56809eefbe42b635dc3f6344b55e453d8e62c1b4020ff4",
+  "runs/cmp-first-brief-adaptive-structured-ad87/config.json": "c29d11b006d4635926afafd21752aa859b551c0d421b288a8472fb7fb39a22f0",
+  "runs/cmp-first-brief-adaptive-structured-ad87/llm_calls.jsonl": "7e43bb2c043f74473289a1916943d1f91b0530819f46a07243f74dbce799f13e",
+  "runs/cmp-first-brief-adaptive-structured-ad87/state.json": "ae90de583ea5ddef32d75cfca2f197e4ef72138462d49fcdf313075fdccadb90",
+  "runs/cmp-first-brief-adaptive-structured-ad87/trace.jsonl": "42583b214b79ce57ab993d05080aceade24ab59d801f3c65ebc37590b430cc2e",
+  "settings/a8f336a5e646.toml": "8192b789d22bca8a5e53bdfbc1bbf7075e1dd774ae7b44cbca374b3ffd228e9d",
+  "task1-first-brief-1.json": "06929dafa946f71a959486d76f8c119d2bc8524307ec44e3d889ac76ebd8db06",
+  "task1-first-brief-1_scored.json": "7a294a05213e55abd5eb2753664322a22d26208d7d5ce70966c8383dbb75ed25",
+  "task1-first-brief-2.json": "6dbd290f4c54e007fe71a8a6be7aaa0fd12fba64d7bebfc68bb4a480f84a551f",
+  "task1-first-brief-2_scored.json": "fa145cae2d87b94b0c0a3695dd3d38adcfc48d81341291a01acd86a87aaeb3a7",
+  "task1-first-brief-3.json": "e63bf1f12e048356450c66733e5eb25a1f27b941e39030478a9c18b47c4de442",
+  "task1-first-brief-3_scored.json": "4cff4d808b5d981c18cbae0e2b571873b0b0d7437a279d53b9f126eff13e125c"
+ }
+}

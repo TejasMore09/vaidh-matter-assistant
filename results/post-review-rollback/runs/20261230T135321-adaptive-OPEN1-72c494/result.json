@@ -1,0 +1,68 @@
+{
+ "outcome": "failed",
+ "facts": {},
+ "answer": "",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 0,
+  "replayed_calls": 0,
+  "tool_calls": 1,
+  "input_tokens": null,
+  "output_tokens": null,
+  "calls_without_token_counts": 0,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 1.609,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": null,
+  "estimate_basis": null
+ },
+ "metadata": {
+  "run_folder": "20261230T135321-adaptive-OPEN1-72c494",
+  "strategy": "adaptive",
+  "llm_mode": "measure",
+  "thinking_level": "medium",
+  "prompt_set": "C:/iitk-vaidh/runs/rollback/post-rollback/candidates/deliberately-worse",
+  "prompts": {
+   "baseline": "baseline-2+c99bffe4",
+   "baseline_report": "baseline-report-3+2a541daf",
+   "commitments": "commitments-2+6ec8f3e5",
+   "document_review": "document-review-1+9a8554e9",
+   "final": "final-deliberately-worse+86eb104e",
+   "inquiry_challenge": "inquiry-challenge-1+f645a130",
+   "inquiry_claims": "inquiry-claims-2+db8b14d2",
+   "inquiry_conclude": "inquiry-conclude-4+1e7f3a59",
+   "inquiry_offered": "inquiry-offered-1+6a2c21e7",
+   "inquiry_plan": "inquiry-plan-3+e3fb18b7",
+   "inquiry_read": "inquiry-read-2+d581cc52",
+   "inquiry_revisit": "inquiry-revisit-1+c6db431a",
+   "inquiry_verify": "inquiry-verify-2+fcb65a56",
+   "inquiry_widen": "inquiry-widen-1+b7cf97d2",
+   "lessons": "lessons-2+bba49d6a",
+   "planner": "planner-2+7df85f12",
+   "report": "report-3+0311d3f8",
+   "session": "session-1+b18c5cc8",
+   "summary": "summary-1+90f28f77",
+   "task": "task-2+1acee1e4"
+  },
+  "failure": "daily_limit_reached: the call ceiling of 436 set for today is reached. The request was not sent.",
+  "violations": [],
+  "worker_processes": 1,
+  "code": {
+   "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+   "clean": false,
+   "changed_files": 1,
+   "source_hash": "70b5f3f3a66d9b45541935363e12e10874e83d33b8ca392feadb189cb916a974"
+  },
+  "infrastructure_affected": []
+ }
+}

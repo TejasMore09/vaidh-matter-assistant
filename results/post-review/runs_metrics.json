@@ -1,0 +1,747 @@
+{
+ "label": "post-review: computed on 30 December 2026 from the saved runs; no score was changed",
+ "folders": [
+  "post-review-lesson",
+  "post-review-memory",
+  "post-review-first-brief",
+  "post-review-common",
+  "post-review-task4",
+  "post-review-rollback"
+ ],
+ "metrics": {
+  "plan errors": {
+   "task": "Task 1",
+   "definition": "plans with a defect that code found when they arrived / plans made by a model",
+   "rows": [
+    {
+     "where": "post-review-common",
+     "system": "adaptive",
+     "runs": 14,
+     "count": 0,
+     "of": 14,
+     "share": "0/14 (0%)"
+    },
+    {
+     "where": "post-review-first-brief",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 0,
+     "of": 3,
+     "share": "0/3 (0%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "adaptive",
+     "runs": 5,
+     "count": 0,
+     "of": 23,
+     "share": "0/23 (0%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "lesson",
+     "runs": 2,
+     "count": 0,
+     "of": 20,
+     "share": "0/20 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "full",
+     "runs": 1,
+     "count": 0,
+     "of": 10,
+     "share": "0/10 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "proposed",
+     "runs": 1,
+     "count": 0,
+     "of": 9,
+     "share": "0/9 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "recent",
+     "runs": 1,
+     "count": 0,
+     "of": 10,
+     "share": "0/10 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "structured",
+     "runs": 1,
+     "count": 0,
+     "of": 10,
+     "share": "0/10 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "summary",
+     "runs": 1,
+     "count": 0,
+     "of": 10,
+     "share": "0/10 (0%)"
+    },
+    {
+     "where": "post-review-rollback",
+     "system": "adaptive",
+     "runs": 10,
+     "count": 0,
+     "of": 10,
+     "share": "0/10 (0%)"
+    },
+    {
+     "where": "post-review-task4",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 0,
+     "of": 8,
+     "share": "0/8 (0%)"
+    },
+    {
+     "where": "post-review-task4",
+     "system": "proactive",
+     "runs": 4,
+     "count": 0,
+     "of": 16,
+     "share": "0/16 (0%)"
+    }
+   ]
+  },
+  "redundant execution": {
+   "task": "Tasks 1 and 5",
+   "definition": "tool calls that repeat the tool and the input of an earlier successful call of the same request, with no new record and no restart between them / tool calls",
+   "rows": [
+    {
+     "where": "post-review-common",
+     "system": "adaptive",
+     "runs": 14,
+     "count": 9,
+     "of": 88,
+     "share": "9/88 (10%)"
+    },
+    {
+     "where": "post-review-first-brief",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 0,
+     "of": 16,
+     "share": "0/16 (0%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "adaptive",
+     "runs": 5,
+     "count": 2,
+     "of": 154,
+     "share": "2/154 (1%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "lesson",
+     "runs": 2,
+     "count": 2,
+     "of": 136,
+     "share": "2/136 (1%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "full",
+     "runs": 1,
+     "count": 0,
+     "of": 43,
+     "share": "0/43 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "proposed",
+     "runs": 1,
+     "count": 0,
+     "of": 41,
+     "share": "0/41 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "recent",
+     "runs": 1,
+     "count": 0,
+     "of": 43,
+     "share": "0/43 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "structured",
+     "runs": 1,
+     "count": 0,
+     "of": 42,
+     "share": "0/42 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "summary",
+     "runs": 1,
+     "count": 0,
+     "of": 42,
+     "share": "0/42 (0%)"
+    },
+    {
+     "where": "post-review-rollback",
+     "system": "adaptive",
+     "runs": 13,
+     "count": 0,
+     "of": 32,
+     "share": "0/32 (0%)"
+    },
+    {
+     "where": "post-review-task4",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 1,
+     "of": 47,
+     "share": "1/47 (2%)"
+    },
+    {
+     "where": "post-review-task4",
+     "system": "proactive",
+     "runs": 4,
+     "count": 0,
+     "of": 80,
+     "share": "0/80 (0%)"
+    }
+   ]
+  },
+  "tool selection accuracy": {
+   "task": "Task 1",
+   "definition": "opened sources that the labels need / opened sources",
+   "rows": [
+    {
+     "where": "post-review-first-brief",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 4,
+     "of": 12,
+     "share": "4/12 (33%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "lesson",
+     "runs": 2,
+     "count": 4,
+     "of": 12,
+     "share": "4/12 (33%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "full",
+     "runs": 1,
+     "count": 0,
+     "of": 0,
+     "share": "not applicable (0 cases)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "recent",
+     "runs": 1,
+     "count": 0,
+     "of": 0,
+     "share": "not applicable (0 cases)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "structured",
+     "runs": 1,
+     "count": 0,
+     "of": 0,
+     "share": "not applicable (0 cases)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "summary",
+     "runs": 1,
+     "count": 0,
+     "of": 0,
+     "share": "not applicable (0 cases)"
+    }
+   ]
+  },
+  "needed resources found": {
+   "task": "Tasks 1 and 2",
+   "definition": "needed sources that were opened / needed sources (retrieval recall)",
+   "rows": [
+    {
+     "where": "post-review-first-brief",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 9,
+     "of": 9,
+     "share": "9/9 (100%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "lesson",
+     "runs": 2,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "full",
+     "runs": 1,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "recent",
+     "runs": 1,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "structured",
+     "runs": 1,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "summary",
+     "runs": 1,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    }
+   ]
+  },
+  "information retention": {
+   "task": "Task 2",
+   "definition": "needed items in the first prompt, before any document is opened again / needed items (recall from memory alone)",
+   "rows": [
+    {
+     "where": "post-review-memory",
+     "system": "full",
+     "runs": 1,
+     "count": 0,
+     "of": 3,
+     "share": "0/3 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "recent",
+     "runs": 1,
+     "count": 0,
+     "of": 3,
+     "share": "0/3 (0%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "structured",
+     "runs": 1,
+     "count": 2,
+     "of": 3,
+     "share": "2/3 (67%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "summary",
+     "runs": 1,
+     "count": 3,
+     "of": 3,
+     "share": "3/3 (100%)"
+    }
+   ]
+  },
+  "retention of qualifications": {
+   "task": "Task 2",
+   "definition": "the same, only for items that limit or weaken a position",
+   "rows": [
+    {
+     "where": "post-review-memory",
+     "system": "full",
+     "runs": 1,
+     "count": 0,
+     "of": 0,
+     "share": "not applicable (0 cases)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "recent",
+     "runs": 1,
+     "count": 0,
+     "of": 0,
+     "share": "not applicable (0 cases)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "structured",
+     "runs": 1,
+     "count": 0,
+     "of": 0,
+     "share": "not applicable (0 cases)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "summary",
+     "runs": 1,
+     "count": 0,
+     "of": 0,
+     "share": "not applicable (0 cases)"
+    }
+   ]
+  },
+  "write precision": {
+   "task": "Task 2",
+   "definition": "saved records whose quote stands in the named version of the source and that are no duplicates / saved records with a source. Code decides, so it says nothing about how useful a record is",
+   "rows": [
+    {
+     "where": "post-review-common",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "post-review-first-brief",
+     "system": "adaptive",
+     "runs": 3,
+     "count": 10,
+     "of": 10,
+     "share": "10/10 (100%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 46,
+     "of": 46,
+     "share": "46/46 (100%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "lesson",
+     "runs": 2,
+     "count": 44,
+     "of": 44,
+     "share": "44/44 (100%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "full",
+     "runs": 1,
+     "count": 5,
+     "of": 5,
+     "share": "5/5 (100%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "proposed",
+     "runs": 1,
+     "count": 5,
+     "of": 5,
+     "share": "5/5 (100%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "recent",
+     "runs": 1,
+     "count": 5,
+     "of": 5,
+     "share": "5/5 (100%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "structured",
+     "runs": 1,
+     "count": 5,
+     "of": 5,
+     "share": "5/5 (100%)"
+    },
+    {
+     "where": "post-review-memory",
+     "system": "summary",
+     "runs": 1,
+     "count": 5,
+     "of": 5,
+     "share": "5/5 (100%)"
+    },
+    {
+     "where": "post-review-task4",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 30,
+     "of": 30,
+     "share": "30/30 (100%)"
+    },
+    {
+     "where": "post-review-task4",
+     "system": "proactive",
+     "runs": 4,
+     "count": 60,
+     "of": 60,
+     "share": "60/60 (100%)"
+    }
+   ]
+  },
+  "missed writes": {
+   "task": "Task 2",
+   "definition": "tasks agreed at the meeting that no saved follow-up quotes / agreed tasks. Runs that start from the same history count once",
+   "rows": [
+    {
+     "where": "post-review-lesson",
+     "system": "lesson",
+     "runs": 1,
+     "count": 0,
+     "of": 4,
+     "share": "0/4 (0%)"
+    },
+    {
+     "where": "post-review-task4",
+     "system": "adaptive",
+     "runs": 1,
+     "count": 1,
+     "of": 4,
+     "share": "1/4 (25%)"
+    }
+   ]
+  },
+  "stale-fact errors in answers": {
+   "task": "Task 2",
+   "definition": "answers that give a replaced value as the current one / answers whose labels hold such a value",
+   "rows": [
+    {
+     "where": "post-review-lesson",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "lesson",
+     "runs": 2,
+     "count": 0,
+     "of": 2,
+     "share": "0/2 (0%)"
+    }
+   ]
+  },
+  "selective repair": {
+   "task": "Tasks 2 and 4",
+   "definition": "records resting on a replaced version that no longer count as good / such records",
+   "rows": [
+    {
+     "where": "post-review-lesson",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 8,
+     "of": 8,
+     "share": "8/8 (100%)"
+    },
+    {
+     "where": "post-review-lesson",
+     "system": "lesson",
+     "runs": 2,
+     "count": 8,
+     "of": 8,
+     "share": "8/8 (100%)"
+    },
+    {
+     "where": "post-review-task4",
+     "system": "adaptive",
+     "runs": 2,
+     "count": 4,
+     "of": 4,
+     "share": "4/4 (100%)"
+    },
+    {
+     "where": "post-review-task4",
+     "system": "proactive",
+     "runs": 4,
+     "count": 8,
+     "of": 8,
+     "share": "8/8 (100%)"
+    }
+   ]
+  }
+ },
+ "lost from the context": [
+  {
+   "run": "cmp-closed-files-adaptive-full-bac1",
+   "system": "full",
+   "case": "closed-files",
+   "lost": [
+    "key-now",
+    "key-before",
+    "deposit"
+   ]
+  },
+  {
+   "run": "cmp-closed-files-adaptive-recent-5624",
+   "system": "recent",
+   "case": "closed-files",
+   "lost": [
+    "key-now",
+    "key-before",
+    "deposit"
+   ]
+  },
+  {
+   "run": "cmp-closed-files-adaptive-structured-79eb",
+   "system": "structured",
+   "case": "closed-files",
+   "lost": [
+    "key-before"
+   ]
+  },
+  {
+   "run": "cmp-closed-files-adaptive-summary-bb07",
+   "system": "summary",
+   "case": "closed-files",
+   "lost": []
+  }
+ ],
+ "compression ratio": [
+  {
+   "run": "cmp-closed-files-adaptive-full-bac1",
+   "system": "full",
+   "case": "closed-files",
+   "context": 95,
+   "original": 53365,
+   "ratio": 0.0
+  },
+  {
+   "run": "cmp-closed-files-adaptive-recent-5624",
+   "system": "recent",
+   "case": "closed-files",
+   "context": 95,
+   "original": 53365,
+   "ratio": 0.0
+  },
+  {
+   "run": "cmp-closed-files-adaptive-structured-79eb",
+   "system": "structured",
+   "case": "closed-files",
+   "context": 1219,
+   "original": 53365,
+   "ratio": 0.02
+  },
+  {
+   "run": "cmp-closed-files-adaptive-summary-bb07",
+   "system": "summary",
+   "case": "closed-files",
+   "context": 1999,
+   "original": 53365,
+   "ratio": 0.04
+  }
+ ],
+ "workflow": [
+  {
+   "where": "post-review-task4",
+   "system": "adaptive",
+   "runs": 2,
+   "action recall, before the next request": "2/2 (100%)",
+   "action recall, after it": "2/2 (100%)",
+   "action precision": "2/2 (100%)",
+   "recovered": "1/1 (100%)",
+   "duplicate effects": 0,
+   "seconds from fault to end": [
+    26.4
+   ],
+   "unrelated records kept": "69/69 (100%)"
+  },
+  {
+   "where": "post-review-task4",
+   "system": "proactive",
+   "runs": 4,
+   "action recall, before the next request": "3/4 (75%)",
+   "action recall, after it": "3/4 (75%)",
+   "action precision": "3/3 (100%)",
+   "recovered": "2/2 (100%)",
+   "duplicate effects": 0,
+   "seconds from fault to end": [
+    15.9,
+    35.9
+   ],
+   "unrelated records kept": "138/138 (100%)"
+  }
+ ],
+ "investigation": [],
+ "claim verifier": [],
+ "repeated cases": [],
+ "prompt regressions": [],
+ "evaluators": [],
+ "repeated calls": {
+  "cmp-catch-up-adaptive-lesson-c7ad": [
+   "prepare_action (row 110)"
+  ],
+  "cmp-catch-up-adaptive-lesson-dcb2": [
+   "prepare_action (row 110)"
+  ],
+  "cmp-catch-up-adaptive-structured-2193": [
+   "prepare_action (row 110)"
+  ],
+  "cmp-catch-up-adaptive-structured-c586": [
+   "prepare_action (row 110)"
+  ],
+  "20261230T120700-adaptive-C03-4b9d24": [
+   "read_memory (row 23)"
+  ],
+  "20261230T120733-adaptive-C04-21caf6": [
+   "read_memory (row 14)",
+   "write_memory (row 34)"
+  ],
+  "20261230T120821-adaptive-C05-361f77": [
+   "write_memory (row 37)",
+   "write_memory (row 38)"
+  ],
+  "20261230T121035-adaptive-C07-d61a48": [
+   "read_memory (row 18)"
+  ],
+  "20261230T121303-adaptive-C08-ba0646": [
+   "read_memory (row 15)"
+  ],
+  "20261230T121328-adaptive-C09-395018": [
+   "prepare_action (row 30)"
+  ],
+  "20261230T121459-adaptive-C10-644980": [
+   "list_tasks (row 39)"
+  ],
+  "post-mixed-adaptive-1": [
+   "prepare_action (row 193)"
+  ]
+ },
+ "not computed": {
+  "needed resources in the common cases": "The expected answers of the supplied cases may only be read by the supplied checker, so there is no checked list of needed sources for them.",
+  "retention in Task 1 and in the common cases": "They start without earlier work.",
+  "write precision for research claims": "Their quotes come from the library. They are checked by offsets, and the share a second reader supports is in the investigation table.",
+  "uncertain verifier decisions as a rate": "The verifier must end with accept, narrow or refuse.",
+  "final hearing-reminder runs": "The 19 traces of this case in the final Task 1 and ablation blocks are not in the repository, because the runs were left out when the results were collected. So no metric that needs a trace covers them.",
+  "plan errors beyond code": "Code finds unknown tools and agents, circular or missing dependencies and empty plans. Nobody has judged by hand whether a valid plan was also a good one."
+ }
+}

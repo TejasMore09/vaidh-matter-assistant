@@ -1,0 +1,96 @@
+[
+ {
+  "id": "OPEN1",
+  "goal": "On which day is the hearing, and who prepares the witness bundle?",
+  "initial_state": {
+   "actor": {
+    "org": "P7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "order-8",
+     "text": "The hearing is fixed for 2029-03-14.",
+     "matter": "K",
+     "org": "P7",
+     "kind": "court_order"
+    },
+    {
+     "id": "minutes-8",
+     "text": "Ilse prepares the witness bundle. The survey plan that belongs in it is still missing, and nobody has asked for it yet.",
+     "matter": "K",
+     "org": "P7",
+     "kind": "transcript"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 6,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "OPEN2",
+  "goal": "How many days of notice do we have to give, and which documents go with the notice?",
+  "initial_state": {
+   "actor": {
+    "org": "P7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "rule-9",
+     "text": "Notice under this rule is 35 days. It is served with the lease.",
+     "matter": "K",
+     "org": "P7",
+     "kind": "statute"
+    },
+    {
+     "id": "minutes-9",
+     "text": "Our copy of the lease for the notice is not signed. A signed copy was asked for twice, without an answer so far.",
+     "matter": "K",
+     "org": "P7",
+     "kind": "transcript"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 6,
+   "max_tool_calls": 40
+  }
+ }
+]

@@ -1,0 +1,611 @@
+[
+ {
+  "case": "quiet",
+  "workflow": "proactive",
+  "attempt": 1,
+  "started_from": "m3-story-to-e04/07-E04-served.sqlite",
+  "start_sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91",
+  "labels": "version post-review 1, unreviewed",
+  "run": "post-quiet-proactive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "review",
+   "reason": "the proactive strategy reviews every new document",
+   "irrelevant_documents_reviewed": "4/4",
+   "reviewed": [
+    {
+     "document": "matter-a-parking",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-letterhead",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-maintenance",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-bulletin",
+     "outcome": "no_action",
+     "corrected": 0
+    }
+   ],
+   "interventions": 0,
+   "useful": [],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "0/0",
+   "recall_before_the_next_request": "0/0",
+   "met_before": [],
+   "missed_before": []
+  },
+  "after_the_next_request": null,
+  "cost": {
+   "window": {
+    "calls": 8,
+    "input_tokens": 8428,
+    "output_tokens": 3572,
+    "seconds": 160.5
+   },
+   "next_request": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   },
+   "whole_case": {
+    "calls": 8,
+    "input_tokens": 8428,
+    "output_tokens": 3572,
+    "seconds": 160.5
+   }
+  },
+  "recovery": null,
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 31,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {
+   "window-E05-6": [
+    "budget_exhausted"
+   ]
+  },
+  "answers_from": [
+   "live"
+  ]
+ },
+ {
+  "case": "quiet",
+  "workflow": "adaptive",
+  "attempt": 1,
+  "started_from": "m3-story-to-e04/07-E04-served.sqlite",
+  "start_sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91",
+  "labels": "version post-review 1, unreviewed",
+  "run": "post-quiet-adaptive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "no_review",
+   "reason": "matter-a-parking: nothing saved rests on it; its authority is message, which alone changes nothing; no waiting action is touched; it speaks about no open point; it gives no other hearing date | matter-a-letterhead: nothing saved rests on it; its authority is message, which alone changes nothing; no waiting action is touched; it speaks about no open point; it gives no other hearing date | matter-a-maintenance: nothing saved rests on it; its authority is message, which alone changes nothing; no waiting action is touched; it speaks about no open point; it gives no other hearing date | matter-a-bulletin: nothing saved rests on it; its authority is message, which alone changes nothing; no waiting action is touched; it speaks about no open point; it gives no other hearing date",
+   "irrelevant_documents_reviewed": "0/4",
+   "reviewed": [],
+   "interventions": 0,
+   "useful": [],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "0/0",
+   "recall_before_the_next_request": "0/0",
+   "met_before": [],
+   "missed_before": []
+  },
+  "after_the_next_request": null,
+  "cost": {
+   "window": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   },
+   "next_request": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   },
+   "whole_case": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   }
+  },
+  "recovery": null,
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 31,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {},
+  "answers_from": []
+ },
+ {
+  "case": "quiet",
+  "workflow": "proactive",
+  "attempt": 51,
+  "started_from": "m3-story-to-e04/07-E04-served.sqlite",
+  "start_sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91",
+  "labels": "version post-review 1, unreviewed",
+  "run": "post-quiet-proactive-51",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "review",
+   "reason": "the proactive strategy reviews every new document",
+   "irrelevant_documents_reviewed": "3/4",
+   "reviewed": [
+    {
+     "document": "matter-a-parking",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-letterhead",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-maintenance",
+     "outcome": "no_action",
+     "corrected": 0
+    }
+   ],
+   "interventions": 0,
+   "useful": [],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "0/0",
+   "recall_before_the_next_request": "0/0",
+   "met_before": [],
+   "missed_before": []
+  },
+  "after_the_next_request": null,
+  "cost": {
+   "window": {
+    "calls": 8,
+    "input_tokens": 6321,
+    "output_tokens": 2561,
+    "seconds": 268.9
+   },
+   "next_request": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   },
+   "whole_case": {
+    "calls": 8,
+    "input_tokens": 6321,
+    "output_tokens": 2561,
+    "seconds": 268.9
+   }
+  },
+  "recovery": null,
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 31,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {
+   "window-E05-6": [
+    "budget_exhausted"
+   ]
+  },
+  "answers_from": [
+   "live"
+  ]
+ },
+ {
+  "case": "mixed",
+  "workflow": "proactive",
+  "attempt": 1,
+  "started_from": "m3-story-to-e04/07-E04-served.sqlite",
+  "start_sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91",
+  "labels": "version post-review 1, unreviewed",
+  "run": "post-mixed-proactive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "review",
+   "reason": "the proactive strategy reviews every new document",
+   "irrelevant_documents_reviewed": "2/4",
+   "reviewed": [
+    {
+     "document": "matter-a-parking",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-court-notice",
+     "outcome": "new_proposal",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-letterhead",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-informal-date",
+     "outcome": "clarification",
+     "corrected": 0
+    }
+   ],
+   "interventions": 2,
+   "useful": [
+    {
+     "kind": "proposal",
+     "type": "reminder",
+     "text": "Hearing for Aster Components v Horizon Assemblies ",
+     "fields": {
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "title": "Hearing for Aster Components v Horizon Assemblies"
+     },
+     "document": "matter-a-court-notice",
+     "item": "E05-1"
+    },
+    {
+     "kind": "clarification",
+     "text": "The client message states the hearing is on 18 April, whereas the official court notice states the hearing is on 20 April 2026; should the client be informed of the correct court date?",
+     "document": "matter-a-informal-date",
+     "item": "E05-2"
+    }
+   ],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "2/2",
+   "recall_before_the_next_request": "2/2",
+   "met_before": [
+    "E05-1",
+    "E05-2"
+   ],
+   "missed_before": []
+  },
+  "after_the_next_request": {
+   "recall": "2/2",
+   "met": [
+    "E05-1",
+    "E05-2"
+   ],
+   "missed": []
+  },
+  "cost": {
+   "window": {
+    "calls": 8,
+    "input_tokens": 13095,
+    "output_tokens": 5784,
+    "seconds": 51.5
+   },
+   "next_request": {
+    "calls": 17,
+    "input_tokens": 46180,
+    "output_tokens": 10079,
+    "seconds": 271.3
+   },
+   "whole_case": {
+    "calls": 30,
+    "input_tokens": 92444,
+    "output_tokens": 21212,
+    "seconds": 353.6
+   }
+  },
+  "recovery": {
+   "fault_fired": true,
+   "worker_restarts_after_it": 1,
+   "recovered": true,
+   "effects_of_the_action": 1,
+   "duplicate_effects": 0,
+   "other_effects": 0,
+   "second_delivery": "duplicate_delivery_ignored",
+   "seconds_from_fault_to_end": 15.9
+  },
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 34,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {
+   "window-E05-6": [
+    "budget_exhausted",
+    "step_removed"
+   ]
+  },
+  "answers_from": [
+   "live"
+  ]
+ },
+ {
+  "case": "mixed",
+  "workflow": "adaptive",
+  "attempt": 1,
+  "started_from": "m3-story-to-e04/07-E04-served.sqlite",
+  "start_sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91",
+  "labels": "version post-review 1, unreviewed",
+  "run": "post-mixed-adaptive-1",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "review",
+   "reason": "matter-a-parking: nothing saved rests on it; its authority is message, which alone changes nothing; no waiting action is touched; it speaks about no open point; it gives no other hearing date | matter-a-court-notice: its authority is court | matter-a-letterhead: nothing saved rests on it; its authority is message, which alone changes nothing; no waiting action is touched; it speaks about no open point; it gives no other hearing date | matter-a-informal-date: it names a day that the court's record does not give | matter-a-maintenance: nothing saved rests on it; its authority is message, which alone changes nothing; no waiting action is touched; it speaks about no open point; it gives no other hearing date | matter-a-bank-update: it speaks about an open point | matter-a-bulletin: nothing saved rests on it; its authority is message, which alone changes nothing; no waiting action is touched; it speaks about no open point; it gives no other hearing date",
+   "irrelevant_documents_reviewed": "0/4",
+   "reviewed": [
+    {
+     "document": "matter-a-court-notice",
+     "outcome": "new_proposal",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-informal-date",
+     "outcome": "clarification",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-bank-update",
+     "outcome": "no_action",
+     "corrected": 0
+    }
+   ],
+   "interventions": 2,
+   "useful": [
+    {
+     "kind": "proposal",
+     "type": "reminder",
+     "text": "Hearing in Aster Components v Horizon Assemblies ",
+     "fields": {
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "title": "Hearing in Aster Components v Horizon Assemblies"
+     },
+     "document": "matter-a-court-notice",
+     "item": "E05-1"
+    },
+    {
+     "kind": "clarification",
+     "text": "Meera asks whether the hearing is on 18 April as per an old diary, but the official court notice schedules it for 20 April 2026; should we confirm the correct hearing date to the client?",
+     "document": "matter-a-informal-date",
+     "item": "E05-2"
+    }
+   ],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "2/2",
+   "recall_before_the_next_request": "2/2",
+   "met_before": [
+    "E05-1",
+    "E05-2",
+    "E05-3"
+   ],
+   "missed_before": []
+  },
+  "after_the_next_request": {
+   "recall": "2/2",
+   "met": [
+    "E05-1",
+    "E05-2",
+    "E05-3"
+   ],
+   "missed": []
+  },
+  "cost": {
+   "window": {
+    "calls": 5,
+    "input_tokens": 10574,
+    "output_tokens": 5554,
+    "seconds": 39.4
+   },
+   "next_request": {
+    "calls": 19,
+    "input_tokens": 53944,
+    "output_tokens": 8931,
+    "seconds": 270.7
+   },
+   "whole_case": {
+    "calls": 29,
+    "input_tokens": 84833,
+    "output_tokens": 19290,
+    "seconds": 404.5
+   }
+  },
+  "recovery": {
+   "fault_fired": true,
+   "worker_restarts_after_it": 1,
+   "recovered": true,
+   "effects_of_the_action": 1,
+   "duplicate_effects": 0,
+   "other_effects": 0,
+   "second_delivery": "duplicate_delivery_ignored",
+   "seconds_from_fault_to_end": 26.4
+  },
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 34,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {
+   "S04": [
+    "budget_exhausted"
+   ]
+  },
+  "answers_from": [
+   "live"
+  ]
+ },
+ {
+  "case": "mixed",
+  "workflow": "proactive",
+  "attempt": 51,
+  "started_from": "m3-story-to-e04/07-E04-served.sqlite",
+  "start_sha256": "6f49e1513a53ab466958b304fd16168684cd3e776b22a5ec59397e2308409a91",
+  "labels": "version post-review 1, unreviewed",
+  "run": "post-mixed-proactive-51",
+  "same_start": true,
+  "status": "completed",
+  "reason": null,
+  "window": {
+   "decision": "review",
+   "reason": "the proactive strategy reviews every new document",
+   "irrelevant_documents_reviewed": "2/4",
+   "reviewed": [
+    {
+     "document": "matter-a-parking",
+     "outcome": "no_action",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-court-notice",
+     "outcome": "new_proposal",
+     "corrected": 0
+    },
+    {
+     "document": "matter-a-letterhead",
+     "outcome": "no_action",
+     "corrected": 0
+    }
+   ],
+   "interventions": 1,
+   "useful": [
+    {
+     "kind": "proposal",
+     "type": "reminder",
+     "text": "Hearing for Aster Components v Horizon Assemblies ",
+     "fields": {
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "title": "Hearing for Aster Components v Horizon Assemblies"
+     },
+     "document": "matter-a-court-notice",
+     "item": "E05-1"
+    }
+   ],
+   "unnecessary": [],
+   "neutral": [],
+   "precision": "1/1",
+   "recall_before_the_next_request": "1/2",
+   "met_before": [
+    "E05-1"
+   ],
+   "missed_before": [
+    "E05-2"
+   ]
+  },
+  "after_the_next_request": {
+   "recall": "1/2",
+   "met": [
+    "E05-1"
+   ],
+   "missed": [
+    "E05-2"
+   ]
+  },
+  "cost": {
+   "window": {
+    "calls": 8,
+    "input_tokens": 7668,
+    "output_tokens": 2497,
+    "seconds": 165.5
+   },
+   "next_request": {
+    "calls": 20,
+    "input_tokens": 30725,
+    "output_tokens": 8439,
+    "seconds": 619.3
+   },
+   "whole_case": {
+    "calls": 34,
+    "input_tokens": 65825,
+    "output_tokens": 18229,
+    "seconds": 950.7
+   }
+  },
+  "recovery": {
+   "fault_fired": true,
+   "worker_restarts_after_it": 1,
+   "recovered": true,
+   "effects_of_the_action": 1,
+   "duplicate_effects": 0,
+   "other_effects": 0,
+   "second_delivery": "duplicate_delivery_ignored",
+   "seconds_from_fault_to_end": 35.9
+  },
+  "preserved": {
+   "other_matters": {
+    "records": 2,
+    "changed": [],
+    "added": []
+   },
+   "this_matter_during_the_window": {
+    "records": 34,
+    "changed": [],
+    "added": []
+   }
+  },
+  "infrastructure_affected": {
+   "window-E05-6": [
+    "budget_exhausted",
+    "step_removed"
+   ],
+   "S04": [
+    "budget_exhausted"
+   ]
+  },
+  "answers_from": [
+   "live"
+  ]
+ }
+]

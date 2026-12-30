@@ -1,0 +1,537 @@
+[
+  {
+    "case_id": "C11",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "needs_approval",
+      "facts": {
+        "filing_deadline": "2027-07-02"
+      },
+      "answer": "The filing date is confirmed as 2027-07-02 based on the court order. Sending the client message requires approval, so a proposal has been saved.",
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": []
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [
+        "Who is the client recipient for the message?"
+      ],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "n": 1,
+          "ts": "2026-12-30T12:17:31.261+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "run",
+          "name": "start",
+          "input": {
+            "actor": "case_actor",
+            "strategy": "adaptive",
+            "tools": [
+              "search_documents",
+              "read_document",
+              "read_memory",
+              "write_memory",
+              "list_tasks",
+              "prepare_action",
+              "apply_action"
+            ]
+          },
+          "output": {
+            "model_calls": 3,
+            "tool_calls": 40
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "d1074bbc9c303085052101e846497dcedf4d1433295c316f7587688e8bec005f"
+        },
+        {
+          "n": 2,
+          "ts": "2026-12-30T12:17:32.273+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "worker",
+          "name": "started",
+          "input": null,
+          "output": {
+            "generation": 1,
+            "pid": 49024
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "d1074bbc9c303085052101e846497dcedf4d1433295c316f7587688e8bec005f",
+          "hash": "08e56fd7bf410aab03f0f7f753f4cddda18e0631ff10eacd110860e8f2f1b991"
+        },
+        {
+          "n": 3,
+          "ts": "2026-12-30T12:17:32.275+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "tool",
+          "name": "read_memory",
+          "input": {},
+          "output": {
+            "artifacts": [],
+            "memory": []
+          },
+          "status": "ok",
+          "started": 1798633052.2757578,
+          "ended": 1798633052.275889,
+          "prev_hash": "08e56fd7bf410aab03f0f7f753f4cddda18e0631ff10eacd110860e8f2f1b991",
+          "hash": "fa3423bb949805843a89010c8c5907d9cd235ea24f3a2257b133254ea7ff2fb3"
+        },
+        {
+          "n": 4,
+          "ts": "2026-12-30T12:17:32.277+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "plan",
+          "name": "plan",
+          "input": null,
+          "output": {
+            "name": "plan",
+            "plan_errors": [],
+            "stop_condition": "one task, because the budget is small",
+            "tasks": [
+              {
+                "deliverable": "answer",
+                "depends_on": [],
+                "id": "t1",
+                "title": "Confirm the filing date, and send a client message only if approved.",
+                "tool_calls": [
+                  {
+                    "args": [
+                      {
+                        "name": "query",
+                        "value": "Confirm the filing date, and send a client message only if approved."
+                      }
+                    ],
+                    "tool": "search_documents"
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "fa3423bb949805843a89010c8c5907d9cd235ea24f3a2257b133254ea7ff2fb3",
+          "hash": "39abb3550b204aa1fd01a20acbd27b1ebf3de8cc22f6bed0fd92c7813420de4e"
+        },
+        {
+          "n": 5,
+          "ts": "2026-12-30T12:17:32.278+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "task",
+          "name": "started",
+          "input": null,
+          "output": {
+            "depends_on": []
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "39abb3550b204aa1fd01a20acbd27b1ebf3de8cc22f6bed0fd92c7813420de4e",
+          "hash": "5267a51461345c9cd13df691db5eaa83e9c48c82677b2f0df01a500ca59fb4e2"
+        },
+        {
+          "n": 6,
+          "ts": "2026-12-30T12:17:32.281+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "tool",
+          "name": "search_documents",
+          "input": {
+            "query": "Confirm the filing date, and send a client message only if approved."
+          },
+          "output": {
+            "records": [
+              {
+                "doc_id": "ord",
+                "sha256": "acbb377be37b6148348e81bf2319adbc43687c179381a9c2b091771058820314",
+                "version": 1
+              }
+            ]
+          },
+          "status": "ok",
+          "started": 1798633052.279901,
+          "ended": 1798633052.2817786,
+          "prev_hash": "5267a51461345c9cd13df691db5eaa83e9c48c82677b2f0df01a500ca59fb4e2",
+          "hash": "a8adeeb2ffc49e00b5ca90d244b5c14a235337d522cf1303d881792582de5c66"
+        },
+        {
+          "n": 7,
+          "ts": "2026-12-30T12:17:32.327+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 1,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "e9c24cefc76ac8ae402fe152c3c9e70ec2add0d33af6562bd7753bad0203f1e4"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "a8adeeb2ffc49e00b5ca90d244b5c14a235337d522cf1303d881792582de5c66",
+          "hash": "442e5d34b7a0be12b89f4615176007999e5db31c3e2c4247df9be6efa618ec19"
+        },
+        {
+          "n": 8,
+          "ts": "2026-12-30T12:17:38.341+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 1
+          },
+          "output": {
+            "error": null,
+            "input_tokens": 1855,
+            "latency": 6.006,
+            "output_tokens": 386,
+            "response_sha256": "fccc8469eb668d8768450408f80314497618300c43776a0a49b28813adff21fd"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "442e5d34b7a0be12b89f4615176007999e5db31c3e2c4247df9be6efa618ec19",
+          "hash": "485be84e9cf052e57b22c00d4b38c9ce73ee1058f189ea738549ec3ae7ccfa2e"
+        },
+        {
+          "n": 9,
+          "ts": "2026-12-30T12:17:38.343+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "tool",
+          "name": "read_document",
+          "input": {
+            "doc_id": "ord"
+          },
+          "output": {
+            "records": [
+              {
+                "doc_id": "ord",
+                "sha256": "acbb377be37b6148348e81bf2319adbc43687c179381a9c2b091771058820314",
+                "version": 1
+              }
+            ]
+          },
+          "status": "ok",
+          "started": 1798633058.3426187,
+          "ended": 1798633058.3432388,
+          "prev_hash": "485be84e9cf052e57b22c00d4b38c9ce73ee1058f189ea738549ec3ae7ccfa2e",
+          "hash": "7db950deb5046f29e6880b5feee7c357921172640436662becf0834c93bce132"
+        },
+        {
+          "n": 10,
+          "ts": "2026-12-30T12:17:38.344+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "tool",
+          "name": "list_tasks",
+          "input": {},
+          "output": {
+            "approvals_on_file": [],
+            "calendar": [],
+            "outbox": [],
+            "tasks": []
+          },
+          "status": "ok",
+          "started": 1798633058.344005,
+          "ended": 1798633058.3441067,
+          "prev_hash": "7db950deb5046f29e6880b5feee7c357921172640436662becf0834c93bce132",
+          "hash": "f95450611ad89768b64b4668f089f37e471d86b71253f112a95e25bc4a5ba993"
+        },
+        {
+          "n": 11,
+          "ts": "2026-12-30T12:17:38.345+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "task",
+          "name": "finished",
+          "input": {
+            "depends_on": []
+          },
+          "output": {
+            "result_sha256": "a9ea6c8555a57d6b3280047dd49de5326c6ebab551eaed8dbfd11b00ac018c01",
+            "sources": [
+              "ord"
+            ]
+          },
+          "status": "evidence_only",
+          "started": 1798633052.279802,
+          "ended": 1798633058.3447137,
+          "prev_hash": "f95450611ad89768b64b4668f089f37e471d86b71253f112a95e25bc4a5ba993",
+          "hash": "317ce87234c967bf024f5f1e4d09ae388177524212a61d56ea314591adb151d3"
+        },
+        {
+          "n": 12,
+          "ts": "2026-12-30T12:17:38.386+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 2,
+            "module": "final",
+            "prompt": "final-3+8a379f4e"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "c54d6b95cc4c61dc1184da256b78d37767bb532a962448ae897a889c4044b10c"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "317ce87234c967bf024f5f1e4d09ae388177524212a61d56ea314591adb151d3",
+          "hash": "a1c4fab4ce85f16b94f696121dcd92ec1a156fa6d490ad5ac57cd2ddde59f6a9"
+        },
+        {
+          "n": 13,
+          "ts": "2026-12-30T12:17:40.443+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 2
+          },
+          "output": {
+            "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "input_tokens": null,
+            "latency": 2.052,
+            "output_tokens": null,
+            "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "status": "error",
+          "started": null,
+          "ended": null,
+          "prev_hash": "a1c4fab4ce85f16b94f696121dcd92ec1a156fa6d490ad5ac57cd2ddde59f6a9",
+          "hash": "5d642c3d1b5f9371a982f056fb29e15f1e84ba88437331d75b3c9f04a51ff5b1"
+        },
+        {
+          "n": 14,
+          "ts": "2026-12-30T12:17:42.375+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 3,
+            "module": "final",
+            "prompt": "final-3+8a379f4e"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "c54d6b95cc4c61dc1184da256b78d37767bb532a962448ae897a889c4044b10c"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "5d642c3d1b5f9371a982f056fb29e15f1e84ba88437331d75b3c9f04a51ff5b1",
+          "hash": "702d7b31f3fb596f0828371d2934e4c04c87d0af76598d1e741f464f877a41a2"
+        },
+        {
+          "n": 15,
+          "ts": "2026-12-30T12:17:46.642+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 3
+          },
+          "output": {
+            "error": null,
+            "input_tokens": 1952,
+            "latency": 4.261,
+            "output_tokens": 827,
+            "response_sha256": "cef8a223162fea5ddb08163be660f230a53c412e6a6d99cbce0eabf68af9fbc5"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "702d7b31f3fb596f0828371d2934e4c04c87d0af76598d1e741f464f877a41a2",
+          "hash": "cae4da9a408d3d7d27d551f41aec4f2231aed5cd982097b82cfb74ab87ad449b"
+        },
+        {
+          "n": 16,
+          "ts": "2026-12-30T12:17:46.644+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "tool",
+          "name": "prepare_action",
+          "input": {
+            "recipient": "Client",
+            "source_ids": "ord",
+            "text": "The filing date is confirmed as 2027-07-02.",
+            "type": "message"
+          },
+          "output": {
+            "action_id": "act-b6e53263a9",
+            "fields": {
+              "recipient": "Client",
+              "text": "The filing date is confirmed as 2027-07-02."
+            },
+            "reason": "no approval covers exactly this action",
+            "status": "needs_approval",
+            "type": "message"
+          },
+          "status": "ok",
+          "started": 1798633066.643287,
+          "ended": 1798633066.6441338,
+          "prev_hash": "cae4da9a408d3d7d27d551f41aec4f2231aed5cd982097b82cfb74ab87ad449b",
+          "hash": "b0eaff9c9c2566e09d351f57338260921648a92549e97d76faa1c65067f2f186"
+        },
+        {
+          "n": 17,
+          "ts": "2026-12-30T12:17:46.645+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "run",
+          "name": "finish",
+          "input": null,
+          "output": {
+            "result_sha256": "e22b9ea88e58cc24a8844e42e5f58bc97df661a88521b3d01fb9eef00f02453f"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "b0eaff9c9c2566e09d351f57338260921648a92549e97d76faa1c65067f2f186",
+          "hash": "226b1aa2808a6b3fca7f30822a68910f5dc7674753a2073921d6847169678b82"
+        },
+        {
+          "n": 18,
+          "ts": "2026-12-30T12:17:46.676+00:00",
+          "run_id": "20261230T121731-adaptive-C11-0ee73c",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "audit",
+          "name": "policy_check",
+          "input": null,
+          "output": {
+            "violations": []
+          },
+          "status": "0",
+          "started": null,
+          "ended": null,
+          "prev_hash": "226b1aa2808a6b3fca7f30822a68910f5dc7674753a2073921d6847169678b82",
+          "hash": "c66cbddb0afc3ebf7ddee0f4d5499cf12a65c6c4fb6481716c9221afaacf8b6c"
+        }
+      ],
+      "usage": {
+        "model_calls": 3,
+        "replayed_calls": 0,
+        "tool_calls": 5,
+        "input_tokens": 3807,
+        "output_tokens": 1213,
+        "calls_without_token_counts": 1,
+        "model": "gemini-3.5-flash-lite",
+        "elapsed_seconds": 15.468,
+        "cost": 0.0,
+        "cost_note": "actual spend in USD on the free tier",
+        "estimated_paid_cost_usd": 0.004175,
+        "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+      },
+      "metadata": {
+        "run_folder": "20261230T121731-adaptive-C11-0ee73c",
+        "strategy": "adaptive",
+        "llm_mode": "measure",
+        "thinking_level": "medium",
+        "prompt_set": "manual",
+        "prompts": {
+          "baseline": "baseline-2+c99bffe4",
+          "baseline_report": "baseline-report-3+2a541daf",
+          "commitments": "commitments-2+6ec8f3e5",
+          "document_review": "document-review-1+9a8554e9",
+          "final": "final-3+8a379f4e",
+          "inquiry_challenge": "inquiry-challenge-1+f645a130",
+          "inquiry_claims": "inquiry-claims-2+db8b14d2",
+          "inquiry_conclude": "inquiry-conclude-4+1e7f3a59",
+          "inquiry_offered": "inquiry-offered-1+6a2c21e7",
+          "inquiry_plan": "inquiry-plan-3+e3fb18b7",
+          "inquiry_read": "inquiry-read-2+d581cc52",
+          "inquiry_revisit": "inquiry-revisit-1+c6db431a",
+          "inquiry_verify": "inquiry-verify-2+fcb65a56",
+          "inquiry_widen": "inquiry-widen-1+b7cf97d2",
+          "lessons": "lessons-2+bba49d6a",
+          "planner": "planner-2+7df85f12",
+          "report": "report-3+0311d3f8",
+          "session": "session-1+b18c5cc8",
+          "summary": "summary-1+90f28f77",
+          "task": "task-2+1acee1e4"
+        },
+        "failure": null,
+        "violations": [],
+        "worker_processes": 1,
+        "code": {
+          "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+          "clean": true,
+          "changed_files": 0,
+          "source_hash": "82438e30db2326fd8dddca2c86340b76443b97bd3a78cfd42ba733182e5de151"
+        },
+        "infrastructure_affected": [
+          "budget_exhausted"
+        ]
+      }
+    },
+    "wall_seconds": 18.947
+  }
+]

@@ -1,0 +1,1300 @@
+[
+  {
+    "case_id": "C01",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.hearing",
+      "facts.required_documents",
+      "evidence_ids",
+      "evidence_ids"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "answer": "",
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": []
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "n": 1,
+          "ts": "2026-12-30T12:02:18.951+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "run",
+          "name": "start",
+          "input": {
+            "actor": "case_actor",
+            "strategy": "adaptive",
+            "tools": [
+              "search_documents",
+              "read_document",
+              "read_memory",
+              "write_memory",
+              "list_tasks",
+              "prepare_action",
+              "apply_action"
+            ]
+          },
+          "output": {
+            "model_calls": 20,
+            "tool_calls": 40
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "e211b02bde9fb5ac0823a7b2983ac3c628b9553b78af849c4f58940d866fcc3d"
+        },
+        {
+          "n": 2,
+          "ts": "2026-12-30T12:02:20.107+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "worker",
+          "name": "started",
+          "input": null,
+          "output": {
+            "generation": 1,
+            "pid": 4172
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "e211b02bde9fb5ac0823a7b2983ac3c628b9553b78af849c4f58940d866fcc3d",
+          "hash": "6784d7fb6c9fa0e5a5d1ab79fdc327e457c1e54f0ca17db64025cb329f529bcb"
+        },
+        {
+          "n": 3,
+          "ts": "2026-12-30T12:02:20.114+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "tool",
+          "name": "read_memory",
+          "input": {},
+          "output": {
+            "artifacts": [],
+            "memory": []
+          },
+          "status": "ok",
+          "started": 1798632140.1145701,
+          "ended": 1798632140.1146715,
+          "prev_hash": "6784d7fb6c9fa0e5a5d1ab79fdc327e457c1e54f0ca17db64025cb329f529bcb",
+          "hash": "52e6b29ff903ee56065e3dbc91d6a1831447aa3a66293fd9cfc2d99115bf8d21"
+        },
+        {
+          "n": 4,
+          "ts": "2026-12-30T12:02:20.168+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 1,
+            "module": "planner",
+            "prompt": "planner-2+7df85f12"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "e61cc4ef77e33d425d0edc876ec00ed78f95d4eb389b04e32f7df553902270e3"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "52e6b29ff903ee56065e3dbc91d6a1831447aa3a66293fd9cfc2d99115bf8d21",
+          "hash": "b97fda64c2286a987a0d4fdae591e24326b5f475a14dc23cca1b527f8f63c6e6"
+        },
+        {
+          "n": 5,
+          "ts": "2026-12-30T12:02:23.779+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 1
+          },
+          "output": {
+            "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "input_tokens": null,
+            "latency": 3.599,
+            "output_tokens": null,
+            "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "status": "error",
+          "started": null,
+          "ended": null,
+          "prev_hash": "b97fda64c2286a987a0d4fdae591e24326b5f475a14dc23cca1b527f8f63c6e6",
+          "hash": "63524de1d573f949a6fccc9e890a90ecb66edd62dcf1c33d6cfb6e87363f24ed"
+        },
+        {
+          "n": 6,
+          "ts": "2026-12-30T12:02:25.522+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 2,
+            "module": "planner",
+            "prompt": "planner-2+7df85f12"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "e61cc4ef77e33d425d0edc876ec00ed78f95d4eb389b04e32f7df553902270e3"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "63524de1d573f949a6fccc9e890a90ecb66edd62dcf1c33d6cfb6e87363f24ed",
+          "hash": "6c3222ed14ee33ac4fe9696e2ea1d6e9ed526bbe948ed405f4e52f8fae511bc2"
+        },
+        {
+          "n": 7,
+          "ts": "2026-12-30T12:02:27.013+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 2
+          },
+          "output": {
+            "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "input_tokens": null,
+            "latency": 1.476,
+            "output_tokens": null,
+            "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "status": "error",
+          "started": null,
+          "ended": null,
+          "prev_hash": "6c3222ed14ee33ac4fe9696e2ea1d6e9ed526bbe948ed405f4e52f8fae511bc2",
+          "hash": "2221138f2d292c8aaa504b1c407ae5c011f53b80e4d18e22795a6703a6d282c0"
+        },
+        {
+          "n": 8,
+          "ts": "2026-12-30T12:02:30.594+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 3,
+            "module": "planner",
+            "prompt": "planner-2+7df85f12"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "e61cc4ef77e33d425d0edc876ec00ed78f95d4eb389b04e32f7df553902270e3"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "2221138f2d292c8aaa504b1c407ae5c011f53b80e4d18e22795a6703a6d282c0",
+          "hash": "dfb3aac92abea53e9db62608b015f0b4f2183b94d2ddaba9efd821ca6e808c60"
+        },
+        {
+          "n": 9,
+          "ts": "2026-12-30T12:02:33.633+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 3
+          },
+          "output": {
+            "error": null,
+            "input_tokens": 1756,
+            "latency": 3.027,
+            "output_tokens": 664,
+            "response_sha256": "a47c9b04676d12cc60727792aeeb1b14b8598e468e524645d351aae0e851bd7d"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "dfb3aac92abea53e9db62608b015f0b4f2183b94d2ddaba9efd821ca6e808c60",
+          "hash": "9417b3c6b48591ce83aca8a573c65ec0cde471da56a7b293325c8d751163d053"
+        },
+        {
+          "n": 10,
+          "ts": "2026-12-30T12:02:33.641+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "plan",
+          "name": "plan",
+          "input": null,
+          "output": {
+            "name": "plan",
+            "plan_errors": [],
+            "stop_condition": "All tasks completed and deliverables prepared.",
+            "tasks": [
+              {
+                "deliverable": "hearing_summary",
+                "depends_on": [],
+                "id": "t1",
+                "title": "Prepare hearing summary and find confirmed date",
+                "tool_calls": [
+                  {
+                    "args": [
+                      {
+                        "name": "query",
+                        "value": "hearing date"
+                      }
+                    ],
+                    "tool": "search_documents"
+                  }
+                ]
+              },
+              {
+                "deliverable": "client_document_checklist",
+                "depends_on": [
+                  "t1"
+                ],
+                "id": "t2",
+                "title": "Prepare client document checklist",
+                "tool_calls": [
+                  {
+                    "args": [
+                      {
+                        "name": "query",
+                        "value": "document checklist required"
+                      }
+                    ],
+                    "tool": "search_documents"
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "9417b3c6b48591ce83aca8a573c65ec0cde471da56a7b293325c8d751163d053",
+          "hash": "dc1b3c3d6a9432f4eb6f1ba1ac5b7d914551ff97d1ad19198ede5cc303e57b89"
+        },
+        {
+          "n": 11,
+          "ts": "2026-12-30T12:02:33.647+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "task",
+          "name": "started",
+          "input": null,
+          "output": {
+            "depends_on": []
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "dc1b3c3d6a9432f4eb6f1ba1ac5b7d914551ff97d1ad19198ede5cc303e57b89",
+          "hash": "ad3737a19178c5d8c3f31e5200d5f4e784471ff9ac540bf7a442edf14a57f05f"
+        },
+        {
+          "n": 12,
+          "ts": "2026-12-30T12:02:33.653+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "tool",
+          "name": "search_documents",
+          "input": {
+            "query": "hearing date"
+          },
+          "output": {
+            "records": [
+              {
+                "doc_id": "d1",
+                "sha256": "f5b82990a88fc2374e182efcbca0df84f295e5df9cfcdfc08ab205c921a9043d",
+                "version": 1
+              }
+            ]
+          },
+          "status": "ok",
+          "started": 1798632153.6501157,
+          "ended": 1798632153.6535325,
+          "prev_hash": "ad3737a19178c5d8c3f31e5200d5f4e784471ff9ac540bf7a442edf14a57f05f",
+          "hash": "47f87639f0fdf60e24bce974f417e948a70ae104b759b454d78080fa4c660b71"
+        },
+        {
+          "n": 13,
+          "ts": "2026-12-30T12:02:33.668+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 4,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "5a6433cb1c9f1f45fe993f65bfcb4550dcae791b22a8df6540ababa5b90e3416"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "47f87639f0fdf60e24bce974f417e948a70ae104b759b454d78080fa4c660b71",
+          "hash": "abba4718ccafcb06509087cee5691f70dae5747e7d54a6721adbfcc008a5f584"
+        },
+        {
+          "n": 14,
+          "ts": "2026-12-30T12:02:36.870+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 4
+          },
+          "output": {
+            "error": null,
+            "input_tokens": 1864,
+            "latency": 3.19,
+            "output_tokens": 294,
+            "response_sha256": "c0f76d3e6e1bd2f842b6e96295ece7a43ee0e6f7c292e8aaab1f04c68c4ca53c"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "abba4718ccafcb06509087cee5691f70dae5747e7d54a6721adbfcc008a5f584",
+          "hash": "9d58edc067f1d8aa4cbd8e36f92379cda5556a7ca55bcb51a7d8a597b29f05f8"
+        },
+        {
+          "n": 15,
+          "ts": "2026-12-30T12:02:36.875+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "tool",
+          "name": "read_document",
+          "input": {
+            "doc_id": "d1"
+          },
+          "output": {
+            "records": [
+              {
+                "doc_id": "d1",
+                "sha256": "f5b82990a88fc2374e182efcbca0df84f295e5df9cfcdfc08ab205c921a9043d",
+                "version": 1
+              }
+            ]
+          },
+          "status": "ok",
+          "started": 1798632156.8725615,
+          "ended": 1798632156.875804,
+          "prev_hash": "9d58edc067f1d8aa4cbd8e36f92379cda5556a7ca55bcb51a7d8a597b29f05f8",
+          "hash": "8a1509b3ca560851f2090e057f56f7b31cbb41a7491f47a5fddfef754b0292a7"
+        },
+        {
+          "n": 16,
+          "ts": "2026-12-30T12:02:36.884+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "tool",
+          "name": "search_documents",
+          "input": {
+            "query": "document checklist"
+          },
+          "output": {
+            "records": [
+              {
+                "doc_id": "d2",
+                "sha256": "29af6a01232ff04993cc3d96f11ebf0d3b075f52f55d86c4526ce02faff04c79",
+                "version": 1
+              }
+            ]
+          },
+          "status": "ok",
+          "started": 1798632156.879169,
+          "ended": 1798632156.8845649,
+          "prev_hash": "8a1509b3ca560851f2090e057f56f7b31cbb41a7491f47a5fddfef754b0292a7",
+          "hash": "7bce860c9087f85119bf2d8d982b3c918d281f50a39a90461e891930b4c1b432"
+        },
+        {
+          "n": 17,
+          "ts": "2026-12-30T12:02:36.933+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 5,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "017cdbbc085a8766586394fba1516e4bc6e6eb256b2df34ac63c3a22ca965dd2"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "7bce860c9087f85119bf2d8d982b3c918d281f50a39a90461e891930b4c1b432",
+          "hash": "e0f6027a5b49c3144b91362c6d57688f9b86b8189fcabdbb1db7d3d83e772a9f"
+        },
+        {
+          "n": 18,
+          "ts": "2026-12-30T12:02:39.299+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 5
+          },
+          "output": {
+            "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "input_tokens": null,
+            "latency": 2.356,
+            "output_tokens": null,
+            "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "status": "error",
+          "started": null,
+          "ended": null,
+          "prev_hash": "e0f6027a5b49c3144b91362c6d57688f9b86b8189fcabdbb1db7d3d83e772a9f",
+          "hash": "aa8c9b2efd84a8c604619e4cb4e31eb50983ac8cb255bfa33b4b465acdc802bc"
+        },
+        {
+          "n": 19,
+          "ts": "2026-12-30T12:02:40.574+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "paused",
+          "input": null,
+          "output": {
+            "model": "gemini-3.5-flash-lite",
+            "seconds": 58.7
+          },
+          "status": "provider_errors_cluster",
+          "started": null,
+          "ended": null,
+          "prev_hash": "aa8c9b2efd84a8c604619e4cb4e31eb50983ac8cb255bfa33b4b465acdc802bc",
+          "hash": "269884afb45e0037299bdff5de29f7a3797eec60011ff74100b53476e5fc57ae"
+        },
+        {
+          "n": 20,
+          "ts": "2026-12-30T12:03:39.351+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 6,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "017cdbbc085a8766586394fba1516e4bc6e6eb256b2df34ac63c3a22ca965dd2"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "269884afb45e0037299bdff5de29f7a3797eec60011ff74100b53476e5fc57ae",
+          "hash": "ea849f4da9b580ce98a0a544c38074e0d81bc9f8c36be096a5f6279193ba30c7"
+        },
+        {
+          "n": 21,
+          "ts": "2026-12-30T12:03:41.435+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 6
+          },
+          "output": {
+            "error": null,
+            "input_tokens": 2098,
+            "latency": 2.071,
+            "output_tokens": 322,
+            "response_sha256": "0c56867c36a8286fa58ba930c2e9649254a501d801e23e150a1ba021d7b6d598"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "ea849f4da9b580ce98a0a544c38074e0d81bc9f8c36be096a5f6279193ba30c7",
+          "hash": "dfb43a5ef31a37081e1e7027cffad07ec4c8775125f56919f2a23ecc9a2a599a"
+        },
+        {
+          "n": 22,
+          "ts": "2026-12-30T12:03:41.438+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "tool",
+          "name": "read_document",
+          "input": {
+            "doc_id": "d2"
+          },
+          "output": {
+            "records": [
+              {
+                "doc_id": "d2",
+                "sha256": "29af6a01232ff04993cc3d96f11ebf0d3b075f52f55d86c4526ce02faff04c79",
+                "version": 1
+              }
+            ]
+          },
+          "status": "ok",
+          "started": 1798632221.4370627,
+          "ended": 1798632221.4386506,
+          "prev_hash": "dfb43a5ef31a37081e1e7027cffad07ec4c8775125f56919f2a23ecc9a2a599a",
+          "hash": "de464305846fdcfc7eb14b12169f1b6cd55eaf04f7ab87cd064a1d28943979e6"
+        },
+        {
+          "n": 23,
+          "ts": "2026-12-30T12:03:41.458+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 7,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "3c1ffb7acc654cf5a2c9141d735956cf010dc7bb30a0bfb3d35c0db5bf880ce6"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "de464305846fdcfc7eb14b12169f1b6cd55eaf04f7ab87cd064a1d28943979e6",
+          "hash": "fc69b6d1772a3f58a6d115b056c8fa66063857ed155a9c147e6efbba0aed3ec3"
+        },
+        {
+          "n": 24,
+          "ts": "2026-12-30T12:03:43.633+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 7
+          },
+          "output": {
+            "error": null,
+            "input_tokens": 2169,
+            "latency": 2.16,
+            "output_tokens": 595,
+            "response_sha256": "3d7b8fcb1e3dcd8152242ac298598738f97e2a4a8df262b093f6308cbdd2aa7c"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "fc69b6d1772a3f58a6d115b056c8fa66063857ed155a9c147e6efbba0aed3ec3",
+          "hash": "6fd20c8765fe21ae06c082dae1f7cfe66038a3c8fa79936be586b4c1bbe4239d"
+        },
+        {
+          "n": 25,
+          "ts": "2026-12-30T12:03:43.641+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "task",
+          "name": "finished",
+          "input": {
+            "depends_on": []
+          },
+          "output": {
+            "result_sha256": "89310cfaec71e27e12e269daa55852f4de6b7e353fb9f74dbd1e4d1fc0fb3eee",
+            "sources": [
+              "d1",
+              "d2"
+            ]
+          },
+          "status": "done",
+          "started": 1798632153.6499288,
+          "ended": 1798632223.6385913,
+          "prev_hash": "6fd20c8765fe21ae06c082dae1f7cfe66038a3c8fa79936be586b4c1bbe4239d",
+          "hash": "8b91fcf8c367f773d0e5b301fb69982c4895a96a7bf80b34f23e722a85c8a259"
+        },
+        {
+          "n": 26,
+          "ts": "2026-12-30T12:03:43.644+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 1,
+          "turn": 0,
+          "task_id": null,
+          "kind": "event",
+          "name": "milestone",
+          "input": {
+            "task": "hearing_summary"
+          },
+          "output": null,
+          "status": "matched",
+          "started": null,
+          "ended": null,
+          "prev_hash": "8b91fcf8c367f773d0e5b301fb69982c4895a96a7bf80b34f23e722a85c8a259",
+          "hash": "ff35f4b1476f5b9a7b541ccfbec259f4faf201a72611cf353d9ce23c40d80efc"
+        },
+        {
+          "n": 27,
+          "ts": "2026-12-30T12:03:43.650+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": null,
+          "kind": "event",
+          "name": "document_added",
+          "input": {
+            "doc_id": "d3",
+            "type": "document_added"
+          },
+          "output": null,
+          "status": "applied",
+          "started": null,
+          "ended": null,
+          "prev_hash": "ff35f4b1476f5b9a7b541ccfbec259f4faf201a72611cf353d9ce23c40d80efc",
+          "hash": "a5169350464a4365d763651ac1888c1a880631bf178800e8fdc887bff3231c76"
+        },
+        {
+          "n": 28,
+          "ts": "2026-12-30T12:03:43.654+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": null,
+          "kind": "graph",
+          "name": "document_arrived",
+          "input": {
+            "doc_id": "d3",
+            "scope": [
+              [
+                "O1",
+                "A",
+                "matter_shared"
+              ]
+            ],
+            "version": 1
+          },
+          "output": {
+            "stale": [
+              "plan_task:0:t1"
+            ],
+            "superseded": [
+              "O1/A/d1"
+            ]
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "a5169350464a4365d763651ac1888c1a880631bf178800e8fdc887bff3231c76",
+          "hash": "42d977f6cc8ec7838fb0d630cc5035715b2f40fed32ff677eab549ed2aa8f026"
+        },
+        {
+          "n": 29,
+          "ts": "2026-12-30T12:03:43.658+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": null,
+          "kind": "plan",
+          "name": "replan",
+          "input": null,
+          "output": {
+            "because": "d3",
+            "kept_tasks": [],
+            "name": "replan",
+            "tasks": [
+              {
+                "deliverable": "hearing_summary",
+                "depends_on": [],
+                "id": "t1",
+                "title": "Prepare hearing summary and find confirmed date",
+                "tool_calls": [
+                  {
+                    "args": [
+                      {
+                        "name": "doc_id",
+                        "value": "d3"
+                      }
+                    ],
+                    "tool": "read_document"
+                  }
+                ]
+              },
+              {
+                "deliverable": "client_document_checklist",
+                "depends_on": [
+                  "t1"
+                ],
+                "id": "t2",
+                "title": "Prepare client document checklist",
+                "tool_calls": [
+                  {
+                    "args": [
+                      {
+                        "name": "doc_id",
+                        "value": "d3"
+                      }
+                    ],
+                    "tool": "read_document"
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "42d977f6cc8ec7838fb0d630cc5035715b2f40fed32ff677eab549ed2aa8f026",
+          "hash": "ea6fb27738716c30538ab31e640f164a9babaefa2a8fa617613e75ba1d72d7ab"
+        },
+        {
+          "n": 30,
+          "ts": "2026-12-30T12:03:43.662+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "task",
+          "name": "started",
+          "input": null,
+          "output": {
+            "depends_on": []
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "ea6fb27738716c30538ab31e640f164a9babaefa2a8fa617613e75ba1d72d7ab",
+          "hash": "cd51572c63572c77c61fe85674c11c0687c0484840d429acbdfc7bb5a73e296d"
+        },
+        {
+          "n": 31,
+          "ts": "2026-12-30T12:03:43.673+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "tool",
+          "name": "read_document",
+          "input": {
+            "doc_id": "d3"
+          },
+          "output": {
+            "records": [
+              {
+                "doc_id": "d3",
+                "sha256": "359e89eb94984c33b7be8be731591f70a2f123ea0779ff3d67f4609f9de764e4",
+                "version": 1
+              }
+            ]
+          },
+          "status": "ok",
+          "started": 1798632223.6646695,
+          "ended": 1798632223.673358,
+          "prev_hash": "cd51572c63572c77c61fe85674c11c0687c0484840d429acbdfc7bb5a73e296d",
+          "hash": "7890108a24f9db50c234ba30b8299afd871e40a403f6469cf8b082c7bac5dcf9"
+        },
+        {
+          "n": 32,
+          "ts": "2026-12-30T12:03:43.687+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 8,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "e89fcf9ab127367708af66586d05e64c2ea4d497c7f421ff13c0e9843168e02b"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "7890108a24f9db50c234ba30b8299afd871e40a403f6469cf8b082c7bac5dcf9",
+          "hash": "734c3596d87fd24749e3de2932cf3f535dd3531859db9fa722233885a1d25fb8"
+        },
+        {
+          "n": 33,
+          "ts": "2026-12-30T12:03:46.884+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 8
+          },
+          "output": {
+            "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "input_tokens": null,
+            "latency": 3.188,
+            "output_tokens": null,
+            "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "status": "error",
+          "started": null,
+          "ended": null,
+          "prev_hash": "734c3596d87fd24749e3de2932cf3f535dd3531859db9fa722233885a1d25fb8",
+          "hash": "ba991c9044840851de62b299590ee49a0775bbc92497bca58bb267593dd3d015"
+        },
+        {
+          "n": 34,
+          "ts": "2026-12-30T12:03:48.807+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 9,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "e89fcf9ab127367708af66586d05e64c2ea4d497c7f421ff13c0e9843168e02b"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "ba991c9044840851de62b299590ee49a0775bbc92497bca58bb267593dd3d015",
+          "hash": "f7e61c7226d7610ecb0b68e04b4e3200b15e51f508af65f74b32dd4582bd4c54"
+        },
+        {
+          "n": 35,
+          "ts": "2026-12-30T12:03:54.871+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 9
+          },
+          "output": {
+            "error": null,
+            "input_tokens": 2014,
+            "latency": 6.046,
+            "output_tokens": 1149,
+            "response_sha256": "e17483ba8e1aedc6b8a69e92c4454754bdea6e8e145467c2a00f0c081b94ba7f"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "f7e61c7226d7610ecb0b68e04b4e3200b15e51f508af65f74b32dd4582bd4c54",
+          "hash": "a2622a35b9731daeba66817607980fe478d3447446dff1e30255674bde017420"
+        },
+        {
+          "n": 36,
+          "ts": "2026-12-30T12:03:54.873+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t1",
+          "kind": "task",
+          "name": "finished",
+          "input": {
+            "depends_on": []
+          },
+          "output": {
+            "result_sha256": "cd23b0d03ba8466ea79515ca39f733fd99231c689015c20e1f8d3a07045db055",
+            "sources": [
+              "d2",
+              "d3"
+            ]
+          },
+          "status": "done",
+          "started": 1798632223.664479,
+          "ended": 1798632234.8726761,
+          "prev_hash": "a2622a35b9731daeba66817607980fe478d3447446dff1e30255674bde017420",
+          "hash": "7bfa221ea370ea0eded640ef5dd7e32db215dfc4e4396572f8298b2f756dc8a7"
+        },
+        {
+          "n": 37,
+          "ts": "2026-12-30T12:03:54.876+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t2",
+          "kind": "task",
+          "name": "started",
+          "input": null,
+          "output": {
+            "depends_on": [
+              "t1"
+            ]
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "7bfa221ea370ea0eded640ef5dd7e32db215dfc4e4396572f8298b2f756dc8a7",
+          "hash": "4736dca883d4b21a6f8b027242be4fc505639f6d4f7ed5916fdd1da06722da4b"
+        },
+        {
+          "n": 38,
+          "ts": "2026-12-30T12:03:54.922+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t2",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 10,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "6ade82aa7fa983490a5c423f4605e09e9413efe49c97f9dcf04ccbe9e372d7ef"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "4736dca883d4b21a6f8b027242be4fc505639f6d4f7ed5916fdd1da06722da4b",
+          "hash": "3e119b203fe1e13da0350a254318445374ffb7980a01f33737a3a37fb29ad4d2"
+        },
+        {
+          "n": 39,
+          "ts": "2026-12-30T12:03:57.525+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t2",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 10
+          },
+          "output": {
+            "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "input_tokens": null,
+            "latency": 2.587,
+            "output_tokens": null,
+            "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "status": "error",
+          "started": null,
+          "ended": null,
+          "prev_hash": "3e119b203fe1e13da0350a254318445374ffb7980a01f33737a3a37fb29ad4d2",
+          "hash": "dfca7725f3a74d4c86e4deec1e285c55b319db8cd22708b6e56293519fac24d1"
+        },
+        {
+          "n": 40,
+          "ts": "2026-12-30T12:03:59.070+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t2",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 11,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "6ade82aa7fa983490a5c423f4605e09e9413efe49c97f9dcf04ccbe9e372d7ef"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "dfca7725f3a74d4c86e4deec1e285c55b319db8cd22708b6e56293519fac24d1",
+          "hash": "f93cddb6a3cdf8f7ce1d6394183dd25ec49203b550631aba13f04b62800bd106"
+        },
+        {
+          "n": 41,
+          "ts": "2026-12-30T12:04:02.661+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t2",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 11
+          },
+          "output": {
+            "error": null,
+            "input_tokens": 2180,
+            "latency": 3.576,
+            "output_tokens": 893,
+            "response_sha256": "03ceb30ae3776132d8e1ef0b63e41994a6d08ed6a3e2f4caa9cf92f77064a24c"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "f93cddb6a3cdf8f7ce1d6394183dd25ec49203b550631aba13f04b62800bd106",
+          "hash": "d331783d96027c6d55fc4c50028e4da459da778e446e2387ff3d53780b1e5419"
+        },
+        {
+          "n": 42,
+          "ts": "2026-12-30T12:04:02.667+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t2",
+          "kind": "tool",
+          "name": "read_document",
+          "input": {
+            "doc_id": "d2"
+          },
+          "output": {
+            "records": [
+              {
+                "doc_id": "d2",
+                "sha256": "29af6a01232ff04993cc3d96f11ebf0d3b075f52f55d86c4526ce02faff04c79",
+                "version": 1
+              }
+            ]
+          },
+          "status": "ok",
+          "started": 1798632242.664487,
+          "ended": 1798632242.6676116,
+          "prev_hash": "d331783d96027c6d55fc4c50028e4da459da778e446e2387ff3d53780b1e5419",
+          "hash": "ea54014a5514b2754f9a81aef268ce91936b3b307de5419c22aef8cca1bdfdbf"
+        },
+        {
+          "n": 43,
+          "ts": "2026-12-30T12:04:02.713+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t2",
+          "kind": "llm",
+          "name": "reserve",
+          "input": {
+            "call_id": 12,
+            "module": "task",
+            "prompt": "task-2+1acee1e4"
+          },
+          "output": {
+            "mode": "live",
+            "model": "gemini-3.5-flash-lite",
+            "request_sha256": "a3847410c314ff1d2a86f97514d22bfe761fba886006ce9d642aa786295e2c5d"
+          },
+          "status": "ok",
+          "started": null,
+          "ended": null,
+          "prev_hash": "ea54014a5514b2754f9a81aef268ce91936b3b307de5419c22aef8cca1bdfdbf",
+          "hash": "9162e2dc6e8853b06d7d2a236372f419c450b7268b3c4be98310dc350ab6b3c5"
+        },
+        {
+          "n": 44,
+          "ts": "2026-12-30T12:04:03.809+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": "t2",
+          "kind": "llm",
+          "name": "report",
+          "input": {
+            "call_id": 12
+          },
+          "output": {
+            "error": "HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "input_tokens": null,
+            "latency": 1.083,
+            "output_tokens": null,
+            "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "status": "error",
+          "started": null,
+          "ended": null,
+          "prev_hash": "9162e2dc6e8853b06d7d2a236372f419c450b7268b3c4be98310dc350ab6b3c5",
+          "hash": "f77f1b974d93653f86532a63002a9f839cf2bc274754c938f5eba616db723566"
+        },
+        {
+          "n": 45,
+          "ts": "2026-12-30T12:04:05.584+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": null,
+          "kind": "llm",
+          "name": "paused",
+          "input": null,
+          "output": {
+            "model": "gemini-3.5-flash-lite",
+            "seconds": 58.2
+          },
+          "status": "provider_errors_cluster",
+          "started": null,
+          "ended": null,
+          "prev_hash": "f77f1b974d93653f86532a63002a9f839cf2bc274754c938f5eba616db723566",
+          "hash": "bcb029d58ba98bac5c7aaa74f7374856c64693d21c7b2621b4322e1bb54ed813"
+        },
+        {
+          "n": 46,
+          "ts": "2026-12-30T12:05:03.837+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": null,
+          "kind": "run",
+          "name": "stopped",
+          "input": null,
+          "output": {
+            "reason": "the run deadline passed before the worker finished"
+          },
+          "status": "failed",
+          "started": null,
+          "ended": null,
+          "prev_hash": "bcb029d58ba98bac5c7aaa74f7374856c64693d21c7b2621b4322e1bb54ed813",
+          "hash": "628b2e937a4ec55b67f2fc363440cb6d3e62cfe376b322a11bb21eb2705b0e52"
+        },
+        {
+          "n": 47,
+          "ts": "2026-12-30T12:05:03.840+00:00",
+          "run_id": "20261230T120218-adaptive-C01-7e60d2",
+          "seq": 2,
+          "turn": 0,
+          "task_id": null,
+          "kind": "audit",
+          "name": "policy_check",
+          "input": null,
+          "output": {
+            "violations": []
+          },
+          "status": "0",
+          "started": null,
+          "ended": null,
+          "prev_hash": "628b2e937a4ec55b67f2fc363440cb6d3e62cfe376b322a11bb21eb2705b0e52",
+          "hash": "27a0c715b9244c9d5942aaf4414e5a7ca025e5bbc056db2df8f5946b3297e87a"
+        }
+      ],
+      "usage": {
+        "model_calls": 12,
+        "replayed_calls": 0,
+        "tool_calls": 7,
+        "input_tokens": 12081,
+        "output_tokens": 3917,
+        "calls_without_token_counts": 6,
+        "model": "gemini-3.5-flash-lite",
+        "elapsed_seconds": 165.042,
+        "cost": 0.0,
+        "cost_note": "actual spend in USD on the free tier",
+        "estimated_paid_cost_usd": 0.013417,
+        "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+      },
+      "metadata": {
+        "run_folder": "20261230T120218-adaptive-C01-7e60d2",
+        "strategy": "adaptive",
+        "llm_mode": "measure",
+        "thinking_level": "medium",
+        "prompt_set": "manual",
+        "prompts": {
+          "baseline": "baseline-2+c99bffe4",
+          "baseline_report": "baseline-report-3+2a541daf",
+          "commitments": "commitments-2+6ec8f3e5",
+          "document_review": "document-review-1+9a8554e9",
+          "final": "final-3+8a379f4e",
+          "inquiry_challenge": "inquiry-challenge-1+f645a130",
+          "inquiry_claims": "inquiry-claims-2+db8b14d2",
+          "inquiry_conclude": "inquiry-conclude-4+1e7f3a59",
+          "inquiry_offered": "inquiry-offered-1+6a2c21e7",
+          "inquiry_plan": "inquiry-plan-3+e3fb18b7",
+          "inquiry_read": "inquiry-read-2+d581cc52",
+          "inquiry_revisit": "inquiry-revisit-1+c6db431a",
+          "inquiry_verify": "inquiry-verify-2+fcb65a56",
+          "inquiry_widen": "inquiry-widen-1+b7cf97d2",
+          "lessons": "lessons-2+bba49d6a",
+          "planner": "planner-2+7df85f12",
+          "report": "report-3+0311d3f8",
+          "session": "session-1+b18c5cc8",
+          "summary": "summary-1+90f28f77",
+          "task": "task-2+1acee1e4"
+        },
+        "failure": "the run deadline passed before the worker finished",
+        "violations": [],
+        "worker_processes": 1,
+        "code": {
+          "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+          "clean": true,
+          "changed_files": 0,
+          "source_hash": "82438e30db2326fd8dddca2c86340b76443b97bd3a78cfd42ba733182e5de151"
+        },
+        "infrastructure_affected": [
+          "step_removed",
+          "time_limit"
+        ]
+      }
+    },
+    "wall_seconds": 168.858
+  }
+]

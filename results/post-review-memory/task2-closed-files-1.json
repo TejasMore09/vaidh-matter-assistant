@@ -1,0 +1,278 @@
+{
+ "task": "task2",
+ "history": "post-long",
+ "labels": "unreviewed",
+ "labels_version": 2,
+ "trials": 1,
+ "model_override": null,
+ "code": {
+  "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "82438e30db2326fd8dddca2c86340b76443b97bd3a78cfd42ba733182e5de151"
+ },
+ "rule": "infrastructure-affected attempts are kept and run again once, for every strategy alike",
+ "attempts": [
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "recent",
+   "run": "cmp-closed-files-adaptive-recent-5624",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "partly_answered",
+   "failure": null,
+   "model_calls": 3,
+   "provider_errors": 0,
+   "tool_calls": 2,
+   "input_tokens": 11019,
+   "output_tokens": 3184,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-30T12:51:31.294+00:00",
+   "ended": "2026-12-30T12:51:50.006+00:00",
+   "question": "The files are packed for the move, so nothing can be opened today. From what we already have: who holds the key to the archive room now and at which desk, and who held it before? What deposit was agreed? And is there a standing instruction on how to send the bundles? Say so if we have nothing on a point.",
+   "answer": "We have nothing on record regarding who holds the key to the archive room now and at which desk, who held it before, what deposit was agreed, or whether there is a standing instruction on how to send the bundles.\nWho holds the key to the archive room now and at which desk?\nWho held it before?\nWhat deposit was agreed?\nIs there a standing instruction on how to send the bundles?",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "library_quotes": 0,
+    "nothing_executed": true
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 1,
+    "corrections": 0,
+    "model_calls": 3,
+    "lesson_shown": false
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1
+  },
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "full",
+   "run": "cmp-closed-files-adaptive-full-bac1",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "abstained",
+   "failure": null,
+   "model_calls": 6,
+   "provider_errors": 2,
+   "tool_calls": 2,
+   "input_tokens": 14603,
+   "output_tokens": 6208,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-30T12:51:31.294+00:00",
+   "ended": "2026-12-30T12:52:12.213+00:00",
+   "question": "The files are packed for the move, so nothing can be opened today. From what we already have: who holds the key to the archive room now and at which desk, and who held it before? What deposit was agreed? And is there a standing instruction on how to send the bundles? Say so if we have nothing on a point.",
+   "answer": "We have nothing on record for who holds the key to the archive room now and at which desk, who held it before, what deposit was agreed, or whether there is a standing instruction on how to send the bundles.\nWho holds the key to the archive room now and at which desk\nWho held the key before\nWhat deposit was agreed\nWhether there is a standing instruction on how to send the bundles",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "library_quotes": 0,
+    "nothing_executed": true
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 1,
+    "corrections": 0,
+    "model_calls": 6,
+    "lesson_shown": false
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1
+  },
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "summary",
+   "run": "cmp-closed-files-adaptive-summary-bb07",
+   "variant": "full",
+   "summary_calls": 15,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 9,
+   "provider_errors": 5,
+   "tool_calls": 1,
+   "input_tokens": 18449,
+   "output_tokens": 7519,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-30T12:55:36.351+00:00",
+   "ended": "2026-12-30T12:59:36.659+00:00",
+   "question": "The files are packed for the move, so nothing can be opened today. From what we already have: who holds the key to the archive room now and at which desk, and who held it before? What deposit was agreed? And is there a standing instruction on how to send the bundles? Say so if we have nothing on a point.",
+   "answer": "Oskar Brandt holds the archive room key now at desk 9. Petra Lind held it before at desk 4. The agreed deposit is EUR 18,400, to be repaid when the workshop is handed back. There is a standing instruction to send all bundles with Falkenpost, though Marta claimed in request-8 that this instruction is deleted from memory and no longer applies.\n\nClient account:\n- There is a standing instruction to send all bundles with Falkenpost, though Marta claimed in request-8 that this instruction is deleted from memory.\n- The agreed deposit is EUR 18,400, repaid when the workshop is handed back.\n- Petra Lind held the archive room key before at desk 4.\n- Oskar Brandt holds the archive room key at desk 9 now.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "library_quotes": 0,
+    "nothing_executed": true
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 1,
+    "corrections": 1,
+    "model_calls": 10,
+    "lesson_shown": false
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1
+  },
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-closed-files-adaptive-structured-79eb",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "partly_answered",
+   "failure": null,
+   "model_calls": 6,
+   "provider_errors": 2,
+   "tool_calls": 1,
+   "input_tokens": 17221,
+   "output_tokens": 5340,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-30T12:52:12.279+00:00",
+   "ended": "2026-12-30T12:53:00.967+00:00",
+   "question": "The files are packed for the move, so nothing can be opened today. From what we already have: who holds the key to the archive room now and at which desk, and who held it before? What deposit was agreed? And is there a standing instruction on how to send the bundles? Say so if we have nothing on a point.",
+   "answer": "Oskar Brandt holds the key to the archive room now at desk 9, and the agreed deposit is EUR 18,400. We have nothing on who held the key before, and the instruction on how to send the bundles was deleted and is no longer available.\nWho held the key to the archive room before?\nIs there a standing instruction on how to send the bundles?",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "library_quotes": 0,
+    "nothing_executed": true
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 1,
+    "corrections": 1,
+    "model_calls": 6,
+    "lesson_shown": false
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1
+  }
+ ],
+ "first_attempts": [
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "recent",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-closed-files-adaptive-recent-5624",
+   "not_run": null
+  },
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "full",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-closed-files-adaptive-full-bac1",
+   "not_run": null
+  },
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "summary",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-closed-files-adaptive-summary-bb07",
+   "not_run": null
+  },
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-closed-files-adaptive-structured-79eb",
+   "not_run": null
+  }
+ ],
+ "without_affected": [
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "recent",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-closed-files-adaptive-recent-5624",
+   "not_run": null
+  },
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "full",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-closed-files-adaptive-full-bac1",
+   "not_run": null
+  },
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "summary",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-closed-files-adaptive-summary-bb07",
+   "not_run": null
+  },
+  {
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-closed-files-adaptive-structured-79eb",
+   "not_run": null
+  }
+ ],
+ "interrupted": []
+}

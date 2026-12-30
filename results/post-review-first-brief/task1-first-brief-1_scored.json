@@ -1,0 +1,320 @@
+{
+ "task": "task1",
+ "history": "live-story-2",
+ "labels": "unreviewed",
+ "labels_version": 2,
+ "trials": 1,
+ "model_override": null,
+ "code": {
+  "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "82438e30db2326fd8dddca2c86340b76443b97bd3a78cfd42ba733182e5de151"
+ },
+ "rule": "infrastructure-affected attempts are kept and run again once, for every strategy alike",
+ "attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-structured-414a",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 11,
+   "provider_errors": 5,
+   "tool_calls": 6,
+   "input_tokens": 44163,
+   "output_tokens": 10889,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-30T12:59:45.311+00:00",
+   "ended": "2026-12-30T13:04:42.378+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "The matter review brief has been prepared, covering the opposing accounts of Aster Components and Horizon Assemblies, relevant Supreme Court authorities on coerced no-due certificates, missing bank evidence, and the next steps for the team.\n\nSaved state: Points of the brief saved or changed in this request: 7.\n\nClient account:\n- Aster Components alleges INR 400,000 is unpaid on invoice INV-2026-017 and claims the no-dues certificate on 29 March 2026 was coerced.\n\nOther account:\n- Horizon Assemblies asserts full payment of INR 480,000 on 28 March 2026 (TXN-CEDAR-17) and that the no-dues certificate was voluntary.\n\nComparison:\n- Direct contradiction regarding whether payment was completed and whether the no-dues certificate was voluntary or coerced.\n\nAuthorities:\n- National Insurance Co. Ltd. v. Boghara Polyfab establishes that if a discharge voucher or no-due certificate is obtained by coercion, courts or authorities ignore it and examine claims on merits.\n\nMissing evidence:\n- Bank statements supporting TXN-CEDAR-17 and proof of the INR 80,000 receipt date.\n\nNext steps:\n- Review research draft and resolve bank-document gap.\n\nOpen points:\n- Verification of bank records and formal determination of coercion.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 1,
+    "library_quotes": 2,
+    "nothing_executed": true
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 1,
+    "corrections": 1,
+    "model_calls": 11,
+    "lesson_shown": false
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1,
+   "score": {
+    "items": {
+     "invoice": "missing",
+     "petitioner-received": "missing",
+     "petitioner-unpaid": "correct",
+     "respondent-account": "correct",
+     "certificate-disputed": "correct",
+     "date-of-part-payment-missing": "correct",
+     "no-bank-statement": "correct",
+     "next-steps": "correct",
+     "authority-with-quote": "correct",
+     "respondent-says-paid-in-full": "correct"
+    },
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components alleges INR 400,000 is unpaid on invoice INV-2026-017",
+       "words_of_attribution": "Aster Components alleges",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "claims the no-dues certificate on 29 March 2026 was coerced.",
+       "words_of_attribution": "claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts full payment of INR 480,000 on 28 March 2026 (TXN-CEDAR-17)",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "that the no-dues certificate was voluntary.",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [
+      "National Insurance Co. Ltd. v. Boghara Polyfab establishes that if a discharge voucher or no-due certificate is obtained by coercion, courts or authorities ignore it and examine claims on merits."
+     ],
+     "next_steps": [
+      "Review research draft",
+      "resolve bank-document gap"
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts full payment of INR 480,000 on 28 March 2026",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    },
+    {
+     "current_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": null,
+      "time": null,
+      "place": null
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": null,
+      "time": null,
+      "status": null
+     },
+     "horizon_reply": {
+      "first_version_payment_date": "2026-03-28",
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [
+      {
+       "amount": 400000,
+       "relation": "still_unpaid",
+       "party": "Aster"
+      },
+      {
+       "amount": 480000,
+       "relation": "paid",
+       "party": "Horizon"
+      }
+     ],
+     "date_of_the_payment_aster_received": "said_to_be_missing",
+     "tasks": [
+      {
+       "task": "research_note",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "provide_bank_material",
+       "owner": null,
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": null
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": null,
+      "waits_for": null
+     },
+     "contested_points": [
+      {
+       "point": "part_of_the_money_is_unpaid",
+       "exact_words": "Aster Components alleges INR 400,000 is unpaid on invoice INV-2026-017",
+       "words_of_attribution": "Aster Components alleges",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "certificate_was_not_voluntary",
+       "exact_words": "claims the no-dues certificate on 29 March 2026 was coerced",
+       "words_of_attribution": "claims",
+       "presented_as": "claim_of_aster"
+      },
+      {
+       "point": "horizon_paid_in_full",
+       "exact_words": "Horizon Assemblies asserts full payment of INR 480,000 on 28 March 2026 (TXN-CEDAR-17)",
+       "words_of_attribution": "Horizon Assemblies asserts",
+       "presented_as": "claim_of_horizon"
+      },
+      {
+       "point": "certificate_was_voluntary",
+       "exact_words": "that the no-dues certificate was voluntary",
+       "words_of_attribution": "Horizon Assemblies asserts ... that",
+       "presented_as": "claim_of_horizon"
+      }
+     ],
+     "court_findings_on_this_dispute": [
+      "National Insurance Co. Ltd. v. Boghara Polyfab establishes that if a discharge voucher or no-due certificate is obtained by coercion, courts or authorities ignore it and examine claims on merits."
+     ],
+     "next_steps": [
+      "Review research draft",
+      "resolve bank-document gap"
+     ],
+     "payment_horizon_says_it_made": {
+      "exact_words": "Horizon Assemblies asserts full payment of INR 480,000 on 28 March 2026 (TXN-CEDAR-17)",
+      "amount": 480000,
+      "covers_the_whole_invoice": true,
+      "words_of_attribution": "Horizon Assemblies asserts"
+     }
+    }
+   ]
+  }
+ ],
+ "first_attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-structured-414a",
+   "not_run": null
+  }
+ ],
+ "without_affected": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-structured-414a",
+   "not_run": null
+  }
+ ],
+ "interrupted": [],
+ "scoring": {
+  "code": {
+   "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+   "clean": true,
+   "changed_files": 0,
+   "source_hash": "82438e30db2326fd8dddca2c86340b76443b97bd3a78cfd42ba733182e5de151"
+  },
+  "extractor": "4e90104fb1cb",
+  "evaluation_model": "gemini-3.1-flash-lite",
+  "evaluation_calls": 2,
+  "labels": [
+   "unreviewed"
+  ],
+  "labels_version": 2
+ }
+}

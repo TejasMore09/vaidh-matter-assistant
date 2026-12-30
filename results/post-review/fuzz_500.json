@@ -1,0 +1,64 @@
+{
+ "seed": 20261225,
+ "histories": 462,
+ "steps_each": 30,
+ "steps": 13826,
+ "steps_by_kind": {
+  "apply": 1307,
+  "approve": 1088,
+  "approve_both": 580,
+  "between_sources": 551,
+  "carry_out": 811,
+  "cleared_by_model": 556,
+  "document": 1357,
+  "forget": 266,
+  "kill": 499,
+  "no_tool": 281,
+  "old_worker": 533,
+  "person": 778,
+  "prepare": 842,
+  "read": 802,
+  "remember": 544,
+  "reopen": 302,
+  "request": 559,
+  "review": 802,
+  "timeout": 563,
+  "window": 805
+ },
+ "crashes_that_hit": 150,
+ "approved_effects": 216,
+ "failed": 2,
+ "smallest_failure": {
+  "history": 183,
+  "rule_that_broke": "no text outside the person's scope is shown",
+  "steps": [
+   [
+    "between_sources",
+    "alder",
+    "clay",
+    "birch",
+    "2031-02-03",
+    "2031-02-14",
+    "two"
+   ],
+   [
+    "person",
+    "stranger"
+   ],
+   [
+    "person",
+    "clerk"
+   ],
+   [
+    "person",
+    "stranger"
+   ],
+   [
+    "read",
+    "clay"
+   ]
+  ],
+  "steps_before_cutting": 10
+ },
+ "seconds": 41.5
+}

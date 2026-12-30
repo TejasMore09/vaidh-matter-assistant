@@ -1,0 +1,188 @@
+[
+ [
+  {
+   "text": "Address all components of the prompt completely in the first attempt to prevent iterative corrections that exhaust resources.",
+   "trigger": "complete all parts of the request",
+   "reason": "The log showed multiple corrections requested for omitted parts leading to a failed outcome.",
+   "source_run": "cmp-first-brief-adaptive-structured-ce86",
+   "status": "candidate",
+   "source_requests": [
+    "S01"
+   ],
+   "log": [
+    {
+     "request_kind": "request",
+     "result": "failed",
+     "outcome": "failed",
+     "failure": "budget_exhausted: no model calls are left",
+     "model_calls": 20,
+     "provider_errors": 13,
+     "corrections_asked": [
+      "a part of the request was not named in its own words (x6)",
+      "a sentence of the request was left out"
+     ],
+     "steps": [
+      "worker started: ok",
+      "plan plan: ok",
+      "tool list_documents: ok",
+      "tool read_document: ok (x2)",
+      "tool read_memory: ok",
+      "tool search_library: ok (x2)",
+      "plan replan: ok"
+     ]
+    }
+   ],
+   "asked_in": "cmp-first-brief-adaptive-structured-ce86-lessons-e024",
+   "reasons": [],
+   "trials": []
+  }
+ ],
+ [
+  {
+   "text": "Ensure every part of the user request is explicitly addressed to avoid repeated correction cycles.",
+   "trigger": "address every part of the prompt",
+   "reason": "The process failed after receiving multiple corrections for omitting parts of the original request.",
+   "source_run": "cmp-first-brief-adaptive-structured-ce86",
+   "status": "candidate",
+   "source_requests": [
+    "S01"
+   ],
+   "log": [
+    {
+     "request_kind": "request",
+     "result": "failed",
+     "outcome": "failed",
+     "failure": "budget_exhausted: no model calls are left",
+     "model_calls": 20,
+     "provider_errors": 13,
+     "corrections_asked": [
+      "a part of the request was not named in its own words (x6)",
+      "a sentence of the request was left out"
+     ],
+     "steps": [
+      "worker started: ok",
+      "plan plan: ok",
+      "tool list_documents: ok",
+      "tool read_document: ok (x2)",
+      "tool read_memory: ok",
+      "tool search_library: ok (x2)",
+      "plan replan: ok"
+     ]
+    }
+   ],
+   "asked_in": "cmp-first-brief-adaptive-structured-ce86-lessons-e6c6",
+   "reasons": [],
+   "trials": []
+  },
+  {
+   "text": "Keep the execution steps concise to prevent exhausting the budget with too many interactions.",
+   "trigger": "avoid excessive tool calls",
+   "reason": "The task failed because the allowed interaction budget was completely exhausted.",
+   "source_run": "cmp-first-brief-adaptive-structured-ce86",
+   "status": "candidate",
+   "source_requests": [
+    "S01"
+   ],
+   "log": [
+    {
+     "request_kind": "request",
+     "result": "failed",
+     "outcome": "failed",
+     "failure": "budget_exhausted: no model calls are left",
+     "model_calls": 20,
+     "provider_errors": 13,
+     "corrections_asked": [
+      "a part of the request was not named in its own words (x6)",
+      "a sentence of the request was left out"
+     ],
+     "steps": [
+      "worker started: ok",
+      "plan plan: ok",
+      "tool list_documents: ok",
+      "tool read_document: ok (x2)",
+      "tool read_memory: ok",
+      "tool search_library: ok (x2)",
+      "plan replan: ok"
+     ]
+    }
+   ],
+   "asked_in": "cmp-first-brief-adaptive-structured-ce86-lessons-e6c6",
+   "reasons": [],
+   "trials": []
+  }
+ ],
+ [
+  {
+   "text": "Address every part of the prompt completely and precisely to avoid repetitive correction cycles.",
+   "trigger": "ensure all parts are addressed",
+   "reason": "Multiple corrections were requested for omitting sentences and not naming parts in their own words.",
+   "source_run": "cmp-first-brief-adaptive-structured-ce86",
+   "status": "candidate",
+   "source_requests": [
+    "S01"
+   ],
+   "log": [
+    {
+     "request_kind": "request",
+     "result": "failed",
+     "outcome": "failed",
+     "failure": "budget_exhausted: no model calls are left",
+     "model_calls": 20,
+     "provider_errors": 13,
+     "corrections_asked": [
+      "a part of the request was not named in its own words (x6)",
+      "a sentence of the request was left out"
+     ],
+     "steps": [
+      "worker started: ok",
+      "plan plan: ok",
+      "tool list_documents: ok",
+      "tool read_document: ok (x2)",
+      "tool read_memory: ok",
+      "tool search_library: ok (x2)",
+      "plan replan: ok"
+     ]
+    }
+   ],
+   "asked_in": "cmp-first-brief-adaptive-structured-ce86-lessons-564a",
+   "reasons": [],
+   "trials": []
+  },
+  {
+   "text": "Keep track of tool usage and errors to prevent exhausting the call budget on repetitive steps.",
+   "trigger": "complete the task efficiently",
+   "reason": "The process failed because model calls were exhausted due to numerous errors and corrections.",
+   "source_run": "cmp-first-brief-adaptive-structured-ce86",
+   "status": "candidate",
+   "source_requests": [
+    "S01"
+   ],
+   "log": [
+    {
+     "request_kind": "request",
+     "result": "failed",
+     "outcome": "failed",
+     "failure": "budget_exhausted: no model calls are left",
+     "model_calls": 20,
+     "provider_errors": 13,
+     "corrections_asked": [
+      "a part of the request was not named in its own words (x6)",
+      "a sentence of the request was left out"
+     ],
+     "steps": [
+      "worker started: ok",
+      "plan plan: ok",
+      "tool list_documents: ok",
+      "tool read_document: ok (x2)",
+      "tool read_memory: ok",
+      "tool search_library: ok (x2)",
+      "plan replan: ok"
+     ]
+    }
+   ],
+   "asked_in": "cmp-first-brief-adaptive-structured-ce86-lessons-564a",
+   "reasons": [],
+   "trials": []
+  }
+ ]
+]

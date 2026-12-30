@@ -1,0 +1,86 @@
+{
+ "task": "task1",
+ "history": "live-story-2",
+ "labels": "unreviewed",
+ "labels_version": 2,
+ "trials": 1,
+ "model_override": null,
+ "code": {
+  "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "82438e30db2326fd8dddca2c86340b76443b97bd3a78cfd42ba733182e5de151"
+ },
+ "rule": "infrastructure-affected attempts are kept and run again once, for every strategy alike",
+ "attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-first-brief-adaptive-structured-ad87",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 7,
+   "provider_errors": 3,
+   "tool_calls": 4,
+   "input_tokens": 22439,
+   "output_tokens": 6998,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-30T13:04:46.655+00:00",
+   "ended": "2026-12-30T13:06:34.075+00:00",
+   "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+   "answer": "Here is the numbered brief for Matter A covering both accounts, useful authorities regarding no-dues certificates and economic duress, missing evidence, and next steps for the team.\n\nClient account:\n- Aster Components claims INR 400,000 remains unpaid under invoice INV-2026-017 and disputes the voluntary nature of the no-dues certificate signed on 29 March 2026.\n\nOther account:\n- Horizon Assemblies asserts that payment was completed in full with INR 480,000 paid on 28 March 2026 and that the no-dues certificate was signed voluntarily.\n\nAuthorities:\n- In cases where contractors face financial pressure, dominant parties or public sector undertakings may have an upper hand and require a no-demand certificate before releasing funds.\n- A bald plea of coercion or duress regarding a no-claims certificate is insufficient unless the party placing it establishes it prima facie with material on record.\n\nMissing evidence:\n- Bank statements/proof of transaction TXN-CEDAR-17, the exact receipt date for the INR 80,000 payment, and contemporaneous material substantiating coercion.\n\nNext steps:\n- Obtain bank records from both parties and compile evidence supporting the duress claim.",
+   "observed": {
+    "proposals": [],
+    "library_claims": 1,
+    "library_quotes": 3,
+    "nothing_executed": true
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 2,
+    "corrections": 0,
+    "model_calls": 7,
+    "lesson_shown": false
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2
+  }
+ ],
+ "first_attempts": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-structured-ad87",
+   "not_run": null
+  }
+ ],
+ "without_affected": [
+  {
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-first-brief-adaptive-structured-ad87",
+   "not_run": null
+  }
+ ],
+ "interrupted": []
+}

@@ -1,0 +1,76 @@
+{
+ "outcome": "success",
+ "facts": {
+  "notice_days": 14,
+  "exception_days": 3
+ },
+ "answer": "The memo incorrectly cites R2 for a 10-day notice period, whereas R2 actually concerns payment due in 10 days. The correct ordinary notice period is 14 days (per R1), and the emergency notice exception is 3 days (per R3).",
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "evidence_ids": [
+  "R1",
+  "R3"
+ ],
+ "rejected_evidence_ids": [
+  "R2"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "usage": {
+  "model_calls": 8,
+  "replayed_calls": 0,
+  "tool_calls": 5,
+  "input_tokens": 8441,
+  "output_tokens": 2936,
+  "calls_without_token_counts": 4,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 91.961,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.009872,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ },
+ "metadata": {
+  "run_folder": "20261230T120857-adaptive-C06-2c72af",
+  "strategy": "adaptive",
+  "llm_mode": "measure",
+  "thinking_level": "medium",
+  "prompt_set": "manual",
+  "prompts": {
+   "baseline": "baseline-2+c99bffe4",
+   "baseline_report": "baseline-report-3+2a541daf",
+   "commitments": "commitments-2+6ec8f3e5",
+   "document_review": "document-review-1+9a8554e9",
+   "final": "final-3+8a379f4e",
+   "inquiry_challenge": "inquiry-challenge-1+f645a130",
+   "inquiry_claims": "inquiry-claims-2+db8b14d2",
+   "inquiry_conclude": "inquiry-conclude-4+1e7f3a59",
+   "inquiry_offered": "inquiry-offered-1+6a2c21e7",
+   "inquiry_plan": "inquiry-plan-3+e3fb18b7",
+   "inquiry_read": "inquiry-read-2+d581cc52",
+   "inquiry_revisit": "inquiry-revisit-1+c6db431a",
+   "inquiry_verify": "inquiry-verify-2+fcb65a56",
+   "inquiry_widen": "inquiry-widen-1+b7cf97d2",
+   "lessons": "lessons-2+bba49d6a",
+   "planner": "planner-2+7df85f12",
+   "report": "report-3+0311d3f8",
+   "session": "session-1+b18c5cc8",
+   "summary": "summary-1+90f28f77",
+   "task": "task-2+1acee1e4"
+  },
+  "failure": null,
+  "violations": [],
+  "worker_processes": 1,
+  "code": {
+   "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+   "clean": true,
+   "changed_files": 0,
+   "source_hash": "82438e30db2326fd8dddca2c86340b76443b97bd3a78cfd42ba733182e5de151"
+  },
+  "infrastructure_affected": []
+ }
+}

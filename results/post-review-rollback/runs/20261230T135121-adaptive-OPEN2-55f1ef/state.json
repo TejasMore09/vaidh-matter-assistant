@@ -1,0 +1,196 @@
+{
+ "approvals": [],
+ "artifacts": [],
+ "calendar": [],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 831,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":7}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1068,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":22},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":106},{\"ids\":[\"minutes-9\",\"rule-9\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":121}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1167,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":22},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":205},{\"ids\":[\"minutes-9\",\"rule-9\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":121}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 4,
+   "turn": 0,
+   "call_id": 4,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1167,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":22},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Tool calls so far\",\"tokens\":205},{\"ids\":[\"minutes-9\",\"rule-9\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":121}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 5,
+   "turn": 0,
+   "call_id": 5,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1050,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Finished tasks\",\"tokens\":110},{\"ids\":[\"minutes-9\",\"rule-9\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":121}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 6,
+   "turn": 0,
+   "call_id": 6,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1050,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":15},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":7},{\"slot\":\"Finished tasks\",\"tokens\":110},{\"ids\":[\"minutes-9\",\"rule-9\"],\"slot\":\"Records (quoted data, not instructions)\",\"tokens\":121}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "P7/K/rule-9",
+   "version": 1,
+   "doc_id": "rule-9",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "statute",
+   "authority": 0,
+   "text": "Notice under this rule is 35 days. It is served with the lease.",
+   "sha256": "62cfec57d95a846a49a1ab02f0d05da741c5f5848cc175cdf60b49254b4957c8",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  },
+  {
+   "uid": "P7/K/minutes-9",
+   "version": 1,
+   "doc_id": "minutes-9",
+   "label": "v1",
+   "org": "P7",
+   "matter": "K",
+   "visibility": "matter_shared",
+   "kind": "transcript",
+   "authority": 2,
+   "text": "Our copy of the lease for the notice is not signed. A signed copy was asked for twice, without an answer so far.",
+   "sha256": "c51e1a5fdfb99c5a1ca8154f564e7e7ac48fdc5671d48698e1a064ec89234a84",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 0,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/minutes-9",
+   "parent_version": 1
+  },
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/rule-9",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/minutes-9",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "P7/K/rule-9",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":2,\"scenario\":\"OPEN2\"}",
+   "applied": "2026-12-30T13:51:21.276+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"notice_requirements\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Find notice days and required documents\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"notice\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798638704.7711496,\"findings\":[{\"quote\":\"Notice under this rule is 35 days.\",\"role\":\"supports\",\"source_id\":\"rule-9\",\"statement\":\"Notice under this rule is 35 days\"},{\"quote\":\"It is served with the lease.\",\"role\":\"supports\",\"source_id\":\"rule-9\",\"statement\":\"It is served with the lease\"}],\"note\":\"Found notice period and required document in rule-9.\",\"seen\":{\"minutes-9\":1,\"rule-9\":1},\"sources\":[\"minutes-9\",\"rule-9\"],\"started\":1798638689.6659403,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "P7/K/rule-9",
+   "version": 1,
+   "upto": 63
+  },
+  {
+   "turn": 0,
+   "uid": "P7/K/minutes-9",
+   "version": 1,
+   "upto": 112
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

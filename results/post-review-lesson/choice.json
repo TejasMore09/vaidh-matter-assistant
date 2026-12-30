@@ -1,0 +1,15 @@
+{
+ "tested": true,
+ "number": 4,
+ "case": "catch-up",
+ "fits_by": [
+  "task"
+ ],
+ "text": "Keep track of tool usage and errors to prevent exhausting the call budget on repetitive steps.",
+ "trigger": "complete the task efficiently",
+ "reason": "The process failed because model calls were exhausted due to numerous errors and corrections.",
+ "source_run": "cmp-first-brief-adaptive-structured-ce86",
+ "source_requests": [
+  "S01"
+ ]
+}

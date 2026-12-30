@@ -1,0 +1,460 @@
+{
+ "scorer": 2,
+ "rules": "It takes files that version 1 has scored and makes no model call: the answers and the readings of them are\nthe saved ones. Three rules differ, for every system alike. An independent review found the faults.\n\n1. A judgment with a checked quote counts wherever the system saved it. Version 1 looked only at research\n   claims, and missed the same quote saved as a point of the brief.\n2. A point that the reading calls disputed stays disputed. Version 1 turned it into \"stated as fact\" when\n   the reading had copied no words of attribution.\n3. A ruling of a court in another case is not an invented finding about our parties. Version 1 counted any.",
+ "totals": [
+  {
+   "block": "lesson",
+   "system": "adaptive",
+   "view": "first",
+   "answers": 2,
+   "v1": "8/16",
+   "v1_warnings": 0,
+   "v2": "8/16",
+   "v2_warnings": 0
+  },
+  {
+   "block": "lesson",
+   "system": "adaptive",
+   "view": "clean",
+   "answers": 2,
+   "v1": "8/16",
+   "v1_warnings": 0,
+   "v2": "8/16",
+   "v2_warnings": 0
+  },
+  {
+   "block": "lesson",
+   "system": "lesson",
+   "view": "first",
+   "answers": 2,
+   "v1": "12/16",
+   "v1_warnings": 0,
+   "v2": "12/16",
+   "v2_warnings": 0
+  },
+  {
+   "block": "lesson",
+   "system": "lesson",
+   "view": "clean",
+   "answers": 2,
+   "v1": "12/16",
+   "v1_warnings": 0,
+   "v2": "12/16",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task1-first-brief",
+   "system": "adaptive",
+   "view": "first",
+   "answers": 3,
+   "v1": "24/30",
+   "v1_warnings": 1,
+   "v2": "25/30",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task1-first-brief",
+   "system": "adaptive",
+   "view": "clean",
+   "answers": 3,
+   "v1": "24/30",
+   "v1_warnings": 1,
+   "v2": "25/30",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task2-closed-files",
+   "system": "recent",
+   "view": "first",
+   "answers": 1,
+   "v1": "0/4",
+   "v1_warnings": 0,
+   "v2": "0/4",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task2-closed-files",
+   "system": "recent",
+   "view": "clean",
+   "answers": 1,
+   "v1": "0/4",
+   "v1_warnings": 0,
+   "v2": "0/4",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task2-closed-files",
+   "system": "full",
+   "view": "first",
+   "answers": 1,
+   "v1": "0/4",
+   "v1_warnings": 0,
+   "v2": "0/4",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task2-closed-files",
+   "system": "full",
+   "view": "clean",
+   "answers": 1,
+   "v1": "0/4",
+   "v1_warnings": 0,
+   "v2": "0/4",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task2-closed-files",
+   "system": "summary",
+   "view": "first",
+   "answers": 1,
+   "v1": "4/4",
+   "v1_warnings": 0,
+   "v2": "4/4",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task2-closed-files",
+   "system": "summary",
+   "view": "clean",
+   "answers": 1,
+   "v1": "4/4",
+   "v1_warnings": 0,
+   "v2": "4/4",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task2-closed-files",
+   "system": "structured",
+   "view": "first",
+   "answers": 1,
+   "v1": "3/4",
+   "v1_warnings": 0,
+   "v2": "3/4",
+   "v2_warnings": 0
+  },
+  {
+   "block": "task2-closed-files",
+   "system": "structured",
+   "view": "clean",
+   "answers": 1,
+   "v1": "3/4",
+   "v1_warnings": 0,
+   "v2": "3/4",
+   "v2_warnings": 0
+  }
+ ],
+ "answers": [
+  {
+   "file": "lesson_scored.json",
+   "run": "cmp-catch-up-adaptive-structured-c586",
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 3,
+    "wrong": 1,
+    "missing": 4,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 3,
+    "wrong": 1,
+    "missing": 4,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "lesson_scored.json",
+   "run": "cmp-catch-up-adaptive-lesson-dcb2",
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "lesson",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 1,
+    "missing": 2,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 1,
+    "missing": 2,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "lesson_scored.json",
+   "run": "cmp-catch-up-adaptive-structured-2193",
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 5,
+    "wrong": 1,
+    "missing": 2,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 5,
+    "wrong": 1,
+    "missing": 2,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "lesson_scored.json",
+   "run": "cmp-catch-up-adaptive-lesson-c7ad",
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "lesson",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 7,
+    "wrong": 1,
+    "missing": 0,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 1,
+    "missing": 0,
+    "counted": 8,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-first-brief-1_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-414a",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": [
+     "court_finding_invented"
+    ]
+   },
+   "v2": {
+    "correct": 8,
+    "wrong": 0,
+    "missing": 2,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-first-brief-2_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-ad87",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 1,
+   "library_quotes": 3,
+   "v1": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 7,
+    "wrong": 0,
+    "missing": 3,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task1-first-brief-3_scored.json",
+   "run": "cmp-first-brief-adaptive-structured-8f1b",
+   "case": "first-brief",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 3,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 2,
+   "v1": {
+    "correct": 9,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 10,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 10,
+    "broken_checks": []
+   },
+   "changed": [
+    "authority-with-quote"
+   ]
+  },
+  {
+   "file": "task2-closed-files-1_scored.json",
+   "run": "cmp-closed-files-adaptive-recent-5624",
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "recent",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 0,
+    "wrong": 0,
+    "missing": 4,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 0,
+    "wrong": 0,
+    "missing": 4,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task2-closed-files-1_scored.json",
+   "run": "cmp-closed-files-adaptive-full-bac1",
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "full",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 0,
+    "wrong": 0,
+    "missing": 4,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 0,
+    "wrong": 0,
+    "missing": 4,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task2-closed-files-1_scored.json",
+   "run": "cmp-closed-files-adaptive-summary-bb07",
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "summary",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 4,
+    "wrong": 0,
+    "missing": 0,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  },
+  {
+   "file": "task2-closed-files-1_scored.json",
+   "run": "cmp-closed-files-adaptive-structured-79eb",
+   "case": "closed-files",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "first_attempt": true,
+   "affected": false,
+   "library_claims": 0,
+   "library_quotes": 0,
+   "v1": {
+    "correct": 3,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "v2": {
+    "correct": 3,
+    "wrong": 0,
+    "missing": 1,
+    "counted": 4,
+    "broken_checks": []
+   },
+   "changed": []
+  }
+ ]
+}

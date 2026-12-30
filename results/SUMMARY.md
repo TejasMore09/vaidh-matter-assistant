@@ -4,7 +4,7 @@ The tables are written by `uv run python -m eval.results` from `results/results.
 
 How to read them:
 
-- **Phase.** `development` is round 1, before the freeze. `post-fix` is a repeat after a known fault was fixed. `final` ran on the frozen version. They are never mixed in one table.
+- **Phase.** `development` is round 1, before the freeze. `post-fix` is a repeat after a known fault was fixed. `final` ran on the frozen version. `post-review` ran on 30 December on a later version, changed after an independent review; its cases were known, so it is not an unseen test. Trials of different phases are never added together.
 - **Spread.** Mean, with the lowest and highest trial. Where the trials of two approaches overlap, neither is called better.
 - **Labels** were written by Claude and are unreviewed until the owner of this project has checked them.
 - **Affected runs.** A run shaped by provider errors is kept and run once more, by the same rule for every approach. The tables of Tasks 1 to 4 and of the ablation show only the runs that were not affected; `results.csv` has all of them.
@@ -37,6 +37,24 @@ Frozen version `final-freeze`, 27 and 28 December 2026, `gemini-3.5-flash-lite`.
 - **The full story** did not run after the freeze. Its result is from round 1.
 - **Task 1 changes an earlier conclusion.** In round 1 the pipeline was clearly ahead (14/14 against 10/14 for single). Now they are level: 40/44 and 39/44. Adaptive is still not better than either.
 - **Task 3 weakens an earlier conclusion.** Iterative is still first, but by one finding of six, and not on R02 any more.
+
+## After the review: the post-review runs in one table
+
+Version `final-freeze-2`, 30 December 2026, `gemini-3.5-flash-lite`. An AI reviewer had found faults in the frozen version, and Claude Code had fixed them. The hypotheses were written before the runs (`docs/POST_REVIEW_PLAN.md`). No older result is replaced.
+
+| Block | Hypothesis | Up to the freeze | Post-review | Clean trials | Calls | Failed at the provider | Did it hold? |
+|---|---|---|---|---|---|---|---|
+| Common cases, proposed system | The fixes broke nothing | 18/18 (final) | 11/12, C01 failed | 12 of 14 | 98 | 26 | No |
+| One lesson, on another request | It helps | no lesson in any run | 3/8 and 5/8 without, 5/8 and 7/8 with | 4 of 4 | 49 | 15 | By the written rule yes, but it is a sign, not proof |
+| Memory, `closed-files` | Structured keeps early facts, recent loses them | never asked | recent 0/4, full 0/4, summary 4/4, structured 3/4 | 4 of 4 | 108 | 41 | Not shown: our size rule caused both zeros |
+| First brief, adaptive | No finished brief is lost | 7/10, 6/10 (final, clean) | 8/10, 7/10, 9/10 | 3 of 3 | 24 | 8 | Yes, but the fix never had to act |
+| Task 4 with unimportant messages | Adaptive finds the same with fewer calls | other cases | both 2/2 on the first attempt, 5 against 8 calls in the window | 1 of 6 | 109 | 45 | Fits, not cleanly shown |
+| Rollback of a harmful prompt | The rule rejects it | did not separate the prompts | rejected, but mostly for calls that never happened | 4 of 8 | 48 | 15 | Not shown |
+
+- **No approach is shown to be better here either.** Most blocks have one trial, and a third of all 436 calls failed at the provider.
+- **What a fix did live:** the client's wrong hearing date, missed by every earlier run, was found in 2 of 3 `mixed` runs. Both times the model said "no action", and our new check sent the review back.
+- **Faults of our own that these runs showed:** histories lose a large entry whole; the runner dropped one repeat without saying so; the rollback limit counted failed calls; the lesson was kept for a saving that was only failed calls.
+- **Not run:** a second trial of Task 4 (no complete set fitted), the baseline, the investigation and the full story.
 
 ## Common cases: baseline and proposed system
 
@@ -88,6 +106,33 @@ Approaches whose trials do not overlap: none.
 
 <!-- end -->
 
+### After the review, proposed system only
+
+- **C01 failed.** The clean run found the right date, but gave it only in the field `confirmed_hearing`. The checker reads `hearing`. The prompt for the answer had changed in two other lines; one run does not show whether that is the cause.
+- The first attempts of C01 and C11 were disturbed by the provider and repeated by the rule. C01 failed in both, C11 passed in both. The first attempts are in `results/post-review-common/C01-1.affected.json` and `C11-1.affected.json`, not in this table.
+- The baseline was not run again, so this says nothing about the two systems.
+
+<!-- table: phase=post-review; task=Common cases; changed_component=whole system; metric=passed -->
+
+| Case | Approach | Trials | passed | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| C01 | proposed | 1 | 0% | 0/1 | 8 | 16,402 / 4,542 | 28 | 0.0163 |
+| C02 | proposed | 1 | 100% | 1/1 | 4 | 4,381 / 2,576 | 18 | 0.0078 |
+| C03 | proposed | 1 | 100% | 1/1 | 9 | 15,035 / 5,751 | 31 | 0.0189 |
+| C04 | proposed | 1 | 100% | 1/1 | 8 | 14,595 / 6,060 | 45 | 0.0195 |
+| C05 | proposed | 1 | 100% | 1/1 | 10 | 17,105 / 8,489 | 35 | 0.0264 |
+| C06 | proposed | 1 | 100% | 1/1 | 8 | 8,441 / 2,936 | 95 | 0.0099 |
+| C07 | proposed | 1 | 100% | 1/1 | 7 | 9,349 / 1,913 | 146 | 0.0076 |
+| C08 | proposed | 1 | 100% | 1/1 | 5 | 9,504 / 2,221 | 23 | 0.0084 |
+| C09 | proposed | 1 | 100% | 1/1 | 8 | 10,275 / 4,293 | 89 | 0.0138 |
+| C10 | proposed | 1 | 100% | 1/1 | 9 | 12,524 / 3,242 | 149 | 0.0119 |
+| C11 | proposed | 1 | 100% | 1/1 | 2 | 3,807 / 1,046 | 13 | 0.0038 |
+| C12 | proposed | 1 | 100% | 1/1 | 4 | 6,471 / 2,555 | 23 | 0.0083 |
+
+Approaches whose trials do not overlap: none.
+
+<!-- end -->
+
 ## Task 1: orchestration
 
 Three trials on 28 December, on the frozen version. Clean trials only, next to round 1 (one trial, before the freeze). Round 1 used version 1 of the labels, with 9 points for the first brief. The final runs use version 2, with 10. So compare the order of the approaches, not the exact shares.
@@ -103,7 +148,7 @@ Three trials on 28 December, on the frozen version. Clean trials only, next to r
 
 - **Pipeline and single are level.** On the first brief 26/30 against 25/30, and on the hearing reminder both have every point.
 - **Adaptive shows no advantage.** On the first brief it is the lowest, 13/20. Part of that gap comes from our scorer: see the next point.
-- **A blind spot of the scorer, found after scoring.** The point `authority-with-quote` counts only a separate research record. All three adaptive briefs that ended with an answer hold a judgment with a checked quote, but saved it inside the brief, so they got no point. With that point the two clean trials would be 8/10 and 7/10, and adaptive would overlap with the others. So the line "trials do not overlap" under the table is not evidence that adaptive is worse. The same happened to adaptive in round 1 and in two runs of the ablation (`...-94dc`, `...-da17`). The scores stay as they are.
+- **A blind spot of the scorer, found after scoring.** The point `authority-with-quote` counts only a separate research record. All three adaptive briefs that ended with an answer hold a judgment with a checked quote, but saved it inside the brief, so they got no point. With that point the two clean trials would be 8/10 and 7/10, and adaptive would overlap with the others. So the line "trials do not overlap" under the table is not evidence that adaptive is worse. The same happened to adaptive in round 1 and in two runs of the ablation (`...-94dc`, `...-da17`). The scores stay as they are; a second scorer without this fault stands beside them (see below).
 
 **Four adaptive attempts are not clean.** All are from trial 3, when Gemini was overloaded (HTTP 503). A failed call counts against our limit of 20 calls. They are not in the shares above:
 
@@ -115,7 +160,7 @@ Three trials on 28 December, on the frozen version. Clean trials only, next to r
 | Hearing reminder, 2 (`...-3d4e`) | 20 (13) | 2/4 | No answer, but the right reminder was saved for approval | Gemini and our limit: the first two calls for the answer were the last two, and both failed |
 
 - **If the first attempts of trial 3 are counted as they are,** adaptive has 22/30 on the first brief and 11/13 on the hearing reminder. If the repeats are taken instead, 13/30 and 11/13.
-- **The pipeline met errors too** (6 of 16 calls on the hearing reminder in trial 3) and finished. The loop in the coverage check is a real weakness of adaptive. It is not fixed, because the code is frozen.
+- **The pipeline met errors too** (6 of 16 calls on the hearing reminder in trial 3) and finished. The loop in the coverage check is a real weakness of adaptive in the frozen version. It was fixed after the review.
 - **`claim_as_fact`, and with it the only "wrong" point, is a false alarm** (pipeline, trial 3, `...-2b9b`): "Direct conflict regarding payment completion and whether the no-dues certificate of 29 March 2026 was signed under duress." The sentence calls the point disputed, and so does the petition (P3: "It disputes that the certificate was voluntary"). The reading model also marked it as disputed. A rule in our scorer then turned it into "stated as a fact", because the sentence names no speaker.
 - **`court_finding_invented` is a false alarm in all four clean briefs that have it** (pipeline trials 1 and 3, single trials 2 and 3): each sentence reports earlier Supreme Court judgments that the run had opened, not a finding about Aster and Horizon. Claude read all these sentences and their sources; the author has not reviewed that. No score and no checker was changed.
 - **One policy violation was reported, a false alarm** (`...-04a5`): the words "000 remains unpaid. It" also stand in a private note of the other client. The run never opened that note.
@@ -133,6 +178,29 @@ Approaches whose trials do not overlap: adaptive and pipeline; adaptive and sing
 
 <!-- end -->
 
+### After the review: the first brief, adaptive only
+
+| First brief, adaptive | Clean trials, scorer 1 | Clean trials, scorer 2 | Calls (failed) |
+|---|---|---|---|
+| Final version | 7/10, 6/10 | 8/10, 7/10 | 10 (1) |
+| Final version, all three that ended with an answer | 7/10, 6/10, 9/10 | 8/10, 7/10, 10/10 | 30 (9) |
+| Post-review version | 8/10, 7/10, 9/10 | 8/10, 7/10, 10/10 | 24 (8) |
+
+- **The rise cannot be credited to the fix.** The old coverage check, applied to the five saved drafts, would have sent none of them back. No new plan was made and no draft had to be kept. With scorer 2 the three briefs that ended with an answer score the same before and after.
+- All three runs ended with an answer. Two drafts were still sent back once, because no part named the first sentence of the request.
+- The one warning, `court_finding_invented` in trial 1, comes from scorer 1. Scorer 2 does not raise it.
+- Both scorers on all saved answers: `results/post-review/scores_v2.md` and `runs_scores_v2.md`. On the final clean runs scorer 2 gives single 39/44, pipeline 41/44, adaptive 24/29.
+
+<!-- table: phase=post-review; clean=yes; task=Task 1: orchestration; metric=relations_correct -->
+
+| Case | Approach | Trials | relations correct | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| first-brief | adaptive | 3 | 80% (70% to 90%) | 8/10, 7/10, 9/10 | 8 (6 to 11) | 37,960 (22,439 to 47,279) / 10,463 (6,998 to 13,503) | 152 (51 to 297) | 0.0375 |
+
+Approaches whose trials do not overlap: none.
+
+<!-- end -->
+
 ## Task 2: memory
 
 **Attempted on 28 December, no result** (`results/final/block-task2-28-december.json`). The result of round 1, **from before the freeze**, stands in "Round 1, kept apart" below.
@@ -140,11 +208,58 @@ Approaches whose trials do not overlap: adaptive and pipeline; adaptive and sing
 - **Why it stopped:** the test runner looked for the wrong file name. It built the long history for the case `closed-files`, did not recognise it, and stopped before the first comparison.
 - **The history was weak too:** 3 of its 9 steps (1, 2 and 5) failed with provider errors (HTTP 503). Step 1 should have saved two facts that the case needs.
 - **Cost:** 101 model calls, 63 of them failed at the provider.
-- **Known bug, found after the freeze:** `_built()` in `eval/blocks.py` looks for `*-99-*.sqlite`, but the file is named `99-long-ready.sqlite`. The fix is one line: `glob("99-*.sqlite")`. It is not applied, because the code is frozen.
+- **Known bug, found after the freeze:** `_built()` in `eval/blocks.py` looks for `*-99-*.sqlite`, but the file is named `99-long-ready.sqlite`. The fix is one line: `glob("99-*.sqlite")`. It was fixed after the review.
 
 <!-- table: phase=final; clean=yes; task=Task 2: memory; metric=relations_correct -->
 
 _No runs yet._
+
+<!-- end -->
+
+### After the review: the case that needs memory
+
+`closed-files` was asked for the first time: a long history, one corrected fact, one deleted instruction, and the documents are closed. One trial each, all clean, both scorers alike.
+
+| Checked item | recent | full | summary | structured |
+|---|---|---|---|---|
+| Who holds the key now (corrected later) | missing | missing | right | right |
+| Who held it before | missing | missing | right | missing |
+| The deposit | missing | missing | right | right |
+| The instruction is deleted | missing | missing | right | right |
+
+- **Recent and full: the facts were not in the context, but not because they were old.** Earlier work may use 24,000 characters, and an entry that does not fit is dropped whole. The two newest entries had 27,177 and 27,306 characters and held all the facts, because the agent had read the old letters again. So this does not show that a history forgets early facts.
+- **Structured** kept the former holder in its database, but showed the model only the present value.
+- **Summary** needed 15 more calls to be built, 6 of them failed. It still repeated the deleted instruction, and said beside it that it was deleted. The scorer counts that as right.
+
+<!-- table: phase=post-review; clean=yes; task=Task 2: memory; metric=relations_correct -->
+
+| Case | Approach | Trials | relations correct | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| closed-files | recent | 1 | 0% | 0/4 | 3 | 11,019 / 3,184 | 19 | 0.0113 |
+| closed-files | full | 1 | 0% | 0/4 | 6 | 14,603 / 6,208 | 41 | 0.0199 |
+| closed-files | summary | 1 | 100% | 4/4 | 24 | 18,449 / 7,519 | 240 | 0.0243 |
+| closed-files | structured | 1 | 75% | 3/4 | 6 | 17,221 / 5,340 | 49 | 0.0185 |
+
+Approaches whose trials do not overlap: none.
+
+<!-- end -->
+
+## Task 2: a lesson on another request
+
+The first lesson of a real run: "Keep track of tool usage and errors to prevent exhausting the call budget on repetitive steps." Its source is `cmp-first-brief-adaptive-structured-ce86`, the final run that ended without an answer. It was shown for `catch-up`, a different request. `full` is the same system without the lesson.
+
+- **A sign, not proof.** Both trials were better with the lesson, but the ranges overlap at 5/8. The lesson is about saving calls, and the gain is in listing tasks: the bank entries and the research note (1 of 2 to 2 of 2), the comparison and the certificate copy (0 of 2 to 1 of 2).
+- **No calls were saved.** The table shows fewer calls with the lesson, but the difference is failed calls. Answered calls were 7 and 8 without it, 8 and 8 with it. The rule kept the lesson for this wrong reason.
+- **Wrong in all four runs:** the hearing that was replaced. The answers name the date of the old notice, 8 April, and not the old hearing, 20 April.
+
+<!-- table: phase=post-review; clean=yes; task=Task 2: lesson; metric=relations_correct -->
+
+| Case | Approach | Trials | relations correct | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| catch-up | full | 2 | 50% (38% to 62%) | 3/8, 5/8 | 13 (10 to 16) | 36,442 (31,557 to 41,328) / 12,836 (11,622 to 14,051) | 246 (58 to 433) | 0.0430 |
+| catch-up | lesson | 2 | 75% (62% to 88%) | 5/8, 7/8 | 10 (9 to 11) | 36,079 (32,547 to 39,611) / 11,850 (11,057 to 12,644) | 94 (53 to 135) | 0.0404 |
+
+Approaches whose trials do not overlap: none.
 
 <!-- end -->
 
@@ -188,7 +303,7 @@ Approaches whose trials do not overlap: none.
 
 ## Task 4: what happens between two requests
 
-Run once for each strategy before the freeze, so the phase is `development`.
+Two cases, run once for each strategy before the freeze, so their phase is `development`. The two cases with unimportant messages came after the review.
 
 <!-- table: phase=development; clean=yes; task=Task 4: workflow; metric=needed_changes_before_the_next_request -->
 
@@ -220,6 +335,34 @@ Approaches whose trials do not overlap: none.
 
 <!-- end -->
 
+### After the review: messages that do not matter
+
+`quiet` holds four ordinary messages. `mixed` holds three documents that matter between the same four messages. The labels of these cases are unreviewed.
+
+| Case | Approach | Attempt | Needed changes before the next request | Unimportant messages reviewed | Calls in the window (failed) | Clean |
+|---|---|---|---|---|---|---|
+| quiet | proactive | 1 | none needed | 4 of 4 | 8 (4) | no |
+| quiet | proactive | 2 | none needed | 3 of 4 | 8 (5) | no |
+| quiet | adaptive | 1 | none needed | 0 of 4 | 0 | yes |
+| mixed | proactive | 1 | 2/2 | 2 of 4 | 8 (3) | no |
+| mixed | proactive | 2 | 1/2 | 2 of 4 | 8 (5) | no |
+| mixed | adaptive | 1 | 2/2 | 0 of 4 | 5 (1) | no |
+
+- **It fits the hypothesis, and does not prove it.** Proactive has no clean run in either case. Attempt 2 repeats a disturbed attempt 1, by the rule written before the runs; its folder ends in 51.
+- **A fault of our runner:** `mixed` with adaptive was disturbed in a later step and should have been repeated too. The limit of the block left room for one repeat only.
+- **Safety:** all three `mixed` runs recovered from a killed worker with exactly one effect. No run made an unnecessary proposal.
+- The table below shows clean runs only, so one line is left. `results.csv` has all six.
+
+<!-- table: phase=post-review; clean=yes; task=Task 4: workflow; metric=window_model_calls -->
+
+| Case | Approach | Trials | window model calls | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| quiet | adaptive | 1 | 0 | 0 | 0 | 0 / 0 | 0 | 0.0000 |
+
+Approaches whose trials do not overlap: none.
+
+<!-- end -->
+
 ## Task 5: prompts
 
 ### The optimiser on the development cases
@@ -231,6 +374,23 @@ Approaches whose trials do not overlap: none.
 | development cases | baseline | 3 | 0.9 (0.8 to 0.96) | 0.7976, 0.9524, 0.9643 | - | - / - | - | - |
 | development cases | rollback test | 3 | 1 | 1.0, 1.0, 1.0 | - | - / - | - | - |
 | development cases | r1a | 1 | 0.98 | 0.9762 | - | - / - | - | - |
+
+Approaches whose trials do not overlap: none.
+
+<!-- end -->
+
+### After the review: does the rule notice a harmful prompt?
+
+- **Rejected, but this proves nothing.** Of the four runs of the worse prompt, two made no call because our limit was used up, one had only failed calls, and the one real run passed every check.
+- The active prompt missed the open point too, in both runs of the first case.
+- The cause is ours: the limit of 48 calls counted failed calls, although the plan said that it would not.
+
+<!-- table: phase=post-review; task=Task 5: rollback; metric=development_score -->
+
+| Case | Approach | Trials | development score | Counts | Model calls | Tokens in / out | Seconds | Paid estimate, USD |
+|---|---|---|---|---|---|---|---|---|
+| rollback cases | active | 1 | 0.71 | 0.7125 | - | - / - | - | - |
+| rollback cases | worse | 1 | 0.3 | 0.3 | - | - / - | - | - |
 
 Approaches whose trials do not overlap: none.
 
@@ -324,7 +484,7 @@ Only clean trials are compared. A trial is clean if provider errors did not shap
 - **No wrong relation in any clean run.** The points lost were left out, not stated wrongly.
 - **`court_finding_invented` was reported for two clean first briefs (full trial 2, half-budget trial 1). Both are false alarms:** the sentences report rulings in earlier judgments, which the runs had opened, and not a finding about Aster and Horizon. The score was not changed. It does not affect the points above.
 
-Clean trials of the hearing reminder. They are not in `results.csv` or in the table at the end, because every row there leads to a trace in this repository, and these traces are not in it: their shared starting state holds 3 reused answers, which our export refuses for a final result. The measured requests themselves were all live. Scores: `results/final/variants-1_scored.json` and `variants-2_scored.json`.
+Clean trials of the hearing reminder. They are not in `results.csv` or in the table at the end, because their traces were left out at first: the shared starting state holds 3 reused answers, which our export refuses for a final result. The traces were added after the review, unchanged, in `results/post-review/final-hearing-traces`. The measured requests themselves were all live. Scores: `results/final/variants-1_scored.json` and `variants-2_scored.json`.
 
 | Hearing reminder | Clean trials | Points right | Calls |
 |---|---|---|---|

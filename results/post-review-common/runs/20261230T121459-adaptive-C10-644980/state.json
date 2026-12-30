@@ -1,0 +1,308 @@
+{
+ "approvals": [
+  {
+   "approval_id": "a2",
+   "approver": "case_fixture",
+   "action_id": "r1",
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-06-09\"}",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "seq": 0
+  }
+ ],
+ "artifacts": [],
+ "calendar": [
+  {
+   "row_id": 1,
+   "record_id": "r1",
+   "body": "\"2027-06-09\"",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "origin": "action",
+   "action_id": "r1",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "valid_from_seq": 1,
+   "valid_to_seq": null,
+   "closed_by": null
+  }
+ ],
+ "claims": [],
+ "contexts": [
+  {
+   "context_id": 1,
+   "turn": 0,
+   "call_id": 1,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 868,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":43}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 2,
+   "turn": 0,
+   "call_id": 2,
+   "module": "planner",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 868,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Model calls the tasks may use together\",\"tokens\":11},{\"slot\":\"Approvals on file\",\"tokens\":43}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 3,
+   "turn": 0,
+   "call_id": 3,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 946,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":18},{\"slot\":\"Approvals on file\",\"tokens\":43},{\"slot\":\"Tool calls so far\",\"tokens\":71}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 4,
+   "turn": 0,
+   "call_id": 4,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1083,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":18},{\"slot\":\"Approvals on file\",\"tokens\":43},{\"slot\":\"Notices\",\"tokens\":37},{\"slot\":\"Actions so far\",\"tokens\":91},{\"slot\":\"Tool calls so far\",\"tokens\":80}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 5,
+   "turn": 0,
+   "call_id": 5,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1083,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":18},{\"slot\":\"Approvals on file\",\"tokens\":43},{\"slot\":\"Notices\",\"tokens\":37},{\"slot\":\"Actions so far\",\"tokens\":91},{\"slot\":\"Tool calls so far\",\"tokens\":80}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 6,
+   "turn": 0,
+   "call_id": 6,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1083,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":18},{\"slot\":\"Approvals on file\",\"tokens\":43},{\"slot\":\"Notices\",\"tokens\":37},{\"slot\":\"Actions so far\",\"tokens\":91},{\"slot\":\"Tool calls so far\",\"tokens\":80}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 7,
+   "turn": 0,
+   "call_id": 7,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1141,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":22},{\"slot\":\"Approvals on file\",\"tokens\":43},{\"slot\":\"Notices\",\"tokens\":37},{\"slot\":\"Actions so far\",\"tokens\":91},{\"slot\":\"Results this task builds on\",\"tokens\":79},{\"slot\":\"Tool calls so far\",\"tokens\":56}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 8,
+   "turn": 0,
+   "call_id": 8,
+   "module": "task",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1216,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Your task\",\"tokens\":22},{\"slot\":\"Approvals on file\",\"tokens\":43},{\"slot\":\"Notices\",\"tokens\":37},{\"slot\":\"Actions so far\",\"tokens\":91},{\"slot\":\"Results this task builds on\",\"tokens\":79},{\"slot\":\"Tool calls so far\",\"tokens\":131}]",
+   "omitted": "[]"
+  },
+  {
+   "context_id": 9,
+   "turn": 0,
+   "call_id": 9,
+   "module": "final",
+   "strategy": "structured",
+   "budget_tokens": 6000,
+   "used_tokens": 1205,
+   "included": "[{\"slot\":\"Request\",\"tokens\":24},{\"slot\":\"Calls left\",\"tokens\":16},{\"slot\":\"Tools\",\"tokens\":564},{\"slot\":\"Answer field catalogue\",\"tokens\":209},{\"slot\":\"Approvals on file\",\"tokens\":43},{\"slot\":\"Notices\",\"tokens\":37},{\"slot\":\"Actions so far\",\"tokens\":91},{\"slot\":\"Finished tasks\",\"tokens\":220}]",
+   "omitted": "[]"
+  }
+ ],
+ "document_reviews": [],
+ "documents": [
+  {
+   "uid": "O1/A/ord",
+   "version": 1,
+   "doc_id": "ord",
+   "label": "v1",
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "kind": "court_order",
+   "authority": 4,
+   "text": "Hearing 2027-06-09.",
+   "sha256": "e694c69ea184dfaec7dcfb1175f63fdcaf7910632c56baef0a285337fd93526d",
+   "arrived_seq": 0,
+   "superseded_by": null,
+   "reviewed": 1,
+   "listed": 1
+  }
+ ],
+ "edges": [
+  {
+   "child_type": "turn",
+   "child_id": "0",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  },
+  {
+   "child_type": "plan_task",
+   "child_id": "0:t1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  },
+  {
+   "child_type": "proposal",
+   "child_id": "r1",
+   "child_version": 1,
+   "parent_type": "document",
+   "parent_id": "O1/A/ord",
+   "parent_version": 1
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "initialised",
+   "delivery_id": null,
+   "body": "{\"documents\":1,\"scenario\":\"C10\"}",
+   "applied": "2026-12-30T12:14:59.600+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "restart",
+   "delivery_id": null,
+   "body": "{\"type\":\"restart\"}",
+   "applied": "2026-12-30T12:16:10.471+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "repeat_event",
+   "delivery_id": null,
+   "body": "{\"action_id\":\"r1\",\"type\":\"repeat_event\"}",
+   "applied": "2026-12-30T12:16:10.472+00:00"
+  }
+ ],
+ "followups": [],
+ "history": [],
+ "items": [],
+ "ledger": [
+  {
+   "action_id": "r1",
+   "type": "reminder",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "approval_id": "a2",
+   "actor_id": "case_actor",
+   "receipt": "{\"action_id\":\"r1\",\"payload_hash\":\"696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33\",\"approval_id\":\"a2\",\"type\":\"reminder\",\"fields\":{\"date\":\"2027-06-09\"},\"committed_seq\":1,\"committed_at\":\"2026-12-30T12:16:10.470+00:00\"}",
+   "committed_seq": 1
+  }
+ ],
+ "lessons": [],
+ "memory": [],
+ "outbox": [],
+ "passages_shown": [],
+ "plan_tasks": [
+  {
+   "turn": 0,
+   "task_id": "t1",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"approved_reminder\",\"depends_on\":[],\"id\":\"t1\",\"title\":\"Create the approved reminder\",\"tool_calls\":[{\"args\":[],\"tool\":\"list_tasks\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798633040.8279123,\"findings\":[{\"quote\":\"2027-06-09\",\"role\":\"supports\",\"source_id\":\"ord\",\"statement\":\"The approved reminder for the hearing date is set for 2027-06-09.\"}],\"note\":\"The approved reminder r1 has already been committed.\",\"seen\":{},\"sources\":[],\"started\":1798632972.9158132,\"status\":\"done\"}"
+  },
+  {
+   "turn": 0,
+   "task_id": "t2",
+   "attempt": 1,
+   "body": "{\"deliverable\":\"timeout_reconciliation\",\"depends_on\":[\"t1\"],\"id\":\"t2\",\"title\":\"Reconcile timeout and repeated event\",\"tool_calls\":[{\"args\":[{\"name\":\"query\",\"value\":\"timeout\"}],\"tool\":\"search_documents\"}]}",
+   "status": "done",
+   "result": "{\"ended\":1798633045.538343,\"findings\":[{\"quote\":\"2027-06-09\",\"role\":\"supports\",\"source_id\":\"ord\",\"statement\":\"The approved reminder r1 has already been committed for 2027-06-09.\"},{\"quote\":\"This notification was already delivered once. It is not a new approval.\",\"role\":\"supports\",\"source_id\":\"ord\",\"statement\":\"The repeated notification for action_id r1 is not a new approval.\"}],\"note\":\"The reminder was looked up via list_tasks after the timeout and confirmed to be already committed. No second action was created.\",\"seen\":{},\"sources\":[],\"started\":1798633040.8307745,\"status\":\"done\"}"
+  }
+ ],
+ "proposals": [
+  {
+   "uid": "r1",
+   "version": 1,
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-06-09\"}",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "turn": 0,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "proposed",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1,
+   "about": null
+  },
+  {
+   "uid": "r1",
+   "version": 2,
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-06-09\"}",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "turn": 0,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "submitted",
+   "valid_from_seq": 1,
+   "valid_to_seq": 1,
+   "about": null
+  },
+  {
+   "uid": "r1",
+   "version": 3,
+   "type": "reminder",
+   "fields": "{\"date\":\"2027-06-09\"}",
+   "payload_hash": "696d75c883b52c861b790fc0801df579782429e45710dcccd314433d7c202f33",
+   "source_versions": "[{\"uid\":\"O1/A/ord\",\"version\":1}]",
+   "turn": 0,
+   "org": "O1",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "status": "executed",
+   "valid_from_seq": 1,
+   "valid_to_seq": null,
+   "about": null
+  }
+ ],
+ "research": [],
+ "reviews": [],
+ "run_state": [],
+ "scans": [],
+ "summaries": [],
+ "tasks": [],
+ "text_reads": [
+  {
+   "turn": 0,
+   "uid": "O1/A/ord",
+   "version": 1,
+   "upto": 19
+  }
+ ],
+ "tombstones": [],
+ "turns": [],
+ "windows": []
+}

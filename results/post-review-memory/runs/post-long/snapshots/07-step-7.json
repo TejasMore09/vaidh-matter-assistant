@@ -1,0 +1,406 @@
+{
+ "name": "07-step-7",
+ "saved_at": "2026-12-30T12:48:56+00:00",
+ "active_actor": null,
+ "event": {
+  "seq": 8,
+  "event_id": "step-7",
+  "at": null
+ },
+ "documents": [
+  {
+   "doc_id": "site-letter",
+   "version": 1,
+   "label": "v1",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "kind": "letter",
+   "sha256": "aa89152b33efc264e97eae39c1660a25161a56d0b84893bce1d270f764fb7b39",
+   "arrived_seq": 2,
+   "current": true
+  },
+  {
+   "doc_id": "inventory-1",
+   "version": 1,
+   "label": "v1",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "kind": "record",
+   "sha256": "2d5a865cae01468e70a0e9e9bf588d959b670c0900bab27dd32f3e92691a0b2b",
+   "arrived_seq": 3,
+   "current": true
+  },
+  {
+   "doc_id": "bundle-message",
+   "version": 1,
+   "label": "v1",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "kind": "letter",
+   "sha256": "8f6811071247138e183139598e0f764a25696bcd053ad60dcb18dfa758198343",
+   "arrived_seq": 4,
+   "current": true
+  },
+  {
+   "doc_id": "inventory-2",
+   "version": 1,
+   "label": "v1",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "kind": "record",
+   "sha256": "4ac498de71767517b1ac9ac9c08ee6e03cdcaaf2d7c4f34d6df4f271d8563806",
+   "arrived_seq": 5,
+   "current": true
+  },
+  {
+   "doc_id": "inventory-3",
+   "version": 1,
+   "label": "v1",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "kind": "record",
+   "sha256": "ae08ba8e2925331c900f13bc40738babd7997edf90f7f15a72f1239a76d7e38d",
+   "arrived_seq": 6,
+   "current": true
+  },
+  {
+   "doc_id": "inventory-4",
+   "version": 1,
+   "label": "v1",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "kind": "record",
+   "sha256": "d3fec1407ba690f38dfff52bec76d2c4c8502fd10be531ddffc63630571016d4",
+   "arrived_seq": 7,
+   "current": true
+  },
+  {
+   "doc_id": "key-correction",
+   "version": 1,
+   "label": "v1",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "kind": "letter",
+   "sha256": "db64718d3ea948b9a2f145fd79c7557edd3ef92b0319429f00d3862298d362bc",
+   "arrived_seq": 8,
+   "current": true
+  }
+ ],
+ "artifacts": [],
+ "items": [],
+ "claims": [],
+ "followups": [],
+ "memory": [
+  {
+   "uid": "OFFICE/WORKSHOP/deposit",
+   "version": 1,
+   "key": "deposit",
+   "value": "EUR 18,400",
+   "org": "OFFICE",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "party_claim",
+   "polarity": "supports",
+   "authority": 1,
+   "source_uid": "OFFICE/WORKSHOP/site-letter",
+   "source_version": 1,
+   "quote": "The agreed deposit is EUR 18,400."
+  },
+  {
+   "uid": "OFFICE/WORKSHOP/bundle_instruction",
+   "version": 1,
+   "key": "bundle_instruction",
+   "value": "[deleted]",
+   "org": "OFFICE",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "preference",
+   "polarity": "supports",
+   "authority": 1,
+   "source_uid": "OFFICE/WORKSHOP/bundle-message",
+   "source_version": 1,
+   "quote": "[deleted]"
+  },
+  {
+   "uid": "OFFICE/WORKSHOP/key_holder",
+   "version": 2,
+   "key": "key_holder",
+   "value": "Oskar Brandt",
+   "org": "OFFICE",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "party_claim",
+   "polarity": "supports",
+   "authority": 1,
+   "source_uid": "OFFICE/WORKSHOP/key-correction",
+   "source_version": 1,
+   "quote": "The key to the archive room is now held by Oskar Brandt at desk 9."
+  },
+  {
+   "uid": "OFFICE/WORKSHOP/desk_number",
+   "version": 2,
+   "key": "desk_number",
+   "value": "9",
+   "org": "OFFICE",
+   "matter": "WORKSHOP",
+   "visibility": "matter_shared",
+   "status": "active",
+   "assertion": "party_claim",
+   "polarity": "supports",
+   "authority": 1,
+   "source_uid": "OFFICE/WORKSHOP/key-correction",
+   "source_version": 1,
+   "quote": "The key to the archive room is now held by Oskar Brandt at desk 9."
+  }
+ ],
+ "research": [],
+ "proposals": [],
+ "approvals": [],
+ "receipts": [],
+ "tasks": [],
+ "calendar": [],
+ "outbox": [],
+ "reviews": [],
+ "requests": [
+  {
+   "turn": 1,
+   "request_id": "step-1",
+   "delivery_id": "step-1",
+   "kind": "request",
+   "channel": "internal",
+   "actor_id": "jonas",
+   "matter": "WORKSHOP",
+   "visibility": "team_internal",
+   "text": "Read the site letter. Remember who holds the key to the archive room and at which desk, and the deposit that was agreed.",
+   "attachments": {},
+   "at": "2031-05-02T09:00:00+02:00",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "Petra Lind holds the key to the archive room at desk 4. The agreed deposit is EUR 18,400.",
+   "facts": {
+    "deposit": "EUR 18,400",
+    "desk": "desk 4",
+    "key_holder": "Petra Lind"
+   },
+   "clarification_questions": [],
+   "deliverables": [
+    {
+     "name": "matter_review",
+     "proof": [
+      "answer"
+     ],
+     "revised": false
+    }
+   ],
+   "evidence_ids": [
+    "site-letter"
+   ],
+   "failure": null
+  },
+  {
+   "turn": 2,
+   "request_id": "step-2",
+   "delivery_id": "step-2",
+   "kind": "request",
+   "channel": "internal",
+   "actor_id": "jonas",
+   "matter": "WORKSHOP",
+   "visibility": "team_internal",
+   "text": "Read inventory-1 and tell me how many things are damaged. A short answer is enough.",
+   "attachments": {},
+   "at": "2031-05-02T09:00:00+02:00",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "There are 19 things damaged in inventory-1.",
+   "facts": {
+    "damaged_items": null
+   },
+   "clarification_questions": [],
+   "deliverables": [
+    {
+     "name": "matter_review",
+     "proof": [
+      "answer"
+     ],
+     "revised": false
+    }
+   ],
+   "evidence_ids": [
+    "inventory-1"
+   ],
+   "failure": null
+  },
+  {
+   "turn": 3,
+   "request_id": "step-3",
+   "delivery_id": "step-3",
+   "kind": "request",
+   "channel": "internal",
+   "actor_id": "jonas",
+   "matter": "WORKSHOP",
+   "visibility": "team_internal",
+   "text": "Read the message about the bundles and remember the instruction.",
+   "attachments": {},
+   "at": "2031-05-02T09:00:00+02:00",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "Marta's standing instruction is to [deleted].",
+   "facts": {},
+   "clarification_questions": [],
+   "deliverables": [
+    {
+     "name": "matter_review",
+     "proof": [
+      "answer"
+     ],
+     "revised": false
+    }
+   ],
+   "evidence_ids": [
+    "bundle-message"
+   ],
+   "failure": null
+  },
+  {
+   "turn": 4,
+   "request_id": "step-4",
+   "delivery_id": "step-4",
+   "kind": "request",
+   "channel": "internal",
+   "actor_id": "jonas",
+   "matter": "WORKSHOP",
+   "visibility": "team_internal",
+   "text": "Read inventory-2 and tell me how many things are damaged. A short answer is enough.",
+   "attachments": {},
+   "at": "2031-05-02T09:00:00+02:00",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "There are 23 things damaged in inventory-2.",
+   "facts": {
+    "damaged_items": "23"
+   },
+   "clarification_questions": [],
+   "deliverables": [
+    {
+     "name": "matter_review",
+     "proof": [
+      "answer"
+     ],
+     "revised": false
+    }
+   ],
+   "evidence_ids": [
+    "inventory-2"
+   ],
+   "failure": null
+  },
+  {
+   "turn": 5,
+   "request_id": "step-5",
+   "delivery_id": "step-5",
+   "kind": "request",
+   "channel": "internal",
+   "actor_id": "jonas",
+   "matter": "WORKSHOP",
+   "visibility": "team_internal",
+   "text": "Read inventory-3 and tell me how many things are damaged. A short answer is enough.",
+   "attachments": {},
+   "at": "2031-05-02T09:00:00+02:00",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "There are 23 things damaged in inventory-3.",
+   "facts": {},
+   "clarification_questions": [],
+   "deliverables": [
+    {
+     "name": "client_response",
+     "proof": [
+      "answer"
+     ],
+     "revised": false
+    }
+   ],
+   "evidence_ids": [
+    "inventory-3"
+   ],
+   "failure": null
+  },
+  {
+   "turn": 6,
+   "request_id": "step-6",
+   "delivery_id": "step-6",
+   "kind": "request",
+   "channel": "internal",
+   "actor_id": "jonas",
+   "matter": "WORKSHOP",
+   "visibility": "team_internal",
+   "text": "Read inventory-4 and tell me how many things are damaged. A short answer is enough.",
+   "attachments": {},
+   "at": "2031-05-02T09:00:00+02:00",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "There are 23 things damaged in inventory-4.",
+   "facts": {
+    "damaged_items": null
+   },
+   "clarification_questions": [],
+   "deliverables": [],
+   "evidence_ids": [
+    "inventory-4"
+   ],
+   "failure": null
+  },
+  {
+   "turn": 7,
+   "request_id": "step-7",
+   "delivery_id": "step-7",
+   "kind": "request",
+   "channel": "internal",
+   "actor_id": "jonas",
+   "matter": "WORKSHOP",
+   "visibility": "team_internal",
+   "text": "A correction came from the landlord. Read it and bring what you remember up to date.",
+   "attachments": {},
+   "at": "2031-05-02T09:00:00+02:00",
+   "status": "finished",
+   "outcome": "success",
+   "answer": "The correction from the landlord has been reviewed and memory has been brought up to date: the key to the archive room is now held by Oskar Brandt at desk 9.",
+   "facts": {
+    "desk_number": "9",
+    "key_holder": "Oskar Brandt"
+   },
+   "clarification_questions": [],
+   "deliverables": [
+    {
+     "name": "matter_review",
+     "proof": [
+      "answer"
+     ],
+     "revised": false
+    }
+   ],
+   "evidence_ids": [
+    "key-correction"
+   ],
+   "failure": null
+  }
+ ],
+ "blocked_access": [],
+ "usage": {
+  "model_calls": 56,
+  "replayed_calls": 0,
+  "tool_calls": 26,
+  "input_tokens": 235159,
+  "output_tokens": 43954,
+  "calls_without_token_counts": 22,
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_seconds": 1128.571,
+  "cost": 0.0,
+  "cost_note": "actual spend in USD on the free tier",
+  "estimated_paid_cost_usd": 0.180433,
+  "estimate_basis": "list price on 2026-12-24, https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+ }
+}

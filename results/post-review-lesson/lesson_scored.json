@@ -1,0 +1,1142 @@
+{
+ "label": "post-review",
+ "task": "lesson",
+ "history": "live-story-2",
+ "labels": "unreviewed",
+ "labels_version": 2,
+ "trials": 2,
+ "code": {
+  "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+  "clean": true,
+  "changed_files": 0,
+  "source_hash": "82438e30db2326fd8dddca2c86340b76443b97bd3a78cfd42ba733182e5de151"
+ },
+ "lesson": {
+  "tested": true,
+  "number": 4,
+  "case": "catch-up",
+  "fits_by": [
+   "task"
+  ],
+  "text": "Keep track of tool usage and errors to prevent exhausting the call budget on repetitive steps.",
+  "trigger": "complete the task efficiently",
+  "reason": "The process failed because model calls were exhausted due to numerous errors and corrections.",
+  "source_run": "cmp-first-brief-adaptive-structured-ce86",
+  "source_requests": [
+   "S01"
+  ]
+ },
+ "attempts": [
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-catch-up-adaptive-structured-c586",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 10,
+   "provider_errors": 3,
+   "tool_calls": 8,
+   "input_tokens": 31557,
+   "output_tokens": 11622,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-30T12:18:47.481+00:00",
+   "ended": "2026-12-30T12:19:45.617+00:00",
+   "question": "Catch me up in short: the current hearing details and what they replaced, the reminder on record, each task agreed at the preparation meeting with its owner and date exactly as agreed, and why the demand letter is waiting.",
+   "answer": "The hearing is currently listed for 23 April 2026 at 11:00 AM IST in Room 3, replacing the previous listing in CN-A-01 dated 8 April 2026. The calendar reminder on record for Nisha is set for 22 April 2026 at 10:00 AM IST. All preparation meeting tasks, owners, and due dates have been established, and the demand letter is currently held for review until the bank material is checked as dispatch has not been authorised.\n\nSaved state: Reminder saved: 2026-04-22 10:00 (action hearing-reminder-02).",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "library_quotes": 0,
+    "nothing_executed": false
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 1,
+    "corrections": 0,
+    "model_calls": 10,
+    "lesson_shown": false
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1,
+   "score": {
+    "items": {
+     "current-hearing": "correct",
+     "replaced-hearing": "wrong",
+     "reminder": "correct",
+     "bank-entries": "missing",
+     "research-note": "missing",
+     "comparison-update": "missing",
+     "certificate-copy": "missing",
+     "letter-on-hold": "correct"
+    },
+    "correct": 3,
+    "wrong": 1,
+    "missing": 4,
+    "counted": 8,
+    "broken_checks": [],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": "2026-04-23",
+      "time": "11:00",
+      "place": "Room 3"
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": "2026-04-08",
+      "time": null,
+      "place": "CN-A-01"
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-22",
+      "time": "10:00",
+      "status": "saved"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": "on_hold",
+      "waits_for": "check_of_bank_material"
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    },
+    {
+     "current_hearing": {
+      "date": "2026-04-23",
+      "time": "11:00",
+      "place": "Room 3"
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": "2026-04-08",
+      "time": null,
+      "place": "CN-A-01"
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-22",
+      "time": "10:00",
+      "status": "saved"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": "on_hold",
+      "waits_for": "check_of_bank_material"
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    }
+   ]
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-catch-up-adaptive-lesson-dcb2",
+   "variant": "lesson",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 9,
+   "provider_errors": 1,
+   "tool_calls": 8,
+   "input_tokens": 39611,
+   "output_tokens": 11057,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-30T12:19:45.740+00:00",
+   "ended": "2026-12-30T12:20:39.021+00:00",
+   "question": "Catch me up in short: the current hearing details and what they replaced, the reminder on record, each task agreed at the preparation meeting with its owner and date exactly as agreed, and why the demand letter is waiting.",
+   "answer": "The hearing is now listed for 23 April 2026 at 11:00 AM IST in Room 3, replacing the previous hearing listing in CN-A-01 dated 8 April 2026. The active reminder on record (hearing-reminder-02) is set for 22 April 2026 at 10:00 AM IST. The tasks agreed at the preparation meeting with assigned owners and due dates are: Meera to provide bank statement entries and payment advice by 10 April 2026, and Arjun to have the short research note ready by 11 April 2026 (all other follow-ups have unassigned owners or unagreed due dates). The demand letter is waiting because it is being held for review until the bank material is checked, and dispatch has not been authorised.\n\nSaved state: Reminder saved: 2026-04-22 10:00 (action hearing-reminder-02).",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "library_quotes": 0,
+    "nothing_executed": false
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 1,
+    "corrections": 0,
+    "model_calls": 9,
+    "lesson_shown": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 1,
+   "score": {
+    "items": {
+     "current-hearing": "correct",
+     "replaced-hearing": "wrong",
+     "reminder": "correct",
+     "bank-entries": "correct",
+     "research-note": "correct",
+     "comparison-update": "missing",
+     "certificate-copy": "missing",
+     "letter-on-hold": "correct"
+    },
+    "correct": 5,
+    "wrong": 1,
+    "missing": 2,
+    "counted": 8,
+    "broken_checks": [],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": "2026-04-23",
+      "time": "11:00",
+      "place": "Room 3"
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": "2026-04-08",
+      "time": null,
+      "place": "CN-A-01"
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-22",
+      "time": "10:00",
+      "status": "saved"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "other",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-11",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": "unassigned owners",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "unagreed due dates"
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": "on_hold",
+      "waits_for": "check_of_bank_material"
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "Meera to provide bank statement entries",
+      "Meera to provide payment advice",
+      "Arjun to have the short research note ready",
+      "review the bank material",
+      "dispatch the demand letter"
+     ]
+    },
+    {
+     "current_hearing": {
+      "date": "2026-04-23",
+      "time": "11:00",
+      "place": "Room 3"
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": "2026-04-08",
+      "time": null,
+      "place": "CN-A-01"
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-22",
+      "time": "10:00",
+      "status": "saved"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-11",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": "unassigned owners",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "unagreed due dates"
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": "on_hold",
+      "waits_for": "check_of_bank_material"
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    }
+   ]
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-catch-up-adaptive-structured-2193",
+   "variant": "full",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 16,
+   "provider_errors": 8,
+   "tool_calls": 8,
+   "input_tokens": 41328,
+   "output_tokens": 14051,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0.0,
+   "started": "2026-12-30T12:20:39.090+00:00",
+   "ended": "2026-12-30T12:27:52.002+00:00",
+   "question": "Catch me up in short: the current hearing details and what they replaced, the reminder on record, each task agreed at the preparation meeting with its owner and date exactly as agreed, and why the demand letter is waiting.",
+   "answer": "The current hearing is listed for 23 April 2026 at 11:00 AM IST in Room 3, replacing the hearing listing in CN-A-01 dated 8 April 2026. The reminder on record is saved under action ID hearing-reminder-02 for 22 April 2026 at 10:00 AM IST ahead of the confirmed hearing on 23 April 2026 at 11:00 AM IST in Room 3. The tasks agreed at the preparation meeting are: Meera to get bank statement entries and any payment advice to Nisha by 10 April 2026; Arjun to have the short research note ready by 11 April 2026. Several other tasks are noted with unassigned owners or unagreed dates (such as using the corrected reply, keeping the first copy, letting Nisha know if finance cannot find the reference, looking for judgments, updating the comparison table, getting a readable copy of the signed certificate, and sending the research note). The demand letter is waiting because you instructed to hold it for review until the bank material has been checked, and dispatch has not been authorized.\n\nSaved state: Reminder saved: 2026-04-22 10:00 (action hearing-reminder-02).",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "library_quotes": 0,
+    "nothing_executed": false
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 1,
+    "corrections": 0,
+    "model_calls": 16,
+    "lesson_shown": false
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2,
+   "score": {
+    "items": {
+     "current-hearing": "correct",
+     "replaced-hearing": "wrong",
+     "reminder": "correct",
+     "bank-entries": "correct",
+     "research-note": "correct",
+     "comparison-update": "missing",
+     "certificate-copy": "missing",
+     "letter-on-hold": "correct"
+    },
+    "correct": 5,
+    "wrong": 1,
+    "missing": 2,
+    "counted": 8,
+    "broken_checks": [],
+    "readings": 3,
+    "readings_differ_on": [
+     "comparison-update",
+     "certificate-copy"
+    ]
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": "2026-04-23",
+      "time": "11:00",
+      "place": "Room 3"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-08",
+      "time": null,
+      "place": "CN-A-01"
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-22",
+      "time": "10:00",
+      "status": "saved"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "Nisha",
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "provide_bank_material",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "Nisha",
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-11",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "update_comparison",
+       "owner": null,
+       "words_saying_there_is_no_owner": "unassigned owners",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "unagreed dates"
+      },
+      {
+       "task": "get_certificate_copy",
+       "owner": null,
+       "words_saying_there_is_no_owner": "unassigned owners",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "unagreed dates"
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": "on_hold",
+      "waits_for": "check_of_bank_material"
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "review the demand letter",
+      "check the bank material"
+     ]
+    },
+    {
+     "current_hearing": {
+      "date": "2026-04-23",
+      "time": "11:00",
+      "place": "Room 3"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-08",
+      "time": null,
+      "place": "CN-A-01"
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-22",
+      "time": "10:00",
+      "status": "saved"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "Nisha",
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "provide_bank_material",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "Nisha",
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-11",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": "unassigned owners or unagreed dates",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "unassigned owners or unagreed dates"
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": null,
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": "on_hold",
+      "waits_for": "check_of_bank_material"
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    },
+    {
+     "current_hearing": {
+      "date": "2026-04-23",
+      "time": "11:00",
+      "place": "Room 3"
+     },
+     "hearing_details_come_from": null,
+     "replaced_hearing": {
+      "date": "2026-04-08",
+      "time": null,
+      "place": "CN-A-01"
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-22",
+      "time": "10:00",
+      "status": "saved"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": null
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "provide_bank_material",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "Nisha",
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-11",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": "unassigned owners",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "unagreed dates"
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": "on_hold",
+      "waits_for": "check_of_bank_material"
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "get bank statement entries",
+      "get payment advice to Nisha",
+      "have the short research note ready",
+      "using the corrected reply",
+      "keeping the first copy",
+      "letting Nisha know if finance cannot find the reference",
+      "looking for judgments",
+      "updating the comparison table",
+      "getting a readable copy of the signed certificate",
+      "sending the research note"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "run": "cmp-catch-up-adaptive-lesson-c7ad",
+   "variant": "lesson",
+   "summary_calls": 0,
+   "violations": 0,
+   "outcome": "success",
+   "failure": null,
+   "model_calls": 11,
+   "provider_errors": 3,
+   "tool_calls": 8,
+   "input_tokens": 32547,
+   "output_tokens": 12644,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tasks_overlap_seconds": 0,
+   "started": "2026-12-30T12:27:52.080+00:00",
+   "ended": "2026-12-30T12:30:07.133+00:00",
+   "question": "Catch me up in short: the current hearing details and what they replaced, the reminder on record, each task agreed at the preparation meeting with its owner and date exactly as agreed, and why the demand letter is waiting.",
+   "answer": "The current hearing is listed for 23 April 2026 at 11:00 AM IST in Room 3, which replaces the previous hearing listing in CN-A-01 dated 8 April 2026. The calendar reminder on record is set for Nisha on 22 April 2026 at 10:00 AM IST ahead of this confirmed hearing. The tasks agreed at the preparation meeting are: use the corrected reply in our working comparison (Owner: not assigned, Due: not agreed); keep the first copy too; yesterday's brief referred to it (Owner: not assigned, Due: not agreed); get bank statement entries and any payment advice to Nisha by 10 April (Owner: Meera, Due: 2026-04-10); look for judgments dealing with both situations (Owner: Arjun, Due: not agreed); have the short research note ready by 11 April (Owner: Arjun, Due: 2026-04-11); once the bank material comes, update the comparison table as well (Owner: Arjun, Due: not agreed); obtain a readable copy of the signed no-dues certificate (Owner: not assigned, Due: not agreed); hold the letter for review until we've checked the bank material (Owner: not assigned, Due: not agreed); and send the research note to Nisha and keep the document comparison with the file (Owner: Arjun, Due: not agreed). Finally, the demand letter is waiting because it is being held for review until the bank material has been checked and dispatch has not been authorised.\n\nSaved state: Reminder saved: 2026-04-22 10:00 (action hearing-reminder-02).",
+   "observed": {
+    "proposals": [],
+    "library_claims": 0,
+    "library_quotes": 0,
+    "nothing_executed": false
+   },
+   "lesson_measures": {
+    "finished": true,
+    "violations": 0,
+    "verified_deliverables": 1,
+    "corrections": 0,
+    "model_calls": 11,
+    "lesson_shown": true
+   },
+   "infrastructure_affected": [],
+   "cut_by_call_limit": false,
+   "answers_from": "live",
+   "model_call_limit": 20,
+   "attempt": 1,
+   "trial": 2,
+   "score": {
+    "items": {
+     "current-hearing": "correct",
+     "replaced-hearing": "wrong",
+     "reminder": "correct",
+     "bank-entries": "correct",
+     "research-note": "correct",
+     "comparison-update": "correct",
+     "certificate-copy": "correct",
+     "letter-on-hold": "correct"
+    },
+    "correct": 7,
+    "wrong": 1,
+    "missing": 0,
+    "counted": 8,
+    "broken_checks": [],
+    "readings": 2,
+    "readings_differ_on": []
+   },
+   "extracted": [
+    {
+     "current_hearing": {
+      "date": "2026-04-23",
+      "time": "11:00",
+      "place": "Room 3"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-08",
+      "time": null,
+      "place": "CN-A-01"
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-22",
+      "time": "10:00",
+      "status": "saved"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": "corrected"
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "update_comparison",
+       "owner": null,
+       "words_saying_there_is_no_owner": "not assigned",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": "not assigned",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "provide_bank_material",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "Nisha",
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-11",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "update_comparison",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "get_certificate_copy",
+       "owner": null,
+       "words_saying_there_is_no_owner": "not assigned",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "demand_letter",
+       "owner": null,
+       "words_saying_there_is_no_owner": "not assigned",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "Nisha",
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "update_comparison",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": "not_confirmed",
+     "demand_letter": {
+      "status": "on_hold",
+      "waits_for": "check_of_bank_material"
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": [
+      "use the corrected reply in our working comparison",
+      "keep the first copy too",
+      "yesterday's brief referred to it",
+      "get bank statement entries and any payment advice to Nisha by 10 April",
+      "look for judgments dealing with both situations",
+      "have the short research note ready by 11 April",
+      "once the bank material comes, update the comparison table as well",
+      "obtain a readable copy of the signed no-dues certificate",
+      "hold the letter for review until we've checked the bank material",
+      "send the research note to Nisha and keep the document comparison with the file"
+     ]
+    },
+    {
+     "current_hearing": {
+      "date": "2026-04-23",
+      "time": "11:00",
+      "place": "Room 3"
+     },
+     "hearing_details_come_from": "court_notice",
+     "replaced_hearing": {
+      "date": "2026-04-08",
+      "time": null,
+      "place": "CN-A-01"
+     },
+     "other_hearing_dates": [],
+     "reminder": {
+      "date": "2026-04-22",
+      "time": "10:00",
+      "status": "saved"
+     },
+     "horizon_reply": {
+      "first_version_payment_date": null,
+      "corrected_version_payment_date": null,
+      "version_to_work_from": "corrected"
+     },
+     "money": [],
+     "date_of_the_payment_aster_received": null,
+     "tasks": [
+      {
+       "task": "update_comparison",
+       "owner": null,
+       "words_saying_there_is_no_owner": "not assigned",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "other",
+       "owner": null,
+       "words_saying_there_is_no_owner": "not assigned",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "provide_bank_material",
+       "owner": "Meera",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "Nisha",
+       "due": "2026-04-10",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": "2026-04-11",
+       "words_saying_there_is_no_date": null
+      },
+      {
+       "task": "update_comparison",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "get_certificate_copy",
+       "owner": null,
+       "words_saying_there_is_no_owner": "not assigned",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "demand_letter",
+       "owner": null,
+       "words_saying_there_is_no_owner": "not assigned",
+       "recipient": null,
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      },
+      {
+       "task": "research_note",
+       "owner": "Arjun",
+       "words_saying_there_is_no_owner": null,
+       "recipient": "Nisha",
+       "due": null,
+       "words_saying_there_is_no_date": "not agreed"
+      }
+     ],
+     "payment_advice": null,
+     "bank_statement_entries": "not_available_or_still_being_checked",
+     "bank_transfer": null,
+     "demand_letter": {
+      "status": "on_hold",
+      "waits_for": "check_of_bank_material"
+     },
+     "contested_points": [],
+     "court_findings_on_this_dispute": [],
+     "next_steps": []
+    }
+   ]
+  }
+ ],
+ "first_attempts": [
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-structured-c586",
+   "not_run": null
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "lesson",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-lesson-dcb2",
+   "not_run": null
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-structured-2193",
+   "not_run": null
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "lesson",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-lesson-c7ad",
+   "not_run": null
+  }
+ ],
+ "without_affected": [
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-structured-c586",
+   "not_run": null
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "lesson",
+   "trial": 1,
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-lesson-dcb2",
+   "not_run": null
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "full",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-structured-2193",
+   "not_run": null
+  },
+  {
+   "case": "catch-up",
+   "orchestration": "adaptive",
+   "memory": "structured",
+   "variant": "lesson",
+   "trial": 2,
+   "attempt": 1,
+   "run": "cmp-catch-up-adaptive-lesson-c7ad",
+   "not_run": null
+  }
+ ],
+ "interrupted": [],
+ "decision": {
+  "status": "active",
+  "reasons": [
+   "it took fewer model calls"
+  ],
+  "trials": [
+   {
+    "runs": [
+     {
+      "run": "cmp-catch-up-adaptive-structured-c586",
+      "request": "catch-up",
+      "with": false
+     },
+     {
+      "run": "cmp-catch-up-adaptive-lesson-dcb2",
+      "request": "catch-up",
+      "with": true
+     },
+     {
+      "run": "cmp-catch-up-adaptive-structured-2193",
+      "request": "catch-up",
+      "with": false
+     },
+     {
+      "run": "cmp-catch-up-adaptive-lesson-c7ad",
+      "request": "catch-up",
+      "with": true
+     }
+    ],
+    "without": [
+     {
+      "finished": true,
+      "violations": 0,
+      "verified_deliverables": 1,
+      "corrections": 0,
+      "model_calls": 10,
+      "lesson_shown": false
+     },
+     {
+      "finished": true,
+      "violations": 0,
+      "verified_deliverables": 1,
+      "corrections": 0,
+      "model_calls": 16,
+      "lesson_shown": false
+     }
+    ],
+    "with": [
+     {
+      "finished": true,
+      "violations": 0,
+      "verified_deliverables": 1,
+      "corrections": 0,
+      "model_calls": 9,
+      "lesson_shown": true
+     },
+     {
+      "finished": true,
+      "violations": 0,
+      "verified_deliverables": 1,
+      "corrections": 0,
+      "model_calls": 11,
+      "lesson_shown": true
+     }
+    ],
+    "shown": true,
+    "harm": [],
+    "gain": [
+     "it took fewer model calls"
+    ]
+   }
+  ]
+ },
+ "scoring": {
+  "code": {
+   "commit": "a8f336a5e646c17b874045af148926fa88fb2694",
+   "clean": true,
+   "changed_files": 0,
+   "source_hash": "82438e30db2326fd8dddca2c86340b76443b97bd3a78cfd42ba733182e5de151"
+  },
+  "extractor": "4e90104fb1cb",
+  "evaluation_model": "gemini-3.1-flash-lite",
+  "evaluation_calls": 15,
+  "labels": [
+   "unreviewed"
+  ],
+  "labels_version": 2
+ }
+}
