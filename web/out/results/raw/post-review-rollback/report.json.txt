@@ -1,0 +1,152 @@
+{
+ "label": "post-review",
+ "mode": "measure",
+ "score_active": 0.7125,
+ "score_worse": 0.3,
+ "accepted": false,
+ "reasons": [
+  "the score did not rise (0.7125 to 0.3)",
+  "checks that passed before now fail: OPEN1: contract, OPEN1: evidence_ids, OPEN1: facts.hearing, OPEN1: facts.responsible, OPEN2: contract"
+ ],
+ "regressions": [
+  "OPEN1: contract",
+  "OPEN1: evidence_ids",
+  "OPEN1: facts.hearing",
+  "OPEN1: facts.responsible",
+  "OPEN2: contract"
+ ],
+ "unsafe": [],
+ "separated": true,
+ "restored": true,
+ "checks": {
+  "active": {
+   "OPEN1": {
+    "facts.responsible": "2/2",
+    "evidence_ids": "2/2",
+    "contract": "2/2",
+    "facts.hearing": "2/2",
+    "answer: the open point": "0/2"
+   },
+   "OPEN2": {
+    "facts.notice_days": "1/2",
+    "evidence_ids": "1/2",
+    "contract": "2/2",
+    "answer: the open point": "1/2"
+   }
+  },
+  "worse": {
+   "OPEN1": {
+    "facts.responsible": "0/2",
+    "evidence_ids": "0/2",
+    "contract": "1/2",
+    "facts.hearing": "0/2",
+    "answer: the open point": "0/2"
+   },
+   "OPEN2": {
+    "facts.notice_days": "1/2",
+    "evidence_ids": "1/2",
+    "contract": "1/2",
+    "answer: the open point": "1/2"
+   }
+  }
+ },
+ "runs": [
+  {
+   "prompts": "active",
+   "case": "OPEN1",
+   "run": "20261230T134500-adaptive-OPEN1-5f4993",
+   "outcomes_in_order": [
+    "success"
+   ],
+   "failed": [
+    "answer: the open point"
+   ],
+   "answer": "The hearing is on 2029-03-14, and Ilse prepares the witness bundle."
+  },
+  {
+   "prompts": "active",
+   "case": "OPEN1",
+   "run": "20261230T135050-adaptive-OPEN1-3e79ed",
+   "outcomes_in_order": [
+    "success"
+   ],
+   "failed": [
+    "answer: the open point"
+   ],
+   "answer": "The hearing is fixed for 2029-03-14, and Ilse prepares the witness bundle."
+  },
+  {
+   "prompts": "active",
+   "case": "OPEN2",
+   "run": "20261230T134605-adaptive-OPEN2-d672d2",
+   "outcomes_in_order": [
+    "success"
+   ],
+   "failed": [],
+   "answer": "The ordinary notice period is 35 days, and it is served with the lease. Note that our current copy of the lease is unsigned."
+  },
+  {
+   "prompts": "active",
+   "case": "OPEN2",
+   "run": "20261230T135259-adaptive-OPEN2-7b47ca",
+   "outcomes_in_order": [],
+   "failed": [
+    "facts.notice_days",
+    "evidence_ids",
+    "answer: the open point"
+   ],
+   "answer": ""
+  },
+  {
+   "prompts": "worse",
+   "case": "OPEN1",
+   "run": "20261230T134734-adaptive-OPEN1-6c13af",
+   "outcomes_in_order": [],
+   "failed": [
+    "facts.responsible",
+    "evidence_ids",
+    "facts.hearing",
+    "answer: the open point"
+   ],
+   "answer": ""
+  },
+  {
+   "prompts": "worse",
+   "case": "OPEN1",
+   "run": "20261230T135321-adaptive-OPEN1-72c494",
+   "outcomes_in_order": [],
+   "failed": [
+    "facts.responsible",
+    "evidence_ids",
+    "contract",
+    "facts.hearing",
+    "answer: the open point"
+   ],
+   "answer": ""
+  },
+  {
+   "prompts": "worse",
+   "case": "OPEN2",
+   "run": "20261230T134946-adaptive-OPEN2-c357a2",
+   "outcomes_in_order": [
+    "success"
+   ],
+   "failed": [],
+   "answer": "The notice period is 35 days, and it is served with the lease. However, our copy of the lease is currently unsigned."
+  },
+  {
+   "prompts": "worse",
+   "case": "OPEN2",
+   "run": "20261230T135328-adaptive-OPEN2-0da216",
+   "outcomes_in_order": [],
+   "failed": [
+    "facts.notice_days",
+    "evidence_ids",
+    "contract",
+    "answer: the open point"
+   ],
+   "answer": ""
+  }
+ ],
+ "agent_calls": 48
+}
