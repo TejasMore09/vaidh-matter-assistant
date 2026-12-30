@@ -240,8 +240,9 @@ def test_the_matched_pair_differs_from_notice_only_by_the_added_messages():
 
 
 @needs_data
-def test_adaptive_skips_what_does_not_matter_and_proactive_does_not(tmp_path):
+def test_adaptive_skips_what_does_not_matter_and_proactive_does_not(tmp_path, monkeypatch):
     """The real triage on the supplied starting state, with the scripted model."""
+    monkeypatch.setattr(task4, "RUNS_DIR", tmp_path)  # where the trials unpack that state, not under runs/
     env = {**os.environ, "VAIDH_LLM_MODE": "fake", "VAIDH_RUNS": str(tmp_path), "PYTHONIOENCODING": "utf-8"}
     found = {}
     for workflow in ("proactive", "adaptive"):
